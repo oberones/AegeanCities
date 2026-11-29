@@ -21,6 +21,11 @@ public static class CraftBuild {
             PlayerSettings.defaultScreenWidth=1600;PlayerSettings.defaultScreenHeight=960;PlayerSettings.fullScreenMode=FullScreenMode.Windowed;
             PlayerSettings.resizableWindow=true;PlayerSettings.runInBackground=true;PlayerSettings.colorSpace=ColorSpace.Gamma;
             PlayerSettings.macRetinaSupport=true;
+            var icon=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Generated/AegeanIcon.png");
+            if(icon==null)throw new IOException("Missing Aegean Cities application icon.");
+            var target=UnityEditor.Build.NamedBuildTarget.Standalone;
+            int iconSizes=PlayerSettings.GetIconSizes(target,IconKind.Application).Length;
+            PlayerSettings.SetIcons(target,Enumerable.Repeat(icon,iconSizes).ToArray(),IconKind.Application);
             QualitySettings.antiAliasing=4;QualitySettings.vSyncCount=0;
             foreach(var id in AssetDatabase.FindAssets("t:Texture2D",new[]{"Assets/Resources"})){
                 string p=AssetDatabase.GUIDToAssetPath(id);var imp=AssetImporter.GetAtPath(p) as TextureImporter;if(imp==null)continue;
@@ -37,6 +42,7 @@ public static class CraftBuild {
                 UnityEditor.OSXStandalone.UserBuildSettings.architecture = editorArchitecture;
             }
             VerifyReleaseLaunch();
+            File.Copy("README.md","Release/Player Guide.md",true);
             BuildMacPlayer(scenePath, "Build/Game.app", new[] { CheckDefine });
             var launchBuild = new System.Diagnostics.ProcessStartInfo("/bin/sh", "Tools/package_launcher.sh") { UseShellExecute=false };
             using(var process=System.Diagnostics.Process.Start(launchBuild)){process.WaitForExit();if(process.ExitCode!=0)throw new IOException("Could not package the quiet capture launcher.");}

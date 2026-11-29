@@ -7,6 +7,11 @@
             "passed": true
         },
         {
+            "step": "start screen",
+            "detail": "The city waited on the start screen, the tutorial list returned there, and Enter Kallipolis opened the port.",
+            "passed": true
+        },
+        {
             "step": "move",
             "detail": "Camera moved 9.7 tiles; 16 walkers were present and a resident traversed a road.",
             "passed": true
@@ -38,12 +43,12 @@
         },
         {
             "step": "hud",
-            "detail": "Rendered treasury, residents, food, date and settlement objective in 934 frames.",
+            "detail": "Rendered treasury, residents, food, date and settlement objective in 956 frames.",
             "passed": true
         },
         {
             "step": "display",
-            "detail": "1920 × 1080 at 119.4 frames per second on the starting settlement.",
+            "detail": "1920 × 1080 at 119.3 frames per second on the starting settlement.",
             "passed": true
         },
         {
@@ -68,7 +73,7 @@
         },
         {
             "step": "wages and payroll",
-            "detail": "Raising wages increased available workers from 82 to 129. The treasury paid 37 drachmas for the following month.",
+            "detail": "Raising wages increased available workers from 82 to 129. The treasury paid 35 drachmas for the following month.",
             "passed": true
         },
         {
@@ -84,6 +89,16 @@
         {
             "step": "trade and saved storage",
             "detail": "Checked refusal across separate roads, sale of retained stock, fish imports, saved orders and goods lost with a cleared granary.",
+            "passed": true
+        },
+        {
+            "step": "clear land",
+            "detail": "Selected from inspection: True. Highlighted house: True. Cleared its whole footprint: True. Counted two homes once each: True. Cancelled: True. Rejected unaffordable area: True. Cleared two homes and preserved their neighbor: True. Saved costs and rebuilt on cleared land: True.",
+            "passed": true
+        },
+        {
+            "step": "cleared roads and trees",
+            "detail": "Cleared a duplicated junction from an older save and a woodland tile, then checked both after reopening the city.",
             "passed": true
         },
         {
@@ -107,13 +122,53 @@
             "passed": true
         },
         {
+            "step": "tutorial market and flock",
+            "detail": "Checked the two neighborhoods, four stored fleece loads, 39 fish loads, live sheep and opening the missing fleece stall.",
+            "passed": true
+        },
+        {
+            "step": "tutorial sculpture trade",
+            "detail": "Placed a trading post and studio, bought bronze from Mantineia, cast sculpture and sold it to Cyprus.",
+            "passed": true
+        },
+        {
+            "step": "original tutorial openings",
+            "detail": "Checked all sixteen lessons in disc order against the saved starting goals, including the open practice lessons.",
+            "passed": true
+        },
+        {
+            "step": "tutorial colony handoff",
+            "detail": "Reserved wine, carried eight loads to Halicarnassos and checked the return to Megara with the colony objectives fulfilled.",
+            "passed": true
+        },
+        {
+            "step": "tutorial navigation",
+            "detail": "Left an unfinished goal, restored a saved instruction, restarted the lesson and returned to the previous city.",
+            "passed": true
+        },
+        {
             "step": "tutorial",
             "detail": "Restored 88 residents in 11 homes from the first tutorial save.",
             "passed": true
         },
         {
+            "step": "tutorial service view",
+            "detail": "Rendered a full water column over an occupied hut and verified it receded when the household ran out.",
+            "passed": true
+        },
+        {
             "step": "character performances",
             "detail": "131 rigged figures and 667 moving clips. ",
+            "passed": true
+        },
+        {
+            "step": "saved city menu",
+            "detail": "Confirmed loading: True. Restored latest save: True. Recovered earlier save: True. Preserved recovery copy: True. Kept the open city after a failed load: True.",
+            "passed": true
+        },
+        {
+            "step": "quit confirmation",
+            "detail": "Offered to save before leaving: True. Cancelled safely: True. Stayed open after a failed save: True.",
             "passed": true
         }
     ],

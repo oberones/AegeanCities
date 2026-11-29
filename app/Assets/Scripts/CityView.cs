@@ -12,9 +12,9 @@ public partial class CityView {
     readonly Dictionary<Vector2Int,GameObject> chunks=new Dictionary<Vector2Int,GameObject>();
     readonly List<Mesh> own=new List<Mesh>();
     GameObject cursor;LineRenderer outline;Material lineMaterial;
-    readonly Mesh roadPaving,avenuePaving;
+    readonly Mesh roadPaving,avenuePaving,clearFootprint;
     readonly Material blockedOverlay;
-    readonly RenderParams buildableRoad,blockedRoad;
+    readonly RenderParams buildableRoad,blockedRoad,clearTint;
     int lastX=-500,lastZ=-500,lastRadius=-1;float panel;
     public Vector2 center;public float zoom;
     static Color Paint(string c)=>CityMesh.C(c);
@@ -35,6 +35,11 @@ public partial class CityView {
         blockedOverlay.SetInt("_DepthTest",(int)CompareFunction.Always);
         buildableRoad=PreviewStyle(walkerMat,new Color(.53f,1.3f,1.23f,.5f));
         blockedRoad=PreviewStyle(blockedOverlay,new Color(1.35f,.44f,.42f,.57f));
+        var tile = new CityMesh();
+        tile.Face(new Vector3(-.5f,0,-.5f),new Vector3(-.5f,0,.5f),new Vector3(.5f,0,.5f),Color.white,new Vector3(.5f,0,-.5f));
+        clearFootprint = tile.Finish("Clear land footprint");
+        own.Add(clearFootprint);
+        clearTint = PreviewStyle(blockedOverlay, new Color(.95f,.41f,.18f,.52f));
         MakeIcons();MakeAtlas();CameraMove(panelWidth);SyncSites();
     }
     RenderParams PreviewStyle(Material material,Color color){
@@ -56,6 +61,15 @@ public partial class CityView {
             var position=new Vector3(p.x,sim.land.Y(p.x,p.y)+.09f,p.y);
             Graphics.RenderMesh(available?buildableRoad:blockedRoad,mesh,0,Matrix4x4.TRS(position,rotation,Vector3.one));
         }
+    }
+    public void PreviewClear(CitySimulation.LandClearance targets) {
+        void Tint(int x, int z, int width, int depth) {
+            var center = new Vector3(x + (width - 1) * .5f, sim.land.Y(x,z) + .12f, z + (depth - 1) * .5f);
+            var matrix = Matrix4x4.TRS(center, Quaternion.identity, new Vector3(width - .06f, 1, depth - .06f));
+            Graphics.RenderMesh(clearTint, clearFootprint, 0, matrix);
+        }
+        foreach (var site in targets.sites) Tint(site.x, site.z, site.W, site.H);
+        foreach (var tree in targets.woods) Tint(tree.x, tree.y, 1, 1);
     }
     Mesh Model(string key,int level,int seed,int width=0,int depth=0){
         string id=key+level+"."+seed+"."+width+"."+depth; if(models.TryGetValue(id,out var result))return result;
@@ -97,7 +111,17 @@ public partial class CityView {
             default:return Color.Lerp(Grass2,Dry,t*.88f);
         }
     }
-    public void Invalidate(int x,int z){var k=new Vector2Int(x/12,z/12);if(chunks.TryGetValue(k,out var go)){DropChunk(go);chunks.Remove(k);}lastX=-500;MakeAtlas();}
+    public void RefreshClearedLand(CitySimulation.LandClearance targets) {
+        foreach (var tree in targets.woods) {
+            var chunk = new Vector2Int(tree.x / 12, tree.y / 12);
+            if (chunks.TryGetValue(chunk, out var go)) {
+                DropChunk(go);
+                chunks.Remove(chunk);
+                lastX = -500;
+            }
+        }
+        SyncSites();
+    }
     void DropChunk(GameObject go){Object.Destroy(go.GetComponent<MeshFilter>().sharedMesh);Object.Destroy(go);}
     GameObject Chunk(int cx,int cz){
         var m=new CityMesh();int n=sim.land.size;

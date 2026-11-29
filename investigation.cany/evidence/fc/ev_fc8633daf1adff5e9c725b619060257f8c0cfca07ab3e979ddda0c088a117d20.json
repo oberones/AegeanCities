@@ -1,0 +1,54 @@
+{
+  "id": "ev_fc8633daf1adff5e9c725b619060257f8c0cfca07ab3e979ddda0c088a117d20",
+  "subject": {
+    "kind": "text",
+    "sha256": "7d23ca9140cc30b3a5c6ee0a2ac9feada5017c918579375d4b17ce282cd1bd8c",
+    "name": "Zeus_Model_Normal.txt"
+  },
+  "operation": "core_text_read",
+  "params": {
+    "limit": 1,
+    "offset": 96,
+    "path": "/private/tmp/aegean-labor-ref/Executable/Model/Zeus_Model_Normal.txt"
+  },
+  "result": {
+    "cut_lines": [],
+    "encoding": "utf8",
+    "file_size": 24454,
+    "lines": 1,
+    "more": true,
+    "offset": 96,
+    "path": "/private/tmp/aegean-labor-ref/Executable/Model/Zeus_Model_Normal.txt",
+    "replaced_sequences": 0,
+    "text": "29,BUILD_DIG,{,2,0,0,0,0,0,0,0,0,0,},,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\n",
+    "total_lines": 291
+  },
+  "summary": "Zeus_Model_Normal.txt: lines 97–97 of 291 (UTF-8).",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "text_as_stored",
+      "message": "The file is read as text as it is stored: nothing is run, rendered or formatted, and text a program builds or downloads while it runs isn't here."
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 1,
+    "total": 291,
+    "next_offset": 97
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "/private/tmp/aegean-labor-ref/Executable/Model/Zeus_Model_Normal.txt"
+    }
+  ],
+  "links": []
+}

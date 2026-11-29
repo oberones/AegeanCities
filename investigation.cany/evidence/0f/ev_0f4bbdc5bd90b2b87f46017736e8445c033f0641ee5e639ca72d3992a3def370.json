@@ -1,0 +1,54 @@
+{
+  "id": "ev_0f4bbdc5bd90b2b87f46017736e8445c033f0641ee5e639ca72d3992a3def370",
+  "subject": {
+    "kind": "text",
+    "sha256": "82bb106ececdc33ca6598f2851e062ea900a0e2534e69eff70ea0c3dd0f607d0",
+    "name": "self-test.json"
+  },
+  "operation": "core_text_read",
+  "params": {
+    "limit": 9,
+    "offset": 94,
+    "path": "/Users/oberon/Projects/coding/unity/ZeusReborn/checks/round-0/self-test.json"
+  },
+  "result": {
+    "cut_lines": [],
+    "encoding": "utf8",
+    "file_size": 213172,
+    "lines": 9,
+    "more": true,
+    "offset": 94,
+    "path": "/Users/oberon/Projects/coding/unity/ZeusReborn/checks/round-0/self-test.json",
+    "replaced_sequences": 0,
+    "text": "            \"step\": \"clear land\",\n            \"detail\": \"Selected from inspection: True. Highlighted house: True. Cleared its whole footprint: True. Counted two homes once each: True. Cancelled: True. Rejected unaffordable area: True. Cleared two homes and preserved their neighbor: True. Saved costs and rebuilt on cleared land: True.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"cleared roads and trees\",\n            \"detail\": \"Cleared a duplicated junction from an older save and a woodland tile, then checked both after reopening the city.\",\n            \"passed\": true\n        },\n",
+    "total_lines": 7664
+  },
+  "summary": "self-test.json: lines 95–103 of 7664 (UTF-8).",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "text_as_stored",
+      "message": "The file is read as text as it is stored: nothing is run, rendered or formatted, and text a program builds or downloads while it runs isn't here."
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 9,
+    "total": 7664,
+    "next_offset": 103
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "/Users/oberon/Projects/coding/unity/ZeusReborn/checks/round-0/self-test.json"
+    }
+  ],
+  "links": []
+}

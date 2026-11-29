@@ -18,11 +18,12 @@ public partial class AegeanGame {
         }
         screenshot = Option("--screenshot");
         testPath = Option("--self-test");
+        if (automated) savePath = Path.Combine(Path.GetTempPath(), "AegeanCheck-" + Guid.NewGuid().ToString("N"), "city-v1.json");
         if (screenshot != null) StartCoroutine(Capture());
         if (testPath != null) StartCoroutine(Test());
     }
     static void Write(string path,byte[] bytes){path=Path.GetFullPath(path);Directory.CreateDirectory(Path.GetDirectoryName(path));File.WriteAllBytes(path,bytes);}
-    IEnumerator Capture(){for(int i=0;i<120;i++)yield return null;yield return new WaitForEndOfFrame();var tex=ScreenCapture.CaptureScreenshotAsTexture();Write(screenshot,tex.EncodeToPNG());Destroy(tex);Application.Quit();}
+    IEnumerator Capture(){for(int i=0;i<120;i++)yield return null;yield return new WaitForEndOfFrame();var tex=ScreenCapture.CaptureScreenshotAsTexture();Write(screenshot,tex.EncodeToPNG());Destroy(tex);QuitGame();}
     [Serializable] public class TestStep { public string step,detail;public bool passed;public TestStep(string s,bool b,string d){step=s;passed=b;detail=d;} }
     [Serializable] public class Measurement { public string group,name,unit; public int observed; }
     [Serializable] public class Report {
@@ -78,6 +79,69 @@ public partial class AegeanGame {
         report.steps.Add(new TestStep("road drag preview",visible&&shortened&&cancelled&&built,
             $"Rendered affordable and over-budget paving: {visible}. Shortened path: {shortened}. Cancelled without building or spending: {cancelled}. Released onto the two previewed tiles: {built}."));
         sim.data.coins=money-allowance;view.center=previousCenter;
+    }
+    void TestClearLand(Report report) {
+        StartCity(new CitySave(), true);
+        // Four neighboring occupied homes in the starter port.
+        var first = sim.At(30,32);
+        var second = sim.At(32,32);
+        var third = sim.At(34,32);
+        var neighbor = sim.At(36,32);
+        int money = sim.data.coins, people = sim.Population, price = sim.rules["clear"].cost;
+        view.center = new Vector2(33,32);
+        view.CameraMove(rail*scale);
+        void Gesture(int x, int z, bool press, bool release) {
+            var screen = cam.WorldToScreenPoint(new Vector3(x, sim.land.Y(x,z), z));
+            cell = view.Pick(screen);
+            var at = new Vector2(screen.x/scale, (Screen.height-screen.y)/scale);
+            HandleMapGesture(at, press, !release, release);
+        }
+        Inspect(new Vector2Int(first.x,first.z));
+        category = 3;
+        Choose("clear");
+        bool selectedTool = tool=="clear" && category==3 && page=="";
+        Gesture(31,33,true,false);
+        bool preview = clearHint!=null && clearHint.Contains(first.rule.label.ToLowerInvariant()) && sim.At(30,32)==first;
+        Gesture(31,33,false,true);
+        bool single = sim.At(30,32)==null && sim.At(31,33)==null && sim.data.coins==money-price
+            && sim.Population==people-first.people && sim.At(32,32)==second;
+        Gesture(35,33,true,false);
+        Gesture(31,32,false,false);
+        bool counted = clearHint!=null && clearHint.Contains("2 sites") && sim.At(34,32)==third;
+        var center = new Vector2((screenW-rail)/2,screenH/2);
+        HandleRightMouse(center,true,false,.01f);
+        HandleRightMouse(center,false,true,.01f);
+        Gesture(31,32,false,true);
+        bool cancelled = tool=="" && sim.At(32,32)==second && sim.At(34,32)==third && sim.data.coins==money-price;
+
+        Choose("clear");
+        sim.data.coins = price;
+        Gesture(35,33,true,false);
+        Gesture(31,32,false,true);
+        bool shortFunds = sim.At(32,32)==second && sim.At(34,32)==third && sim.data.coins==price;
+        sim.data.coins = money-price;
+        Gesture(35,33,true,false);
+        Gesture(31,32,false,true);
+        int finalMoney = money-3*price;
+        bool area = sim.data.coins==finalMoney && sim.At(32,32)==null && sim.At(35,33)==null
+            && sim.At(36,32)==neighbor && sim.Population==people-first.people-second.people-third.people;
+        Gesture(32,32,true,false);
+        Gesture(32,32,false,true);
+        var loaded = new CitySimulation(JsonUtility.FromJson<CitySave>(JsonUtility.ToJson(sim.data)),false);
+        bool persisted = loaded.data.coins==finalMoney && loaded.At(36,32)?.key=="house"
+            && loaded.At(32,32)==null && loaded.At(35,33)==null && loaded.Place("house",30,32,false,out _);
+        report.steps.Add(new TestStep("clear land",selectedTool && preview && single && counted && cancelled && shortFunds && area && persisted,
+            $"Selected from inspection: {selectedTool}. Highlighted house: {preview}. Cleared its whole footprint: {single}. Counted two homes once each: {counted}. Cancelled: {cancelled}. Rejected unaffordable area: {shortFunds}. Cleared two homes and preserved their neighbor: {area}. Saved costs and rebuilt on cleared land: {persisted}."));
+
+        var olderSave = loaded.data;
+        olderSave.sites.Add(new Site {key="road", x=38, z=31});
+        var olderCity = new CitySimulation(olderSave,false);
+        bool junction = olderCity.Place("clear",38,31,false,out _) && olderCity.At(37,31)?.Road==true;
+        int wood = Array.IndexOf(olderCity.land.cells,Land.Wood);
+        bool forest = wood>=0 && olderCity.Place("clear",wood%olderCity.land.size,wood/olderCity.land.size,false,out _);
+        var reopened = new CitySimulation(JsonUtility.FromJson<CitySave>(JsonUtility.ToJson(olderCity.data)),false);
+        report.steps.Add(new TestStep("cleared roads and trees",junction && forest && reopened.At(38,31)==null && reopened.land.cells[wood]==Land.Grass,
+            "Cleared a duplicated junction from an older save and a woodland tile, then checked both after reopening the city."));
     }
     void TestWorkforce(Report report){
         var city = new CitySimulation(new CitySave(),true);
@@ -135,6 +199,13 @@ public partial class AegeanGame {
     }
     IEnumerator Test(){
         var r=new Report();for(int i=0;i<10;i++)yield return null;
+        bool freshTitle=atTitle&&page=="welcome"&&!hasSave;
+        OpenTutorials("welcome");
+        ClosePanel();
+        freshTitle &= atTitle&&page=="welcome";
+        EnterPort();
+        r.steps.Add(new TestStep("start screen",freshTitle&&!atTitle&&page==""&&sim.data.month==0,
+            "The city waited on the start screen, the tutorial list returned there, and Enter Kallipolis opened the port."));
         int initialFrame=Time.frameCount;float initialTime=Time.realtimeSinceStartup;
         var start=view.center;int count=sim.walkers.Count;var walker=sim.walkers.FirstOrDefault();var from=walker?.pos??default;
         for(float time=0;time<2.2f;time+=Time.unscaledDeltaTime){if(time<.65f)Pan(1,0,Time.unscaledDeltaTime);yield return null;}
@@ -208,6 +279,7 @@ public partial class AegeanGame {
         r.steps.Add(new TestStep("sanctuary",grain&&sim.data.goods[0]==0&&sim.rules["temple"].w==12&&sim.rules["temple"].h==18,"Demeter supplied a granary, observed the prayer cooldown and used a 12 × 18 tile construction plan."));
         Open("workforce");yield return null;TestWorkforce(r);
         TestStorageOrders(r);
+        TestClearLand(r);
         StartCity(new CitySave{map=0,campaign=true},true);yield return null;
         r.Measure("Zeus and Europa", "Starting treasury", sim.data.coins, "drachmas");
         r.Measure("Zeus and Europa", "Starting year", sim.data.year, "BC");
@@ -215,12 +287,52 @@ public partial class AegeanGame {
         bool opening=sim.data.coins==5000&&sim.data.year==1150&&sim.GoalTarget==1000&&sim.Episode.title=="Founding of Thebes"&&sim.Price(5)==84;
         r.steps.Add(new TestStep("adventure",opening,sim.Episode.title+" began in "+sim.data.year+" BC with "+sim.data.coins+" drachmas, a goal of "+sim.GoalTarget+" residents and marble priced at "+sim.Price(5)+"."));
         TestDiplomacy(r);
+        yield return TestTutorialGuide(r);
         int tutorial=maps.First(m=>m.adventure=="housing").id;
         StartCity(new CitySave{map=tutorial,campaign=true},true);yield return null;
         r.steps.Add(new TestStep("tutorial",sim.data.campaign&&sim.Population==88&&sim.data.sites.Count(o=>o.key=="house")==11,"Restored "+sim.Population+" residents in "+sim.data.sites.Count(o=>o.key=="house")+" homes from the first tutorial save."));
+        yield return TestTutorialViews(r);
         CompareMechanics(r);
         TestCharacterCast(r);
-        Write(testPath,System.Text.Encoding.UTF8.GetBytes(JsonUtility.ToJson(r,true)));Application.Quit(r.steps.All(a=>a.passed)?0:1);
+        TestSavedCityMenu(r);
+        Write(testPath,System.Text.Encoding.UTF8.GetBytes(JsonUtility.ToJson(r,true)));QuitGame(r.steps.All(a=>a.passed)?0:1);
+    }
+    void TestSavedCityMenu(Report report) {
+        try {
+            int originalCoins=sim.data.coins;
+            bool first=SaveGame()&&hasSave;
+            sim.data.coins+=100;
+            bool second=SaveGame();
+            sim.data.coins+=100;
+            RequestLoad();
+            bool prompt=page=="load"&&sim.data.coins==originalCoins+200;
+            bool latest=LoadGame()&&sim.data.coins==originalCoins+100;
+            File.WriteAllText(savePath,"broken");
+            bool recovered=LoadGame()&&sim.data.coins==originalCoins;
+            bool preserved=SaveGame()&&File.Exists(savePath+".bak");
+            File.WriteAllText(savePath,"broken");
+            preserved &= LoadGame()&&sim.data.coins==originalCoins;
+            File.WriteAllText(savePath+".bak","broken");
+            var previous=sim;
+            bool safe=!LoadGame()&&sim==previous&&sim.data.coins==originalCoins;
+            report.steps.Add(new TestStep("saved city menu",first&&second&&prompt&&latest&&recovered&&preserved&&safe,
+                $"Confirmed loading: {prompt}. Restored latest save: {latest}. Recovered earlier save: {recovered}. Preserved recovery copy: {preserved}. Kept the open city after a failed load: {safe}."));
+            bool intercepted=!CanQuit()&&page=="quit";
+            ClosePanel();
+            bool cancelled=page=="menu"&&sim==previous;
+            CanQuit();
+            string realCheckPath=savePath;
+            try {
+                // Using a file as the parent directory forces the normal write to fail.
+                savePath=Path.Combine(realCheckPath,"city.json");
+                bool stayed=!SaveGame()&&!allowQuit&&page=="quit"&&fileMessage.Length>0;
+                report.steps.Add(new TestStep("quit confirmation",intercepted&&cancelled&&stayed,
+                    $"Offered to save before leaving: {intercepted}. Cancelled safely: {cancelled}. Stayed open after a failed save: {stayed}."));
+            } finally {savePath=realCheckPath;}
+        } finally {
+            string folder=Path.GetDirectoryName(savePath);
+            if(Directory.Exists(folder))Directory.Delete(folder,true);
+        }
     }
 }
 #endif

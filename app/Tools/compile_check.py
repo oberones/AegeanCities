@@ -7,5 +7,6 @@ mono=base/'MonoBleedingEdge/lib/mono/4.7.1-api'
 flags=['-nologo','-langversion:latest','-nostdlib+','-target:library','-out:'+str(app/'Logs/AegeanCompile.dll')]
 flags+=['-r:'+str(p) for p in [mono/n for n in ('mscorlib.dll','System.dll','System.Core.dll')]+[mono/'Facades/netstandard.dll']]
 flags+=['-r:'+str(p) for p in (base/'Managed/UnityEngine').glob('*.dll')]
+flags+=['-r:'+str(base.parents[3]/'PlaybackEngines/MacStandaloneSupport/UnityEditor.OSXStandalone.Extensions.dll')]
 cmd=[str(base/'DotNetSdk/dotnet'),str(next((base/'DotNetSdk/sdk').glob('*/Roslyn/bincore/csc.dll'))),*flags,*map(str,(app/'Assets').rglob('*.cs'))]
 raise SystemExit(subprocess.call(cmd))

@@ -1,5 +1,5 @@
 {
-  "revision": 27,
+  "revision": 31,
   "brief": {
     "question": "How does the original Greek city builder work, and which rules and original assets can be reproduced in a modern Unity player?",
     "purpose": "Private playable rebuild on this Mac",
@@ -77,8 +77,17 @@
         "ev_81409acf91b26a3b4e4df9b202766efa794283451fa473911852977becb688fe"
       ],
       "confidence": "observed"
+    },
+    {
+      "id": "fnd_6",
+      "statement": "The original Normal building table prices Clear Land at two drachmas. The rebuilt Mac player cleared a house from its corner, cleared two adjacent houses in one drag while keeping their neighbor, and kept buildings, woodland and an older save’s duplicated road junction cleared after reload.",
+      "evidence_ids": [
+        "ev_fc8633daf1adff5e9c725b619060257f8c0cfca07ab3e979ddda0c088a117d20",
+        "ev_0f4bbdc5bd90b2b87f46017736e8445c033f0641ee5e639ca72d3992a3def370"
+      ],
+      "confidence": "observed"
     }
   ],
-  "handoff": "Aegean Cities now uses 131 new locally generated, rigged character models and 667 embedded animation clips. Assets/Resources/Characters/Cast.json lists the roles, clips and workplace bindings. Menu → Characters previews the full cast. The disc importer retains the private audio, lettering and gameplay data and no longer imports the five sprite sheets. The Mac release and check player rebuilt through rebuild_check. All 23 player checks passed, including the full cast and rendered-motion coverage. The project checker matched 1,247 observations to the 4,040-entry mechanics sheet. The remaining game-rule comparisons are still unverified. No fal.ai assets were generated or charged. Public redistribution and Developer ID signing remain outside this private build.",
-  "updated": "2026-11-29T21:06:47Z"
+  "handoff": "The private Mac player is app/Release/Aegean Cities.app, with a player guide beside it. Clear Land is always above the overview map. The original Zeus manual, The Tools of Leadership on page 19, describes clicking a single spot or dragging an area. The new preview covers whole affected sites and quotes the cost, applying one charge per site at the chosen difficulty. A cancelled or unaffordable selection leaves the settlement intact. Rebuild_check built the players and captured the opening at 1920 by 1080. All 34 gameplay checks passed. Tools/check_mechanics.py matched 1,247 measured values to the 4,040-entry sheet. Full mechanics and lesson parity remain unverified. The universal Mac release includes the start menu, sixteen tutorials and saved city recovery, passes deep signature verification, and remains for owner-only play with disc-derived data, audio and lettering.",
+  "updated": "2026-11-29T21:46:24Z"
 }

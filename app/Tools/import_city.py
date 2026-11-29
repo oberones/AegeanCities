@@ -142,15 +142,22 @@ for p in sorted((cab/'Adventures').glob('*.pak')):
         maps.append(dict(id=idx,adventure=p.stem.lstrip('[#&@]^{}'),colony=i,episodes=count,titles=titles,kind=archive.header.values['kind'][0]))
     used(p,'Terrain and elevation converted from all embedded maps')
 tutorialOrder=['housing','food','agora','culture','hygiene','goods','oliveoil','firstcity','interface','trade','palace','warrior','sanctuary','colony','peacewar','bigcity']
+cityNames=scenario_reader.strings((cab/'Zeus_Text.eng').read_bytes(),21)
 for idx,name in enumerate(tutorialOrder):
     path=cab/f'Adventures/tutorial{idx:02}.sav'
     item=next(m for m in maps if m['adventure']==name and m['colony']==0)
-    write_json('Maps/tutorial'+str(item['id']),tutorial_reader.read(path,buildings))
-    used(path,'Converted tutorial roads, populated plots, treasury and date')
+    town,markets=tutorial_reader.read(path,buildings,scenarios[item['id']]['episodes'])
+    if name=='hygiene':town['wages']=-1
+    write_json('Maps/tutorial'+str(item['id']),town)
+    for scenario in scenarios:
+        if scenario['parent']==item['id']:
+            for neighbor in scenario['neighbors']:
+                neighbor.update(markets[cityNames.index(neighbor['name'])])
+    used(path,'Tutorial starting episode, streets, buildings, stalls, stored goods, livestock, treasury and date')
 write_json('Maps/index',dict(maps=maps))
 write_json('Scenarios',dict(items=scenarios))
-used(cab/'Zeus_MM.eng','Short episode titles')
-used(cab/'Zeus_Text.eng','Names of neighboring cities and evidence for patron blessings and hero roles')
+used(cab/'Zeus_MM.eng','Episode titles and source for the adapted tutorial exercises')
+used(cab/'Zeus_Text.eng','Tutorial names, order and controls, neighboring cities, patron blessings and hero roles')
 used(cab/'Zeus.exe','Static research into model tables, sanctuary plans and city diagnostics')
 used(cab/'Model/Tax_Sentiment_Model.txt','Tax rate and sentiment settings')
 # Character artwork is generated independently in Tools/characters.

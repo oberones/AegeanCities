@@ -37,7 +37,7 @@ public partial class CitySimulation {
         if(data.lastProduced==null||data.lastProduced.Length!=Goods.Length)data.lastProduced=new int[Goods.Length];
     }
     public bool Available(string key){
-        if(!data.campaign||Episode==null)return true;
+        if(key=="clear"||!data.campaign||Episode==null)return true;
         if(IsSanctuary(key))return Episode.gods.Contains(God(key));
         if(key=="hall"&&Episode.goals.Any(g=>g.type==4||g.type==5))return true;
         return Episode.allowed.Contains(key);

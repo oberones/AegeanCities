@@ -156,22 +156,22 @@ Source root: /Users/oberon/Downloads/zeus
 - `data1.cab / Executable/Adventures/peacewar.pak` — Terrain and elevation converted from all embedded maps.
 - `data1.cab / Executable/Adventures/sanctuary.pak` — Terrain and elevation converted from all embedded maps.
 - `data1.cab / Executable/Adventures/trade.pak` — Terrain and elevation converted from all embedded maps.
-- `data1.cab / Executable/Adventures/tutorial00.sav` — Converted tutorial roads, populated plots, treasury and date.
-- `data1.cab / Executable/Adventures/tutorial01.sav` — Converted tutorial roads, populated plots, treasury and date.
-- `data1.cab / Executable/Adventures/tutorial02.sav` — Converted tutorial roads, populated plots, treasury and date.
-- `data1.cab / Executable/Adventures/tutorial03.sav` — Converted tutorial roads, populated plots, treasury and date.
-- `data1.cab / Executable/Adventures/tutorial04.sav` — Converted tutorial roads, populated plots, treasury and date.
-- `data1.cab / Executable/Adventures/tutorial05.sav` — Converted tutorial roads, populated plots, treasury and date.
-- `data1.cab / Executable/Adventures/tutorial06.sav` — Converted tutorial roads, populated plots, treasury and date.
-- `data1.cab / Executable/Adventures/tutorial07.sav` — Converted tutorial roads, populated plots, treasury and date.
-- `data1.cab / Executable/Adventures/tutorial08.sav` — Converted tutorial roads, populated plots, treasury and date.
-- `data1.cab / Executable/Adventures/tutorial09.sav` — Converted tutorial roads, populated plots, treasury and date.
-- `data1.cab / Executable/Adventures/tutorial10.sav` — Converted tutorial roads, populated plots, treasury and date.
-- `data1.cab / Executable/Adventures/tutorial11.sav` — Converted tutorial roads, populated plots, treasury and date.
-- `data1.cab / Executable/Adventures/tutorial12.sav` — Converted tutorial roads, populated plots, treasury and date.
-- `data1.cab / Executable/Adventures/tutorial13.sav` — Converted tutorial roads, populated plots, treasury and date.
-- `data1.cab / Executable/Adventures/tutorial14.sav` — Converted tutorial roads, populated plots, treasury and date.
-- `data1.cab / Executable/Adventures/tutorial15.sav` — Converted tutorial roads, populated plots, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial00.sav` — Tutorial starting episode, streets, buildings, stalls, stored goods, livestock, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial01.sav` — Tutorial starting episode, streets, buildings, stalls, stored goods, livestock, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial02.sav` — Tutorial starting episode, streets, buildings, stalls, stored goods, livestock, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial03.sav` — Tutorial starting episode, streets, buildings, stalls, stored goods, livestock, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial04.sav` — Tutorial starting episode, streets, buildings, stalls, stored goods, livestock, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial05.sav` — Tutorial starting episode, streets, buildings, stalls, stored goods, livestock, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial06.sav` — Tutorial starting episode, streets, buildings, stalls, stored goods, livestock, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial07.sav` — Tutorial starting episode, streets, buildings, stalls, stored goods, livestock, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial08.sav` — Tutorial starting episode, streets, buildings, stalls, stored goods, livestock, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial09.sav` — Tutorial starting episode, streets, buildings, stalls, stored goods, livestock, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial10.sav` — Tutorial starting episode, streets, buildings, stalls, stored goods, livestock, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial11.sav` — Tutorial starting episode, streets, buildings, stalls, stored goods, livestock, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial12.sav` — Tutorial starting episode, streets, buildings, stalls, stored goods, livestock, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial13.sav` — Tutorial starting episode, streets, buildings, stalls, stored goods, livestock, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial14.sav` — Tutorial starting episode, streets, buildings, stalls, stored goods, livestock, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial15.sav` — Tutorial starting episode, streets, buildings, stalls, stored goods, livestock, treasury and date.
 - `data1.cab / Executable/Adventures/warrior.pak` — Terrain and elevation converted from all embedded maps.
 - `data1.cab / Executable/Adventures/{The Trojan War.pak` — Terrain and elevation converted from all embedded maps.
 - `data1.cab / Executable/Adventures/}Open Play Economic.pak` — Terrain and elevation converted from all embedded maps.
@@ -400,12 +400,14 @@ Source root: /Users/oberon/Downloads/zeus
 - `data1.cab / Executable/Model/Zeus_Model_VeryEasy.txt` — Converted building and housing rules.
 - `data1.cab / Executable/Model/palace.txt` — Original monument layout and tile dimensions.
 - `data1.cab / Executable/Zeus.exe` — Static research into model tables, sanctuary plans and city diagnostics.
-- `data1.cab / Executable/Zeus_MM.eng` — Short episode titles.
-- `data1.cab / Executable/Zeus_Text.eng` — Names of neighboring cities and evidence for patron blessings and hero roles.
+- `data1.cab / Executable/Zeus_MM.eng` — Episode titles and source for the adapted tutorial exercises.
+- `data1.cab / Executable/Zeus_Text.eng` — Tutorial names, order and controls, neighboring cities, patron blessings and hero roles.
 
 ## Project artwork and import tools
 
 The 3D terrain, architecture, vegetation, interface and shaders were made for this project.
+
+The Mac application icon in `Assets/Generated/AegeanIcon.png` adapts the temple emblem from the game’s interface.
 
 The carding shed, dairy, hunting lodge and urchin quay are original models built in Unity from the geometry in `Assets/Scripts/ProductionBuildings.cs`.
 

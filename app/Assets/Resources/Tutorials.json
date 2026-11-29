@@ -1,0 +1,152 @@
+{
+  "lessons": [
+    {
+      "map": "housing", "title": "Housing and People",
+      "steps": [
+        {"title":"Explore the sample neighborhood","text":"Follow a water bearer or superintendent around the existing block. Right-click to put down your tool, then click a house or a passing walker to inspect it. Press P to pause while you look."},
+        {"title":"Lay a road loop","text":"Beside the sample neighborhood, drag several lengths of road into a small loop of your own. Leave a gap between the two neighborhoods so their roaming workers stay on separate routes."},
+        {"title":"Welcome new families","text":"Choose Common housing under Civic and place lots against the inside edge of your loop. Let time run. Inspect a hut when the first family arrives."},
+        {"title":"Protect the new huts","overlay":"Hazards","text":"Place a Maintenance office on your loop. Choose See hazards. Taller bars mark buildings at greater risk of fire or collapse. Follow a superintendent and watch the bars drop as the patrol passes."},
+        {"title":"Bring water to the houses","overlay":"Water","text":"Place a Fountain beside your loop. Choose See water. Watch the water supply rise when a bearer passes a hut and fall as the family uses it. Choose Next tutorial when you are ready."}
+      ]
+    },
+    {
+      "map":"food","title":"Producing food",
+      "steps":[
+        {"title":"Follow the fishing industry","text":"Find the sample neighborhood with fishing wharves and a granary. Inspect the granary to see what has arrived. The other neighborhood needs its own supply."},
+        {"title":"Catch fish","text":"Choose Fishing wharf under Food and place it on the shore near the second neighborhood. Connect it by road and check that workers arrive."},
+        {"title":"Store the catch","text":"Build a Granary on the same road network as the wharf. Leave fish set to Accept and inspect the shelves after a month of fishing."},
+        {"title":"Guide the walkers","text":"Try a Roadblock on a road leading away from your housing loop. It turns roaming service workers back while goods can still reach connected storage."}
+      ]
+    },
+    {
+      "map":"agora","title":"The Agora",
+      "steps":[
+        {"title":"Follow food from market to home","overlay":"Food","text":"Inspect the sample agora to see its food stall. Follow its peddler along the road to the houses, then inspect a house to check its food."},
+        {"title":"Stock the second neighborhood","text":"Give the other fishing neighborhood a Granary on the wharves’ road network. Check that the granary receives fish."},
+        {"title":"Open a food stall","overlay":"Food","text":"Place a Common agora alongside the residential road. Inspect the agora and open its Food vendor. Let the peddler reach the huts, then look for occupied shacks."}
+      ]
+    },
+    {
+      "map":"culture","title":"Culture and Appeal",
+      "steps":[
+        {"title":"Teach philosophy","overlay":"Culture","text":"Build a College and a Podium on the same road network as your houses. Watch a philosopher travel toward the podium and inspect the houses along the route for culture."},
+        {"title":"Bring athletics to the block","overlay":"Culture","text":"Place a Gymnasium beside a residential street. Its athletes can visit the houses on their patrol even in this small city."},
+        {"title":"Improve appeal","overlay":"Appeal","text":"Place Gardens beside homes. Give industry its own space, then inspect the dwellings as food, water, culture and attractive surroundings help them grow."}
+      ]
+    },
+    {
+      "map":"hygiene","title":"Hygiene and Safety",
+      "steps":[
+        {"title":"Look after the workforce","text":"The town starts with low wages. Open Industry → Workforce to review wages and hiring. Inspect the roads serving the crowded blocks before you build."},
+        {"title":"Patrol the neighborhoods","text":"Place Watchposts on residential roads. Let the city run and follow the watchmen as they make their rounds."},
+        {"title":"Send healers","overlay":"Health","text":"Place Infirmaries where their healers can reach the homes. Leave room for gardens between houses and buildings that reduce appeal."},
+        {"title":"Feed the city","overlay":"Food","text":"The granaries already hold fish. Inspect each agora and open a Food vendor where one is missing. Check individual houses for meals and health after the peddlers and healers pass."}
+      ]
+    },
+    {
+      "map":"goods","title":"Goods for Housing",
+      "steps":[
+        {"title":"Raise sheep","text":"Find the working flock and Carding shed. Give the other neighborhood its own shed beside a road and place Sheep pastures on nearby meadow."},
+        {"title":"Store the fleece","text":"Connect a Storehouse to the shed. Inspect it and leave Fleece set to Accept. Inspect the shelves after shearing."},
+        {"title":"Supply the homes","overlay":"Fleece","text":"Inspect the local agora and open a Fleece vendor. Its peddler can now deliver clothing as well as food. Inspect a house for fleece and watch for homesteads or tenements."}
+      ]
+    },
+    {
+      "map":"oliveoil","title":"Making Olive Oil",
+      "steps":[
+        {"title":"Grow olives","text":"Study the orchard in the working neighborhood. Plant Olive groves on meadow in the other neighborhood and build a Growers’ lodge on a road close to the trees."},
+        {"title":"Press the harvest","text":"Connect an Olive press and a Storehouse to the lodge. Let the storehouse accept both olives and olive oil so the press can take in fruit and send out finished oil."},
+        {"title":"Distribute the oil","overlay":"Olive oil","text":"Open an Olive oil vendor in the neighborhood agora. Inspect the houses the peddler visits. Food, fleece, oil, water, culture and appeal help tenements grow into apartments."},
+        {"title":"Check staffing","text":"Inspect the press to compare workers with jobs. If it is short, open Industry → Workforce and review wages and hiring priorities before expanding."}
+      ]
+    },
+    {
+      "map":"firstcity","title":"Build your first city!",
+      "steps":[
+        {"title":"Found a neighborhood","text":"Start from open ground. Build a road loop, Common housing, a Maintenance office and a Fountain. Wait for residents to move in."},
+        {"title":"Feed and care for families","text":"Connect a Fishing wharf, Granary and Common agora and open a Food vendor. Add an Infirmary and send healers along the residential streets."},
+        {"title":"Provide culture and clothing","overlay":"Culture","text":"Connect a College, Podium and Gymnasium. Raise sheep, store their fleece and open a Fleece vendor. Add gardens near the houses."},
+        {"title":"House 50 people in apartments","overlay":"Olive oil","text":"Add olive trees, a Growers’ lodge, an Olive press and an oil vendor. Inspect the houses to find any missing supplies. The goal counts people living in apartments or better."}
+      ]
+    },
+    {
+      "map":"interface","title":"Playing Zeus",
+      "steps":[
+        {"title":"Explore the controls","overlay":"Water","text":"Browse the construction tabs, then inspect a house and a workplace. Open the City ledger to compare residents, jobs and treasury."},
+        {"title":"Visit a different neighborhood","text":"Click the Overview map to jump across town. Zoom in to inspect a building and right-drag to pan along its roads."},
+        {"title":"Respond to requests","text":"Return to the tutorial guide when a city requests goods. Check the requested cargo and quantity against your stores. Send the shipment when you can spare it."}
+      ]
+    },
+    {
+      "map":"trade","title":"Trade",
+      "steps":[
+        {"title":"Import bronze from Mantineia","text":"Connect a Trading post and staffed Storehouse to the city. In Other cities, open trade with Mantineia. Use the Trade ledger to buy bronze one load at a time."},
+        {"title":"Cast sculpture","text":"Place a Sculpture studio on the same network. Let its workers turn bronze into sculpture and check the storehouse for finished pieces."},
+        {"title":"Export to Cyprus","text":"Open trade with Cyprus and sell sculpture through the Trade ledger. Time your purchases and sales to earn 500 drachmas in trade profit within a single year."}
+      ]
+    },
+    {
+      "map":"palace","title":"The Palace",
+      "steps":[
+        {"title":"Build a palace","text":"Find a long stretch of road near the infirmary and podium. Select Palace under Culture and use R to turn the footprint before placing it."},
+        {"title":"Call the citizens to arms","text":"Inspect the palace and choose Muster defenders. Select a company and click open ground to move it. Practice moving the defenders back toward the palace."},
+        {"title":"Defend against Nemea","text":"When the invaders approach, position the mustered companies between them and the palace. Inspect the palace to send companies home afterward."},
+        {"title":"Collect taxes","text":"Connect a Tax office to housing. Open the City ledger to change the tax rate and watch the treasury as the months pass."}
+      ]
+    },
+    {
+      "map":"warrior","title":"The Warrior Society",
+      "steps":[
+        {"title":"House elite citizens","overlay":"Appeal","text":"Place Elite housing near the palace gardens. Supply the residents with food, fleece, olive oil and culture and keep the area attractive."},
+        {"title":"Equip the hoplites","text":"Check the armor already in storage. Connect an Armory to a source of bronze for more. Inspect the palace to muster citizens and review the strength available for defense."},
+        {"title":"Prepare for invasion","text":"Place walls and staffed towers on the approaches to the palace. Try a Trireme wharf on the coast. Its crew takes 100 workers, so inspect the wharf to release or recall them."},
+        {"title":"Defend the palace","text":"Muster your companies as Nemea approaches. Select a company and click its destination. Shift-click to select more companies for a joint order."}
+      ]
+    },
+    {
+      "map":"sanctuary","title":"Mythology",
+      "steps":[
+        {"title":"Prepare for Dionysus","text":"Explore the town’s supplies. The original builders gathered marble and timber for this sanctuary. Try connecting a Marble quarry and Timber mill to a Storehouse."},
+        {"title":"Build the sanctuary","text":"Choose Sanctuary of Dionysus under Culture. Find a large clear site with room for the plan, rotate it if needed and connect its entrance to a road. Continue the episode once its goal is met."}
+      ],
+      "later":[
+        {"title":"Ask Dionysus for wine","text":"Inspect the staffed sanctuary to pray to Dionysus. Have a staffed storehouse ready to accept wine. A Winery can also process grapes from a growers’ lodge."},
+        {"title":"Face the Cyclops","text":"When the Cyclops threatens the city, build a Hero’s hall on a road. Petition Odysseus with 160 residents, four food loads and 200 drachmas. Watch what happens to the monster."}
+      ]
+    },
+    {
+      "map":"colony","title":"Colonies",
+      "steps":[
+        {"title":"Produce wine in Megara","text":"Plant Grapevines on meadow. Connect a Growers’ lodge, Storehouse and Winery by road. Check the storehouse as the wine arrives."},
+        {"title":"Prepare to leave","text":"Set aside eight loads of wine using the goal below. Choose Continue episode to leave Megara and establish Halicarnassos."}
+      ],
+      "colony":[
+        {"title":"Feed Halicarnassos","text":"Build homes and roads. Place Wheat farms on meadow, a Granary on their road and a food vendor near housing. A Mint near rock pays money into the treasury."},
+        {"title":"Request housing supplies","text":"Open Other cities → Gifts & aid. Ask Megara for fleece and Mantineia for olive oil. Give gifts to raise favor when needed. Set up a Storehouse and agora vendors to distribute them, and provide water and culture for apartments."},
+        {"title":"Supply the parent city","text":"Place a Foundry near rock and connect it to storage. Set aside 16 loads of wheat and eight of bronze, and house 100 people in apartments or better. Continue the episode to return to Megara."}
+      ],
+      "later":[
+        {"title":"Trade with the colony","text":"Back in Megara, open trade with Halicarnassos. Import wheat for the Horse ranch and bronze for the Armory."},
+        {"title":"Raise four horsemen","text":"Feed the ranch, produce armor and support well-supplied Elite housing. Keep horses in storage and check the goal as your military households grow."}
+      ]
+    },
+    {
+      "map":"peacewar","title":"Peace and War",
+      "steps":[
+        {"title":"Meet the neighbors","text":"Open Other cities. Locate your rival Nemea and compare its position with that of your allies. Gifts of goods or money can improve a city’s favor."},
+        {"title":"Prepare an expedition","text":"Inspect the palace and muster your defenders. Expand your military households if their combined strength is too low."},
+        {"title":"Conquer Nemea","text":"Select Expedition beside Nemea in Other cities. After a successful expedition it appears as a subject. Return to the tutorial guide to check the conquest goal."}
+      ]
+    },
+    {
+      "map":"bigcity","title":"See a working city",
+      "steps":[
+        {"title":"Tour the working city","overlay":"Appeal","text":"Use the Overview to visit its neighborhoods. Inspect homes, markets and workshops and follow a peddler. Compare short residential loops with the longer roads that connect industries."},
+        {"title":"Follow goods and money","text":"Inspect granaries and storehouses, then visit the Trade ledger. Trace a finished good back to the workshop and the raw material it needs."},
+        {"title":"Manage scarce workers","text":"Check Industry → Workforce for understaffed sectors. Inspect a Trireme wharf to release its crew or a staffed sanctuary to ask its patron for help."},
+        {"title":"Explore at your own pace","text":"Visit the palace, inspect the city’s defenses and try giving a friendly city a gift. This final lesson is open play. Choose Exit tutorial when you want to return to your city."}
+      ]
+    }
+  ]
+}

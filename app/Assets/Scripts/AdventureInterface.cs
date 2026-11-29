@@ -17,12 +17,13 @@ public partial class AegeanGame {
         if(B(new Rect(x,y,w+20,30),"City ledger"))page="ledger";
     }
     void AdventurePanel(float x,float y,float w){
+        if(ActiveLesson>=0){TutorialGuide(x,y,w);return;}
         var ep=sim.Episode;if(ep==null)return;
         T(new Rect(x,y,w*.60f,22),maps[sim.data.map].adventure.ToUpperInvariant(),11,Muted,false,true);
         if(!string.IsNullOrEmpty(ep.voice)&&B(new Rect(x+w*.67f,y-2,w*.33f,24),sim.EpisodeReady?"Hear victory account":"Hear episode account"))Narrate(ep.voice+(sim.EpisodeReady?"_v":"_i"));
         y+=25;
         T(new Rect(x,y,w,37),ep.title,25,Ink,true);y+=44;
-        string sub=sim.data.won?"Adventure complete":ep.goals.Length==0?(maps[sim.data.map].kind==2?"Practice lesson":"Open play"):("Episode "+(sim.data.episode+1)+" of "+sim.Scenario.episodes.Length);
+        string sub=sim.data.won?"Adventure complete":ep.goals.Length==0?"Open play":("Episode "+(sim.data.episode+1)+" of "+sim.Scenario.episodes.Length);
         T(new Rect(x,y,w,23),sub+"   ·   "+PlaceName,14,Muted);y+=34;
         for(int i=0;i<ep.goals.Length;i++){
             var g=ep.goals[i];int n=sim.Target(g),v=sim.Progress(g,i);
@@ -30,13 +31,7 @@ public partial class AegeanGame {
             if(g.type==14&&v<n&&B(new Rect(x+w*.79f,y,w*.21f,26),"Set aside"))sim.SetAside(i);
             Line(x,y+29,w,Rule);y+=33;
         }
-        bool lesson=maps[sim.data.map].kind==2;
-        if(lesson){
-            string hint=LessonHint(maps[sim.data.map].adventure);
-            T(new Rect(x,y,w,48),hint,15,Ink,false,false,TextAnchor.MiddleLeft,true);y+=54;
-            if(ep.goals.Length==0&&B(new Rect(x,y,w*.54f,30),"Start the next lesson")){NextLesson();return;}
-            if(ep.goals.Length==0)y+=37;
-        }else if(ep.goals.Length==0){T(new Rect(x,y,w,35),"Develop the city at your own pace.",16,Ink);y+=40;}
+        if(ep.goals.Length==0){T(new Rect(x,y,w,35),"Develop the city at your own pace.",16,Ink);y+=40;}
         y+=10;
         if(sim.EpisodeReady&&B(new Rect(x,y,w,33),"Continue the adventure",true)){FinishEpisode();return;}
         if(sim.EpisodeReady)y+=39;

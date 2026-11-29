@@ -18,6 +18,8 @@ using UnityEngine;
 [Serializable] public class Site {
     public string key; public int x,z,level,people,water,culture,food,fleece,oil,risk,wear,stock,workers,net=-1,vendors,health;
     public int width,depth;public bool rotated,crewOffDuty; public float progress;
+    public int philosophy, athletics, theater;
+    public int CulturalServices => (philosophy>0?1:0)+(athletics>0?1:0)+(theater>0?1:0);
     public int refusedGoods;
     public int[] stored;
     [NonSerialized] public BuildingRule rule;
@@ -30,6 +32,7 @@ using UnityEngine;
     public string difficulty="Normal"; public float cx,cz,zoom=13;
     public int[] goods=new int[7];
     public List<Site> sites=new List<Site>(); public List<int> cleared=new List<int>();
+    public int tutorialStep; public string tutorialReturn;
     public int wageAdjustment;
     public int[] laborPriorities;
     public int[] favorChange;

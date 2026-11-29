@@ -32,7 +32,14 @@ public partial class CitySimulation {
         for (int i = 0; i < data.laborPriorities.Length; i++)
             data.laborPriorities[i] = Mathf.Clamp(data.laborPriorities[i], 0, PriorityNames.Length - 1);
         LoadScenario(found);
-        foreach(var o in state.sites){o.rule=rules[o.key];Mark(o,o);}
+        if(!found && data.campaign && data.map>=0)ReadTutorialStart();
+        state.sites.RemoveAll(site => {
+            site.rule = rules[site.key];
+            // Early starter saves listed the road at one junction twice.
+            if (site.key == "road" && At(site.x,site.z)?.key == "road") return true;
+            Mark(site,site);
+            return false;
+        });
         if(found&&state.map==-1)SeedPort();
         else if(found&&!RestoreTutorial()){
             for(int z=1;z<land.size-1;z++)for(int x=1;x<land.size-1;x++)if(land.oldRoad[land.Index(x,z)]) Add("road",x,z);
@@ -53,7 +60,7 @@ public partial class CitySimulation {
         data.cx=35.2f;data.cz=39.8f;data.zoom=12.3f;data.year=700;data.coins=4250;
         for(int x=26;x<=53;x++){Add("road",x,37);Add("road",x,45);}
         for(int z=31;z<=51;z++)foreach(int x in new[]{29,38,47})if(At(x,z)==null)Add("road",x,z);
-        for(int x=30;x<47;x++)Add("road",x,31);
+        for(int x=30;x<47;x++)if(At(x,31)==null)Add("road",x,31);
         Add("temple",31,38,false,6,5);Add("palace",39,39,false,5,5);Add("market",39,34).vendors=3;
         Add("granary",44,34);Add("well",36,35);Add("college",30,46);Add("podium",34,46);
         Add("maintenance",27,38);Add("trade",26,42);Add("store",44,46);Add("tax",39,46);
@@ -90,6 +97,48 @@ public partial class CitySimulation {
         data.coins-=VendorCost;s.vendors|=bit;Staff();News="A vendor has opened at the agora.";return true;
     }
     bool Nearby(Site s,string key,int range)=>data.sites.Any(o=>o.key==key&&Mathf.Abs(o.x-s.x)+Mathf.Abs(o.z-s.z)<=range);
+    public sealed class LandClearance {
+        public readonly HashSet<Site> sites = new HashSet<Site>();
+        public readonly List<Vector2Int> woods = new List<Vector2Int>();
+        public int Count => sites.Count + woods.Count;
+        public int cost;
+    }
+
+    readonly LandClearance clearance = new LandClearance();
+
+    public LandClearance PreviewClear(Vector2Int start, Vector2Int end) {
+        clearance.sites.Clear();
+        clearance.woods.Clear();
+        var min = Vector2Int.Max(Vector2Int.zero, Vector2Int.Min(start, end));
+        var max = Vector2Int.Min(new Vector2Int(land.size - 1, land.size - 1), Vector2Int.Max(start, end));
+        for (int z = min.y; z <= max.y; z++) {
+            for (int x = min.x; x <= max.x; x++) {
+                var site = At(x, z);
+                if (site != null) clearance.sites.Add(site);
+                else if (land.Get(x, z) == Land.Wood) clearance.woods.Add(new Vector2Int(x, z));
+            }
+        }
+        clearance.cost = clearance.Count * rules["clear"].cost;
+        return clearance;
+    }
+
+    public bool ClearLand(Vector2Int start, Vector2Int end, out LandClearance targets, out string why) {
+        targets = PreviewClear(start, end);
+        if (targets.Count == 0) { why = "Nothing to clear here."; return false; }
+        if (data.coins < targets.cost) { why = "Clearing this area needs " + targets.cost + " drachmas."; return false; }
+        foreach (var site in targets.sites) RemoveSite(site);
+        foreach (var tile in targets.woods) {
+            int index = land.Index(tile.x, tile.y);
+            land.cells[index] = Land.Grass;
+            data.cleared.Add(index);
+        }
+        data.coins -= targets.cost;
+        Refresh();
+        sound?.Invoke("collapse");
+        why = "";
+        return true;
+    }
+
     public bool CanPlace(string key,int x,int z,bool rot,out string why){
         var r=rules[key];why="";int w=rot?r.h:r.w,h=rot?r.w:r.h;
         if(x<0||z<0||x+w>land.size||z+h>land.size){why="Outside the city boundary";return false;}
@@ -112,14 +161,17 @@ public partial class CitySimulation {
         if((key=="fish"||key=="urchin"||key=="wharf")&&!shore){why="Needs the shoreline";return false;}return true;
     }
     public bool Place(string key,int x,int z,bool rot,out string why) {
+        if (key == "clear") {
+            var tile = new Vector2Int(x, z);
+            return ClearLand(tile, tile, out _, out why);
+        }
         if(!CanPlace(key,x,z,rot,out why))return false;
         var old=At(x,z);if(old!=null)RemoveSite(old);
-        if(key=="clear"){if(land.Get(x,z)==Land.Wood){int i=land.Index(x,z);land.cells[i]=Land.Grass;data.cleared.Add(i);} }
-        else Add(key,x,z,rot);
-        data.coins-=rules[key].cost;Refresh();sound?.Invoke(key=="clear"?"collapse":"place_building");return true;
+        Add(key,x,z,rot);
+        data.coins-=rules[key].cost;Refresh();sound?.Invoke("place_building");return true;
     }
     public bool Has(Site s,string key)=>s.net>=0&&data.sites.Any(o=>o.key==key&&o.net==s.net&&(o.rule.jobs==0||o.workers>0));
-    int Appeal(Site h){
+    public int Appeal(Site h){
         int result=0;foreach(var s in data.sites){
             var r=s.rule;if(r.appeal==0)continue;
             int d=Mathf.Max(Mathf.Max(s.x-h.x-h.W+1,h.x-s.x-s.W+1),Mathf.Max(s.z-h.z-h.H+1,h.z-s.z-s.H+1));
@@ -131,13 +183,20 @@ public partial class CitySimulation {
         foreach(var s in data.sites.ToArray()){
             if(s.key=="house"){
                 var level=housing[s.level];int appeal=Appeal(s);
-                bool can=appeal>=level.high&&(!Needs(level.food)||s.food>0)&&(!Needs(level.water)||s.water>0)&&(!Needs(level.fleece)||s.fleece>0)&&(!Needs(level.oil)||s.oil>0)&&s.culture>=level.culture;
+                var next=housing[Math.Min(s.level+1,6)];
+                bool can=appeal>=level.high&&(!Needs(next.food)||s.food>0)&&(!Needs(next.water)||s.water>0)&&(!Needs(next.fleece)||s.fleece>0)&&(!Needs(next.oil)||s.oil>0)&&s.culture>=next.culture
+                    &&(next.culture<housing[4].culture||s.CulturalServices>=2);
                 if(s.net>=0&&s.level<6&&can){s.level++;changed.Add(s);}
                 else if(s.level>0&&(appeal<level.low||s.net<0||(housing[s.level-1].food>0&&s.food==0))){s.level--;changed.Add(s);}
                 int cap=s.net<0?0:housing[s.level].capacity;
                 s.people=(int)Mathf.MoveTowards(s.people,cap,Mathf.Max(1,4+TaxSentiment()));
                 s.health=Mathf.Clamp(s.health+(s.water>0&&s.food>0?2:-3),0,100);s.water=Math.Max(0,s.water-1);s.food=Math.Max(0,s.food-1);s.fleece=Math.Max(0,s.fleece-1);s.oil=Math.Max(0,s.oil-1);s.culture=Math.Max(0,s.culture-3);
                 if(Has(s,"tax"))data.coins+=s.people*TaxRates[data.tax]*housing[s.level].tax/100;
+            }
+            if(s.key=="house"||s.key=="elite"){
+                s.philosophy=Math.Max(0,s.philosophy-1);
+                s.athletics=Math.Max(0,s.athletics-1);
+                s.theater=Math.Max(0,s.theater-1);
             }
             if(s.key=="elite"){
                 int e=s.level,appeal=Appeal(s);
@@ -245,7 +304,12 @@ public partial class CitySimulation {
         foreach(var d in Dirs){var house=At(w.pos.x+d.x,w.pos.y+d.y);if(house==null||house.Road)continue;
             if(w.role=="maintenance"){house.risk=house.wear=0;served=true;continue;}
             if(house.key!="house"&&house.key!="elite")continue;
-            if(w.role=="well"){house.water=12;served=true;}if((w.role=="college"&&Has(w.source,"podium"))||(w.role=="drama"&&Has(w.source,"theatre"))||(w.role=="gym"&&Has(w.source,"stadium"))){house.culture=Mathf.Min(80,house.culture+18);served=true;}
+            if(w.role=="well"){house.water=12;served=true;}
+            bool culture=false;
+            if(w.role=="college"&&Has(w.source,"podium")){house.philosophy=12;culture=true;}
+            if(w.role=="gym"){house.athletics=12;culture=true;}
+            if(w.role=="drama"&&Has(w.source,"theatre")){house.theater=12;culture=true;}
+            if(culture){house.culture=Mathf.Min(80,house.culture+18);served=true;}
             if(w.role=="healer"){house.health=100;served=true;}
             if(w.role=="market"){
                 if((w.source.vendors&1)!=0&&house.food<3&&WithdrawFood(1,w.source.net)>0){house.food=12;served=true;}
