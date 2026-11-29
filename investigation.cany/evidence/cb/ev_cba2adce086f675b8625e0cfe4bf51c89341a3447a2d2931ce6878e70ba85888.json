@@ -1,0 +1,53 @@
+{
+  "id": "ev_cba2adce086f675b8625e0cfe4bf51c89341a3447a2d2931ce6878e70ba85888",
+  "subject": {
+    "kind": "text",
+    "sha256": "f9f9fd412cff1255f58bcd801a7c0adb064077ff7c612541c4da60137fc96a0a",
+    "name": "self-test.json"
+  },
+  "operation": "core_text_read",
+  "params": {
+    "limit": 30,
+    "offset": 85,
+    "path": "/Users/oberon/Projects/coding/unity/ZeusReborn/checks/round-0/self-test.json"
+  },
+  "result": {
+    "cut_lines": [],
+    "encoding": "utf8",
+    "file_size": 4317,
+    "lines": 25,
+    "more": false,
+    "offset": 85,
+    "path": "/Users/oberon/Projects/coding/unity/ZeusReborn/checks/round-0/self-test.json",
+    "replaced_sequences": 0,
+    "text": "            \"detail\": \"During a shortage, husbandry went from 27 workers to 52 when prioritized and returned to its previous staffing when reset.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"wages and payroll\",\n            \"detail\": \"Raising wages increased available workers from 82 to 129. The treasury paid 37 drachmas for the following month.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"trireme crews\",\n            \"detail\": \"The coastal wharf released its 100 jobs, preserved its off-duty setting across a save, and counted toward the naval objective again after recall.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"adventure\",\n            \"detail\": \"Founding of Thebes began in 1150 BC with 5000 drachmas, a goal of 1000 residents and marble priced at 84.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"tutorial\",\n            \"detail\": \"Restored 88 residents in 11 homes from the first tutorial save.\",\n            \"passed\": true\n        }\n    ]\n}\n",
+    "total_lines": 110
+  },
+  "summary": "self-test.json: lines 86–110 of 110 (UTF-8).",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "text_as_stored",
+      "message": "The file is read as text as it is stored: nothing is run, rendered or formatted, and text a program builds or downloads while it runs isn't here."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 25,
+    "total": 110
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "/Users/oberon/Projects/coding/unity/ZeusReborn/checks/round-0/self-test.json"
+    }
+  ],
+  "links": []
+}

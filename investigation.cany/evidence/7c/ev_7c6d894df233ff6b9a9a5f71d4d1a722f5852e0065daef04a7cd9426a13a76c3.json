@@ -1,0 +1,58 @@
+{
+  "id": "ev_7c6d894df233ff6b9a9a5f71d4d1a722f5852e0065daef04a7cd9426a13a76c3",
+  "subject": {
+    "kind": "text",
+    "sha256": "1a4f20b5c1d3f61d1aa5578b67645957518649968042418befd9cbe0b5a346aa",
+    "name": "ReadMe.txt"
+  },
+  "operation": "core_text_read",
+  "params": {
+    "limit": 58,
+    "offset": 101,
+    "path": "/Users/oberon/Downloads/zeus/ReadMe.txt"
+  },
+  "result": {
+    "cut_lines": [],
+    "encoding": "utf8",
+    "file_size": 15724,
+    "lines": 58,
+    "more": true,
+    "offset": 101,
+    "path": "/Users/oberon/Downloads/zeus/ReadMe.txt",
+    "replaced_sequences": 18,
+    "text": "If you have multiple military companies selected, holding SHIFT down and clicking on a company's standard, or its name on the control panel, will deselect that company. You can add companies to your selection by holding down SHIFT and clicking on the additional company's standards.\n\nZeus supports the use of a wheel mouse. The mouse wheel can be used to scroll text or to navigate between the control panel tabs.\n\nOn rare occasions you may find soldiers standing around the Palace, while their standard is on the Palace. The soldiers won't go anywhere, and may appear to be stuck. To send the soldiers home, left click on the soldiers to select them, left click on clear ground to place the standard, muster the company, and then send the company home. The company will now behave normally.\n\n\"DATA LIMIT REACHED\"\nZeus has limits on how many buildings, walkers and walker routes it can handle.  Though these limits are quite high, you might reach them if you build a city of 35,000 or more people.  If you do see this message, your only recourse is to resculpt your city for greater efficiency.  Even higher populations are possible if you build very efficiently.\n\nIV. HINTS AND TIPS\n--------------------------\n\nSuck up to your neighbors\nGive other leaders gifts of goods or money now and then, especially if you have an excess of goods that you can afford to part with. Goods they need or buy will have the most effect. Pay attention to other leaders' requests and fulfill them when you can.  It always pays to have a few favors you can pull in when you're in a jam.  \n\nButter up your Rivals\nIf you are very nice to your rivals, even they may be willing to provide you with goods when you are in need of them. \n\nSee into the future\nThe Oracle of Apollo and Zeus' Stronghold contain Oracles that can predict the future.\n\nPray to the Gods\nDon't forget to pray to the gods at their Sanctuaries when you need help.  Gods will do anything from filling your Storehouses with goods, to joining you on a military campaign or improving city hygiene.  \n\nListen to your people\nCitizens of your city will tell you what they think about living in the city.  Right click on them to hear what they have to say.\n\nLay out roads carefully\nThe fewer intersections walkers encounter, the more efficient they will be.  Try to plan your neighborhoods so that YOU are deciding where the walkers go and not leaving the decision up to them.  Roadblocks are very useful for this purpose.\n\nDecrease Walker Travel Distance\nThe closer a workshop is to its source of raw materials, the higher its annual production will be.  Also try to minimize the distance that workers such as Herders, Growers, and Miners have to travel.\n\nWatch your employment numbers\nClick the Industry tab and monitor the number of vacant jobs or unemployed people there are in your city, and make sure you don't have too many of either.  A little bit of unemployment is better than a worker shortage, especially in a small city.  Don't build new services if you are already short of workers.\n\nUse foresight in city planning\nKeep in mind that usable land is often limited.  When constructing new buildings, take care to leave appropriate space for structures you may need to build in the future.  Some o' them Sanctuaries is huge!\n\nPace yourself\nTake the time now and then to gauge your situation.  In some situations you'll have to build fast and furious to meet goals, requests, or demands.  In other instances you won't be able to do everything at once -  you'll have to bide your time until the right opportunity presents itself (a new city begins trading with you, a resource or new building becomes available, you receive a gift, you're issued a quest, etc.).\n\nUsing Culture Venues\nThe Stadium, Theater, and Podium all act as 'magnets' for their respective walkers coming from training facilities.  Competitors, actors and philosophers from the Gymnasium, Drama School, and College, respectively, will head straight for these venues, ignoring roadblocks on their way.  Keep this in mind as you try to plan for culture in your city.\n\nWatch your money\nIf you find yourself in financial trouble, decrease imports or increase exports, reduce wages or increase taxes.  But remember these are only temporary fixes.  Asking other cities for help is also a great immediate solution to financial problems.\n\nExport, export, export\nHarvest local raw materials or buy them if necessary.  Refine them into finished goods and sell them at a profit.  This is your best way to make money.\n\nShift labor\nLabor shortages are often unavoidable.  In these cases you might want to temporarily shift labor away from less-essential sectors of the workforce to concentrate on your city's immediate needs.  Raising wages will draw more workers from your existing population, but don't do this for too long, or you could wind up broke.\n\nSend your Trireme Workers Home\nTrireme Wharves require 100 employees to operate.  If you are experiencing a labor shortage, and your city is not currently under attack, make sure that your triremes are not being manned.\n\nProtect your Palace\n",
+    "total_lines": 356
+  },
+  "summary": "ReadMe.txt: lines 102–159 of 356 (UTF-8).",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "text_as_stored",
+      "message": "The file is read as text as it is stored: nothing is run, rendered or formatted, and text a program builds or downloads while it runs isn't here."
+    },
+    {
+      "code": "invalid_text",
+      "message": "18 sequence(s) of bytes aren't valid UTF-8 and show as U+FFFD."
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 58,
+    "total": 356,
+    "next_offset": 159
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "/Users/oberon/Downloads/zeus/ReadMe.txt"
+    }
+  ],
+  "links": []
+}

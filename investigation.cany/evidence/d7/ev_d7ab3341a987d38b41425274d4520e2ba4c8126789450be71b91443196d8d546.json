@@ -1,0 +1,94 @@
+{
+  "id": "ev_d7ab3341a987d38b41425274d4520e2ba4c8126789450be71b91443196d8d546",
+  "subject": {
+    "kind": "directory",
+    "sha256": "29d955d0f3d6b9590accce30041263497c4a7607694717ff2d143cc5e1c0c8aa",
+    "name": "Maps"
+  },
+  "operation": "core_archive_show",
+  "params": {
+    "if_tampered": true,
+    "limit": 4,
+    "max_depth": 0,
+    "max_entries": 200000,
+    "max_total_bytes": 4294967296,
+    "offset": 0,
+    "path": "/Users/oberon/Projects/coding/unity/ZeusReborn/app/Assets/Resources/Maps"
+  },
+  "result": {
+    "by_kind": {
+      "binary": 8,
+      "json": 1,
+      "text": 81
+    },
+    "containers": [],
+    "content_id": "inv_29d955d0f3d6b9590accce30041263497c4a7607694717ff2d143cc5e1c0c8aa",
+    "contradictions": [],
+    "entries": [
+      {
+        "depth": 0,
+        "kind": "json",
+        "path": "index.json",
+        "sha256": "08f01cfa40ed47bf8ede283c48ffa03caf8f45dca0d141f001412fb62097d5f6",
+        "size": 5593
+      },
+      {
+        "depth": 0,
+        "kind": "text",
+        "path": "index.json.meta",
+        "sha256": "566f46d2e380e13c38fc9cb180af01fed0bcb034744a80112c02edaf0891224c",
+        "size": 158
+      },
+      {
+        "depth": 0,
+        "kind": "binary",
+        "path": "map0.bytes",
+        "sha256": "69b6ceb820a05686ed141a1bb57c11affd0e2eecf165cf2ab03d2f046d482dbf",
+        "size": 259920
+      },
+      {
+        "depth": 0,
+        "kind": "text",
+        "path": "map0.bytes.meta",
+        "sha256": "ca349a2d8020492fb0d315d0d62f9c991e7086616832efbda0fe4aedf15f47dc",
+        "size": 158
+      }
+    ],
+    "entries_total": 90,
+    "files": 90,
+    "hashed_bytes": 11449183,
+    "path": "/Users/oberon/Projects/coding/unity/ZeusReborn/app/Assets/Resources/Maps",
+    "root": "Maps",
+    "root_kind": "directory",
+    "truncated": false,
+    "unopened_nested": 0
+  },
+  "summary": "Maps (directory) holds 90 files in 90 entries; 0 nested container(s).",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "no_disk_images",
+      "message": "Disk images (DMG), installers (PKG/MSI) and compressed tarballs are listed as single files, not opened."
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 4,
+    "total": 90,
+    "next_offset": 4
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "/Users/oberon/Projects/coding/unity/ZeusReborn/app/Assets/Resources/Maps"
+    }
+  ],
+  "links": []
+}

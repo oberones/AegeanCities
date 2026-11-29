@@ -1,0 +1,80 @@
+{
+    "version": 1,
+    "steps": [
+        {
+            "step": "move",
+            "detail": "Camera moved 9.6 tiles; 16 walkers were present and a resident traversed a road.",
+            "passed": true
+        },
+        {
+            "step": "act",
+            "detail": "Placed a road and connected housing; treasury change 23 drachmas.",
+            "passed": true
+        },
+        {
+            "step": "households",
+            "detail": "New housing welcomed 4 residents.",
+            "passed": true
+        },
+        {
+            "step": "hud",
+            "detail": "Rendered treasury, residents, food, date and settlement objective in 933 frames.",
+            "passed": true
+        },
+        {
+            "step": "display",
+            "detail": "1920 × 1080 at 119.4 frames per second on the starting settlement.",
+            "passed": true
+        },
+        {
+            "step": "restore",
+            "detail": "Restored population, treasury and a newly placed dwelling from the save format.",
+            "passed": true
+        },
+        {
+            "step": "company",
+            "detail": "A mustered company moved toward its standard.",
+            "passed": true
+        },
+        {
+            "step": "construction VeryEasy",
+            "detail": "VeryEasy road, fountain and dwelling treasury charges compared with the original building table.",
+            "passed": true
+        },
+        {
+            "step": "construction Easy",
+            "detail": "Easy road, fountain and dwelling treasury charges compared with the original building table.",
+            "passed": true
+        },
+        {
+            "step": "construction Normal",
+            "detail": "Normal road, fountain and dwelling treasury charges compared with the original building table.",
+            "passed": true
+        },
+        {
+            "step": "construction Hard",
+            "detail": "Hard road, fountain and dwelling treasury charges compared with the original building table.",
+            "passed": true
+        },
+        {
+            "step": "construction Impossible",
+            "detail": "Impossible road, fountain and dwelling treasury charges compared with the original building table.",
+            "passed": true
+        },
+        {
+            "step": "sanctuary",
+            "detail": "Demeter supplied a granary, observed the prayer cooldown and used a 12 × 18 tile construction plan.",
+            "passed": true
+        },
+        {
+            "step": "adventure",
+            "detail": "Founding of Thebes began in 1150 BC with 5000 drachmas, a goal of 1000 residents and marble priced at 84.",
+            "passed": true
+        },
+        {
+            "step": "tutorial",
+            "detail": "Restored 88 residents in 11 homes from the first tutorial save.",
+            "passed": true
+        }
+    ]
+}

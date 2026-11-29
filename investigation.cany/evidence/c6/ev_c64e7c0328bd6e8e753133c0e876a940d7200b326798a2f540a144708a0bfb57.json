@@ -1,0 +1,340 @@
+{
+  "id": "ev_c64e7c0328bd6e8e753133c0e876a940d7200b326798a2f540a144708a0bfb57",
+  "subject": {
+    "kind": "pe",
+    "sha256": "4f6bce33996084a6155399b8a5bde9719a2a608732827a9782a5343fe4b1c231",
+    "name": "Zeus.exe"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 50,
+    "mode": "literal",
+    "offset": 20,
+    "pattern": "model"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x5e40e0",
+        "references": [
+          {
+            "from": "0x5178d4",
+            "function": "sub_5178d0"
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Sanctuary.txt"
+      },
+      {
+        "address": "0x5e4100",
+        "references": [],
+        "section": ".data",
+        "text": "Model\\statue_conan.txt"
+      },
+      {
+        "address": "0x5f382c",
+        "references": [
+          {
+            "from": "0x5f3828",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Figure_model_Impossible.txt"
+      },
+      {
+        "address": "0x5f3850",
+        "references": [
+          {
+            "from": "0x5f3824",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Figure_model_Hard.txt"
+      },
+      {
+        "address": "0x5f386c",
+        "references": [
+          {
+            "from": "0x5f3820",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Figure_model_Normal.txt"
+      },
+      {
+        "address": "0x5f388c",
+        "references": [
+          {
+            "from": "0x5f381c",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Figure_model_Easy.txt"
+      },
+      {
+        "address": "0x5f38a8",
+        "references": [
+          {
+            "from": "0x5f3818",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Figure_model_VeryEasy.txt"
+      },
+      {
+        "address": "0x5f38c8",
+        "references": [
+          {
+            "from": "0x5f3814",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Zeus_Model_Impossible.txt"
+      },
+      {
+        "address": "0x5f38e8",
+        "references": [
+          {
+            "from": "0x5f3810",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Zeus_Model_Hard.txt"
+      },
+      {
+        "address": "0x5f3904",
+        "references": [
+          {
+            "from": "0x5f380c",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Zeus_Model_Normal.txt"
+      },
+      {
+        "address": "0x5f3920",
+        "references": [
+          {
+            "from": "0x5f3808",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Zeus_Model_Easy.txt"
+      },
+      {
+        "address": "0x5f393c",
+        "references": [
+          {
+            "from": "0x5f3804",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Zeus_Model_VeryEasy.txt"
+      },
+      {
+        "address": "0x5f395c",
+        "references": [
+          {
+            "from": "0x568f57",
+            "function": "sub_568d40"
+          }
+        ],
+        "section": ".data",
+        "text": " OK: model loaded"
+      },
+      {
+        "address": "0x5f397c",
+        "references": [
+          {
+            "from": "0x568e43",
+            "function": "sub_568d40"
+          }
+        ],
+        "section": ".data",
+        "text": "Building model files out of sync"
+      },
+      {
+        "address": "0x5f39a0",
+        "references": [
+          {
+            "from": "0x568e13",
+            "function": "sub_568d40"
+          }
+        ],
+        "section": ".data",
+        "text": "ERR: Building model has incorrect no of lines (%d), expected %d"
+      },
+      {
+        "address": "0x5f39f0",
+        "references": [
+          {
+            "from": "0x568d9c",
+            "function": "sub_568d40"
+          }
+        ],
+        "section": ".data",
+        "text": "ERR:No Zeus_model.txt file"
+      },
+      {
+        "address": "0x5f3a0c",
+        "references": [
+          {
+            "from": "0x568d56",
+            "function": "sub_568d40"
+          },
+          {
+            "from": "0x568f96",
+            "function": "sub_568f80"
+          },
+          {
+            "from": "0x569216",
+            "function": "sub_569200"
+          }
+        ],
+        "section": ".data",
+        "text": "ERR:no spare screen for model"
+      },
+      {
+        "address": "0x5f3a2c",
+        "references": [
+          {
+            "from": "0x5691de",
+            "function": "sub_568f80"
+          }
+        ],
+        "section": ".data",
+        "text": " OK: figure model data loaded"
+      },
+      {
+        "address": "0x5f3a58",
+        "references": [
+          {
+            "from": "0x569082",
+            "function": "sub_568f80"
+          }
+        ],
+        "section": ".data",
+        "text": "Figure model files out of sync"
+      },
+      {
+        "address": "0x5f3a78",
+        "references": [
+          {
+            "from": "0x56904c",
+            "function": "sub_568f80"
+          }
+        ],
+        "section": ".data",
+        "text": "ERR: Figure model has incorrect no of lines (%d), expected %d"
+      },
+      {
+        "address": "0x5f3ac4",
+        "references": [
+          {
+            "from": "0x568fdc",
+            "function": "sub_568f80"
+          },
+          {
+            "from": "0x569253",
+            "function": "sub_569200"
+          }
+        ],
+        "section": ".data",
+        "text": "ERR:No Figure_model.txt file"
+      },
+      {
+        "address": "0x5f3b04",
+        "references": [
+          {
+            "from": "0x5692df",
+            "function": "sub_569200"
+          }
+        ],
+        "section": ".data",
+        "text": "tax sentiment model files out of sync"
+      },
+      {
+        "address": "0x5f3b2c",
+        "references": [
+          {
+            "from": "0x5692ae",
+            "function": "sub_569200"
+          }
+        ],
+        "section": ".data",
+        "text": "ERR: Tax sentiment model has incorrect no of lines (%d), expected %d"
+      },
+      {
+        "address": "0x5f3b74",
+        "references": [
+          {
+            "from": "0x569240",
+            "function": "sub_569200"
+          },
+          {
+            "from": "0x56926d",
+            "function": "sub_569200"
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Tax_Sentiment_Model.txt"
+      },
+      {
+        "address": "0x5f9e98",
+        "references": [
+          {
+            "from": "0x57a2ac",
+            "function": "sub_57a0f0"
+          }
+        ],
+        "section": ".data",
+        "text": "ERR:Exited Zeus, could not load model."
+      },
+      {
+        "address": "0x5fa2b4",
+        "references": [
+          {
+            "from": "0x57ac3b",
+            "function": "sub_57ab40"
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Zeus event message categories.txt"
+      }
+    ],
+    "total": 46
+  },
+  "summary": "46 strings match \"model\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 26,
+    "total": 46
+  },
+  "locations": [],
+  "links": []
+}

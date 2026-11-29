@@ -1,0 +1,80 @@
+{
+  "id": "ev_0c5a2dfa6564898f2759c5d16535205f44b42a2517eafdbebb2d6c95343ad23d",
+  "subject": {
+    "kind": "pe",
+    "sha256": "4f6bce33996084a6155399b8a5bde9719a2a608732827a9782a5343fe4b1c231",
+    "name": "Zeus.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x568f80"
+  },
+  "result": {
+    "calls": [
+      "0x14222f0",
+      "sub_401000",
+      "sub_4ef740",
+      "sub_4ef7a0",
+      "sub_4efae0",
+      "sub_4efb50",
+      "sub_4f26e0",
+      "sub_4f28e0",
+      "sub_5829cf"
+    ],
+    "engine": "clean-room lifter",
+    "entry": "0x568f80",
+    "function": "sub_568f80",
+    "gotos": 1,
+    "inline_asm": 1,
+    "pseudo_code": "int32_t sub_568f80()\n{\n    edi = *(uint32_t*)0xedf6d4;\n    if (edi != 0) {\n        ecx = 0x61a8;\n        eax = 0;\n        __asm(\"rep stosd [edi]\");\n        ecx = *(uint32_t*)0xe7ed48;\n        eax = *(uint32_t*)0xedf6d4;\n        edx = *(uint32_t*)(ecx * 4 + 0x5f3818);\n        eax = sub_4f26e0(edx, eax, eax);\n        if (eax != 0) {\n            eax = *(uint32_t*)0xe7ed48;\n            ecx = *(uint32_t*)(eax * 4 + 0x5f3818);\n            eax = sub_4f28e0(ecx);\n            esi = *(uint32_t*)0xedf6d4;\n            edi = eax;\n            ebp = 0;\n            eax = sub_4ef740(esi, 0x5f3ab8, edi);\n            esi += eax;\n            ebx = 0x12b;\n            while (true) {\n                eax = sub_4ef7a0(esi, 0x7b, edi);\n                if (eax == 0) {\n                    break;\n                } else {\n                    ebp++;\n                    esi += eax;\n                    ebx--;\n                    if (ebx <= 0) break;\n                    continue;\n                }\n                break;\n            }\n            if (ebp == 0x6c) {\nlabel_5690b2:\n                esi = *(uint32_t*)0xedf6d4;\n                eax = sub_4ef740(esi, 0x5f3ab8, edi);\n                esi += eax;\n                stack_10 = 0x12b;\n                ebx = 0x71d1c8;\n                while (true) {\n                    if (ebx >= 0x71e188) {\n                        break;\n                    } else {\n                        eax = sub_4ef7a0(esi, 0x7b, edi);\n                        esi += eax;\n                        while (true) {\n                            eax = sub_4efb50(esi);\n                            esi += eax;\n                            eax = sub_4efae0(esi);\n                            *(uint32_t*)(ebx) = eax;\n                            eax = sub_4ef7a0(esi, 0x2c, edi);\n                            esi += eax;\n                            ebx += 4;\n                            ebp--;\n                            if (ebp == 0) break;\n                        }\n                        eax = stack_10;\n                        eax--;\n                        stack_10 = eax;\n                        if (eax <= 0) break;\n                        continue;\n                    }\n                    break;\n                }\n                esi = *(uint32_t*)0xedf6d4;\n                ebx = 0;\n                stack_20 = ebx;\n                eax = sub_4ef740(esi, 0x5f3a4c, edi);\n                esi += eax;\n                stack_10 = 0x12b;\n                stack_18 = ebx;\n                while (true) {\n                    if (ebx >= 0x24) {\n                        break;\n                    } else {\n                        eax = sub_4ef7a0(esi, 0x7b, edi);\n                        edx = stack_20;\n                        esi += eax;\n                        eax = ebx + edx;\n                        ecx = eax * 8;\n                        ecx -= eax;\n                        ebx = ecx * 8 + 0x71c9e8;\n                        while (true) {\n                            eax = sub_4efb50(esi);\n                            esi += eax;\n                            eax = sub_4efae0(esi);\n                            *(uint32_t*)(ebx) = eax;\n                            eax = sub_4ef7a0(esi, 0x2c, edi);\n                            esi += eax;\n                            ebx += 4;\n                            ebp--;\n                            if (ebp == 0) break;\n                        }\n                        eax = stack_14;\n                        eax++;\n                        stack_14 = eax;\n                        if (eax >= 6) {\n                            eax = stack_18;\n                            stack_14 = 0;\n                            eax += 6;\n                            stack_18 = eax;\n                        }\n                        eax = stack_10;\n                        eax--;\n                        stack_10 = eax;\n                        if (eax > 0) {\n                            ebx = stack_18;\n                            continue;\n                        } else {\n                            break;\n                        }\n                        break;\n                    }\n                    break;\n                }\n                sub_401000(0x5f3a2c, 0, 0);\n                eax = 1;\n                return eax;\n            } else {\n                edx = &stack_24;\n                sub_5829cf(edx, 0x5f3a78, ebp, 0x6c);\n                eax = &stack_1c;\n                ecx = &stack_80;\n                sub_5829cf(ecx, 0x5e36b0, eax);\n                eax = *(uint32_t*)0xe7eed8;\n                edx = &stack_80;\n                eax = (*0x14222f0)(eax, edx, 0x5f3a58, 4);\n                if (eax != 7) {\n                    goto label_5690b2;\n                } else {\n                    ecx = &stack_20;\n                    sub_401000(0, 0);\n                    eax = 0;\n                    return eax;\n                }\n            }\n        } else {\n            sub_401000(0x5f3ac4);\n            eax = 0;\n            return eax;\n        }\n    } else {\n        sub_401000(0x5f3a0c);\n        eax = 0;\n        return eax;\n    }\n}\n",
+    "signature": "int32_t sub_568f80()",
+    "strings": [],
+    "structured": false
+  },
+  "summary": "Pseudo-C for sub_568f80 (149 lines, partly unstructured).",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "register_level",
+      "message": "variables are machine registers and stack slots; types are not recovered"
+    },
+    {
+      "code": "calling_convention_assumed",
+      "message": "call arguments follow the usual x86 convention and may be wrong for unusual functions"
+    },
+    {
+      "code": "conditions_from_flags",
+      "message": "branch conditions are rebuilt from the last compare and may be approximate"
+    },
+    {
+      "code": "unstructured_flow",
+      "message": "1 gotos remain where the control flow isn't a simple if/loop"
+    },
+    {
+      "code": "inline_asm",
+      "message": "1 instructions have no C rule and are shown as __asm(...)"
+    },
+    {
+      "code": "deep_engine_unavailable",
+      "message": "Ghidra couldn't open this program (could not start Ghidra: this Ghidra has no decompiler program for this computer, which its public downloads leave out on macOS. Build it once by running `./gradlew buildNatives` in /Users/oberon/Library/Application Support/craft-anything/engines/ghidra/ghidra_12.1.4_PUBLIC/support/gradle). So this came from the built-in decompiler, which is less exact."
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x568f80"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

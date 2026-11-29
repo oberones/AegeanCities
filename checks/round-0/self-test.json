@@ -1,0 +1,227 @@
+{
+    "version": 1,
+    "steps": [
+        {
+            "step": "move",
+            "detail": "Camera moved 9.6 tiles; 16 walkers were present and a resident traversed a road.",
+            "passed": true
+        },
+        {
+            "step": "right mouse pan",
+            "detail": "Compared held mouse panning with all four arrow directions, checked release stops movement and checked a click still cancels the road tool.",
+            "passed": true
+        },
+        {
+            "step": "building inspection",
+            "detail": "Opened the palace: True. Switched to the agora: True. Switched back without closing: True.",
+            "passed": true
+        },
+        {
+            "step": "road drag preview",
+            "detail": "Rendered affordable and over-budget paving: True. Shortened path: True. Cancelled without building or spending: True. Released onto the two previewed tiles: True.",
+            "passed": true
+        },
+        {
+            "step": "act",
+            "detail": "Placed a road and connected housing; treasury change 23 drachmas.",
+            "passed": true
+        },
+        {
+            "step": "households",
+            "detail": "New housing welcomed 4 residents.",
+            "passed": true
+        },
+        {
+            "step": "hud",
+            "detail": "Rendered treasury, residents, food, date and settlement objective in 936 frames.",
+            "passed": true
+        },
+        {
+            "step": "display",
+            "detail": "1920 × 1080 at 119.7 frames per second on the starting settlement.",
+            "passed": true
+        },
+        {
+            "step": "restore",
+            "detail": "Restored population, treasury and a newly placed dwelling from the save format.",
+            "passed": true
+        },
+        {
+            "step": "company",
+            "detail": "A mustered company moved toward its standard.",
+            "passed": true
+        },
+        {
+            "step": "construction VeryEasy",
+            "detail": "VeryEasy road, fountain and dwelling treasury charges compared with the original building table.",
+            "passed": true
+        },
+        {
+            "step": "construction Easy",
+            "detail": "Easy road, fountain and dwelling treasury charges compared with the original building table.",
+            "passed": true
+        },
+        {
+            "step": "construction Normal",
+            "detail": "Normal road, fountain and dwelling treasury charges compared with the original building table.",
+            "passed": true
+        },
+        {
+            "step": "construction Hard",
+            "detail": "Hard road, fountain and dwelling treasury charges compared with the original building table.",
+            "passed": true
+        },
+        {
+            "step": "construction Impossible",
+            "detail": "Impossible road, fountain and dwelling treasury charges compared with the original building table.",
+            "passed": true
+        },
+        {
+            "step": "sanctuary",
+            "detail": "Demeter supplied a granary, observed the prayer cooldown and used a 12 × 18 tile construction plan.",
+            "passed": true
+        },
+        {
+            "step": "labor priority",
+            "detail": "During a shortage, husbandry went from 27 workers to 52 when prioritized and returned to its previous staffing when reset.",
+            "passed": true
+        },
+        {
+            "step": "wages and payroll",
+            "detail": "Raising wages increased available workers from 82 to 129. The treasury paid 37 drachmas for the following month.",
+            "passed": true
+        },
+        {
+            "step": "trireme crews",
+            "detail": "The coastal wharf released its 100 jobs, preserved its off-duty setting across a save, and counted toward the naval objective again after recall.",
+            "passed": true
+        },
+        {
+            "step": "harvest storage orders",
+            "detail": "Preserved 11 existing loads. The July harvest delivered 12 loads to the accepting granary on the farm road.",
+            "passed": true
+        },
+        {
+            "step": "trade and saved storage",
+            "detail": "Checked refusal across separate roads, sale of retained stock, fish imports, saved orders and goods lost with a cleared granary.",
+            "passed": true
+        },
+        {
+            "step": "adventure",
+            "detail": "Founding of Thebes began in 1150 BC with 5000 drachmas, a goal of 1000 residents and marble priced at 84.",
+            "passed": true
+        },
+        {
+            "step": "diplomatic gifts",
+            "detail": "Argos favor moved from 50 to 54 with timber, to 62 with preferred wine, and to 66 with money. Unaffordable gifts were declined.",
+            "passed": true
+        },
+        {
+            "step": "aid from a neighboring city",
+            "detail": "After reloading, Argos delivered four loads of fleece once the warehouse accepted it and spent the favor once.",
+            "passed": true
+        },
+        {
+            "step": "relief expedition",
+            "detail": "A neighbor requested five troops. The dispatched company stayed away across a save and returned after three months.",
+            "passed": true
+        },
+        {
+            "step": "tutorial",
+            "detail": "Restored 88 residents in 11 homes from the first tutorial save.",
+            "passed": true
+        }
+    ],
+    "measurements": [
+        {
+            "group": "VeryEasy buildings",
+            "name": "Road cost",
+            "unit": "drachmas",
+            "observed": 2
+        },
+        {
+            "group": "VeryEasy buildings",
+            "name": "Fountain cost",
+            "unit": "drachmas",
+            "observed": 16
+        },
+        {
+            "group": "VeryEasy buildings",
+            "name": "Common housing cost",
+            "unit": "drachmas",
+            "observed": 10
+        },
+        {
+            "group": "Easy buildings",
+            "name": "Road cost",
+            "unit": "drachmas",
+            "observed": 2
+        },
+        {
+            "group": "Easy buildings",
+            "name": "Fountain cost",
+            "unit": "drachmas",
+            "observed": 30
+        },
+        {
+            "group": "Easy buildings",
+            "name": "Common housing cost",
+            "unit": "drachmas",
+            "observed": 15
+        },
+        {
+            "group": "Normal buildings",
+            "name": "Road cost",
+            "unit": "drachmas",
+            "observed": 3
+        },
+        {
+            "group": "Normal buildings",
+            "name": "Fountain cost",
+            "unit": "drachmas",
+            "observed": 35
+        },
+        {
+            "group": "Normal buildings",
+            "name": "Common housing cost",
+            "unit": "drachmas",
+            "observed": 20
+        },
+        {
+            "group": "Hard buildings",
+            "name": "Road cost",
+            "unit": "drachmas",
+            "observed": 4
+        },
+        {
+            "group": "Hard buildings",
+            "name": "Fountain cost",
+            "unit": "drachmas",
+            "observed": 42
+        },
+        {
+            "group": "Hard buildings",
+            "name": "Common housing cost",
+            "unit": "drachmas",
+            "observed": 25
+        },
+        {
+            "group": "Impossible buildings",
+            "name": "Road cost",
+            "unit": "drachmas",
+            "observed": 5
+        },
+        {
+            "group": "Impossible buildings",
+            "name": "Fountain cost",
+            "unit": "drachmas",
+            "observed": 50
+        },
+        {
+            "group": "Impossible buildings",
+            "name": "Common housing cost",
+            "unit": "drachmas",
+            "observed": 30
+        }
+    ]
+}

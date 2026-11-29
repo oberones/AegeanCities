@@ -1,0 +1,16 @@
+{
+  "id": "unk_e3fb22f30d072800",
+  "revision": 2,
+  "question": "Will the Unity macOS player build, render and pass a scripted city playthrough on this host?",
+  "severity": "critical",
+  "domain": "general",
+  "status": "resolved",
+  "probes": [
+    "Run CraftBuild.Build in Unity 6000.6.10f1, then run the game and Craft Anything’s native rebuild check."
+  ],
+  "evidence_for": [
+    "ev_ec23e2f87a047c24c01971eb63d67bfd86a8521a7e1bd15d68a63e889f86e1ac"
+  ],
+  "evidence_against": [],
+  "resolution": "The standalone macOS build passed, the player saved a visually inspected 1920 × 1080 PNG and all 15 playtest steps passed. The opening city measured 119.6 frames per second."
+}

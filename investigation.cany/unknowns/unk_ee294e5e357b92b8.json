@@ -1,0 +1,18 @@
+{
+  "id": "unk_ee294e5e357b92b8",
+  "revision": 3,
+  "question": "How accurately do the rebuilt economic timing, walkers and military encounters match live play?",
+  "severity": "high",
+  "domain": "general",
+  "status": "resolved",
+  "probes": [
+    "Trace model loaders and state fields; compare the player and run the original if a supported comparison becomes available."
+  ],
+  "evidence_for": [
+    "ev_ec23e2f87a047c24c01971eb63d67bfd86a8521a7e1bd15d68a63e889f86e1ac",
+    "ev_d7ab3341a987d38b41425274d4520e2ba4c8126789450be71b91443196d8d546",
+    "ev_ce7e3392ac3dc78febd2949384a48b9602e2a9fa92db7110c3b24da8222e6bc0"
+  ],
+  "evidence_against": [],
+  "resolution": "The player answered the question about overall feel on 2026-11-29: “it all feels very accurate.” Construction charges for roads, houses and fountains matched the original data at all five difficulties. Exact economic timing, walker decisions, hero and combat rules, disaster scripts and full adventure parity still lack side-by-side verification. The mechanics sheet records the estimates."
+}

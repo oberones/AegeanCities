@@ -1,0 +1,58 @@
+{
+  "id": "ev_28a6d2e8670db547b1c2495a1717a4883b6838c54c53c501e0973b2542ecd798",
+  "subject": {
+    "kind": "text",
+    "sha256": "1a4f20b5c1d3f61d1aa5578b67645957518649968042418befd9cbe0b5a346aa",
+    "name": "ReadMe.txt"
+  },
+  "operation": "core_text_read",
+  "params": {
+    "limit": 22,
+    "offset": 97,
+    "path": "/Users/oberon/Downloads/zeus/ReadMe.txt"
+  },
+  "result": {
+    "cut_lines": [],
+    "encoding": "utf8",
+    "file_size": 15724,
+    "lines": 22,
+    "more": true,
+    "offset": 97,
+    "path": "/Users/oberon/Downloads/zeus/ReadMe.txt",
+    "replaced_sequences": 18,
+    "text": "Alt + (1-5)\tSelect a company that was previously set using Ctrl - (1-5)\n\nOn Storage building info panels, you can set ALL items to \"don't accept\" by clicking on the small 'X' button.  Each item can still be adjusted individually after this.\n\nIf you have multiple military companies selected, holding SHIFT down and clicking on a company's standard, or its name on the control panel, will deselect that company. You can add companies to your selection by holding down SHIFT and clicking on the additional company's standards.\n\nZeus supports the use of a wheel mouse. The mouse wheel can be used to scroll text or to navigate between the control panel tabs.\n\nOn rare occasions you may find soldiers standing around the Palace, while their standard is on the Palace. The soldiers won't go anywhere, and may appear to be stuck. To send the soldiers home, left click on the soldiers to select them, left click on clear ground to place the standard, muster the company, and then send the company home. The company will now behave normally.\n\n\"DATA LIMIT REACHED\"\nZeus has limits on how many buildings, walkers and walker routes it can handle.  Though these limits are quite high, you might reach them if you build a city of 35,000 or more people.  If you do see this message, your only recourse is to resculpt your city for greater efficiency.  Even higher populations are possible if you build very efficiently.\n\nIV. HINTS AND TIPS\n--------------------------\n\nSuck up to your neighbors\nGive other leaders gifts of goods or money now and then, especially if you have an excess of goods that you can afford to part with. Goods they need or buy will have the most effect. Pay attention to other leaders' requests and fulfill them when you can.  It always pays to have a few favors you can pull in when you're in a jam.  \n\nButter up your Rivals\nIf you are very nice to your rivals, even they may be willing to provide you with goods when you are in need of them. \n\n",
+    "total_lines": 356
+  },
+  "summary": "ReadMe.txt: lines 98–119 of 356 (UTF-8).",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "text_as_stored",
+      "message": "The file is read as text as it is stored: nothing is run, rendered or formatted, and text a program builds or downloads while it runs isn't here."
+    },
+    {
+      "code": "invalid_text",
+      "message": "18 sequence(s) of bytes aren't valid UTF-8 and show as U+FFFD."
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 22,
+    "total": 356,
+    "next_offset": 119
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "/Users/oberon/Downloads/zeus/ReadMe.txt"
+    }
+  ],
+  "links": []
+}

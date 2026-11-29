@@ -1,0 +1,69 @@
+{
+  "id": "ev_0c29175664aeca39aa46113c8ff656063cae4841d10f327a00c19fda7e09f577",
+  "subject": {
+    "kind": "pe",
+    "sha256": "4f6bce33996084a6155399b8a5bde9719a2a608732827a9782a5343fe4b1c231",
+    "name": "Zeus.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x5760d0"
+  },
+  "result": {
+    "calls": [
+      "sub_424e50",
+      "sub_5829cf"
+    ],
+    "engine": "clean-room lifter",
+    "entry": "0x5760d0",
+    "function": "sub_5760d0",
+    "gotos": 15,
+    "inline_asm": 0,
+    "pseudo_code": "int64_t sub_5760d0()\n{\n    eax = stack_4;\n    ebx = ecx;\n    ecx = &stack_14;\n    sub_5829cf(0x5f6f38);\n    ebp = 0;\n    edi = 0x5f4d28;\n    while (true) {\nlabel_5760fa:\n        esi = edi;\n        eax = &stack_10;\n    }\nlabel_57613c:\n    ebp = 0;\n    edi = 0x5f5548;\n    while (true) {\nlabel_576143:\n        esi = edi;\n        eax = &stack_10;\n    }\n    return rax;\n    while (true) {\n        dl = *(uint8_t*)(eax);\n        cl = dl;\n        if (dl != *(uint8_t*)(esi)) {\n            goto label_576124;\n        } else {\n            if (cl == 0) {\n                goto label_576120;\n            } else {\n                dl = *(uint8_t*)(eax + 1);\n                cl = dl;\n                if (dl != *(uint8_t*)(esi + 1)) {\n                    goto label_576124;\n                } else {\n                    eax += 2;\n                    esi += 2;\n                    if (cl != 0) {\n                        continue;\n                    } else {\n                        goto label_576120;\n                    }\n                    break;\n                }\n                break;\n            }\n            break;\n        }\n        break;\n    }\nlabel_576129:\n    if (eax == 0) {\n        *(uint32_t*)0x5f6eac = 0;\n        ecx = 0x642c30;\n        *(uint32_t*)(ebx + 0x105c) = ebp;\n        sub_424e50(0xe7ed52);\n        return rax;\n    } else {\n        edi += 0x104;\n        ebp++;\n        if (edi < 0x5f5548) {\n            goto label_5760fa;\n        } else {\n            goto label_57613c;\n        }\n    }\nlabel_576120:\n    eax = 0;\n    goto label_576129;\nlabel_576124:\n    eax -= eax;\n    eax -= -1;\n    goto label_576129;\n    while (true) {\n        dl = *(uint8_t*)(eax);\n        cl = dl;\n        if (dl != *(uint8_t*)(esi)) {\n            goto label_576179;\n        } else {\n            if (cl == 0) {\n                goto label_576169;\n            } else {\n                dl = *(uint8_t*)(eax + 1);\n                cl = dl;\n                if (dl != *(uint8_t*)(esi + 1)) {\n                    goto label_576179;\n                } else {\n                    eax += 2;\n                    esi += 2;\n                    if (cl != 0) {\n                        continue;\n                    } else {\n                        goto label_576169;\n                    }\n                    break;\n                }\n                break;\n            }\n            break;\n        }\n        break;\n    }\nlabel_57617e:\n    if (eax == 0) {\n        *(uint32_t*)0x5f6eac = 1;\n        ecx = 0x642c30;\n        *(uint32_t*)(ebx + 0x105c) = ebp;\n        sub_424e50(0xe7ed52);\n        return rax;\n    } else {\n        edi += 0x104;\n        ebp++;\n        if (edi < 0x5f5d68) {\n            goto label_576143;\n        } else {\n            return rax;\n        }\n    }\nlabel_576169:\n    eax = 0;\n    goto label_57617e;\nlabel_576179:\n    eax -= eax;\n    eax -= -1;\n    goto label_57617e;\n}\n",
+    "signature": "int64_t sub_5760d0()",
+    "strings": [],
+    "structured": false
+  },
+  "summary": "Pseudo-C for sub_5760d0 (127 lines, partly unstructured).",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "register_level",
+      "message": "variables are machine registers and stack slots; types are not recovered"
+    },
+    {
+      "code": "calling_convention_assumed",
+      "message": "call arguments follow the usual x86 convention and may be wrong for unusual functions"
+    },
+    {
+      "code": "conditions_from_flags",
+      "message": "branch conditions are rebuilt from the last compare and may be approximate"
+    },
+    {
+      "code": "unstructured_flow",
+      "message": "15 gotos remain where the control flow isn't a simple if/loop"
+    },
+    {
+      "code": "deep_engine_unavailable",
+      "message": "Ghidra couldn't open this program (could not start Ghidra: this Ghidra has no decompiler program for this computer, which its public downloads leave out on macOS. Build it once by running `./gradlew buildNatives` in /Users/oberon/Library/Application Support/craft-anything/engines/ghidra/ghidra_12.1.4_PUBLIC/support/gradle). So this came from the built-in decompiler, which is less exact."
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x5760d0"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

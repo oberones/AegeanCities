@@ -1,0 +1,65 @@
+{
+  "id": "ev_5ab8a3ac26ef8c682d636be4ee116411559137e2235652d3c383d125bc10b09b",
+  "subject": {
+    "kind": "pe",
+    "sha256": "4f6bce33996084a6155399b8a5bde9719a2a608732827a9782a5343fe4b1c231",
+    "name": "Zeus.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x5178d0"
+  },
+  "result": {
+    "calls": [
+      "sub_512460",
+      "sub_5189e0"
+    ],
+    "engine": "clean-room lifter",
+    "entry": "0x5178d0",
+    "function": "sub_5178d0",
+    "gotos": 0,
+    "inline_asm": 0,
+    "pseudo_code": "int64_t sub_5178d0()\n{\n    esi = ecx;\n    *(uint32_t*)(esi + 0x118) = 0;\n    al = sub_5189e0(0xa3, 0x5e40e0);\n    bl = al;\n    ecx = esi;\n    bl &= 1;\n    al = sub_5189e0(0x75, 0x5e40cc);\n    ecx = esi;\n    bl &= al;\n    al = sub_5189e0(0x54, 0x5e40b0);\n    ecx = esi;\n    bl &= al;\n    al = sub_5189e0(0x55, 0x5e4090);\n    ecx = esi;\n    bl &= al;\n    al = sub_5189e0(0x56, 0x5e4074);\n    ecx = esi;\n    bl &= al;\n    al = sub_5189e0(0x57, 0x5e4058);\n    ecx = esi;\n    bl &= al;\n    al = sub_5189e0(0x58, 0x5e403c);\n    ecx = esi;\n    bl &= al;\n    al = sub_5189e0(0x59, 0x5e4020);\n    ecx = esi;\n    bl &= al;\n    al = sub_5189e0(0x5a, 0x5e4000);\n    ecx = esi;\n    bl &= al;\n    al = sub_5189e0(0x5b, 0x5e3fe4);\n    ecx = esi;\n    bl &= al;\n    al = sub_5189e0(0x5c, 0x5e3fc8);\n    ecx = esi;\n    bl &= al;\n    al = sub_5189e0(0x5d, 0x5e3fa8);\n    ecx = esi;\n    bl &= al;\n    al = sub_5189e0(0x5e, 0x5e3f88);\n    ecx = esi;\n    bl &= al;\n    al = sub_5189e0(0x5f, 0x5e3f6c);\n    bl &= al;\n    esi = 0x5e37bc;\n    while (true) {\n        ecx = *(uint32_t*)(esi);\n        al = sub_512460();\n        esi += 4;\n        bl &= al;\n        if (esi >= 0x5e3990) break;\n    }\n    al = bl;\n    return al;\n}\n",
+    "signature": "int64_t sub_5178d0()",
+    "strings": [],
+    "structured": true
+  },
+  "summary": "Pseudo-C for sub_5178d0 (57 lines).",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "register_level",
+      "message": "variables are machine registers and stack slots; types are not recovered"
+    },
+    {
+      "code": "calling_convention_assumed",
+      "message": "call arguments follow the usual x86 convention and may be wrong for unusual functions"
+    },
+    {
+      "code": "conditions_from_flags",
+      "message": "branch conditions are rebuilt from the last compare and may be approximate"
+    },
+    {
+      "code": "deep_engine_unavailable",
+      "message": "Ghidra couldn't open this program (could not start Ghidra: this Ghidra has no decompiler program for this computer, which its public downloads leave out on macOS. Build it once by running `./gradlew buildNatives` in /Users/oberon/Library/Application Support/craft-anything/engines/ghidra/ghidra_12.1.4_PUBLIC/support/gradle). So this came from the built-in decompiler, which is less exact."
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x5178d0"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

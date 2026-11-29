@@ -1,0 +1,1379 @@
+{
+  "version": 5,
+  "name": "zeus",
+  "request": "Make a game that plays just like this with modern crisp graphics and the ability to run at modern resolutions and frame rates",
+  "target": {
+    "kind": "local",
+    "path": "/Users/oberon/Downloads/zeus"
+  },
+  "stack": "Unity",
+  "status": "building",
+  "note": "Improving the build…",
+  "created_ms": 1795976285543,
+  "updated_ms": 1795983874062,
+  "checks": [
+    {
+      "round": 1,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1795978750449
+    },
+    {
+      "round": 1,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1920×1080).",
+      "artifacts": [
+        "checks/round-1/screenshot.png"
+      ],
+      "at_ms": 1795978754772
+    },
+    {
+      "round": 1,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Camera moved 9.6 tiles; 16 walkers were present and a resident traversed a road.), act (Placed a road and connected housing; treasury change 23 drachmas.), hud (Rendered treasury, residents, food, date and settlement objective in 933 frames.).",
+      "artifacts": [
+        "checks/round-1/self-test.json"
+      ],
+      "at_ms": 1795978766356,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"households\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"display\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"restore\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"company\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction VeryEasy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Easy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Normal\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Hard\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Impossible\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"sanctuary\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"adventure\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"tutorial\"",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 2000 values (1951 with a source, 49 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1795978766362,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 1,
+      "check": "credits",
+      "passed": true,
+      "similarity": null,
+      "note": "app/README.md says the build is for private use and app/CREDITS.md lists the original's files.",
+      "artifacts": [],
+      "at_ms": 1795978766362
+    },
+    {
+      "round": 2,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1795979433887
+    },
+    {
+      "round": 2,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1920×1080).",
+      "artifacts": [
+        "checks/round-0/screenshot.png"
+      ],
+      "at_ms": 1795979438247
+    },
+    {
+      "round": 2,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Camera moved 9.6 tiles; 16 walkers were present and a resident traversed a road.), act (Placed a road and connected housing; treasury change 23 drachmas.), hud (Rendered treasury, residents, food, date and settlement objective in 929 frames.).",
+      "artifacts": [
+        "checks/round-0/self-test.json"
+      ],
+      "at_ms": 1795979449872,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"right mouse pan\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"road drag preview\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"households\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"display\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"restore\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"company\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction VeryEasy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Easy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Normal\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Hard\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Impossible\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"sanctuary\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"adventure\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"tutorial\"",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 2000 values (1951 with a source, 49 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1795979449879,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 2,
+      "check": "credits",
+      "passed": true,
+      "similarity": null,
+      "note": "app/README.md says the build is for private use and app/CREDITS.md lists the original's files.",
+      "artifacts": [],
+      "at_ms": 1795979449879
+    },
+    {
+      "round": 3,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1795979981200
+    },
+    {
+      "round": 3,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1920×1080).",
+      "artifacts": [
+        "checks/round-0/screenshot.png"
+      ],
+      "at_ms": 1795979985550
+    },
+    {
+      "round": 3,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Camera moved 9.6 tiles; 16 walkers were present and a resident traversed a road.), act (Placed a road and connected housing; treasury change 23 drachmas.), hud (Rendered treasury, residents, food, date and settlement objective in 935 frames.).",
+      "artifacts": [
+        "checks/round-0/self-test.json"
+      ],
+      "at_ms": 1795979997191,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"right mouse pan\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"building inspection\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"road drag preview\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"households\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"display\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"restore\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"company\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction VeryEasy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Easy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Normal\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Hard\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Impossible\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"sanctuary\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"adventure\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"tutorial\"",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 2000 values (1951 with a source, 49 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1795979997197,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 3,
+      "check": "credits",
+      "passed": true,
+      "similarity": null,
+      "note": "app/README.md says the build is for private use and app/CREDITS.md lists the original's files.",
+      "artifacts": [],
+      "at_ms": 1795979997197
+    },
+    {
+      "round": 4,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1795980386051
+    },
+    {
+      "round": 4,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1920×1080).",
+      "artifacts": [
+        "checks/round-0/screenshot.png"
+      ],
+      "at_ms": 1795980390345
+    },
+    {
+      "round": 4,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Camera moved 9.6 tiles; 16 walkers were present and a resident traversed a road.), act (Placed a road and connected housing; treasury change 23 drachmas.), hud (Rendered treasury, residents, food, date and settlement objective in 935 frames.).",
+      "artifacts": [
+        "checks/round-0/self-test.json"
+      ],
+      "at_ms": 1795980401957,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"right mouse pan\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"building inspection\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"road drag preview\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"households\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"display\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"restore\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"company\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction VeryEasy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Easy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Normal\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Hard\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Impossible\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"sanctuary\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"labor priority\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"wages and payroll\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"trireme crews\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"adventure\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"tutorial\"",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 2000 values (1951 with a source, 49 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1795980401964,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 4,
+      "check": "credits",
+      "passed": true,
+      "similarity": null,
+      "note": "app/README.md says the build is for private use and app/CREDITS.md lists the original's files.",
+      "artifacts": [],
+      "at_ms": 1795980401964
+    },
+    {
+      "round": 5,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1795980881534
+    },
+    {
+      "round": 5,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1920×1080).",
+      "artifacts": [
+        "checks/round-0/screenshot.png"
+      ],
+      "at_ms": 1795980885855
+    },
+    {
+      "round": 5,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Camera moved 9.7 tiles; 16 walkers were present and a resident traversed a road.), act (Placed a road and connected housing; treasury change 23 drachmas.), hud (Rendered treasury, residents, food, date and settlement objective in 934 frames.).",
+      "artifacts": [
+        "checks/round-0/self-test.json"
+      ],
+      "at_ms": 1795980897513,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"right mouse pan\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"building inspection\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"road drag preview\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"households\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"display\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"restore\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"company\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction VeryEasy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Easy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Normal\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Hard\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Impossible\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"sanctuary\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"labor priority\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"wages and payroll\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"trireme crews\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"adventure\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"tutorial\"",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 2000 values (1951 with a source, 49 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1795980897519,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 5,
+      "check": "credits",
+      "passed": true,
+      "similarity": null,
+      "note": "app/README.md says the build is for private use and app/CREDITS.md lists the original's files.",
+      "artifacts": [],
+      "at_ms": 1795980897519
+    },
+    {
+      "round": 6,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1795981260039
+    },
+    {
+      "round": 6,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1920×1080).",
+      "artifacts": [
+        "checks/round-0/screenshot.png"
+      ],
+      "at_ms": 1795981264382
+    },
+    {
+      "round": 6,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Camera moved 9.6 tiles; 16 walkers were present and a resident traversed a road.), act (Placed a road and connected housing; treasury change 23 drachmas.), hud (Rendered treasury, residents, food, date and settlement objective in 935 frames.).",
+      "artifacts": [
+        "checks/round-0/self-test.json"
+      ],
+      "at_ms": 1795981276057,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"right mouse pan\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"building inspection\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"road drag preview\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"households\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"display\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"restore\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"company\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction VeryEasy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Easy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Normal\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Hard\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Impossible\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"sanctuary\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"labor priority\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"wages and payroll\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"trireme crews\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"adventure\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"tutorial\"",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 2000 values (1951 with a source, 49 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1795981276065,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 6,
+      "check": "credits",
+      "passed": true,
+      "similarity": null,
+      "note": "app/README.md says the build is for private use and app/CREDITS.md lists the original's files.",
+      "artifacts": [],
+      "at_ms": 1795981276065
+    },
+    {
+      "round": 7,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1795981796930
+    },
+    {
+      "round": 7,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1920×1080).",
+      "artifacts": [
+        "checks/round-0/screenshot.png"
+      ],
+      "at_ms": 1795981801227
+    },
+    {
+      "round": 7,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Camera moved 9.6 tiles; 16 walkers were present and a resident traversed a road.), act (Placed a road and connected housing; treasury change 23 drachmas.), hud (Rendered treasury, residents, food, date and settlement objective in 934 frames.).",
+      "artifacts": [
+        "checks/round-0/self-test.json"
+      ],
+      "at_ms": 1795981812857,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"right mouse pan\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"building inspection\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"road drag preview\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"households\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"display\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"restore\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"company\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction VeryEasy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Easy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Normal\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Hard\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Impossible\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"sanctuary\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"labor priority\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"wages and payroll\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"trireme crews\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"adventure\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"tutorial\"",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 2000 values (1951 with a source, 49 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1795981812864,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 7,
+      "check": "credits",
+      "passed": true,
+      "similarity": null,
+      "note": "app/README.md says the build is for private use and app/CREDITS.md lists the original's files.",
+      "artifacts": [],
+      "at_ms": 1795981812865
+    },
+    {
+      "round": 8,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1795982151788
+    },
+    {
+      "round": 8,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1920×1080).",
+      "artifacts": [
+        "checks/round-0/screenshot.png"
+      ],
+      "at_ms": 1795982156095
+    },
+    {
+      "round": 8,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Camera moved 9.6 tiles; 16 walkers were present and a resident traversed a road.), act (Placed a road and connected housing; treasury change 23 drachmas.), hud (Rendered treasury, residents, food, date and settlement objective in 934 frames.).",
+      "artifacts": [
+        "checks/round-0/self-test.json"
+      ],
+      "at_ms": 1795982167721,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"right mouse pan\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"building inspection\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"road drag preview\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"households\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"display\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"restore\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"company\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction VeryEasy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Easy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Normal\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Hard\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Impossible\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"sanctuary\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"labor priority\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"wages and payroll\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"trireme crews\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"adventure\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"tutorial\"",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 2000 values (1951 with a source, 49 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1795982167728,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 8,
+      "check": "credits",
+      "passed": true,
+      "similarity": null,
+      "note": "app/README.md says the build is for private use and app/CREDITS.md lists the original's files.",
+      "artifacts": [],
+      "at_ms": 1795982167728
+    },
+    {
+      "round": 9,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1795983113052
+    },
+    {
+      "round": 9,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1920×1080).",
+      "artifacts": [
+        "checks/round-0/screenshot.png"
+      ],
+      "at_ms": 1795983117449
+    },
+    {
+      "round": 9,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Camera moved 9.6 tiles; 16 walkers were present and a resident traversed a road.), act (Placed a road and connected housing; treasury change 23 drachmas.), hud (Rendered treasury, residents, food, date and settlement objective in 932 frames.).",
+      "artifacts": [
+        "checks/round-0/self-test.json"
+      ],
+      "at_ms": 1795983129107,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"right mouse pan\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"building inspection\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"road drag preview\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"households\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"display\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"restore\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"company\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction VeryEasy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Easy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Normal\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Hard\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Impossible\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"sanctuary\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"labor priority\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"wages and payroll\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"trireme crews\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"harvest storage orders\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"trade and saved storage\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"adventure\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"diplomatic gifts\"",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 2000 values (1951 with a source, 49 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1795983129114,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 9,
+      "check": "credits",
+      "passed": true,
+      "similarity": null,
+      "note": "app/README.md says the build is for private use and app/CREDITS.md lists the original's files.",
+      "artifacts": [],
+      "at_ms": 1795983129114
+    },
+    {
+      "round": 10,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1795983768459
+    },
+    {
+      "round": 10,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1920×1080).",
+      "artifacts": [
+        "checks/round-0/screenshot.png"
+      ],
+      "at_ms": 1795983772836
+    },
+    {
+      "round": 10,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Camera moved 9.6 tiles; 16 walkers were present and a resident traversed a road.), act (Placed a road and connected housing; treasury change 23 drachmas.), hud (Rendered treasury, residents, food, date and settlement objective in 936 frames.).",
+      "artifacts": [
+        "checks/round-0/self-test.json"
+      ],
+      "at_ms": 1795983784562,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"right mouse pan\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"building inspection\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"road drag preview\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"households\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"display\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"restore\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"company\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction VeryEasy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Easy\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Normal\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Hard\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"construction Impossible\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"sanctuary\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"labor priority\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"wages and payroll\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"trireme crews\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"harvest storage orders\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"trade and saved storage\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"adventure\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"diplomatic gifts\"",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 2000 values (1951 with a source, 49 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1795983784570,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 10,
+      "check": "credits",
+      "passed": true,
+      "similarity": null,
+      "note": "app/README.md says the build is for private use and app/CREDITS.md lists the original's files.",
+      "artifacts": [],
+      "at_ms": 1795983784570
+    }
+  ],
+  "agent_session": "01a228f8-7815-7361-8c8b-d581ecd081a0",
+  "agent_session_by": "codex",
+  "agent_session_deep": true,
+  "capture_deep": true,
+  "allowed_actions": [],
+  "last_reply": "I’ll check what the project generates, add the matching rules to `app/.gitignore`, then rebuild and verify it with Craft Anything.\nAdded `app/.gitignore` so Git skips Unity caches, builds, and private files imported from the game disc while keeping project code and settings. Craft Anything’s `rebuild_check` rebuilt the Mac game and passed the launch and gameplay checks. All 15 tested construction costs matched the project’s records, though a full comparison with the original game remains unverified.",
+  "asset_budget_usd": 20.0,
+  "generate_assets": true,
+  "questions": "ask",
+  "approvals": {
+    "web": "allow",
+    "commands": "allow",
+    "outside_files": "allow",
+    "publish": "ask",
+    "delete_outside": "ask",
+    "system": "ask",
+    "other_tools": "ask"
+  },
+  "decompiled": true
+}

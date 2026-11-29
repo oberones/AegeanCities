@@ -1,0 +1,88 @@
+{
+  "id": "ev_2166972d377db6e601ddb54590d0b68ea058030115d63866281477b2ceafeae9",
+  "subject": {
+    "kind": "js-app",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "name": "zeus"
+  },
+  "operation": "js_app_map",
+  "params": {
+    "include_node_modules": false,
+    "input_path": "/Users/oberon/Downloads/zeus",
+    "limit": 2000,
+    "max_nodes": 25000,
+    "offset": 0,
+    "source_paths": []
+  },
+  "result": {
+    "api_operations": [],
+    "app_kind": "unknown",
+    "bundlers": [],
+    "edges": [],
+    "effects": [],
+    "endpoints": [],
+    "entry_points": {
+      "pages": [],
+      "preloads": [],
+      "renderers": [],
+      "workers": []
+    },
+    "exposed": [],
+    "graph_id": "ag_57501e5c6808b3e14852a4ea21dc7873abf9409032a06f9b740c973e83f62cf7",
+    "input_format": "directory",
+    "ipc": [],
+    "label": "zeus",
+    "limitations": [],
+    "modules": [],
+    "modules_total": 0,
+    "native_modules": [],
+    "nodes": [],
+    "package": null,
+    "routes": [],
+    "source_maps": [],
+    "stats": {
+      "api_operations": 0,
+      "bundle_modules": 0,
+      "edges": 0,
+      "endpoints": 0,
+      "files": 0,
+      "functions": 0,
+      "ipc_channels": 0,
+      "listed": 764,
+      "modules": 0,
+      "nodes": 0,
+      "paired_channels": 0
+    },
+    "storage": [],
+    "summary": "JavaScript code zeus: 0 source files, 0 IPC channel(s) (0 paired), 0 window(s), 0 endpoint(s), 0 route(s).",
+    "vendors": [],
+    "windows": []
+  },
+  "summary": "JavaScript code zeus: 0 source files, 0 IPC channel(s) (0 paired), 0 window(s), 0 endpoint(s), 0 route(s).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "static_only",
+      "message": "Static reading only: code built at run time (eval, computed requires, remote content) is invisible; IPC pairs need literal channel names."
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 0,
+    "total": 764
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "/Users/oberon/Downloads/zeus"
+    }
+  ],
+  "links": []
+}

@@ -1,0 +1,432 @@
+{
+  "id": "ev_6f7517d4fd99825943606caef10b2662388607c2bc7f0bbc8f83440bf84a2e10",
+  "subject": {
+    "kind": "pe",
+    "sha256": "4f6bce33996084a6155399b8a5bde9719a2a608732827a9782a5343fe4b1c231",
+    "name": "Zeus.exe"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 110,
+    "mode": "regex",
+    "offset": 0,
+    "pattern": "road|walker|housing|missile|arrow|damage|speed|immigr"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x598fc0",
+        "references": [
+          {
+            "from": "0x418bed",
+            "function": "sub_4186a0"
+          }
+        ],
+        "section": ".data",
+        "text": "TotalReadSpeed: %d\n"
+      },
+      {
+        "address": "0x5b5af8",
+        "references": [
+          {
+            "from": "0x5aec1c",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "PHRASE_CONDENSED_road_to_rome2_no_reason"
+      },
+      {
+        "address": "0x5b5b24",
+        "references": [
+          {
+            "from": "0x5aec14",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "PHRASE_CONDENSED_road_to_rome2_initial_announcement"
+      },
+      {
+        "address": "0x5b5b58",
+        "references": [
+          {
+            "from": "0x5aec0c",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "PHRASE_CONDENSED_road_to_rome2_title"
+      },
+      {
+        "address": "0x5b5b80",
+        "references": [
+          {
+            "from": "0x5aec04",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "PHRASE_road_to_rome2_no_reason"
+      },
+      {
+        "address": "0x5b5ba0",
+        "references": [
+          {
+            "from": "0x5aebfc",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "PHRASE_road_to_rome2_initial_announcement"
+      },
+      {
+        "address": "0x5b5bcc",
+        "references": [
+          {
+            "from": "0x5aebf4",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "PHRASE_road_to_rome2_title"
+      },
+      {
+        "address": "0x5b6010",
+        "references": [
+          {
+            "from": "0x5aeb2c",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "PHRASE_CONDENSED_road_rome_blocked_no_reason"
+      },
+      {
+        "address": "0x5b6040",
+        "references": [
+          {
+            "from": "0x5aeb24",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "PHRASE_CONDENSED_road_rome_blocked_initial_announcement"
+      },
+      {
+        "address": "0x5b6078",
+        "references": [
+          {
+            "from": "0x5aeb1c",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "PHRASE_CONDENSED_road_rome_blocked_title"
+      },
+      {
+        "address": "0x5b60a4",
+        "references": [
+          {
+            "from": "0x5aeb14",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "PHRASE_road_rome_blocked_no_reason"
+      },
+      {
+        "address": "0x5b60c8",
+        "references": [
+          {
+            "from": "0x5aeb0c",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "PHRASE_road_rome_blocked_initial_announcement"
+      },
+      {
+        "address": "0x5b60f8",
+        "references": [
+          {
+            "from": "0x5aeb04",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "PHRASE_road_rome_blocked_title"
+      },
+      {
+        "address": "0x5d7f90",
+        "references": [
+          {
+            "from": "0x5d7cf8",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "BUILD_MAP_ROAD"
+      },
+      {
+        "address": "0x5d8888",
+        "references": [
+          {
+            "from": "0x5d7b30",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "BUILD_AGORA_ROAD"
+      },
+      {
+        "address": "0x5d8b30",
+        "references": [
+          {
+            "from": "0x5d7a9c",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "BUILD_ROAD"
+      },
+      {
+        "address": "0x5dde14",
+        "references": [
+          {
+            "from": "0x5dd9c0",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "FIG_ENEMY_MISSILE"
+      },
+      {
+        "address": "0x5dde84",
+        "references": [
+          {
+            "from": "0x5dd8a8",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "FIG_PLAYER_MISSILE"
+      },
+      {
+        "address": "0x5de114",
+        "references": [
+          {
+            "from": "0x5dd1c8",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "FIG_IMMIGRANT"
+      },
+      {
+        "address": "0x5e47b8",
+        "references": [
+          {
+            "from": "0x53ea29",
+            "function": "sub_533430"
+          }
+        ],
+        "section": ".data",
+        "text": "wavs\\housing.wav"
+      },
+      {
+        "address": "0x5e6b64",
+        "references": [
+          {
+            "from": "0x558084",
+            "function": "sub_5578c0"
+          }
+        ],
+        "section": ".data",
+        "text": " = damage"
+      },
+      {
+        "address": "0x5e6b80",
+        "references": [
+          {
+            "from": "0x55800b",
+            "function": "sub_5578c0"
+          }
+        ],
+        "section": ".data",
+        "text": " = roadnet"
+      },
+      {
+        "address": "0x5e6bb0",
+        "references": [
+          {
+            "from": "0x557f0c",
+            "function": "sub_5578c0"
+          }
+        ],
+        "section": ".data",
+        "text": " = immigrant"
+      },
+      {
+        "address": "0x5e6cbc",
+        "references": [
+          {
+            "from": "0x55912d",
+            "function": "sub_558c40"
+          }
+        ],
+        "section": ".data",
+        "text": " = immigrant_to "
+      },
+      {
+        "address": "0x5e8490",
+        "references": [
+          {
+            "from": "0x55b55c",
+            "function": "sub_55b530"
+          },
+          {
+            "from": "0x55b6db",
+            "function": "sub_55b610"
+          }
+        ],
+        "section": ".data",
+        "text": "audio\\voice\\walker\\%s"
+      },
+      {
+        "address": "0x5e8724",
+        "references": [
+          {
+            "from": "0x55c3ea",
+            "function": "sub_55bd60"
+          }
+        ],
+        "section": ".data",
+        "text": "ELITE_HOUSING"
+      },
+      {
+        "address": "0x5e8734",
+        "references": [
+          {
+            "from": "0x55c3d6",
+            "function": "sub_55bd60"
+          }
+        ],
+        "section": ".data",
+        "text": "COMMON_HOUSING"
+      },
+      {
+        "address": "0x5e88bc",
+        "references": [
+          {
+            "from": "0x55df3d",
+            "function": "sub_55df20"
+          }
+        ],
+        "section": ".data",
+        "text": "audio\\voice\\walker\\"
+      },
+      {
+        "address": "0x5eb2d8",
+        "references": [
+          {
+            "from": "0x56013b",
+            "function": "sub_55dde0"
+          }
+        ],
+        "section": ".data",
+        "text": "audio\\wavs\\pers_missile_die.wav"
+      },
+      {
+        "address": "0x5eb2f8",
+        "references": [
+          {
+            "from": "0x56012d",
+            "function": "sub_55dde0"
+          }
+        ],
+        "section": ".data",
+        "text": "audio\\wavs\\pers_missile_hit.wav"
+      },
+      {
+        "address": "0x5eb318",
+        "references": [
+          {
+            "from": "0x56011f",
+            "function": "sub_55dde0"
+          }
+        ],
+        "section": ".data",
+        "text": "audio\\wavs\\pers_missile2.wav"
+      },
+      {
+        "address": "0x5eb338",
+        "references": [
+          {
+            "from": "0x56010e",
+            "function": "sub_55dde0"
+          }
+        ],
+        "section": ".data",
+        "text": "audio\\wavs\\pers_missile1.wav"
+      },
+      {
+        "address": "0x5f4d28",
+        "references": [
+          {
+            "from": "0x5760f5",
+            "function": "sub_5760d0"
+          },
+          {
+            "from": "0x57653a",
+            "function": "sub_576340"
+          }
+        ],
+        "section": ".data",
+        "text": "housing.pak"
+      },
+      {
+        "address": "0x5f7608",
+        "references": [],
+        "section": ".data",
+        "text": "wavs\\arrow.wav"
+      },
+      {
+        "address": "0x5f7628",
+        "references": [],
+        "section": ".data",
+        "text": "wavs\\arrow_hit.wav"
+      },
+      {
+        "address": "0x5f89c8",
+        "references": [],
+        "section": ".data",
+        "text": "wavs\\arrow.wav"
+      }
+    ],
+    "total": 36
+  },
+  "summary": "36 strings match \"road|walker|housing|missile|arrow|damage|speed|immigr\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 36,
+    "total": 36
+  },
+  "locations": [],
+  "links": []
+}

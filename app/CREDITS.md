@@ -1,0 +1,406 @@
+# Private asset inventory
+
+Source root: /Users/oberon/Downloads/zeus
+
+- `Audio/Music/Afigisi.mp3` — Music.
+- `Audio/Music/Amolfi.mp3` — Music.
+- `Audio/Music/Battle1.mp3` — Music.
+- `Audio/Music/Battle2.mp3` — Music.
+- `Audio/Music/Battle3.mp3` — Music.
+- `Audio/Music/Battle4.mp3` — Music.
+- `Audio/Music/Battle_long.mp3` — Music.
+- `Audio/Music/Eilavia.mp3` — Music.
+- `Audio/Music/Eplitha.mp3` — Music.
+- `Audio/Music/Fengari.mp3` — Music.
+- `Audio/Music/Iremos.mp3` — Music.
+- `Audio/Music/Mnimio.mp3` — Music.
+- `Audio/Music/Naoss.mp3` — Music.
+- `Audio/Music/Oyonos.mp3` — Music.
+- `Audio/Music/Perifanos.mp3` — Music.
+- `Audio/Music/Proi.mp3` — Music.
+- `Audio/Music/Zoi.mp3` — Music.
+- `Audio/Music/campaign_victory.wav` — Victory music.
+- `Audio/Music/mission_victory.wav` — Victory music.
+- `Audio/Voice/Campaign/C1_E11_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C1_E11_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C1_E12_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C1_E12_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C1_E13_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C1_E13_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C1_E1_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C1_E1_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C1_E2_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C1_E2_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C1_E3_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C1_E3_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C1_E4_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C1_E4_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C1_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C2_E11_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C2_E11_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C2_E12_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C2_E12_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C2_E1_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C2_E1_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C2_E2_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C2_E2_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C2_E3_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C2_E3_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C2_E4_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C2_E4_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C2_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C3_E11_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C3_E11_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C3_E12_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C3_E12_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C3_E1_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C3_E1_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C3_E2_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C3_E2_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C3_E3_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C3_E3_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C3_E4_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C3_E4_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C3_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C4_E11_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C4_E11_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C4_E12_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C4_E12_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C4_E1_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C4_E1_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C4_E2_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C4_E2_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C4_E3_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C4_E3_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C4_E4_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C4_E4_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C4_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C5_E11_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C5_E11_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C5_E12_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C5_E12_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C5_E1_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C5_E1_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C5_E2_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C5_E2_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C5_E3_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C5_E3_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C5_E4_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C5_E4_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C5_E5_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C5_E5_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C5_E6_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C5_E6_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C5_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C6_E11_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C6_E11_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C6_E1_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C6_E1_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C6_E2_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C6_E2_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C6_E3_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C6_E3_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C6_E4_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C6_E4_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C6_E5_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C6_E5_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C6_E6_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C6_E6_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C6_E7_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C6_E7_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C6_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C7_E11_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C7_E11_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C7_E12_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C7_E12_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C7_E1_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C7_E1_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C7_E2_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C7_E2_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C7_E3_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C7_E3_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C7_E4_i.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C7_E4_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Campaign/C7_v.mp3` — Adventure introduction or victory narration.
+- `Audio/Voice/Walker/Zeu_e_1.mp3` — Walker or divine voice.
+- `Audio/Voice/Walker/art_i_1.mp3` — Walker or divine voice.
+- `Audio/Voice/Walker/pdl_i_1.mp3` — Walker or divine voice.
+- `Audio/Voice/Walker/wtb_i_1.mp3` — Walker or divine voice.
+- `ReadMe.txt` — Controls and city rules.
+- `data1.cab / Executable/Adventures/#Zeus and Europa.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/&Perseus and Medusa.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/@Athens through the Ages.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/[The Voyages of Jason.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/]Hercules Labors.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/^The Peloponnesian War.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/agora.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/bigcity.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/colony.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/culture.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/firstcity.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/food.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/goods.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/housing.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/hygiene.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/interface.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/oliveoil.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/palace.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/peacewar.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/sanctuary.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/trade.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/tutorial00.sav` — Converted tutorial roads, populated plots, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial01.sav` — Converted tutorial roads, populated plots, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial02.sav` — Converted tutorial roads, populated plots, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial03.sav` — Converted tutorial roads, populated plots, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial04.sav` — Converted tutorial roads, populated plots, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial05.sav` — Converted tutorial roads, populated plots, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial06.sav` — Converted tutorial roads, populated plots, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial07.sav` — Converted tutorial roads, populated plots, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial08.sav` — Converted tutorial roads, populated plots, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial09.sav` — Converted tutorial roads, populated plots, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial10.sav` — Converted tutorial roads, populated plots, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial11.sav` — Converted tutorial roads, populated plots, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial12.sav` — Converted tutorial roads, populated plots, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial13.sav` — Converted tutorial roads, populated plots, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial14.sav` — Converted tutorial roads, populated plots, treasury and date.
+- `data1.cab / Executable/Adventures/tutorial15.sav` — Converted tutorial roads, populated plots, treasury and date.
+- `data1.cab / Executable/Adventures/warrior.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/{The Trojan War.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/}Open Play Economic.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/}Open Play Military.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Adventures/}Open Play Sandbox.pak` — Terrain and elevation converted from all embedded maps.
+- `data1.cab / Executable/Audio/Ambient/Layer2/agora_arms1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/agora_arms2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/agora_fleece1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/agora_fleece2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/agora_food1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/agora_food2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/agora_food3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/agora_food4.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/agora_gen1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/agora_gen2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/agora_horse1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/agora_horse2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/agora_oil.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/agora_wine1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/agora_wine2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/aristotle.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/armory1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/armory2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/armory3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/artisan_guild1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/artisan_guild2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/bird1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/bird2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/bird3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/bird4.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/bird5.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/bird7.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/boar1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/boar2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/boar3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/boar4.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/cheer.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/cheer2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/chest1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/chest2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/chest3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/city1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/city2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/city3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/city4.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/city5.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/city7.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/city8.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/city9.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/college.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/college2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/defensive1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/defensive2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/defensive3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/dig3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/dig4.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/dig5.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/dig6.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/dig7.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/dig8.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/dock1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/dock2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/dock3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/drama1.WAV` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/drop_wood.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/elite1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/elite2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/finch2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/flying.WAV` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/foundry1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/foundry2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/foundry3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/foundry4.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/foundry5.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/fountain1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/fountain2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/goat1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/goat2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/goat3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/goat4.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/goatherd1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/goatherd2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/goatherd3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/gym1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/gym2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/gym3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/horse1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/horse2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/horse3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/horse4.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/horse5.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/hunting1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/hunting2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/infirmary1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/infirmary2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/infirmary3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/infirmary4.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/javelin.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/lava1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/lava2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/lava3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/maintenance1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/maintenance2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/maintenance3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/maintenance4.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/marble1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/marble2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/mint1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/mint2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/mint3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/mint4.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/orchard1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/orchard2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/palace1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/palace2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/palace3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/plato.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/podium1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/recreation1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/rockslide1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/rockslide2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/rumble.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/rustling1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/rustling2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/sanctuary1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/sanctuary2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/shearing1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/shearing2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/shearing3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/sheep1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/sheep2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/sheep3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/sheep4.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/shovel.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/socrates.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/sparrow1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/storage_cart1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/tax1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/tax2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/tax3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/thtr_mumbl1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/thtr_mumbl2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/thtr_mumbl3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/thtr_spear1.WAV` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/thtr_spear2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/thtr_spin1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/thtr_spin2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/thtr_women.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/timber_mill1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/timber_mill2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/timber_mill3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/trade1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/trade2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/trade3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/trade4.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/trireme1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/trireme2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/trireme3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/trireme4.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/urchin1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/urchin2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/urchin3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/wagon1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/wagon2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/wagon3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/wagon4.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/wagon5.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/wagon6.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/wagon7.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/warehouse.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/water_space1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/water_space2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/wave1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/wave2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/wave3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/wave4.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/win_chime1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/win_chime2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/wolf1.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/wolf2.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/wolf3.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/wolf4.wav` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Ambient/Layer2/wrestling.WAV` — Original city or landscape ambient sound.
+- `data1.cab / Executable/Audio/Wavs/Fire.wav` — City sound.
+- `data1.cab / Executable/Audio/Wavs/G_aphrodite_sanctify.wav` — Patron blessing sound.
+- `data1.cab / Executable/Audio/Wavs/G_apollo_sanctify.wav` — Patron blessing sound.
+- `data1.cab / Executable/Audio/Wavs/G_ares_sanctify.wav` — Patron blessing sound.
+- `data1.cab / Executable/Audio/Wavs/G_artemis_sanctify.wav` — Patron blessing sound.
+- `data1.cab / Executable/Audio/Wavs/G_athena_sanctify.wav` — Patron blessing sound.
+- `data1.cab / Executable/Audio/Wavs/G_demeter_sanctify.wav` — Patron blessing sound.
+- `data1.cab / Executable/Audio/Wavs/G_dionysus_sanctify.wav` — Patron blessing sound.
+- `data1.cab / Executable/Audio/Wavs/G_hades_sanctify.wav` — Patron blessing sound.
+- `data1.cab / Executable/Audio/Wavs/G_hephaestus_sanctify.wav` — Patron blessing sound.
+- `data1.cab / Executable/Audio/Wavs/G_hermes_sanctify.wav` — Patron blessing sound.
+- `data1.cab / Executable/Audio/Wavs/G_poseidon_sanctify.wav` — Patron blessing sound.
+- `data1.cab / Executable/Audio/Wavs/G_zeus_sanctify.wav` — Patron blessing sound.
+- `data1.cab / Executable/Audio/Wavs/button.wav` — City sound.
+- `data1.cab / Executable/Audio/Wavs/collapse.wav` — City sound.
+- `data1.cab / Executable/Audio/Wavs/place_building.wav` — City sound.
+- `data1.cab / Executable/Audio/music.txt` — Music sequence.
+- `data1.cab / Executable/Audio/sound_fxU.txt` — Original ambient sound categories and weights.
+- `data1.cab / Executable/DATA/SprMain.555` — Original animated walker frames or bitmap type.
+- `data1.cab / Executable/DATA/SprMain.sg3` — Original animated walker frames or bitmap type.
+- `data1.cab / Executable/DATA/Zeus_Fonts.sg3` — Original animated walker frames or bitmap type.
+- `data1.cab / Executable/DATA/zeus_Fonts.555` — Original animated walker frames or bitmap type.
+- `data1.cab / Executable/Model/Figure_model_easy.txt` — Soldier and walker ratings by difficulty.
+- `data1.cab / Executable/Model/Figure_model_hard.txt` — Soldier and walker ratings by difficulty.
+- `data1.cab / Executable/Model/Figure_model_impossible.txt` — Soldier and walker ratings by difficulty.
+- `data1.cab / Executable/Model/Figure_model_normal.txt` — Combat and walker ratings.
+- `data1.cab / Executable/Model/Figure_model_veryeasy.txt` — Soldier and walker ratings by difficulty.
+- `data1.cab / Executable/Model/Sanctuary_APHRODITE.txt` — Original monument layout and tile dimensions.
+- `data1.cab / Executable/Model/Sanctuary_APOLLO.txt` — Original monument layout and tile dimensions.
+- `data1.cab / Executable/Model/Sanctuary_ARES.txt` — Original monument layout and tile dimensions.
+- `data1.cab / Executable/Model/Sanctuary_ARTEMIS.txt` — Original monument layout and tile dimensions.
+- `data1.cab / Executable/Model/Sanctuary_ATHENA.txt` — Original monument layout and tile dimensions.
+- `data1.cab / Executable/Model/Sanctuary_DEMETER.txt` — Original monument layout and tile dimensions.
+- `data1.cab / Executable/Model/Sanctuary_DIONYSUS.txt` — Original monument layout and tile dimensions.
+- `data1.cab / Executable/Model/Sanctuary_HADES.txt` — Original monument layout and tile dimensions.
+- `data1.cab / Executable/Model/Sanctuary_HEPHAISTOS.txt` — Original monument layout and tile dimensions.
+- `data1.cab / Executable/Model/Sanctuary_HERMES.txt` — Original monument layout and tile dimensions.
+- `data1.cab / Executable/Model/Sanctuary_POSEIDON.txt` — Original monument layout and tile dimensions.
+- `data1.cab / Executable/Model/Sanctuary_ZEUS.txt` — Original monument layout and tile dimensions.
+- `data1.cab / Executable/Model/Tax_Sentiment_Model.txt` — Tax rate and sentiment settings.
+- `data1.cab / Executable/Model/Zeus_Model_Easy.txt` — Converted building and housing rules.
+- `data1.cab / Executable/Model/Zeus_Model_Hard.txt` — Converted building and housing rules.
+- `data1.cab / Executable/Model/Zeus_Model_Impossible.txt` — Converted building and housing rules.
+- `data1.cab / Executable/Model/Zeus_Model_Normal.txt` — Converted building and housing rules.
+- `data1.cab / Executable/Model/Zeus_Model_VeryEasy.txt` — Converted building and housing rules.
+- `data1.cab / Executable/Model/palace.txt` — Original monument layout and tile dimensions.
+- `data1.cab / Executable/Zeus.exe` — Static research into model tables, sanctuary plans and city diagnostics.
+- `data1.cab / Executable/Zeus_MM.eng` — Short episode titles.
+- `data1.cab / Executable/Zeus_Text.eng` — Names of neighboring cities and evidence for patron blessings and hero roles.
+
+The 3D terrain, architecture, vegetation, interface and shaders were made for this project. No fal.ai asset was returned.
+
+The carding shed, dairy, hunting lodge and urchin quay are original models built in Unity from the geometry in `Assets/Scripts/ProductionBuildings.cs`.
+
+`Assets/Scripts/IndustryBuildings.cs` contains the original Unity models for the Grower’s Lodge, Timber Mill, Marble Quarry, Winery and Mint, including their workshop tools, harvest baskets, amphorae and coinage.
+
+The offline importer uses unshield (MIT) and the map and sprite readers in [zeus-poseidon-arm64](https://github.com/nic0lasm/zeus-poseidon-arm64/tree/main/formats). The adventure record layout was cross-checked against the [eZeus campaign reader](https://github.com/MaurycyLiebner/eZeus/blob/6ba92be13551a5506cb71d450db2fd0933075c82/engine/ecampaignreadpak.cpp). Converter licenses are in Tools.

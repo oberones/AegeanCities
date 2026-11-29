@@ -1,0 +1,19 @@
+{
+  "id": "unk_5a238bfaf023bd90",
+  "revision": 2,
+  "question": "Which terrain, scenario goals, font glyphs and walker frames can be decoded from this edition?",
+  "severity": "high",
+  "domain": "general",
+  "status": "resolved",
+  "probes": [
+    "Compare the original adventure and sprite indexes with documented unencrypted formats."
+  ],
+  "evidence_for": [
+    "ev_d7ab3341a987d38b41425274d4520e2ba4c8126789450be71b91443196d8d546",
+    "ev_5d0a9325ccd4a454bd8056e232857eeae677815f53a549195c3f20a43ae3ee94",
+    "ev_9f4a8e10bba9b80ed261363c1313aac8d19b253e64aba93c125396c4abcfba3b",
+    "ev_ec23e2f87a047c24c01971eb63d67bfd86a8521a7e1bd15d68a63e889f86e1ac"
+  ],
+  "evidence_against": [],
+  "resolution": "Decoded 44 terrain/elevation grids, original episode objectives, funds, trading cities and prices, 16 tutorial snapshots, the bitmap alphabet and five walking/combat animation sheets. The Unity player independently restored the 88-person housing lesson and the 1150 BC Founding of Thebes scenario."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "ev_798d26eb672632f2835eb1099bd8b7d06cb82ea3d416a1f59bf3dcc8aca5ac82",
+  "subject": {
+    "kind": "folder",
+    "name": "zeus"
+  },
+  "operation": "game_archives_list",
+  "params": {
+    "path": "/Users/oberon/Downloads/zeus"
+  },
+  "result": {
+    "archives": [],
+    "engine": "none",
+    "folder": "/Users/oberon/Downloads/zeus",
+    "truncated": false
+  },
+  "summary": "zeus: no Unreal, Unity or Godot archives found.",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [],
+  "coverage": {
+    "status": "complete",
+    "examined": 0,
+    "total": 0
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "/Users/oberon/Downloads/zeus"
+    }
+  ],
+  "links": []
+}

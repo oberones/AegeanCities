@@ -1,0 +1,250 @@
+using System;
+using System.Linq;
+using System.IO;
+using UnityEngine;
+
+public partial class AegeanGame {
+    static readonly Color Ink=CityMesh.C("203d40"), Navy=CityMesh.C("193638"), DeepInk=CityMesh.C("132e31"), Paper=CityMesh.C("f1e7cd"), LightPaper=CityMesh.C("faf3df"), SandInk=CityMesh.C("b4a78a"), Muted=CityMesh.C("64736b"), Brass=CityMesh.C("caa966"), Bright=CityMesh.C("f4d293"), Bone=CityMesh.C("eee8d4"), TealInk=CityMesh.C("41615a"), Rule=CityMesh.C("cdbf9e");
+    string[] groups={"Civic","Food","Industry","Culture","Defense"};
+    string[] groupHead={"Civic works","Food & markets","Industry & trade","Culture & faith","City defenses"};
+    Font serif,body;GUIStyle textStyle;Texture2D lettering;int[] widths;
+    [Serializable] class MetricsFile {public int[] widths;}
+    void Prepare(){
+        if(textStyle!=null)return;serif=Font.CreateDynamicFontFromOSFont(new[]{"Georgia","Times New Roman","Times"},24);
+        body=Font.CreateDynamicFontFromOSFont(new[]{"Avenir Next","Helvetica Neue","Arial"},16);textStyle=new GUIStyle(GUI.skin.label){padding=new RectOffset(0,0,0,0),margin=new RectOffset(0,0,0,0)};
+        lettering=Resources.Load<Texture2D>("CityType");widths=JsonUtility.FromJson<MetricsFile>(Resources.Load<TextAsset>("TypeMetrics").text).widths;
+    }
+    void Fill(Rect r,Color c){var old=GUI.color;GUI.color=c;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;}
+    void T(Rect r,string s,int size,Color color,bool title=false,bool bold=false,TextAnchor anchor=TextAnchor.MiddleLeft,bool wrap=false){
+        textStyle.font=title?serif:body;textStyle.fontSize=size;textStyle.fontStyle=bold?FontStyle.Bold:FontStyle.Normal;textStyle.alignment=anchor;textStyle.normal.textColor=color;textStyle.wordWrap=wrap;textStyle.clipping=TextClipping.Clip;
+        GUI.Label(r,s,textStyle);
+    }
+    void Line(float x,float y,float w,Color c)=>Fill(new Rect(x,y,w,1),c);
+    void Edge(Rect r,Color c){Line(r.x,r.y,r.width,c);Line(r.x,r.yMax-1,r.width,c);Fill(new Rect(r.x,r.y,1,r.height),c);Fill(new Rect(r.xMax-1,r.y,1,r.height),c);}
+    bool Hit(Rect r)=>GUI.Button(r,GUIContent.none,GUIStyle.none);
+    bool B(Rect r,string s,bool dark=false,bool active=false){
+        bool hover=r.Contains(Event.current.mousePosition);Fill(r,active?TealInk:dark?(hover?TealInk:Ink):(hover?LightPaper:Paper));Edge(r,dark||active?Brass:Rule);
+        T(r,s,14,dark||active?Bone:Ink,false,true,TextAnchor.MiddleCenter);return Hit(r);
+    }
+    void Texture(Rect r,Texture texture){if(texture!=null)GUI.DrawTexture(r,texture,ScaleMode.ScaleToFit,true);}
+    void Coin(float x,float y,float size){
+        for(int row=0;row<9;row++){
+            float inset=Mathf.Abs(row-4)*size*.09f;
+            Fill(new Rect(x+inset,y+row*size/9,size-2*inset,size/9+.4f),row<2?Bright:Brass);
+        }
+        Fill(new Rect(x+size*.43f,y+size*.24f,size*.13f,size*.5f),Navy);
+    }
+    void Emblem(float x,float y,float sz){
+        var color=Bright;Line(x+sz*.14f,y+sz*.34f,sz*.73f,color);Fill(new Rect(x+sz*.12f,y+sz*.72f,sz*.76f,sz*.08f),color);
+        for(int i=0;i<4;i++)Fill(new Rect(x+sz*(.18f+.175f*i),y+sz*.39f,sz*.08f,sz*.3f),color);
+        for(int i=0;i<8;i++)Fill(new Rect(x+sz*(.12f+i*.046f),y+sz*(.31f-i*.022f),sz*(.76f-i*.092f),sz*.045f),color);
+    }
+    void Glyphs(float x,float y,string s,float factor,float maxW){
+        foreach(char ch in s.ToLowerInvariant()){
+            int i=ch>='a'&&ch<='z'?ch-'a':-1;
+            if(i<0){x+=6*factor;continue;}float w=widths[i];
+            if(x+w*factor>maxW)break;
+            var uv=new Rect((i%16*48f)/768,(220-(i/16+1)*44f)/220,w/768f,44/220f);
+            GUI.DrawTextureWithTexCoords(new Rect(x,y,w*factor,44*factor),lettering,uv,true);x+=(w+2)*factor;
+        }
+    }
+    void OnGUI(){
+        if(sim==null||view==null)return;Prepare();Metrics();GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
+        float side=screenW-rail;
+        Top(side);Sidebar(side);MapHud(side);
+        if(page!=""&&page!="inspect")Modal();
+        if(Event.current.type==EventType.Repaint)hudFrames++;
+    }
+    void Top(float side){
+        Fill(new Rect(0,0,screenW,52),DeepInk);Line(0,50,screenW,Brass);Emblem(14,6,36);
+        T(new Rect(59,5,194,41),"Aegean Cities",25,Bone,true);Fill(new Rect(235,12,1,28),TealInk);
+        float x=254;Coin(x,16,18);T(new Rect(x+25,4,125,26),sim.data.coins.ToString("N0"),19,Bone,false,true);T(new Rect(x+25,27,120,16),"DRACHMAS",9,Brass,false,true);
+        x+=137;T(new Rect(x,4,86,26),sim.Population.ToString("N0"),19,Bone,false,true);T(new Rect(x,27,100,16),"RESIDENTS",9,Brass,false,true);
+        x+=108;T(new Rect(x,4,70,26),sim.Food.ToString(),19,Bone,false,true);T(new Rect(x,27,100,16),"FOOD LOADS",9,Brass,false,true);
+        T(new Rect(side-178,5,163,40),Months[sim.data.month]+"  "+sim.data.year+" BC",16,Bone,true,false,TextAnchor.MiddleRight);
+        Fill(new Rect(side,10,1,31),TealInk);
+        if(B(new Rect(side+12,10,rail*.48f-12,31),"City ledger",true))Open("ledger");
+        if(B(new Rect(side+rail*.48f+8,10,rail*.52f-20,31),"Menu",true))Open("menu");
+    }
+    void Open(string which){page=page==which?"":which;Play("button");startNewConfirm=false;}
+    void Sidebar(float x){
+        float w=rail;Fill(new Rect(x,52,w,screenH-52),Paper);Fill(new Rect(x,52,3,screenH-52),Brass);
+        float left=x+15,inner=w-30;
+        if(page=="inspect"&&selected!=null){InspectPanel(left,inner);Atlas(left,inner);return;}
+        Fill(new Rect(x+3,52,w-3,74),Ink);T(new Rect(left,59,inner,18),"CONSTRUCTION",10,Brass,false,true);
+        T(new Rect(left,77,inner,39),groupHead[category],27,Bone,true);
+        float tabW=(w-6)/5;
+        for(int i=0;i<5;i++){
+            var r=new Rect(x+3+i*tabW,126,tabW,35);Fill(r,i==category?TealInk:DeepInk);T(r,groups[i],11,i==category?Bright:Bone,false,i==category,TextAnchor.MiddleCenter);
+            if(i==category)Fill(new Rect(r.x+7,r.yMax-3,r.width-14,2),Brass);
+            if(Hit(r)){category=i;palettePage=0;tool="";selected=null;page="";Play("button");}
+        }
+        var all=sim.rules.Values.Where(b=>b.group==category&&sim.Available(b.key)).ToList();
+        int pages=Mathf.Max(1,Mathf.CeilToInt(all.Count/8f));palettePage=Mathf.Clamp(palettePage,0,pages-1);
+        var choices=all.Skip(8*palettePage).Take(8).ToList();float gap=6;float cw=(inner-gap)*.5f;
+        float cardsTop=173;
+        if(category==2){
+            if(B(new Rect(left,cardsTop,inner,28),"Workforce  ·  "+(sim.Jobs-sim.Employed)+" vacant jobs"))Open("workforce");
+            cardsTop+=35;
+        }
+        float maxCards=screenH-cardsTop+12-225-75-(pages>1?30:0);float row=Mathf.Clamp(maxCards/Mathf.Max(1,Mathf.Ceil(choices.Count*.5f)),55,87);
+        for(int i=0;i<choices.Count;i++){
+            var b=choices[i];float bx=left+(i%2)*(cw+gap),by=cardsTop+(i/2)*row;var r=new Rect(bx,by,cw,row-gap);
+            bool chosen=tool==b.key;Fill(r,chosen?CityMesh.C("e1dfbb"):LightPaper);Edge(r,chosen?TealInk:Rule);
+            if(chosen)Fill(new Rect(bx,by,3,r.height),TealInk);
+            float artH=r.height-21;Texture(new Rect(bx+2,by+1,cw-4,artH),view.icons[b.key]);
+            T(new Rect(bx+3,r.yMax-22,cw-6,20),b.label,Mathf.RoundToInt(cw<120?10.5f:12),Ink,false,true,TextAnchor.MiddleCenter);
+            if(Hit(r))Choose(b.key);
+        }
+        float dy=cardsTop+Mathf.Ceil(choices.Count*.5f)*row+4;
+        if(pages>1){if(B(new Rect(left,dy,49,23),"‹"))palettePage=(palettePage+pages-1)%pages;
+            T(new Rect(left+52,dy,inner-104,23),(palettePage+1)+" / "+pages,11,Muted,false,true,TextAnchor.MiddleCenter);
+            if(B(new Rect(left+inner-49,dy,49,23),"›"))palettePage=(palettePage+1)%pages;dy+=30;}
+        var selectedRule=tool!=""?sim.rules[tool]:null;
+        if(selectedRule!=null){
+            Line(left,dy,inner,Rule);T(new Rect(left,dy+5,inner-55,26),selectedRule.label,19,Ink,true);
+            T(new Rect(left+inner-64,dy+5,64,26),selectedRule.cost+" dr",14,TealInk,false,true,TextAnchor.MiddleRight);
+            T(new Rect(left,dy+34,inner,44),selectedRule.desc,12,Muted,false,false,TextAnchor.UpperLeft,true);
+        }else T(new Rect(left,dy+5,inner,40),"Choose a building to place in the city.",13,Muted,false,false,TextAnchor.UpperLeft,true);
+        Atlas(left,inner);
+    }
+    void Atlas(float x,float w){
+        float y=screenH-186;Line(x,y-6,w,Rule);
+        T(new Rect(x,y,w,23),"Overview",17,Ink,true);T(new Rect(x+w-69,y,69,23),"N  ↑",11,Muted,false,true,TextAnchor.MiddleRight);
+        var r=new Rect(x,y+27,w,108);Fill(r,Navy);
+        GUI.DrawTexture(r,view.minimap,ScaleMode.StretchToFill);Edge(r,Brass);
+        float nx=view.center.x/sim.land.size,nz=view.center.y/sim.land.size;float vw=Mathf.Clamp(view.zoom/sim.land.size,.035f,.27f);
+        Edge(new Rect(r.x+nx*r.width-r.width*vw/2,r.y+(1-nz)*r.height-r.height*vw/2,r.width*vw,r.height*vw),Color.white);
+        if(Hit(r)){Vector2 p=Event.current.mousePosition;view.center=new Vector2((p.x-r.x)/r.width*sim.land.size,(1-(p.y-r.y)/r.height)*sim.land.size);}
+        if(B(new Rect(x,y+142,w*.5f-3,29),"−  Zoom out"))view.zoom=Mathf.Min(28,view.zoom+1.5f);
+        if(B(new Rect(x+w*.5f+3,y+142,w*.5f-3,29),"+  Zoom in"))view.zoom=Mathf.Max(5,view.zoom-1.5f);
+    }
+    void MapHud(float side){
+        var r=new Rect(16,70,235,69);Fill(r,new Color(.96f,.93f,.81f,.96f));Edge(r,Rule);Fill(new Rect(r.x,r.y,4,r.height),Brass);
+        T(new Rect(31,76,204,17),sim.data.map<0?"AEGEAN COAST":sim.data.map>=0&&maps[sim.data.map].colony>0?"COLONY":"MOTHER CITY",10,Muted,false,true);
+        if(PlaceName.Length<14)Glyphs(31,99,PlaceName,.73f,244);else T(new Rect(31,92,207,41),PlaceName,20,Ink,true);
+        var goal=new Rect(16,screenH-111,265,67);Fill(goal,new Color(.073f,.17f,.18f,.93f));Edge(goal,Brass);
+        T(new Rect(28,goal.y+5,210,17),sim.data.won?"CITY MILESTONE":"CURRENT OBJECTIVE",9,Brass,false,true);
+        T(new Rect(28,goal.y+22,240,25),sim.GoalName,17,Bone,true);
+        Fill(new Rect(28,goal.y+52,184,4),TealInk);Fill(new Rect(28,goal.y+52,184*Mathf.Clamp01((float)sim.GoalValue/sim.GoalTarget),4),Brass);
+        T(new Rect(213,goal.y+44,56,19),Mathf.RoundToInt(100*Mathf.Clamp01((float)sim.GoalValue/sim.GoalTarget))+"%",11,Bright,false,true,TextAnchor.MiddleRight);
+        if(Hit(goal))Open(sim.data.campaign?"adventure":"ledger");
+        float by=screenH-31;Fill(new Rect(0,by,side,31),DeepInk);
+        if(B(new Rect(5,by+3,69,25),paused?"Resume":"Pause",true))paused=!paused;
+        if(B(new Rect(80,by+3,23,25),"−",true))ChangeSpeed(-10);T(new Rect(105,by,45,31),sim.data.speed+"%",12,Bone,false,true,TextAnchor.MiddleCenter);
+        if(B(new Rect(151,by+3,23,25),"+",true))ChangeSpeed(10);
+        string hint=noticeUntil>Time.realtimeSinceStartup?notice:tool=="road"||tool=="avenue"?"Drag to preview   ·   Release to build   ·   Right-click to cancel   ·   Right-drag to pan":tool!=""?"Click to place    ·    R rotates    ·    Right-click to cancel    ·    Right-drag to pan":"Click to inspect    ·    Right-drag or arrow keys to pan    ·    Scroll to zoom";
+        T(new Rect(190,by,side-207,30),hint,12,Bone);
+    }
+    void InspectPanel(float x,float w){
+        var s=selected;T(new Rect(x,61,w-52,32),s.rule.label,22,Ink,true);if(B(new Rect(x+w-50,65,50,25),"Close")){page="";selected=null;return;}
+        Texture(new Rect(x+10,109,w-20,101),view.icons[s.key]);
+        T(new Rect(x,217,w,42),s.rule.desc,13,Muted,false,false,TextAnchor.UpperLeft,true);
+        float y=270;void Row(string a,string b){T(new Rect(x,y,w*.60f,25),a,13,Muted);T(new Rect(x+w*.55f,y,w*.45f,25),b,14,Ink,false,true,TextAnchor.MiddleRight);Line(x,y+26,w,Rule);y+=31;}
+        Row("Road access",s.net>=0?"Connected":"Disconnected");
+        if(s.rule.jobs>0||CitySimulation.JobsNeeded(s)>0)Row("Workers",s.workers+" / "+CitySimulation.JobsNeeded(s));
+        if(CitySimulation.IsStorage(s))StorageOrders(s,x,y,w);
+        if(s.key=="wharf"){
+            if(B(new Rect(x,y,w,30),s.crewOffDuty?"Recall the crew":"Send the crew home"))sim.SetWharfCrew(s,s.crewOffDuty);
+            y+=35;
+        }
+        if(s.key=="house"){Row("Dwelling",sim.housing[s.level].label);Row("Residents",s.people+" / "+sim.housing[s.level].capacity);Row("Water",s.water>0?"Supplied":"Needed");Row("Food",s.food>0?"Supplied":"Needed");Row("Culture",s.culture.ToString());}
+        if(s.key=="market"){foreach(var pair in new[]{("Food",1),("Fleece",2),("Olive oil",4)}){bool exists=(s.vendors&pair.Item2)!=0;if(B(new Rect(x,y,w,29),pair.Item1+(exists?" vendor open":" vendor  ·  "+sim.VendorCost+" dr"))&&!exists){if(!sim.InstallVendor(s,pair.Item2))Say("Insufficient drachmas.");}y+=34;}}
+        if(s.key=="trade"&&B(new Rect(x,y,w,30),"Open trade ledger"))page="trade";
+        if(CitySimulation.IsSanctuary(s.key)&&B(new Rect(x,y,w,30),sim.PrayerLabel(s))){sim.Pray(s);Say(sim.News);}
+        if(s.key=="hall"&&B(new Rect(x,y,w,30),"Petition a hero")){sim.Petition();Say(sim.News);}
+        if(s.key=="palace"&&B(new Rect(x,y,w,30),"Muster defenders")){sim.Muster();Say(sim.News);companyMask=sim.data.companies.Count>0?1:0;page="";tool="";}
+        if(s.key=="palace"&&sim.data.companies.Count>0&&B(new Rect(x,y+35,w,30),"Send companies home")){sim.Order(-1,new Vector2Int(s.x,s.z),true);Say(sim.News);}
+    }
+    void Modal(){
+        Fill(new Rect(0,52,screenW,screenH-52),new Color(.04f,.10f,.11f,.5f));float w=page=="new"||page=="world"||page=="diplomacy"||page=="adventure"?725:page=="ledger"||page=="trade"||page=="workforce"?596:420;
+        float h=page=="new"||page=="world"||page=="diplomacy"||page=="adventure"||page=="workforce"?578:page=="ledger"||page=="trade"?510:page=="settings"?410:378;
+        Rect box=new Rect((screenW-w)/2,(screenH-h)/2,w,h);Fill(box,Paper);Edge(box,Brass);float x=box.x+23,y=box.y+16,inside=w-46;
+        string title=page=="new"?"Found a city":page=="menu"?"City menu":page=="ledger"?"City ledger":page=="trade"?"Trade ledger":page=="adventure"?"Adventure ledger":page=="world"?"Other cities":page=="diplomacy"?sim.NameOf(diplomaticCity):page=="help"?"Governor’s guide":page=="workforce"?"Workforce":"Settings";
+        T(new Rect(x,y,inside-68,42),title,29,Ink,true);if(B(new Rect(box.xMax-85,y+6,62,27),"Close")){page="";return;}
+        y+=51;Line(x,y,inside,Rule);y+=13;
+        if(page=="menu"){
+            foreach(var entry in new[]{("Resume city",""),("Save city","save"),("Load saved city","load"),("Found a city","new"),("Settings","settings"),("Governor’s guide","help"),("Quit game","quit")}){if(B(new Rect(x,y,inside,31),entry.Item1)){
+                switch(entry.Item2){case "save":SaveGame();break;case "load":LoadGame();break;case "quit":Application.Quit();break;default:page=entry.Item2;break;}}y+=38;}
+        }else if(page=="settings"){
+            T(new Rect(x,y,inside,28),"Display",18,Ink,true);y+=33;
+            if(B(new Rect(x,y,inside,29),Screen.fullScreen?"Use windowed display":"Use full screen"))Screen.fullScreen=!Screen.fullScreen;y+=36;
+            foreach(var width in new[]{1280,1920,2560}){float bw=(inside-12)/3;int n=Array.IndexOf(new[]{1280,1920,2560},width);if(B(new Rect(x+n*(bw+6),y,bw,28),width+" × "+width*9/16))Screen.SetResolution(width,width*9/16,Screen.fullScreenMode);}y+=36;
+            T(new Rect(x,y,inside,25),"Frame rate",16,Ink,true);y+=30;
+            int i=0;foreach(int rate in new[]{60,120,144,-1}){float bw=(inside-15)/4;if(B(new Rect(x+i*(bw+5),y,bw,29),rate<0?"Uncapped":rate+" fps",false,Application.targetFrameRate==rate))Application.targetFrameRate=rate;i++;}y+=45;
+            T(new Rect(x,y,inside,25),"Sound",18,Ink,true);y+=32;if(B(new Rect(x,y,102,28),muted?"Unmute":"Mute")){muted=!muted;music.mute=fx.mute=muted;}
+            volume=GUI.HorizontalSlider(new Rect(x+120,y+9,inside-120,18),volume,0,1);music.volume=volume;
+        }else if(page=="help"){
+            foreach(var entry in new[]{("Build","Choose a card, then click clear ground. Drag roads. Right-click to put down a tool."),("Connect","Roads bring residents to housing and connect producers with markets and storage."),("Supply","Place farms on meadow, add a granary and install a food vendor at the agora."),("Look around","Right-drag, arrow keys or WASD to pan. Scroll to zoom. Space pauses. [ and ] change speed.")}){T(new Rect(x,y,inside,22),entry.Item1,16,Ink,true);T(new Rect(x,y+23,inside,43),entry.Item2,13,Muted,false,false,TextAnchor.UpperLeft,true);y+=68;}
+        }else if(page=="new"){NewPanel(x,y,inside);}
+        else if(page=="trade"){
+            TradePanel(x,y,inside);
+        }else if(page=="workforce"){WorkforcePanel(x,y,inside);}
+        else if(page=="adventure"){AdventurePanel(x,y,inside);}
+        else if(page=="diplomacy"){DiplomacyPanel(x,y,inside);}
+        else if(page=="world"){WorldPanel(x,y,inside);
+        }else if(page=="ledger"){
+            T(new Rect(x,y,inside,32),PlaceName,23,Ink,true);y+=39;
+            foreach(var pair in new[]{("Settlement goal",sim.GoalName),("Residents",sim.Population.ToString("N0")),("Filled jobs",sim.Employed+" of "+sim.Jobs),("Treasury",sim.data.coins.ToString("N0")+" drachmas"),("Tax policy",CitySimulation.TaxLabels[sim.data.tax]+"  ·  "+CitySimulation.TaxRates[sim.data.tax]+"%"),("Defense",sim.data.raiders>0?"Under attack":"At peace")}){T(new Rect(x,y,inside*.4f,26),pair.Item1,14,Muted);T(new Rect(x+inside*.4f,y,inside*.6f,26),pair.Item2,15,Ink,false,true,TextAnchor.MiddleRight);Line(x,y+26,inside,Rule);y+=30;}
+            if(B(new Rect(x,y+2,inside*.48f,29),"Lower taxes"))sim.data.tax=Mathf.Max(0,sim.data.tax-1);if(B(new Rect(x+inside*.52f,y+2,inside*.48f,29),"Raise taxes"))sim.data.tax=Mathf.Min(6,sim.data.tax+1);y+=40;
+            if(B(new Rect(x,y,inside*.48f,30),"Open trade ledger"))page="trade";
+            if(B(new Rect(x+inside*.52f,y,inside*.48f,30),"Manage workforce"))page="workforce";y+=36;
+            if(sim.data.campaign){if(B(new Rect(x,y,inside*.48f,29),"Adventure objectives"))page="adventure";if(B(new Rect(x+inside*.52f,y,inside*.48f,29),"Other cities"))page="world";y+=34;}
+            T(new Rect(x,y,inside,49),sim.News,13,Muted,false,false,TextAnchor.MiddleLeft,true);
+        }
+    }
+    void WorkforcePanel(float x,float y,float w){
+        T(new Rect(x,y,w,29),sim.Employed+" employed    ·    "+(sim.Workforce-sim.Employed)+" unemployed    ·    "+(sim.Jobs-sim.Employed)+" vacant jobs",17,Ink,false,true);
+        y+=39;
+        T(new Rect(x,y,w*.53f,28),"Wages",18,Ink,true);
+        int wage=sim.data.wageAdjustment;
+        int adjusted=StepControl(new Rect(x+w*.57f,y,w*.43f,28),wage+2,CitySimulation.WageNames);
+        if(adjusted!=wage+2)sim.SetWages(adjusted-2);
+        y+=35;
+        T(new Rect(x,y,w*.55f,24),"Monthly payroll at current staffing",14,Muted);
+        T(new Rect(x+w*.55f,y,w*.45f,24),sim.MonthlyPayroll+" drachmas",14,Ink,false,true,TextAnchor.MiddleRight);
+        y+=37;
+        T(new Rect(x,y,w*.47f,22),"Sector",14,Muted,false,true);
+        T(new Rect(x+w*.45f,y,w*.24f,22),"Filled / needed",14,Muted,false,true,TextAnchor.MiddleCenter);
+        T(new Rect(x+w*.70f,y,w*.30f,22),"Hiring priority",14,Muted,false,true,TextAnchor.MiddleCenter);
+        y+=26;
+        for(int i=0;i<CitySimulation.SectorNames.Length;i++){
+            Line(x,y,w,Rule);
+            T(new Rect(x,y,w*.45f,32),CitySimulation.SectorNames[i],15,Ink);
+            T(new Rect(x+w*.45f,y,w*.24f,32),sim.sectorWorkers[i]+" / "+sim.sectorJobs[i],15,Ink,false,false,TextAnchor.MiddleCenter);
+            int current=sim.data.laborPriorities[i];
+            int priority=StepControl(new Rect(x+w*.70f,y+3,w*.30f,26),current,CitySimulation.PriorityNames);
+            if(priority!=current)sim.SetLaborPriority((CitySimulation.Sector)i,priority);
+            y+=34;
+        }
+        y+=7;
+        T(new Rect(x,y,w,30),"In a shortage, higher-priority sectors hire first. Higher wages attract more workers.",13,Muted,false,false,TextAnchor.MiddleLeft,true);
+        if(B(new Rect(x,y+38,141,29),"City ledger"))page="ledger";
+    }
+    int StepControl(Rect r,int value,string[] labels){
+        const float button=30;
+        if(value>0&&B(new Rect(r.x,r.y,button,r.height),"−"))return value-1;
+        T(new Rect(r.x+button,r.y,r.width-2*button,r.height),labels[value],14,Ink,false,true,TextAnchor.MiddleCenter);
+        if(value<labels.Length-1&&B(new Rect(r.xMax-button,r.y,button,r.height),"+"))return value+1;
+        return value;
+    }
+    void NewPanel(float x,float y,float w){
+        float left=w*.52f;
+        T(new Rect(x,y,left,24),"Landscape",17,Ink,true);T(new Rect(x+left+20,y,w-left-20,24),"City setup",17,Ink,true);y+=31;
+        var listRect=new Rect(x,y,left,382);var rows=maps.Where(m=>m.kind!=2).Concat(maps.Where(m=>m.kind==2)).ToArray();
+        mapScroll=GUI.BeginScrollView(listRect,mapScroll,new Rect(0,0,left-20,31*(rows.Length+1)));int index=0;
+        if(B(new Rect(0,index++,left-21,28),"Kallipolis  ·  established port",false,newMap==-1))newMap=-1;
+        foreach(var m in rows){var name=(m.kind==2?"Lesson · "+CitySimulation.scenarios[m.id].episodes[0].title.Replace("Tutorial: ","").Replace("Tutorial - ","").Replace(" Parent intro 1",""):m.adventure)+(m.colony>0?"  /  colony "+m.colony:"");if(B(new Rect(0,index*31,left-21,28),name,false,newMap==m.id)){newMap=m.id;startNewConfirm=false;newMode=name.Contains("Military")?1:name.Contains("Sandbox")?2:0;}index++;}
+        GUI.EndScrollView();x+=left+20;w-=left+20;
+        T(new Rect(x,y,w,22),"Difficulty",13,Muted);y+=24;
+        foreach(string diff in new[]{"VeryEasy","Easy","Normal","Hard","Impossible"}){if(B(new Rect(x,y,w,26),diff=="VeryEasy"?"Very easy":diff,false,difficulty==diff))difficulty=diff;y+=30;}
+        y+=9;T(new Rect(x,y,w,22),"Rules",13,Muted);y+=24;
+        for(int i=0;i<3;i++){if(B(new Rect(x,y,w,27),modeNames[i],false,newMode==i))newMode=i;y+=31;}
+        T(new Rect(x,y+3,w,60),newMap==-1?"Begin with a working coastal town.":newMode==0?CitySimulation.scenarios[newMap].episodes[0].title+" · "+CitySimulation.scenarios[newMap].funds.ToString("N0")+" drachmas":"Build a settlement on this original landscape.",13,Muted,false,false,TextAnchor.UpperLeft,true);
+        if(B(new Rect(x,y+69,w,36),startNewConfirm?"Replace current city":"Start city",true)){
+            if(!startNewConfirm){startNewConfirm=true;return;}
+            bool story=newMap>=0&&newMode==0;
+            var state=new CitySave{map=newMap,difficulty=difficulty,military=newMode==1,campaign=story,freePlay=newMode==2};StartCity(state,true);if(newMode==2)sim.data.coins=100000;
+        }
+    }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "ev_30f424cdc9cb53ab112d1bd9e3db1505e9b746f5e9247d435347706416ca31f5",
+  "subject": {
+    "kind": "text",
+    "sha256": "1a4f20b5c1d3f61d1aa5578b67645957518649968042418befd9cbe0b5a346aa",
+    "name": "ReadMe.txt"
+  },
+  "operation": "core_text_read",
+  "params": {
+    "limit": 8,
+    "offset": 149,
+    "path": "/Users/oberon/Downloads/zeus/ReadMe.txt"
+  },
+  "result": {
+    "cut_lines": [],
+    "encoding": "utf8",
+    "file_size": 15724,
+    "lines": 8,
+    "more": true,
+    "offset": 149,
+    "path": "/Users/oberon/Downloads/zeus/ReadMe.txt",
+    "replaced_sequences": 18,
+    "text": "Export, export, export\nHarvest local raw materials or buy them if necessary.  Refine them into finished goods and sell them at a profit.  This is your best way to make money.\n\nShift labor\nLabor shortages are often unavoidable.  In these cases you might want to temporarily shift labor away from less-essential sectors of the workforce to concentrate on your city's immediate needs.  Raising wages will draw more workers from your existing population, but don't do this for too long, or you could wind up broke.\n\nSend your Trireme Workers Home\nTrireme Wharves require 100 employees to operate.  If you are experiencing a labor shortage, and your city is not currently under attack, make sure that your triremes are not being manned.\n",
+    "total_lines": 356
+  },
+  "summary": "ReadMe.txt: lines 150–157 of 356 (UTF-8).",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "text_as_stored",
+      "message": "The file is read as text as it is stored: nothing is run, rendered or formatted, and text a program builds or downloads while it runs isn't here."
+    },
+    {
+      "code": "invalid_text",
+      "message": "18 sequence(s) of bytes aren't valid UTF-8 and show as U+FFFD."
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 8,
+    "total": 356,
+    "next_offset": 157
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "/Users/oberon/Downloads/zeus/ReadMe.txt"
+    }
+  ],
+  "links": []
+}

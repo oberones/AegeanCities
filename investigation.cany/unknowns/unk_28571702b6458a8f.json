@@ -1,0 +1,17 @@
+{
+  "id": "unk_28571702b6458a8f",
+  "revision": 2,
+  "question": "Can the unmodified game executable, scenarios, configuration and assets be read from the installer cabinet?",
+  "severity": "high",
+  "domain": "general",
+  "status": "resolved",
+  "probes": [
+    "Inspect the game archive inventory, then list the unencrypted InstallShield cabinet."
+  ],
+  "evidence_for": [
+    "ev_e7a5d4aa9f519ec7852ed75c12ff64fe30946b311caf17c31dc1cf76799dbc17",
+    "ev_c64e7c0328bd6e8e753133c0e876a940d7200b326798a2f540a144708a0bfb57"
+  ],
+  "evidence_against": [],
+  "resolution": "Unshield read all 806 entries. The extracted original executable and its model references were identified. Adventure terrain format is a separate question."
+}

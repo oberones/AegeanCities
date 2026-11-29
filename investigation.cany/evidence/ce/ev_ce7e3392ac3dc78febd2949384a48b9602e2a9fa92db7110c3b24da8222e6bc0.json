@@ -1,0 +1,54 @@
+{
+  "id": "ev_ce7e3392ac3dc78febd2949384a48b9602e2a9fa92db7110c3b24da8222e6bc0",
+  "subject": {
+    "kind": "text",
+    "sha256": "062528d612774bb50a9c03fde010bbbfec6b452948f114afc782022d160deb6a",
+    "name": "README.md"
+  },
+  "operation": "core_text_read",
+  "params": {
+    "limit": 1,
+    "offset": 37,
+    "path": "/Users/oberon/Projects/coding/unity/ZeusReborn/app/README.md"
+  },
+  "result": {
+    "cut_lines": [],
+    "encoding": "utf8",
+    "file_size": 6208,
+    "lines": 1,
+    "more": true,
+    "offset": 37,
+    "path": "/Users/oberon/Projects/coding/unity/ZeusReborn/app/README.md",
+    "replaced_sequences": 0,
+    "text": "When asked how the city’s economy, walkers and military encounters felt compared with the original, the player replied, “it all feels very accurate.”\n",
+    "total_lines": 48
+  },
+  "summary": "README.md: lines 38–38 of 48 (UTF-8).",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "text_as_stored",
+      "message": "The file is read as text as it is stored: nothing is run, rendered or formatted, and text a program builds or downloads while it runs isn't here."
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 1,
+    "total": 48,
+    "next_offset": 38
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "/Users/oberon/Projects/coding/unity/ZeusReborn/app/README.md"
+    }
+  ],
+  "links": []
+}

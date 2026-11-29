@@ -1,0 +1,92 @@
+{
+  "id": "ev_5d0a9325ccd4a454bd8056e232857eeae677815f53a549195c3f20a43ae3ee94",
+  "subject": {
+    "kind": "directory",
+    "sha256": "f2d15daec0b198c923cf34a0c60a163e5fc89027e063c71d82dc903b60b4921c",
+    "name": "Resources"
+  },
+  "operation": "core_archive_show",
+  "params": {
+    "if_tampered": true,
+    "limit": 4,
+    "max_depth": 0,
+    "max_entries": 200000,
+    "max_total_bytes": 4294967296,
+    "offset": 0,
+    "path": "/Users/oberon/Projects/coding/unity/ZeusReborn/app/Assets/Resources"
+  },
+  "result": {
+    "by_kind": {
+      "binary": 31,
+      "directory": 4,
+      "json": 4,
+      "png": 4,
+      "text": 118
+    },
+    "containers": [],
+    "content_id": "inv_f2d15daec0b198c923cf34a0c60a163e5fc89027e063c71d82dc903b60b4921c",
+    "contradictions": [],
+    "entries": [
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "Maps",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "Music",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "Sound",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "Walkers",
+        "size": 0
+      }
+    ],
+    "entries_total": 161,
+    "files": 157,
+    "hashed_bytes": 69591343,
+    "path": "/Users/oberon/Projects/coding/unity/ZeusReborn/app/Assets/Resources",
+    "root": "Resources",
+    "root_kind": "directory",
+    "truncated": false,
+    "unopened_nested": 0
+  },
+  "summary": "Resources (directory) holds 157 files in 161 entries; 0 nested container(s).",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "no_disk_images",
+      "message": "Disk images (DMG), installers (PKG/MSI) and compressed tarballs are listed as single files, not opened."
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 4,
+    "total": 161,
+    "next_offset": 4
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "/Users/oberon/Projects/coding/unity/ZeusReborn/app/Assets/Resources"
+    }
+  ],
+  "links": []
+}

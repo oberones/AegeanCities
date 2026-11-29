@@ -1,0 +1,54 @@
+{
+  "id": "ev_3d03b6c11e77da45f30f26f7ec8e7f2f1bac4c4fdcc0de4962c535b018696bda",
+  "subject": {
+    "kind": "text",
+    "sha256": "3e681935c9e63559164612a3c2a18c5a7e02c8067cf79b90aad36770965ce767",
+    "name": "self-test.json"
+  },
+  "operation": "core_text_read",
+  "params": {
+    "limit": 174,
+    "offset": 0,
+    "path": "/Users/oberon/Projects/coding/unity/ZeusReborn/checks/round-0/self-test.json"
+  },
+  "result": {
+    "cut_lines": [],
+    "encoding": "utf8",
+    "file_size": 7908,
+    "lines": 174,
+    "more": true,
+    "offset": 0,
+    "path": "/Users/oberon/Projects/coding/unity/ZeusReborn/checks/round-0/self-test.json",
+    "replaced_sequences": 0,
+    "text": "{\n    \"version\": 1,\n    \"steps\": [\n        {\n            \"step\": \"move\",\n            \"detail\": \"Camera moved 9.6 tiles; 16 walkers were present and a resident traversed a road.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"right mouse pan\",\n            \"detail\": \"Compared held mouse panning with all four arrow directions, checked release stops movement and checked a click still cancels the road tool.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"building inspection\",\n            \"detail\": \"Opened the palace: True. Switched to the agora: True. Switched back without closing: True.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"road drag preview\",\n            \"detail\": \"Rendered affordable and over-budget paving: True. Shortened path: True. Cancelled without building or spending: True. Released onto the two previewed tiles: True.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"act\",\n            \"detail\": \"Placed a road and connected housing; treasury change 23 drachmas.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"households\",\n            \"detail\": \"New housing welcomed 4 residents.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"hud\",\n            \"detail\": \"Rendered treasury, residents, food, date and settlement objective in 932 frames.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"display\",\n            \"detail\": \"1920 × 1080 at 119.2 frames per second on the starting settlement.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"restore\",\n            \"detail\": \"Restored population, treasury and a newly placed dwelling from the save format.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"company\",\n            \"detail\": \"A mustered company moved toward its standard.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"construction VeryEasy\",\n            \"detail\": \"VeryEasy road, fountain and dwelling treasury charges compared with the original building table.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"construction Easy\",\n            \"detail\": \"Easy road, fountain and dwelling treasury charges compared with the original building table.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"construction Normal\",\n            \"detail\": \"Normal road, fountain and dwelling treasury charges compared with the original building table.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"construction Hard\",\n            \"detail\": \"Hard road, fountain and dwelling treasury charges compared with the original building table.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"construction Impossible\",\n            \"detail\": \"Impossible road, fountain and dwelling treasury charges compared with the original building table.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"sanctuary\",\n            \"detail\": \"Demeter supplied a granary, observed the prayer cooldown and used a 12 × 18 tile construction plan.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"labor priority\",\n            \"detail\": \"During a shortage, husbandry went from 27 workers to 52 when prioritized and returned to its previous staffing when reset.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"wages and payroll\",\n            \"detail\": \"Raising wages increased available workers from 82 to 129. The treasury paid 37 drachmas for the following month.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"trireme crews\",\n            \"detail\": \"The coastal wharf released its 100 jobs, preserved its off-duty setting across a save, and counted toward the naval objective again after recall.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"harvest storage orders\",\n            \"detail\": \"Preserved 11 existing loads. The July harvest delivered 12 loads to the accepting granary on the farm road.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"trade and saved storage\",\n            \"detail\": \"Checked refusal across separate roads, sale of retained stock, fish imports, saved orders and goods lost with a cleared granary.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"adventure\",\n            \"detail\": \"Founding of Thebes began in 1150 BC with 5000 drachmas, a goal of 1000 residents and marble priced at 84.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"diplomatic gifts\",\n            \"detail\": \"Argos favor moved from 50 to 54 with timber, to 62 with preferred wine, and to 66 with money. Unaffordable gifts were declined.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"aid from a neighboring city\",\n            \"detail\": \"After reloading, Argos delivered four loads of fleece once the warehouse accepted it and spent the favor once.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"relief expedition\",\n            \"detail\": \"A neighbor requested five troops. The dispatched company stayed away across a save and returned after three months.\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"tutorial\",\n            \"detail\": \"Restored 88 residents in 11 homes from the first tutorial save.\",\n            \"passed\": true\n        }\n    ],\n    \"measurements\": [\n        {\n            \"group\": \"VeryEasy buildings\",\n            \"name\": \"Road cost\",\n            \"unit\": \"drachmas\",\n            \"observed\": 2\n        },\n        {\n            \"group\": \"VeryEasy buildings\",\n            \"name\": \"Fountain cost\",\n            \"unit\": \"drachmas\",\n            \"observed\": 16\n        },\n        {\n            \"group\": \"VeryEasy buildings\",\n            \"name\": \"Common housing cost\",\n            \"unit\": \"drachmas\",\n            \"observed\": 10\n        },\n        {\n            \"group\": \"Easy buildings\",\n            \"name\": \"Road cost\",\n            \"unit\": \"drachmas\",\n            \"observed\": 2\n        },\n        {\n            \"group\": \"Easy buildings\",\n            \"name\": \"Fountain cost\",\n            \"unit\": \"drachmas\",\n            \"observed\": 30\n        },\n        {\n            \"group\": \"Easy buildings\",\n            \"name\": \"Common housing cost\",\n            \"unit\": \"drachmas\",\n            \"observed\": 15\n        },\n        {\n            \"group\": \"Normal buildings\",\n            \"name\": \"Road cost\",\n",
+    "total_lines": 227
+  },
+  "summary": "self-test.json: lines 1–174 of 227 (UTF-8).",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "text_as_stored",
+      "message": "The file is read as text as it is stored: nothing is run, rendered or formatted, and text a program builds or downloads while it runs isn't here."
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 174,
+    "total": 227,
+    "next_offset": 174
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "/Users/oberon/Projects/coding/unity/ZeusReborn/checks/round-0/self-test.json"
+    }
+  ],
+  "links": []
+}

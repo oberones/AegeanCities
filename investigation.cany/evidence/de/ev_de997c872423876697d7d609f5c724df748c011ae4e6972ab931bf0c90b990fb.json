@@ -1,0 +1,79 @@
+{
+  "id": "ev_de997c872423876697d7d609f5c724df748c011ae4e6972ab931bf0c90b990fb",
+  "subject": {
+    "kind": "pe",
+    "sha256": "4f6bce33996084a6155399b8a5bde9719a2a608732827a9782a5343fe4b1c231",
+    "name": "Zeus.exe"
+  },
+  "operation": "native_functions_list",
+  "params": {
+    "limit": 3,
+    "offset": 0
+  },
+  "result": {
+    "functions": [
+      {
+        "address": "0x401000",
+        "blocks": 1,
+        "found_by": "code_pointer",
+        "instructions": 1,
+        "name": "sub_401000",
+        "name_source": "generated",
+        "size": 1,
+        "thunk_of": null
+      },
+      {
+        "address": "0x401001",
+        "blocks": 1,
+        "found_by": "code_pointer",
+        "instructions": 15,
+        "name": "sub_401001",
+        "name_source": "generated",
+        "size": 15,
+        "thunk_of": null
+      },
+      {
+        "address": "0x401010",
+        "blocks": 1,
+        "found_by": "code_pointer",
+        "instructions": 19,
+        "name": "sub_401010",
+        "name_source": "generated",
+        "size": 57,
+        "thunk_of": null
+      }
+    ],
+    "total": 2787
+  },
+  "summary": "2787 functions (showing 3).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "indirect_jumps_unresolved",
+      "message": "19 indirect jumps could not be resolved; code they reach may be missing"
+    },
+    {
+      "code": "stripped_binary",
+      "message": "no local symbols: most function names are generated (sub_…)"
+    },
+    {
+      "code": "static_analysis_only",
+      "message": "functions reached only through computed pointers or at run time may be missing; absence is not proof"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 3,
+    "total": 2787,
+    "next_offset": 3
+  },
+  "locations": [],
+  "links": []
+}

@@ -1,0 +1,254 @@
+{
+  "id": "ev_bb8a07af6e597bb3e8d8b96456a7792e3da1758ddaf68380c98b29fc64e00246",
+  "subject": {
+    "kind": "pe",
+    "sha256": "4f6bce33996084a6155399b8a5bde9719a2a608732827a9782a5343fe4b1c231",
+    "name": "Zeus.exe"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 20,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "model"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x5d69f8",
+        "references": [],
+        "section": ".data",
+        "text": "Model\\Zeus eventmsg.txt"
+      },
+      {
+        "address": "0x5e35bc",
+        "references": [
+          {
+            "from": "0x5e3480",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\monster_behavior_veryhard.txt"
+      },
+      {
+        "address": "0x5e35e0",
+        "references": [
+          {
+            "from": "0x5e347c",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\monster_behavior_hard.txt"
+      },
+      {
+        "address": "0x5e3600",
+        "references": [
+          {
+            "from": "0x5e3478",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\monster_behavior_normal.txt"
+      },
+      {
+        "address": "0x5e3624",
+        "references": [
+          {
+            "from": "0x5e3474",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\monster_behavior_easy.txt"
+      },
+      {
+        "address": "0x5e3644",
+        "references": [
+          {
+            "from": "0x5e3470",
+            "function": null
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\monster_behavior_veryeasy.txt"
+      },
+      {
+        "address": "0x5e3f50",
+        "references": [],
+        "section": ".data",
+        "text": "Model\\sanctuary_conan.txt"
+      },
+      {
+        "address": "0x5e3f6c",
+        "references": [
+          {
+            "from": "0x5179b0",
+            "function": "sub_5178d0"
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Sanctuary_HADES.txt"
+      },
+      {
+        "address": "0x5e3f88",
+        "references": [
+          {
+            "from": "0x5179a0",
+            "function": "sub_5178d0"
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Sanctuary_DIONYSUS.txt"
+      },
+      {
+        "address": "0x5e3fa8",
+        "references": [
+          {
+            "from": "0x517990",
+            "function": "sub_5178d0"
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Sanctuary_HEPHAISTOS.txt"
+      },
+      {
+        "address": "0x5e3fc8",
+        "references": [
+          {
+            "from": "0x517980",
+            "function": "sub_5178d0"
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Sanctuary_ATHENA.txt"
+      },
+      {
+        "address": "0x5e3fe4",
+        "references": [
+          {
+            "from": "0x517970",
+            "function": "sub_5178d0"
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Sanctuary_HERMES.txt"
+      },
+      {
+        "address": "0x5e4000",
+        "references": [
+          {
+            "from": "0x517960",
+            "function": "sub_5178d0"
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Sanctuary_APHRODITE.txt"
+      },
+      {
+        "address": "0x5e4020",
+        "references": [
+          {
+            "from": "0x517950",
+            "function": "sub_5178d0"
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Sanctuary_ARES.txt"
+      },
+      {
+        "address": "0x5e403c",
+        "references": [
+          {
+            "from": "0x517940",
+            "function": "sub_5178d0"
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Sanctuary_ARTEMIS.txt"
+      },
+      {
+        "address": "0x5e4058",
+        "references": [
+          {
+            "from": "0x517930",
+            "function": "sub_5178d0"
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Sanctuary_APOLLO.txt"
+      },
+      {
+        "address": "0x5e4074",
+        "references": [
+          {
+            "from": "0x517920",
+            "function": "sub_5178d0"
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Sanctuary_DEMETER.txt"
+      },
+      {
+        "address": "0x5e4090",
+        "references": [
+          {
+            "from": "0x517910",
+            "function": "sub_5178d0"
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Sanctuary_POSEIDON.txt"
+      },
+      {
+        "address": "0x5e40b0",
+        "references": [
+          {
+            "from": "0x517900",
+            "function": "sub_5178d0"
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Sanctuary_ZEUS.txt"
+      },
+      {
+        "address": "0x5e40cc",
+        "references": [
+          {
+            "from": "0x5178ef",
+            "function": "sub_5178d0"
+          }
+        ],
+        "section": ".data",
+        "text": "Model\\Palace.txt"
+      }
+    ],
+    "total": 46
+  },
+  "summary": "46 strings match \"model\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 20,
+    "total": 46,
+    "next_offset": 20
+  },
+  "locations": [],
+  "links": []
+}

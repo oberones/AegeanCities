@@ -1,0 +1,76 @@
+{
+  "revision": 22,
+  "brief": {
+    "question": "How does the original Greek city builder work, and which rules and original assets can be reproduced in a modern Unity player?",
+    "purpose": "Private playable rebuild on this Mac",
+    "targets": [],
+    "constraints": [
+      "Read the original statically",
+      "Keep original media private",
+      "Generate new graphics"
+    ],
+    "done_when": "A playable city loop, exact sourced figures where available, native macOS player, screenshot and measured play test."
+  },
+  "plan": [
+    {
+      "title": "Find the original city rules",
+      "status": "done"
+    },
+    {
+      "title": "Recover the maps and sounds",
+      "status": "done"
+    },
+    {
+      "title": "Build the living city",
+      "status": "done"
+    },
+    {
+      "title": "Draw the buildings and controls",
+      "status": "done"
+    },
+    {
+      "title": "Play through and compare",
+      "status": "done"
+    }
+  ],
+  "hypotheses": [],
+  "findings": [
+    {
+      "id": "fnd_1",
+      "statement": "The original executable selects building and figure balancing tables by difficulty. The installation cabinet supplies five tiers, including Normal rules for housing capacity, staffing, costs and combat.",
+      "evidence_ids": [
+        "ev_a35e920156fb05137e31117658129542d564c739ed15846a40539aa4ba212100",
+        "ev_0c5a2dfa6564898f2759c5d16535205f44b42a2517eafdbebb2d6c95343ad23d"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_2",
+      "statement": "The original lets the player shift labor between sectors, raise wages to attract more workers, and release a trireme wharf’s 100 employees.",
+      "evidence_ids": [
+        "ev_30f424cdc9cb53ab112d1bd9e3db1505e9b746f5e9247d435347706416ca31f5"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_3",
+      "statement": "The rebuilt workforce controls increased husbandry staffing from 27 to 52 at top priority, raised labor participation from 82 to 129 workers across the wage range, and restored an off-duty trireme wharf from a save. The wage percentages and wage costs are estimates.",
+      "evidence_ids": [
+        "ev_cba2adce086f675b8625e0cfe4bf51c89341a3447a2d2931ce6878e70ba85888",
+        "ev_30f424cdc9cb53ab112d1bd9e3db1505e9b746f5e9247d435347706416ca31f5"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_4",
+      "statement": "The original ReadMe describes individual storage orders and gifts of goods or money. In the rebuilt Mac player a July harvest sent 12 loads to the accepting granary, preferred wine earned Argos more favor than timber, and the city received four loads of aid after reloading.",
+      "evidence_ids": [
+        "ev_28a6d2e8670db547b1c2495a1717a4883b6838c54c53c501e0973b2542ecd798",
+        "ev_3d03b6c11e77da45f30f26f7ec8e7f2f1bac4c4fdcc0de4962c535b018696bda"
+      ],
+      "confidence": "observed"
+    }
+  ],
+  "handoff": "Added app/.gitignore for Unity, IDE and Python outputs, the automatic screenshot, disc extraction and the regenerated private resources. Unity metadata and the importer sources remain available to Git. Git checked 405 excluded and 462 included paths. rebuild_check rebuilt the Mac player, captured it at 1920 × 1080 and passed the core playtest and credits checks. Tools/check_mechanics.py compared 15 observed treasury charges from the new checks/round-0/self-test.json with mechanics.json and all matched. Full mechanics parity with the original is still unverified. Existing gameplay work includes storage orders and diplomatic gifts and aid (ev_28a6d2e8670db547b1c2495a1717a4883b6838c54c53c501e0973b2542ecd798 and ev_3d03b6c11e77da45f30f26f7ec8e7f2f1bac4c4fdcc0de4962c535b018696bda).",
+  "updated": "2026-11-29T20:23:16Z"
+}

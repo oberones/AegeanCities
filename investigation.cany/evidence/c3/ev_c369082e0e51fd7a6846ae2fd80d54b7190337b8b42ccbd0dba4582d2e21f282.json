@@ -1,0 +1,72 @@
+{
+  "id": "ev_c369082e0e51fd7a6846ae2fd80d54b7190337b8b42ccbd0dba4582d2e21f282",
+  "subject": {
+    "kind": "pe",
+    "sha256": "4f6bce33996084a6155399b8a5bde9719a2a608732827a9782a5343fe4b1c231",
+    "name": "Zeus.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x558c40"
+  },
+  "result": {
+    "calls": [
+      "sub_40e730",
+      "sub_40e750",
+      "sub_446180",
+      "sub_4c54f0",
+      "sub_4f0140",
+      "sub_4f02b0",
+      "sub_4f7f50",
+      "sub_558a20",
+      "sub_559ec0"
+    ],
+    "engine": "clean-room lifter",
+    "entry": "0x558c40",
+    "function": "sub_558c40",
+    "gotos": 0,
+    "inline_asm": 0,
+    "pseudo_code": "int64_t sub_558c40()\n{\n    eax = *(uint32_t*)0x8b1a74;\n    edi = 1;\n    if (eax != edi) {\n        return rax;\n    } else {\n        eax = *(uint32_t*)0xe7ea68;\n        esi = eax + eax + 0xdc;\n        ebx = 0;\n        sub_559ec0(6, ebx, esi, 12, 15, edi);\n        rax = sub_446180(ebx);\n        *(uint32_t*)0xd1c7a4 = eax;\n        if (eax != ebx) {\n            ax = *(uint16_t*)(eax * 2 + 0xc870b0);\n            if (ax != bx) {\n                ecx = ax;\n                *(uint32_t*)0xfac704 = ecx;\n            }\n        } else {\n            *(uint32_t*)0xfac704 = ebx;\n        }\n        if (*(uint32_t*)0x124833c < edi) {\n            eax = *(uint32_t*)0x123b708;\n        } else {\n            edx = *(uint32_t*)0x123b708;\n            eax = edx + 8;\n        }\n        eax = *(uint32_t*)(eax + 4);\n        eax += 0x3c000;\n        eax = esi + 6;\n        sub_4f0140(0x5e6d5c, ebx, eax, 0xc0, eax, 0xffff);\n        eax = *(uint32_t*)0xfac704;\n        if (eax != ebx) {\n            ecx = eax + eax * 2;\n            ecx <<= 5;\n            ecx += eax;\n            dl = *(uint8_t*)(ecx * 4 + 0xd274c6);\n            ecx = *(uint32_t*)0x123b708;\n            dl--;\n            ecx = *(uint32_t*)(ecx + 4);\n            edi = esi + 0x18;\n            dl = -dl;\n            edx -= edx;\n            ecx += 0x3c000;\n            edx &= 0xb906;\n            edx += 0x3efa;\n            sub_4f7f50(eax, 0x40, 0x5e6d08, 8, edi, ecx, edx, ebp, ebp, ebp);\n            eax = *(uint32_t*)0x123b708;\n            edx = *(uint32_t*)0xe7ea68;\n            ecx = *(uint32_t*)0xe7ea6c;\n            eax = *(uint32_t*)(eax + 4);\n            eax += 0x3c000;\n            eax = *(uint32_t*)0xfac704;\n            edx = eax + eax * 2;\n            edx <<= 5;\n            edx += eax;\n            eax = 0;\n            al = *(uint8_t*)(edx * 4 + 0xd274c7);\n            sub_4f7f50(eax, 0x40, 0x5e6cfc, 0x6e, edi, eax, 0x3efa, ecx, edx);\n            eax = *(uint32_t*)0x123b708;\n            ecx = *(uint32_t*)0xe7ea68;\n            edx = *(uint32_t*)0xe7ea6c;\n            *(uint32_t*)0xe67e30 = ebx;\n            eax = *(uint32_t*)(eax + 4);\n            eax += 0x3c000;\n            eax = *(uint32_t*)0xfac704;\n            edi = esi + 0x30;\n            ecx = eax + eax * 2;\n            ecx <<= 5;\n            ecx += eax;\n            edx = *(uint16_t*)(ecx * 4 + 0xd27502);\n            sub_4f7f50(edx, 0x40, 0x5e6c2c, 8, edi, eax, 0x3efa, edx, ecx);\n            eax = *(uint32_t*)0x123b708;\n            ecx = *(uint32_t*)0xe7ea68;\n            edx = *(uint32_t*)0xe7ea6c;\n            eax = *(uint32_t*)(eax + 4);\n            eax += 0x3c000;\n            eax = *(uint32_t*)0xe67e30;\n            eax += 8;\n            eax = *(uint32_t*)0xfac704;\n            ecx = eax + eax * 2;\n            ecx <<= 5;\n            ecx += eax;\n            edx = *(uint16_t*)(ecx * 4 + 0xd27504);\n            sub_4f7f50(edx, 0x40, 0x5e6cf8, eax, edi, eax, 0x3efa, edx, ecx);\n            eax = *(uint32_t*)0x123b708;\n            ecx = *(uint32_t*)0xe7ea68;\n            edx = *(uint32_t*)0xe7ea6c;\n            *(uint32_t*)0xe67e30 = ebx;\n            eax = *(uint32_t*)(eax + 4);\n            eax += 0x3c000;\n            eax = *(uint32_t*)0xfac704;\n            ecx = eax + eax * 2;\n            ecx <<= 5;\n            ecx += eax;\n            edx = *(uint16_t*)(ecx * 4 + 0xd274cc);\n            sub_4f7f50(edx, 0x40, 0x5e6c2c, 0x64, edi, eax, 0x3efa, edx, ecx);\n            eax = *(uint32_t*)0x123b708;\n            ecx = *(uint32_t*)0xe7ea68;\n            edx = *(uint32_t*)0xe7ea6c;\n            eax = *(uint32_t*)(eax + 4);\n            eax += 0x3c000;\n            eax = *(uint32_t*)0xe67e30;\n            eax += 0x64;\n            eax = *(uint32_t*)0xfac704;\n            ecx = eax + eax * 2;\n            ecx <<= 5;\n            ecx += eax;\n            edx = *(uint16_t*)(ecx * 4 + 0xd274ce);\n            sub_4f7f50(edx, 0x40, 0x5e6cec, eax, edi, eax, 0x3efa, edx, ecx);\n            ecx = 0x123b704;\n            *(uint32_t*)0xe67e30 = ebx;\n            rax = sub_40e730(ebx);\n            ecx = *(uint32_t*)0xe7ea68;\n            eax = *(uint32_t*)(eax + 4);\n            edx = *(uint32_t*)0xe7ea6c;\n            eax += 0x3c000;\n            eax = *(uint32_t*)0xfac704;\n            edi = esi + 0x48;\n            ecx = eax + eax * 2;\n            ecx <<= 5;\n            ecx += eax;\n            dl = *(uint8_t*)(ecx * 4 + 0xd27502);\n            edx &= 15;\n            sub_4f7f50(edx, 0x40, 0x5e6c2c, 8, edi, eax, 0x3efa, edx, ecx);\n            ecx = 0x123b704;\n            rax = sub_40e730(ebx);\n            ecx = *(uint32_t*)0xe7ea68;\n            eax = *(uint32_t*)(eax + 4);\n            edx = *(uint32_t*)0xe7ea6c;\n            eax += 0x3c000;\n            eax = *(uint32_t*)0xe67e30;\n            eax += 8;\n            eax = *(uint32_t*)0xfac704;\n            ecx = eax + eax * 2;\n            ecx <<= 5;\n            ecx += eax;\n            dl = *(uint8_t*)(ecx * 4 + 0xd27504);\n            edx &= 15;\n            sub_4f7f50(edx, 0x40, 0x5e6ce0, eax, edi, eax, 0x3efa, edx, ecx);\n            ecx = 0x123b704;\n            *(uint32_t*)0xe67e30 = ebx;\n            rax = sub_40e730(ebx);\n            ecx = *(uint32_t*)0xe7ea68;\n            eax = *(uint32_t*)(eax + 4);\n            edx = *(uint32_t*)0xe7ea6c;\n            eax += 0x3c000;\n            eax = *(uint32_t*)0xfac704;\n            edi = esi + 0x54;\n            ecx = eax + eax * 2;\n            ecx <<= 5;\n            ecx += eax;\n            edx = *(uint16_t*)(ecx * 4 + 0xd27512);\n            sub_4f7f50(edx, 0x40, 0x5e6cd0, 8, edi, eax, 0x3efa, edx, ecx);\n            ecx = 0x123b704;\n            rax = sub_40e730(ebx);\n            ecx = *(uint32_t*)0xe7ea68;\n            eax = *(uint32_t*)(eax + 4);\n            edx = *(uint32_t*)0xe7ea6c;\n            eax += 0x3c000;\n            eax = *(uint32_t*)0xe67e30;\n            eax += 8;\n            eax = *(uint32_t*)0xfac704;\n            ecx = eax + eax * 2;\n            ecx <<= 5;\n            ecx += eax;\n            edx = *(uint16_t*)(ecx * 4 + 0xd27514);\n            sub_4f7f50(edx, 0x40, 0x5e6cbc, eax, edi, eax, 0x3efa, edx, ecx);\n            eax = *(uint32_t*)0xe7ea68;\n            *(uint32_t*)0xe67e30 = ebx;\n            edi = esi + 0x60;\n            ecx = *(uint32_t*)0xe7ea6c;\n            ecx = 0x117af08;\n            rax = sub_40e750(0x1e01, 0x3efa, ecx, eax);\n            eax = *(uint32_t*)0xfac704;\n            edx = eax + eax * 2;\n            edx <<= 5;\n            edx += eax;\n            eax = 0;\n            al = *(uint8_t*)(edx * 4 + 0xd2751c);\n            sub_4f7f50(eax, 0x40, 0x5e6cb0, 8, edi, eax);\n            ecx = *(uint32_t*)0xe7ea68;\n            edx = *(uint32_t*)0xe7ea6c;\n            ecx = 0x117af08;\n            rax = sub_40e750(0x1e01, 0x3efa, edx, ecx);\n            eax = *(uint32_t*)0xe67e30;\n            eax += 8;\n            eax = *(uint32_t*)0xfac704;\n            edx = 0;\n            ecx = eax + eax * 2;\n            ecx <<= 5;\n            ecx += eax;\n            dl = *(uint8_t*)(ecx * 4 + 0xd2751d);\n            sub_4f7f50(edx, 0x40, 0x5e6ca4, eax, edi, eax);\n            ecx = 0x117af08;\n            *(uint32_t*)0xe67e30 = ebx;\n            rax = sub_40e750(0x1e01, 0x3efa);\n            eax = *(uint32_t*)0xe67e30;\n            esi += 0x6c;\n            eax += 8;\n            eax = *(uint32_t*)0xfac704;\n            ecx = eax + eax * 2;\n            ecx <<= 5;\n            ecx += eax;\n            eax = 0;\n            al = *(uint8_t*)(ecx * 4 + 0xd274c2);\n            edx = eax + eax * 4;\n            eax = *(uint32_t*)(edx * 8 + 0x5dd1a0);\n            sub_4f02b0(eax, eax, esi, eax);\n            ecx = *(uint32_t*)0xfac704;\n            sub_558a20(ecx, 0xf863);\n            ebp = pop();\n            return rax;\n        } else {\n            if (*(uint32_t*)0x124833c < edi) {\n                eax = *(uint32_t*)0x123b708;\n            } else {\n                ecx = *(uint32_t*)0x123b708;\n                eax = ecx + 8;\n            }\n            eax = *(uint32_t*)(eax + 4);\n            eax += 0x3c000;\n            edx = esi + 0x18;\n            sub_4f0140(0x5e6d44, 0xc0, 0xffff);\n            eax = *(uint32_t*)0x123b708;\n            ecx = *(uint32_t*)0xe7ea68;\n            edx = *(uint32_t*)0xe7ea6c;\n            eax = *(uint32_t*)(eax + 4);\n            eax += 0x3c000;\n            edi = esi + 0x30;\n            eax = *(uint32_t*)0xe5f518;\n            sub_4f7f50(0x40, 0x5e6d3c, 8, 0x3efa);\n            eax = *(uint32_t*)0x123b708;\n            ecx = *(uint32_t*)0xe7ea68;\n            edx = *(uint32_t*)0xe7ea6c;\n            eax = *(uint32_t*)(eax + 4);\n            ecx = *(uint32_t*)0xd2556c;\n            eax += 0x3c000;\n            eax = esi + 0x48;\n            sub_4f7f50(0x40, 0x5e6d2c, 8, 0x3efa);\n            eax = *(uint32_t*)0x123b708;\n            edx = *(uint32_t*)0xe7ea68;\n            ecx = *(uint32_t*)0xe7ea6c;\n            eax = *(uint32_t*)(eax + 4);\n            edx = *(uint32_t*)0xd25568;\n            eax += 0x3c000;\n            sub_4f7f50(0x40, 0x5e6a50, 0x6e, 0x3efa);\n            sub_4c54f0();\n            ecx = *(uint32_t*)0x123b708;\n            edx = *(uint32_t*)0xe7ea68;\n            edx = *(uint32_t*)0xe7ea6c;\n            ecx = *(uint32_t*)(ecx + 4);\n            ecx += 0x3c000;\n            esi += 0x3c;\n            sub_4f7f50(0x40, 0x5e6d18, 8, 0x3efa);\n            return rax;\n        }\n    }\n}\n",
+    "signature": "int64_t sub_558c40()",
+    "strings": [],
+    "structured": true
+  },
+  "summary": "Pseudo-C for sub_558c40 (260 lines).",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "register_level",
+      "message": "variables are machine registers and stack slots; types are not recovered"
+    },
+    {
+      "code": "calling_convention_assumed",
+      "message": "call arguments follow the usual x86 convention and may be wrong for unusual functions"
+    },
+    {
+      "code": "conditions_from_flags",
+      "message": "branch conditions are rebuilt from the last compare and may be approximate"
+    },
+    {
+      "code": "deep_engine_unavailable",
+      "message": "Ghidra couldn't open this program (could not start Ghidra: this Ghidra has no decompiler program for this computer, which its public downloads leave out on macOS. Build it once by running `./gradlew buildNatives` in /Users/oberon/Library/Application Support/craft-anything/engines/ghidra/ghidra_12.1.4_PUBLIC/support/gradle). So this came from the built-in decompiler, which is less exact."
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x558c40"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}
