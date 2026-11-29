@@ -17,7 +17,7 @@ public partial class CitySimulation {
     public static readonly string[] Goods={"Wheat","Fleece","Olives","Olive oil","Timber","Marble","Bronze","Armor","Grapes","Wine","Sculpture","Horses","Fish","Cheese","Onions","Carrots","Meat","Sea urchins"};
     public static readonly int[] FoodIds={0,12,13,14,15,16,17};
     public int Food=>FoodIds.Sum(i=>data.goods[i]);
-    public class Walker { public string role; public Site source; public Vector2Int pos,next,last; public float phase; public int steps,dir; public List<Vector2Int> route; public bool delivered; }
+    public class Walker { public string role; public Site source; public Vector2Int pos,next,last; public float phase; public int steps,dir; public List<Vector2Int> route; public bool delivered; public float service; public int lastServiceStep=-3; }
     int nextSpawn;
     public CitySimulation(CitySave state,bool found) {
         data=state;land=new CityLand(state.map);grid=new Site[land.size*land.size];
@@ -69,7 +69,7 @@ public partial class CitySimulation {
         for(int x=s.x;x<s.x+s.W;x++){yield return new Vector2Int(x,s.z-1);yield return new Vector2Int(x,s.z+s.H);}
         for(int z=s.z;z<s.z+s.H;z++){yield return new Vector2Int(s.x-1,z);yield return new Vector2Int(s.x+s.W,z);}
     }
-    Vector2Int Gate(Site s){foreach(var p in Perimeter(s))if(At(p.x,p.y)?.Road==true)return p;return new Vector2Int(-1,-1);}
+    public Vector2Int Gate(Site s){foreach(var p in Perimeter(s))if(At(p.x,p.y)?.Road==true)return p;return new Vector2Int(-1,-1);}
     public void Refresh(){
         roads=0;reach=0;int net=0;foreach(var s in data.sites)s.net=-1;
         var q=new Queue<Site>();
@@ -216,8 +216,9 @@ public partial class CitySimulation {
         News=(buy?"Bought":"Sold")+" one load of "+Goods[good].ToLowerInvariant()+".";return true;}
     public void Walk(float dt){
         StepCompanies(dt);clock++;if(++nextSpawn>=12){nextSpawn=0;Spawn();}
-        for(int i=walkers.Count-1;i>=0;i--){var w=walkers[i];w.phase+=dt*FigureSpeed(figures[w.role=="well"?"Water Bearer":w.role=="college"?"Actor":"Peddler"]);
-            if(w.phase<1)continue;w.phase-=1;w.last=w.pos;w.pos=w.next;w.steps++;Serve(w);
+        for(int i=walkers.Count-1;i>=0;i--){var w=walkers[i];w.service=Mathf.Max(0,w.service-dt);w.phase+=dt*FigureSpeed(figures[w.role=="well"?"Water Bearer":w.role=="college"?"Actor":"Peddler"]);
+            if(w.phase<1)continue;w.phase-=1;w.last=w.pos;w.pos=w.next;w.steps++;
+            if(Serve(w)&&w.steps-w.lastServiceStep>=3){w.service=1;w.lastServiceStep=w.steps;}
             if(w.steps>=48||At(w.pos.x,w.pos.y)?.Road!=true){walkers.RemoveAt(i);continue;}
             if(w.route!=null&&w.route.Count>0){w.next=w.route[0];w.route.RemoveAt(0);continue;}
             var choices=Dirs.Select(d=>w.pos+d).Where(p=>At(p.x,p.y)?.Road==true&&At(p.x,p.y).key!="block").ToList();
@@ -239,17 +240,19 @@ public partial class CitySimulation {
         while(q.Count>0&&!prev.ContainsKey(b)){var cur=q.Dequeue();foreach(var d in Dirs){var p=cur+d;if(At(p.x,p.y)?.Road==true&&!prev.ContainsKey(p)){prev[p]=cur;q.Enqueue(p);}}}
         var path=new List<Vector2Int>();if(!prev.ContainsKey(b))return path;for(var p=b;p!=a;p=prev[p])path.Add(p);path.Reverse();return path;
     }
-    void Serve(Walker w){
+    bool Serve(Walker w){
+        bool served=false;
         foreach(var d in Dirs){var house=At(w.pos.x+d.x,w.pos.y+d.y);if(house==null||house.Road)continue;
-            if(w.role=="maintenance"){house.risk=house.wear=0;continue;}
+            if(w.role=="maintenance"){house.risk=house.wear=0;served=true;continue;}
             if(house.key!="house"&&house.key!="elite")continue;
-            if(w.role=="well")house.water=12;if((w.role=="college"&&Has(w.source,"podium"))||(w.role=="drama"&&Has(w.source,"theatre"))||(w.role=="gym"&&Has(w.source,"stadium")))house.culture=Mathf.Min(80,house.culture+18);
-            if(w.role=="healer")house.health=100;
+            if(w.role=="well"){house.water=12;served=true;}if((w.role=="college"&&Has(w.source,"podium"))||(w.role=="drama"&&Has(w.source,"theatre"))||(w.role=="gym"&&Has(w.source,"stadium"))){house.culture=Mathf.Min(80,house.culture+18);served=true;}
+            if(w.role=="healer"){house.health=100;served=true;}
             if(w.role=="market"){
-                if((w.source.vendors&1)!=0&&house.food<3&&WithdrawFood(1,w.source.net)>0)house.food=12;
-                if((w.source.vendors&2)!=0&&house.fleece<3&&Withdraw(1,1,w.source.net)>0)house.fleece=16;
-                if((w.source.vendors&4)!=0&&house.oil<3&&Withdraw(3,1,w.source.net)>0)house.oil=16;
+                if((w.source.vendors&1)!=0&&house.food<3&&WithdrawFood(1,w.source.net)>0){house.food=12;served=true;}
+                if((w.source.vendors&2)!=0&&house.fleece<3&&Withdraw(1,1,w.source.net)>0){house.fleece=16;served=true;}
+                if((w.source.vendors&4)!=0&&house.oil<3&&Withdraw(3,1,w.source.net)>0){house.oil=16;served=true;}
             }
         }
+        return served;
     }
 }

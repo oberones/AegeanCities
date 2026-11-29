@@ -1,4 +1,4 @@
-"""Convert privately owned map, animation and font data into compact Unity resources."""
+"""Convert privately owned map and font data into compact Unity resources."""
 import collections
 import json
 import os
@@ -153,24 +153,8 @@ used(cab/'Zeus_MM.eng','Short episode titles')
 used(cab/'Zeus_Text.eng','Names of neighboring cities and evidence for patron blessings and hero roles')
 used(cab/'Zeus.exe','Static research into model tables, sanctuary plans and city diagnostics')
 used(cab/'Model/Tax_Sentiment_Model.txt','Tax rate and sentiment settings')
-# Assemble original walking cycles in a uniform cell around the shared foot anchor.
-s=sg3.SgFile(cab/'DATA/SprMain.sg3')
-for fn in ['SprMain.sg3','SprMain.555','Zeus_Fonts.sg3','zeus_Fonts.555']: used(cab/'DATA'/fn,'Original animated walker frames or bitmap type')
-(res/'Walkers').mkdir(exist_ok=True)
-for key,first in [('peddler',3637),('actor',1129),('carrier',1337),('soldier',6945),('enemy',7369)]:
-    w,h=80,80; sheet=bytearray(w*8*h*12*4)
-    for fr in range(12):
-        for dr in range(8):
-            im=s.images[first+(fr%s.images[first].num_animation_sprites)*8+dr]; pixels,iw,ih=s.decode(im)
-            # The engine interprets pure red as a translucent ground shadow.
-            for off in range(0,len(pixels),4):
-                if pixels[off]>245 and pixels[off+1]<10 and pixels[off+2]<10:
-                    pixels[off:off+4]=bytes((47,49,42,68))
-            ox=dr*w+w//2-im.sprite_offset_x; oy=fr*h+60-im.sprite_offset_y
-            for y in range(ih):
-                if 0<=oy+y<h*12 and ox>=0 and ox+iw<=w*8:
-                    k=((oy+y)*w*8+ox)*4; sheet[k:k+iw*4]=pixels[y*iw*4:(y+1)*iw*4]
-    sg3.write_png(res/f'Walkers/{key}.png',sheet,w*8,h*12)
+# Character artwork is generated independently in Tools/characters.
+for fn in ['Zeus_Fonts.sg3','zeus_Fonts.555']: used(cab/'DATA'/fn,'Bitmap type')
 s=sg3.SgFile(cab/'DATA/Zeus_Fonts.sg3')
 w,h=48,44; sheet=bytearray(w*16*h*5*4); metrics=[]
 for k in range(80):
@@ -210,5 +194,14 @@ for p in sorted((cab/'Audio/Wavs').glob('G_*_sanctify.wav')):
 p=cab/'Model/Figure_model_normal.txt';used(p,'Combat and walker ratings')
 p=cab/'Audio/music.txt';used(p,'Music sequence')
 used(disc/'ReadMe.txt','Controls and city rules')
-(app/'CREDITS.md').write_text('# Private asset inventory\n\nSource root: '+str(disc)+'\n\n'+'\n'.join(f'- `{k}` — {v}.' for k,v in sorted(credits.items()))+'\n\nThe 3D terrain, architecture, vegetation, interface and shaders were made for this project. No fal.ai asset was returned.\n\nThe offline importer uses unshield (MIT) and the map and sprite readers in [zeus-poseidon-arm64](https://github.com/nic0lasm/zeus-poseidon-arm64/tree/main/formats). The adventure record layout was cross-checked against the [eZeus campaign reader](https://github.com/MaurycyLiebner/eZeus/blob/6ba92be13551a5506cb71d450db2fd0933075c82/engine/ecampaignreadpak.cpp). Converter licenses are in Tools.\n')
+# Refresh the disc inventory while preserving the hand-written credits around it.
+credits_path = app / 'CREDITS.md'
+inventory_heading = '## Original files and their uses\n'
+artwork_heading = '## Project artwork and import tools\n'
+intro, inventory = credits_path.read_text().split(inventory_heading, 1)
+_, artwork = inventory.split(artwork_heading, 1)
+entries = '\n'.join(f'- `{path}` — {role}.' for path, role in sorted(credits.items()))
+credits_path.write_text(
+    f'{intro}{inventory_heading}\nSource root: {disc}\n\n{entries}\n\n{artwork_heading}{artwork}'
+)
 print(len(maps),'maps',len(rules),'building rules',len(houses),'housing records')

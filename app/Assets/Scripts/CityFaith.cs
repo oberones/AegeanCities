@@ -3,6 +3,7 @@ using System.Linq;
 using UnityEngine;
 
 public partial class CitySimulation {
+    public Action<int,Site> blessingShown;
     public string PrayerLabel(Site shrine) => "Pray to " + Gods[God(shrine.key)];
 
     public void Pray(Site shrine) {
@@ -61,6 +62,8 @@ public partial class CitySimulation {
             default: data.coins += 500; effect = "added 500 drachmas to the treasury."; break;
         }
         data.pendingBlessings &= ~(1 << patron);
+        var sanctuary=data.sites.FirstOrDefault(s=>IsSanctuary(s.key)&&God(s.key)==patron);
+        if(sanctuary!=null)blessingShown?.Invoke(patron,sanctuary);
         sound?.Invoke("g_"+Gods[patron].ToLowerInvariant()+"_sanctify");
         News = Gods[patron] + " " + effect;
         return true;

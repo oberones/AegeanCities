@@ -1,0 +1,54 @@
+{
+  "id": "ev_81409acf91b26a3b4e4df9b202766efa794283451fa473911852977becb688fe",
+  "subject": {
+    "kind": "text",
+    "sha256": "c5a8682797ff085ecd930b81cd7a3dde3bf6c3e2128b4a5959e5efd1f8377c70",
+    "name": "self-test.json"
+  },
+  "operation": "core_text_read",
+  "params": {
+    "limit": 12,
+    "offset": 0,
+    "path": "/Users/oberon/Projects/coding/unity/ZeusReborn/checks/round-0/self-test.json"
+  },
+  "result": {
+    "cut_lines": [],
+    "encoding": "utf8",
+    "file_size": 210294,
+    "lines": 12,
+    "more": true,
+    "offset": 0,
+    "path": "/Users/oberon/Projects/coding/unity/ZeusReborn/checks/round-0/self-test.json",
+    "replaced_sequences": 0,
+    "text": "{\n    \"version\": 1,\n    \"steps\": [\n        {\n            \"step\": \"measured mechanics\",\n            \"detail\": \"1247 of 1247 runtime measurements matched mechanics.json (4040 sheet entries).\",\n            \"passed\": true\n        },\n        {\n            \"step\": \"move\",\n            \"detail\": \"Camera moved 9.6 tiles; 16 walkers were present and a resident traversed a road.\",\n            \"passed\": true\n",
+    "total_lines": 7604
+  },
+  "summary": "self-test.json: lines 1–12 of 7604 (UTF-8).",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "text_as_stored",
+      "message": "The file is read as text as it is stored: nothing is run, rendered or formatted, and text a program builds or downloads while it runs isn't here."
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 12,
+    "total": 7604,
+    "next_offset": 12
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "/Users/oberon/Projects/coding/unity/ZeusReborn/checks/round-0/self-test.json"
+    }
+  ],
+  "links": []
+}

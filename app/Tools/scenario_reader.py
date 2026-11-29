@@ -5,6 +5,25 @@ def i32(b,i):return struct.unpack_from('<i',b,i)[0]
 def strings(eng,g):
     off,n=struct.unpack_from('<II',eng,28+8*g)
     return [s.decode('cp1252','replace') for s in eng[8028+off:].split(b'\0')[:n]]
+# An event selects the first opponent god's creature, the second opponent's, or the
+# independent monster named in the adventure header. The same slots identify quest heroes.
+def encounter_cast(b, at):
+    minions = ('cyclops','kraken','medusa','scylla','calydonian-boar','dragon',
+               'hector','minotaur','hydra','talos','maenad','cerberus')
+    independent = ('hydra','kraken','cerberus','cyclops','minotaur','medusa',
+                   'calydonian-boar','dragon','talos','hector','scylla','maenad')
+    slayers = dict(zip(minions, ('odysseus','perseus','perseus','odysseus','theseus','jason',
+                                 'achilles','theseus','heracles','jason','achilles','heracles')))
+    ids = [b[35736], b[35740], b[35832]]
+    slots = [minions[i] if i<len(minions) else None for i in ids[:2]]
+    slots.append(independent[ids[2]] if ids[2]<len(independent) else None)
+    if b[at]==4:
+        slot=u16(b,at+52)
+        return [slayers[slots[slot]]] if slot<3 and slots[slot] else []
+    if b[at]==26:
+        return list(dict.fromkeys(slots[i] for i in struct.unpack_from('<3H',b,at+4) if i<3 and slots[i]))
+    return []
+
 def extract(p,pak,first,cab):
     b=pak.data;mm=(cab/'Zeus_MM.eng').read_bytes();eng=(cab/'Zeus_Text.eng').read_bytes();cities=strings(eng,21)
     def title(r):
@@ -50,7 +69,7 @@ def extract(p,pak,first,cab):
                 at=evBase+k*124;kind=b[at]
                 if not kind:continue
                 y=u16(b,at+20);amt=u16(b,at+12);resource=u16(b,at+4);nid=u16(b,at+28)
-                events.append(dict(id=k,kind=kind,month=b[at+1],year=y if y!=65535 else u16(b,at+22),amount=amt if amt!=65535 else u16(b,at+14),resource=resource if resource!=65535 else u16(b,at+6),city=nid if nid!=65535 else u16(b,at+30),trigger=u16(b,at+38),onComplete=u16(b,at+40)==2))
+                events.append(dict(id=k,kind=kind,cast=encounter_cast(b,at),month=b[at+1],year=y if y!=65535 else u16(b,at+22),amount=amt if amt!=65535 else u16(b,at+14),resource=resource if resource!=65535 else u16(b,at+6),city=nid if nid!=65535 else u16(b,at+30),trigger=u16(b,at+38),onComplete=u16(b,at+40)==2))
             briefing = i32(b,28)
             voice = 1 + (briefing-290)//28 if briefing in range(290,459,28) else 0
             episode_voice = f'C{voice}_E{(11+ix if colony else 1+ix)}' if voice else ''

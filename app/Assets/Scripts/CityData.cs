@@ -42,7 +42,7 @@ using UnityEngine;
     public List<Company> companies=new List<Company>();public int[] bindings=new int[5];
     public float invaderX,invaderZ,combatTime;public bool invaderPlaced;
     public int[] prayerMonths = new int[12]; public int pendingBlessings;
-    public string motherSave;public bool campaign,freePlay;
+    public string monsterFigure,questHero;public string motherSave;public bool campaign,freePlay;
     public bool military,won; public int patrols,tradeBalance;
 }
 public enum Land { Plain, Grass, Meadow, Wood, Rock, Water, Coast, Cliff, Outside }
@@ -79,4 +79,4 @@ public class CityLand {
     }
 }
 
-[Serializable] public class Company {public int id,hp,size;public string kind;public float x,z;public int tx,tz;public bool home;}
+[Serializable] public class Company {public int id,hp,size;public string kind;public float x,z;public int tx,tz;public bool home; [NonSerialized] public Vector2 heading; [NonSerialized] public bool marching,engaged;}

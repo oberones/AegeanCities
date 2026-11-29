@@ -7,10 +7,10 @@
     "path": "/Users/oberon/Downloads/zeus"
   },
   "stack": "Unity",
-  "status": "building",
-  "note": "Improving the build…",
+  "status": "ready",
+  "note": "Ready: 4 of 5 checks pass, 23 of 23 claims hold; 1 comparison remains unverified.",
   "created_ms": 1795976285543,
-  "updated_ms": 1795983874062,
+  "updated_ms": 1795986416184,
   "checks": [
     {
       "round": 1,
@@ -1355,14 +1355,586 @@
       "note": "app/README.md says the build is for private use and app/CREDITS.md lists the original's files.",
       "artifacts": [],
       "at_ms": 1795983784570
+    },
+    {
+      "round": 11,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1795984254367
+    },
+    {
+      "round": 11,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1920×1080).",
+      "artifacts": [
+        "checks/round-0/screenshot.png"
+      ],
+      "at_ms": 1795984258697
+    },
+    {
+      "round": 11,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Camera moved 9.6 tiles; 16 walkers were present and a resident traversed a road.), act (Placed a road and connected housing; treasury change 23 drachmas.), hud (Rendered treasury, residents, food, date and settlement objective in 936 frames.).",
+      "artifacts": [
+        "checks/round-0/self-test.json"
+      ],
+      "at_ms": 1795984270596,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"measured mechanics\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"right mouse pan\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"building inspection\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"road drag preview\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"households\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"display\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"restore\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"company\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"sanctuary\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"labor priority\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"wages and payroll\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"trireme crews\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"harvest storage orders\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"trade and saved storage\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"adventure\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"diplomatic gifts\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"aid from a neighboring city\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"relief expedition\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"tutorial\"",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 11,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 2000 values (1951 with a source, 49 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1795984270608,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 11,
+      "check": "credits",
+      "passed": true,
+      "similarity": null,
+      "note": "app/README.md says the build is for private use and app/CREDITS.md lists the original's files.",
+      "artifacts": [],
+      "at_ms": 1795984270609
+    },
+    {
+      "round": 12,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1795984810579
+    },
+    {
+      "round": 12,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1920×1080).",
+      "artifacts": [
+        "checks/round-0/screenshot.png"
+      ],
+      "at_ms": 1795984814896
+    },
+    {
+      "round": 12,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Camera moved 9.6 tiles; 16 walkers were present and a resident traversed a road.), act (Placed a road and connected housing; treasury change 23 drachmas.), hud (Rendered treasury, residents, food, date and settlement objective in 934 frames.).",
+      "artifacts": [
+        "checks/round-0/self-test.json"
+      ],
+      "at_ms": 1795984826564,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"measured mechanics\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"right mouse pan\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"building inspection\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"road drag preview\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"households\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"display\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"restore\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"company\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"sanctuary\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"labor priority\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"wages and payroll\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"trireme crews\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"harvest storage orders\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"trade and saved storage\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"adventure\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"diplomatic gifts\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"aid from a neighboring city\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"relief expedition\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"tutorial\"",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 12,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 2000 values (1951 with a source, 49 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1795984826572,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 12,
+      "check": "credits",
+      "passed": true,
+      "similarity": null,
+      "note": "app/README.md says the build is for private use and app/CREDITS.md lists the original's files.",
+      "artifacts": [],
+      "at_ms": 1795984826572
+    },
+    {
+      "round": 13,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1795984985716
+    },
+    {
+      "round": 13,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1920×1080).",
+      "artifacts": [
+        "checks/round-0/screenshot.png"
+      ],
+      "at_ms": 1795984990135
+    },
+    {
+      "round": 13,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Camera moved 9.7 tiles; 16 walkers were present and a resident traversed a road.), act (Placed a road and connected housing; treasury change 23 drachmas.), hud (Rendered treasury, residents, food, date and settlement objective in 933 frames.).",
+      "artifacts": [
+        "checks/round-0/self-test.json"
+      ],
+      "at_ms": 1795985001856,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"measured mechanics\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"right mouse pan\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"building inspection\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"road drag preview\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"households\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"display\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"restore\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"company\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"sanctuary\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"labor priority\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"wages and payroll\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"trireme crews\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"harvest storage orders\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"trade and saved storage\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"adventure\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"diplomatic gifts\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"aid from a neighboring city\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"relief expedition\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"tutorial\"",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 13,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 2000 values (1951 with a source, 49 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1795985001864,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 13,
+      "check": "credits",
+      "passed": true,
+      "similarity": null,
+      "note": "app/README.md says the build is for private use and app/CREDITS.md lists the original's files.",
+      "artifacts": [],
+      "at_ms": 1795985001864
+    },
+    {
+      "round": 14,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1795986380761
+    },
+    {
+      "round": 14,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1920×1080).",
+      "artifacts": [
+        "checks/round-0/screenshot.png"
+      ],
+      "at_ms": 1795986385151
+    },
+    {
+      "round": 14,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Camera moved 9.7 tiles; 16 walkers were present and a resident traversed a road.), act (Placed a road and connected housing; treasury change 23 drachmas.), hud (Rendered treasury, residents, food, date and settlement objective in 934 frames.).",
+      "artifacts": [
+        "checks/round-0/self-test.json"
+      ],
+      "at_ms": 1795986396923,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"measured mechanics\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"right mouse pan\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"building inspection\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"road drag preview\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"households\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"display\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"restore\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"company\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"sanctuary\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"labor priority\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"wages and payroll\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"trireme crews\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"harvest storage orders\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"trade and saved storage\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"adventure\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"diplomatic gifts\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"aid from a neighboring city\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"relief expedition\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"tutorial\"",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"character performances\"",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 14,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 2000 values (1951 with a source, 49 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1795986396932,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 14,
+      "check": "credits",
+      "passed": true,
+      "similarity": null,
+      "note": "app/README.md says the build is for private use and app/CREDITS.md lists the original's files.",
+      "artifacts": [],
+      "at_ms": 1795986396932
     }
   ],
-  "agent_session": "01a228f8-7815-7361-8c8b-d581ecd081a0",
+  "agent_session": "01a2290d-bb18-77e2-9f50-8adf7c8925ad",
   "agent_session_by": "codex",
   "agent_session_deep": true,
   "capture_deep": true,
   "allowed_actions": [],
-  "last_reply": "I’ll check what the project generates, add the matching rules to `app/.gitignore`, then rebuild and verify it with Craft Anything.\nAdded `app/.gitignore` so Git skips Unity caches, builds, and private files imported from the game disc while keeping project code and settings. Craft Anything’s `rebuild_check` rebuilt the Mac game and passed the launch and gameplay checks. All 15 tested construction costs matched the project’s records, though a full comparison with the original game remains unverified.",
+  "last_reply": "I’ll check which characters and animations the game uses, create distinct versions for each, then rebuild and run `rebuild_check`.\nThe city currently displays five character sheets. The original roster also includes tradespeople, cavalry, gods, heroes, and creatures. I’ll give the city’s active roles their own designs and add an animated gallery so the rest of the cast can be seen in the game.\nCraft Anything couldn’t approve the fal.ai request in this session. I’ll generate rigged models and animation clips locally, which keeps the asset budget untouched.\nThe local generator produced 129 rigged characters. I’m connecting them to the city and checking that the gallery can load and play each character’s animations.\nThe rebuilt Mac player loads the cast. I’ve also matched campaign encounters to their named heroes and monsters, including Perseus and Medusa, and I’m checking the final animations through the gallery camera.\nThe player tests have confirmed movement in all 667 clips, and I checked rendered poses for eight characters. I made a final adjustment to the horse tack and creature silhouettes, and the rebuild is running again.\nI created 131 original characters and 667 animations locally at no asset cost. Open Menu → Characters to explore the full cast and watch each action. The Mac rebuild and all animation checks passed, with some unrelated game rules still unverified.",
   "asset_budget_usd": 20.0,
   "generate_assets": true,
   "questions": "ask",
@@ -1373,7 +1945,7 @@
     "publish": "ask",
     "delete_outside": "ask",
     "system": "ask",
-    "other_tools": "ask"
+    "other_tools": "allow"
   },
   "decompiled": true
 }

@@ -5,14 +5,13 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using Object=UnityEngine.Object;
 
-public class CityView {
+public partial class CityView {
     public Camera camera;public Texture2D minimap;public Dictionary<string,RenderTexture> icons=new Dictionary<string,RenderTexture>();
     readonly GameObject root;readonly CitySimulation sim;readonly Material stone,walkerMat;
     readonly Dictionary<string,Mesh> models=new Dictionary<string,Mesh>();readonly Dictionary<Site,GameObject> sites=new Dictionary<Site,GameObject>();
     readonly Dictionary<Vector2Int,GameObject> chunks=new Dictionary<Vector2Int,GameObject>();
-    readonly Dictionary<CitySimulation.Walker,GameObject> people=new Dictionary<CitySimulation.Walker,GameObject>();
-    readonly List<Mesh> own=new List<Mesh>();readonly List<GameObject> forces=new List<GameObject>();readonly Texture2D[] persons;MaterialPropertyBlock tint=new MaterialPropertyBlock();
-    GameObject cursor;LineRenderer outline;Material lineMaterial;Mesh personQuad;
+    readonly List<Mesh> own=new List<Mesh>();
+    GameObject cursor;LineRenderer outline;Material lineMaterial;
     readonly Mesh roadPaving,avenuePaving;
     readonly Material blockedOverlay;
     readonly RenderParams buildableRoad,blockedRoad;
@@ -22,10 +21,10 @@ public class CityView {
     static readonly Color Dry=Paint("b6a879"),Grass=Paint("a1aa71"),Grass2=Paint("8a9d65"),Meadow=Paint("b1b675"),Coast=Paint("d9c69d"),Sea=Paint("3f8e96"),Deep=Paint("307985"),Cliff=Paint("a6a58e");
     public CityView(CitySimulation city,Camera cam,float panelWidth) {
         sim=city;camera=cam;panel=panelWidth;root=new GameObject("City landscape");stone=new Material(Resources.Load<Shader>("CitySurface"));
-        walkerMat=new Material(Resources.Load<Shader>("CitySprite"));persons=new[]{"peddler","actor","carrier","soldier","enemy"}.Select(s=>Resources.Load<Texture2D>("Walkers/"+s)).ToArray();
+        walkerMat=new Material(Resources.Load<Shader>("CitySprite"));
         center=new Vector2(sim.data.cx,sim.data.cz);zoom=sim.data.zoom;
         camera.orthographic=true;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Deep;camera.nearClipPlane=.1f;camera.farClipPlane=220;
-        camera.cullingMask=~(1<<8);camera.allowHDR=false;
+        camera.cullingMask=~((1<<8)|(1<<9));camera.allowHDR=false;
         QualitySettings.shadowDistance=100;QualitySettings.shadows=ShadowQuality.All;QualitySettings.shadowResolution=ShadowResolution.High;QualitySettings.shadowCascades=2;
         RenderSettings.ambientLight=new Color(.85f,.84f,.80f);
         var sunlight=new GameObject("Afternoon sun");sunlight.transform.SetParent(root.transform);var light=sunlight.AddComponent<Light>();light.type=LightType.Directional;light.intensity=1.1f;light.transform.rotation=Quaternion.Euler(52,-30,0);light.shadows=LightShadows.Soft;light.shadowStrength=.52f;light.shadowBias=.028f;light.shadowNormalBias=.18f;
@@ -36,7 +35,7 @@ public class CityView {
         blockedOverlay.SetInt("_DepthTest",(int)CompareFunction.Always);
         buildableRoad=PreviewStyle(walkerMat,new Color(.53f,1.3f,1.23f,.5f));
         blockedRoad=PreviewStyle(blockedOverlay,new Color(1.35f,.44f,.42f,.57f));
-        MakeIcons();MakeAtlas();CameraMove(panelWidth);SyncSites();personQuad=MakeQuad();
+        MakeIcons();MakeAtlas();CameraMove(panelWidth);SyncSites();
     }
     RenderParams PreviewStyle(Material material,Color color){
         var properties=new MaterialPropertyBlock();
@@ -57,9 +56,6 @@ public class CityView {
             var position=new Vector3(p.x,sim.land.Y(p.x,p.y)+.09f,p.y);
             Graphics.RenderMesh(available?buildableRoad:blockedRoad,mesh,0,Matrix4x4.TRS(position,rotation,Vector3.one));
         }
-    }
-    Mesh MakeQuad(){
-        var mesh=new Mesh{name="Walker plane"};mesh.vertices=new[]{new Vector3(-.5f,0,0),new Vector3(-.5f,1,0),new Vector3(.5f,1,0),new Vector3(.5f,0,0)};mesh.uv=new[]{new Vector2(0,0),new Vector2(0,1),new Vector2(1,1),new Vector2(1,0)};mesh.colors=new[]{Color.white,Color.white,Color.white,Color.white};mesh.triangles=new[]{0,1,2,0,2,3};mesh.RecalculateBounds();own.Add(mesh);return mesh;
     }
     Mesh Model(string key,int level,int seed,int width=0,int depth=0){
         string id=key+level+"."+seed+"."+width+"."+depth; if(models.TryGetValue(id,out var result))return result;
@@ -134,7 +130,7 @@ public class CityView {
             if(!sites.TryGetValue(s,out var go)){go=Shape(s.rule.label,mesh,stone,root.transform);sites[s]=go;}else go.GetComponent<MeshFilter>().sharedMesh=mesh;
             go.transform.position=new Vector3(s.x+(s.W-1)*.5f,sim.land.Y(s.x,s.z)+.012f,s.z+(s.H-1)*.5f);go.transform.rotation=Quaternion.Euler(0,s.rotated?90:0,0);go.transform.localScale=Vector3.one;
         }
-        sim.changed.Clear();MakeAtlas();
+        sim.changed.Clear();SyncLivestock();MakeAtlas();
     }
     public void CameraMove(float panelWidth){
         panel=panelWidth;float frac=Mathf.Clamp(panel/Screen.width,.15f,.42f);
@@ -157,34 +153,6 @@ public class CityView {
         cursor.SetActive(show);if(!show)return;float y=sim.land.Y(x,z)+.12f;float a=x-.48f,b=z-.48f;
         outline.startColor=outline.endColor=ok?Paint("ffe4a2"):Paint("ec7869");outline.SetPositions(new[]{new Vector3(a,y,b),new Vector3(a+w,y,b),new Vector3(a+w,y,b+h),new Vector3(a,y,b+h)});
     }
-    public void MovePeople(float time){
-        foreach(var w in people.Keys.Where(w=>!sim.walkers.Contains(w)).ToArray()){Object.Destroy(people[w]);people.Remove(w);}
-        foreach(var w in sim.walkers){
-            if(!people.TryGetValue(w,out var go)){go=Shape("Citizen",personQuad,walkerMat,root.transform);people[w]=go;
-                var rend=go.GetComponent<MeshRenderer>();rend.shadowCastingMode=ShadowCastingMode.Off;rend.receiveShadows=false;}
-            var pos=Vector2.Lerp(new Vector2(w.pos.x,w.pos.y),new Vector2(w.next.x,w.next.y),w.phase);
-            go.transform.rotation=camera.transform.rotation;go.transform.localScale=Vector3.one*1.05f;
-            int x=w.pos.x,z=w.pos.y;go.transform.position=new Vector3(pos.x,sim.land.Y(x,z)+.075f,pos.y)+camera.transform.up*(-.25f);
-            Vector2Int d=w.next-w.pos;int direction=d.x>0?3:d.x<0?7:d.y>0?1:5;
-            int fr=Mathf.FloorToInt(time*9+w.source.x)%12,kind=w.role=="market"?0:w.role=="college"?1:2;
-            tint.SetTexture("_MainTex",persons[kind]);tint.SetVector("_MainTex_ST",new Vector4(1f/8,1f/12,direction/8f,(11-fr)/12f));go.GetComponent<MeshRenderer>().SetPropertyBlock(tint);
-        }
-    }
-    public void DrawCompanies(float time){
-        int used=0;
-        void Unit(float x,float z,int slot,bool enemy){
-            GameObject go;
-            if(used==forces.Count){go=Shape("Company",personQuad,walkerMat,root.transform);forces.Add(go);}else go=forces[used];
-            go.SetActive(true);used++;int row=slot/4,col=slot%4;x+=col*.31f;z+=row*.30f;
-            go.transform.rotation=camera.transform.rotation;go.transform.localScale=Vector3.one*1.3f;
-            go.transform.position=new Vector3(x,sim.land.Y(Mathf.RoundToInt(x),Mathf.RoundToInt(z))+.09f,z)-camera.transform.up*.28f;
-            tint.SetTexture("_MainTex",persons[enemy?4:3]);tint.SetVector("_MainTex_ST",new Vector4(1f/8,1f/12,(enemy?3:7)/8f,(11-(Mathf.FloorToInt(time*8+slot)%12))/12f));
-            go.GetComponent<MeshRenderer>().SetPropertyBlock(tint);
-        }
-        foreach(var u in sim.data.companies)for(int n=0;n<Mathf.Min(8,Mathf.CeilToInt((float)u.hp/sim.figures[u.kind].hp));n++)Unit(u.x,u.z,n,false);
-        if(sim.data.raiders>0&&sim.data.invaderPlaced)for(int n=0;n<Mathf.Min(12,Mathf.CeilToInt((float)sim.data.enemyHp/sim.figures["Non Player Greek Hoplite"].hp));n++)Unit(sim.data.invaderX,sim.data.invaderZ,n,true);
-        for(int i=used;i<forces.Count;i++)forces[i].SetActive(false);
-    }
-    public void Dispose(){foreach(var rt in icons.Values){rt.Release();Object.Destroy(rt);}foreach(var o in own)Object.Destroy(o);foreach(var go in chunks.Values)Object.Destroy(go.GetComponent<MeshFilter>().sharedMesh);
+    public void Dispose(){CloseCharacterPreview();foreach(var rt in icons.Values){rt.Release();Object.Destroy(rt);}foreach(var o in own)Object.Destroy(o);foreach(var go in chunks.Values)Object.Destroy(go.GetComponent<MeshFilter>().sharedMesh);
         Object.Destroy(minimap);Object.Destroy(stone);Object.Destroy(walkerMat);Object.Destroy(blockedOverlay);Object.Destroy(lineMaterial);root.SetActive(false);Object.Destroy(root);}
 }

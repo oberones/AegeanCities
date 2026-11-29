@@ -53,7 +53,9 @@ public partial class AegeanGame {
         float side=screenW-rail;
         Top(side);Sidebar(side);MapHud(side);
         if(page!=""&&page!="inspect")Modal();
+#if AEGEAN_BUILD_CHECK
         if(Event.current.type==EventType.Repaint)hudFrames++;
+#endif
     }
     void Top(float side){
         Fill(new Rect(0,0,screenW,52),DeepInk);Line(0,50,screenW,Brass);Emblem(14,6,36);
@@ -157,15 +159,16 @@ public partial class AegeanGame {
         if(s.key=="palace"&&sim.data.companies.Count>0&&B(new Rect(x,y+35,w,30),"Send companies home")){sim.Order(-1,new Vector2Int(s.x,s.z),true);Say(sim.News);}
     }
     void Modal(){
-        Fill(new Rect(0,52,screenW,screenH-52),new Color(.04f,.10f,.11f,.5f));float w=page=="new"||page=="world"||page=="diplomacy"||page=="adventure"?725:page=="ledger"||page=="trade"||page=="workforce"?596:420;
-        float h=page=="new"||page=="world"||page=="diplomacy"||page=="adventure"||page=="workforce"?578:page=="ledger"||page=="trade"?510:page=="settings"?410:378;
+        Fill(new Rect(0,52,screenW,screenH-52),new Color(.04f,.10f,.11f,.5f));float w=page=="characters"?740:page=="new"||page=="world"||page=="diplomacy"||page=="adventure"?725:page=="ledger"||page=="trade"||page=="workforce"?596:420;
+        float h=page=="characters"?552:page=="menu"?405:page=="new"||page=="world"||page=="diplomacy"||page=="adventure"||page=="workforce"?578:page=="ledger"||page=="trade"?510:page=="settings"?410:378;
         Rect box=new Rect((screenW-w)/2,(screenH-h)/2,w,h);Fill(box,Paper);Edge(box,Brass);float x=box.x+23,y=box.y+16,inside=w-46;
-        string title=page=="new"?"Found a city":page=="menu"?"City menu":page=="ledger"?"City ledger":page=="trade"?"Trade ledger":page=="adventure"?"Adventure ledger":page=="world"?"Other cities":page=="diplomacy"?sim.NameOf(diplomaticCity):page=="help"?"Governor’s guide":page=="workforce"?"Workforce":"Settings";
+        string title=page=="characters"?"Characters":page=="new"?"Found a city":page=="menu"?"City menu":page=="ledger"?"City ledger":page=="trade"?"Trade ledger":page=="adventure"?"Adventure ledger":page=="world"?"Other cities":page=="diplomacy"?sim.NameOf(diplomaticCity):page=="help"?"Governor’s guide":page=="workforce"?"Workforce":"Settings";
         T(new Rect(x,y,inside-68,42),title,29,Ink,true);if(B(new Rect(box.xMax-85,y+6,62,27),"Close")){page="";return;}
         y+=51;Line(x,y,inside,Rule);y+=13;
         if(page=="menu"){
-            foreach(var entry in new[]{("Resume city",""),("Save city","save"),("Load saved city","load"),("Found a city","new"),("Settings","settings"),("Governor’s guide","help"),("Quit game","quit")}){if(B(new Rect(x,y,inside,31),entry.Item1)){
+            foreach(var entry in new[]{("Resume city",""),("Save city","save"),("Load saved city","load"),("Found a city","new"),("Characters","characters"),("Settings","settings"),("Governor’s guide","help"),("Quit game","quit")}){if(B(new Rect(x,y,inside,31),entry.Item1)){
                 switch(entry.Item2){case "save":SaveGame();break;case "load":LoadGame();break;case "quit":Application.Quit();break;default:page=entry.Item2;break;}}y+=38;}
+        }else if(page=="characters"){CharacterGallery(x,y,inside);
         }else if(page=="settings"){
             T(new Rect(x,y,inside,28),"Display",18,Ink,true);y+=33;
             if(B(new Rect(x,y,inside,29),Screen.fullScreen?"Use windowed display":"Use full screen"))Screen.fullScreen=!Screen.fullScreen;y+=36;

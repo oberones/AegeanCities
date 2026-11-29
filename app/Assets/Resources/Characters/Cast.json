@@ -1,0 +1,1937 @@
+{
+  "figures": [
+    {
+      "id": "immigrant",
+      "name": "Immigrant",
+      "group": "Citizens",
+      "action": "Set down bundle",
+      "sites": [
+        "house"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Set down bundle",
+        "Fall"
+      ]
+    },
+    {
+      "id": "emigrant",
+      "name": "Emigrant",
+      "group": "Citizens",
+      "action": "Shoulder pack",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Shoulder pack",
+        "Fall"
+      ]
+    },
+    {
+      "id": "homeless-wanderer",
+      "name": "Homeless wanderer",
+      "group": "Citizens",
+      "action": "Ask for alms",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Ask for alms",
+        "Fall"
+      ]
+    },
+    {
+      "id": "new-arrival",
+      "name": "New arrival",
+      "group": "Citizens",
+      "action": "Steady jar",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Steady jar",
+        "Fall"
+      ]
+    },
+    {
+      "id": "elite-immigrant",
+      "name": "Elite immigrant",
+      "group": "Citizens",
+      "action": "Offer tribute",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Offer tribute",
+        "Fall"
+      ]
+    },
+    {
+      "id": "cart-pusher",
+      "name": "Cart pusher",
+      "group": "Citizens",
+      "action": "Push cart",
+      "sites": [
+        "granary"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Push cart",
+        "Fall"
+      ]
+    },
+    {
+      "id": "ox-driver",
+      "name": "Ox driver",
+      "group": "Citizens",
+      "action": "Guide team",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Guide team",
+        "Fall"
+      ]
+    },
+    {
+      "id": "grower",
+      "name": "Grower",
+      "group": "Citizens",
+      "action": "Gather olives",
+      "sites": [
+        "grower",
+        "olive"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Gather olives",
+        "Fall",
+        "Tend vines",
+        "Tend olive trees",
+        "Pick grapes"
+      ]
+    },
+    {
+      "id": "clerk",
+      "name": "Clerk",
+      "group": "Citizens",
+      "action": "Record tally",
+      "sites": [
+        "tax"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Record tally",
+        "Fall"
+      ]
+    },
+    {
+      "id": "superintendent",
+      "name": "Superintendent",
+      "group": "Citizens",
+      "action": "Inspect masonry",
+      "sites": [
+        "maintenance"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Inspect masonry",
+        "Fall",
+        "Carry",
+        "Douse flames"
+      ]
+    },
+    {
+      "id": "storehouse-keeper",
+      "name": "Storehouse keeper",
+      "group": "Citizens",
+      "action": "Check keys",
+      "sites": [
+        "store"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Check keys",
+        "Fall"
+      ]
+    },
+    {
+      "id": "competitor",
+      "name": "Competitor",
+      "group": "Citizens",
+      "action": "Throw javelin",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Throw javelin",
+        "Fall"
+      ]
+    },
+    {
+      "id": "philosopher",
+      "name": "Philosopher",
+      "group": "Citizens",
+      "action": "Unroll scroll",
+      "sites": [
+        "college"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Unroll scroll",
+        "Fall"
+      ]
+    },
+    {
+      "id": "athlete",
+      "name": "Athlete",
+      "group": "Citizens",
+      "action": "Throw discus",
+      "sites": [
+        "gym"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Throw discus",
+        "Fall"
+      ]
+    },
+    {
+      "id": "actor",
+      "name": "Actor",
+      "group": "Citizens",
+      "action": "Present mask",
+      "sites": [
+        "drama"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Present mask",
+        "Fall"
+      ]
+    },
+    {
+      "id": "caravan-merchant",
+      "name": "Caravan merchant",
+      "group": "Citizens",
+      "action": "Weigh goods",
+      "sites": [
+        "trade"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Weigh goods",
+        "Fall"
+      ]
+    },
+    {
+      "id": "disgruntled-citizen",
+      "name": "Disgruntled citizen",
+      "group": "Citizens",
+      "action": "Protest",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Protest",
+        "Fall"
+      ]
+    },
+    {
+      "id": "thief",
+      "name": "Thief",
+      "group": "Citizens",
+      "action": "Conceal pouch",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Conceal pouch",
+        "Fall"
+      ]
+    },
+    {
+      "id": "peddler",
+      "name": "Peddler",
+      "group": "Citizens",
+      "action": "Offer wares",
+      "sites": [
+        "market"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Offer wares",
+        "Fall"
+      ]
+    },
+    {
+      "id": "mugger",
+      "name": "Mugger",
+      "group": "Citizens",
+      "action": "Brandish club",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Brandish club",
+        "Fall"
+      ]
+    },
+    {
+      "id": "vandal",
+      "name": "Vandal",
+      "group": "Citizens",
+      "action": "Hurl stone",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Hurl stone",
+        "Fall"
+      ]
+    },
+    {
+      "id": "outlaw",
+      "name": "Outlaw",
+      "group": "Citizens",
+      "action": "Draw knife",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Draw knife",
+        "Fall"
+      ]
+    },
+    {
+      "id": "shepherd",
+      "name": "Shepherd",
+      "group": "Citizens",
+      "action": "Call flock",
+      "sites": [
+        "sheep"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Call flock",
+        "Fall",
+        "Shear fleece",
+        "Carry",
+        "Defend"
+      ]
+    },
+    {
+      "id": "goatherd",
+      "name": "Goatherd",
+      "group": "Citizens",
+      "action": "Play pipes",
+      "sites": [
+        "dairy"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Play pipes",
+        "Fall",
+        "Milk herd",
+        "Carry",
+        "Defend"
+      ]
+    },
+    {
+      "id": "healer",
+      "name": "Healer",
+      "group": "Citizens",
+      "action": "Grind herbs",
+      "sites": [
+        "healer"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Grind herbs",
+        "Fall"
+      ]
+    },
+    {
+      "id": "worker",
+      "name": "Worker",
+      "group": "Citizens",
+      "action": "Drive peg",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Drive peg",
+        "Fall"
+      ]
+    },
+    {
+      "id": "porter",
+      "name": "Porter",
+      "group": "Citizens",
+      "action": "Shift load",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Shift load",
+        "Fall",
+        "Carry"
+      ]
+    },
+    {
+      "id": "firefighter",
+      "name": "Firefighter",
+      "group": "Citizens",
+      "action": "Douse flames",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Douse flames",
+        "Fall",
+        "Carry"
+      ]
+    },
+    {
+      "id": "delivery-carrier",
+      "name": "Delivery carrier",
+      "group": "Citizens",
+      "action": "Lift crate",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Lift crate",
+        "Fall"
+      ]
+    },
+    {
+      "id": "nobleman",
+      "name": "Nobleman",
+      "group": "Citizens",
+      "action": "Raise cup",
+      "sites": [
+        "elite"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Raise cup",
+        "Fall"
+      ]
+    },
+    {
+      "id": "urchin-collector",
+      "name": "Urchin collector",
+      "group": "Citizens",
+      "action": "Sift catch",
+      "sites": [
+        "urchin"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Sift catch",
+        "Fall",
+        "Swim",
+        "Carry",
+        "Unload catch"
+      ]
+    },
+    {
+      "id": "vendor-assistant",
+      "name": "Vendor assistant",
+      "group": "Citizens",
+      "action": "Pass basket",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Pass basket",
+        "Fall"
+      ]
+    },
+    {
+      "id": "hunter",
+      "name": "Hunter",
+      "group": "Citizens",
+      "action": "Draw bow",
+      "sites": [
+        "hunt"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Draw bow",
+        "Fall",
+        "Carry"
+      ]
+    },
+    {
+      "id": "woodcutter",
+      "name": "Woodcutter",
+      "group": "Citizens",
+      "action": "Chop timber",
+      "sites": [
+        "timber"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Chop timber",
+        "Fall",
+        "Carry"
+      ]
+    },
+    {
+      "id": "contestant",
+      "name": "Contestant",
+      "group": "Citizens",
+      "action": "Salute crowd",
+      "sites": [
+        "stadium"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Salute crowd",
+        "Fall"
+      ]
+    },
+    {
+      "id": "artisan",
+      "name": "Artisan",
+      "group": "Citizens",
+      "action": "Carve detail",
+      "sites": [
+        "sculpture"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Carve detail",
+        "Fall",
+        "Build low"
+      ]
+    },
+    {
+      "id": "water-bearer",
+      "name": "Water bearer",
+      "group": "Citizens",
+      "action": "Pour water",
+      "sites": [
+        "well"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Pour water",
+        "Fall"
+      ]
+    },
+    {
+      "id": "watchman",
+      "name": "Watchman",
+      "group": "Citizens",
+      "action": "Raise lantern",
+      "sites": [
+        "guard"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Raise lantern",
+        "Fall",
+        "Defend"
+      ]
+    },
+    {
+      "id": "copper-miner",
+      "name": "Copper miner",
+      "group": "Citizens",
+      "action": "Hew copper",
+      "sites": [
+        "bronze"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Hew copper",
+        "Fall",
+        "Carry"
+      ]
+    },
+    {
+      "id": "silver-miner",
+      "name": "Silver miner",
+      "group": "Citizens",
+      "action": "Wash ore",
+      "sites": [
+        "mint"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Wash ore",
+        "Fall",
+        "Carry"
+      ]
+    },
+    {
+      "id": "priest",
+      "name": "Priest",
+      "group": "Citizens",
+      "action": "Swing censer",
+      "sites": [
+        "temple"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Swing censer",
+        "Fall"
+      ]
+    },
+    {
+      "id": "plagued-walker",
+      "name": "Plagued walker",
+      "group": "Citizens",
+      "action": "Cough",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Cough",
+        "Fall"
+      ]
+    },
+    {
+      "id": "entranced-citizen",
+      "name": "Entranced citizen",
+      "group": "Citizens",
+      "action": "Reach upward",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Reach upward",
+        "Fall"
+      ]
+    },
+    {
+      "id": "petrified-citizen",
+      "name": "Petrified citizen",
+      "group": "Citizens",
+      "action": "Turn to stone",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Turn to stone",
+        "Fall"
+      ]
+    },
+    {
+      "id": "horse-trainer",
+      "name": "Horse trainer",
+      "group": "Citizens",
+      "action": "Gather reins",
+      "sites": [
+        "ranch"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Gather reins",
+        "Fall"
+      ]
+    },
+    {
+      "id": "fleece-vendor",
+      "name": "Fleece vendor",
+      "group": "Citizens",
+      "action": "Sort fleece",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Sort fleece",
+        "Fall"
+      ]
+    },
+    {
+      "id": "arms-vendor",
+      "name": "Arms vendor",
+      "group": "Citizens",
+      "action": "Polish bronze",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Polish bronze",
+        "Fall"
+      ]
+    },
+    {
+      "id": "food-vendor",
+      "name": "Food vendor",
+      "group": "Citizens",
+      "action": "Offer bread",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Offer bread",
+        "Fall"
+      ]
+    },
+    {
+      "id": "oil-vendor",
+      "name": "Oil vendor",
+      "group": "Citizens",
+      "action": "Measure oil",
+      "sites": [
+        "press"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Measure oil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "wine-vendor",
+      "name": "Wine vendor",
+      "group": "Citizens",
+      "action": "Pour wine",
+      "sites": [
+        "wine"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Pour wine",
+        "Fall"
+      ]
+    },
+    {
+      "id": "horse-vendor",
+      "name": "Horse vendor",
+      "group": "Citizens",
+      "action": "Show bridle",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Show bridle",
+        "Fall"
+      ]
+    },
+    {
+      "id": "stonecutter",
+      "name": "Stonecutter",
+      "group": "Citizens",
+      "action": "Dress stone",
+      "sites": [
+        "quarry"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Dress stone",
+        "Fall"
+      ]
+    },
+    {
+      "id": "fisher",
+      "name": "Fisher",
+      "group": "Citizens",
+      "action": "Land fish",
+      "sites": [
+        "fish"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Land fish",
+        "Fall"
+      ]
+    },
+    {
+      "id": "wheat-reaper",
+      "name": "Wheat reaper",
+      "group": "Citizens",
+      "action": "Reap wheat",
+      "sites": [
+        "wheat"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Reap wheat",
+        "Fall"
+      ]
+    },
+    {
+      "id": "onion-farmer",
+      "name": "Onion farmer",
+      "group": "Citizens",
+      "action": "Braid onions",
+      "sites": [
+        "onion"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Braid onions",
+        "Fall"
+      ]
+    },
+    {
+      "id": "carrot-farmer",
+      "name": "Carrot farmer",
+      "group": "Citizens",
+      "action": "Pull roots",
+      "sites": [
+        "carrot"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Pull roots",
+        "Fall"
+      ]
+    },
+    {
+      "id": "vintner",
+      "name": "Vintner",
+      "group": "Citizens",
+      "action": "Pick grapes",
+      "sites": [
+        "grape"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Pick grapes",
+        "Fall"
+      ]
+    },
+    {
+      "id": "shipwright",
+      "name": "Shipwright",
+      "group": "Citizens",
+      "action": "Shape hull",
+      "sites": [
+        "wharf"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Shape hull",
+        "Fall"
+      ]
+    },
+    {
+      "id": "dock-loader",
+      "name": "Dock loader",
+      "group": "Citizens",
+      "action": "Hoist sack",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Hoist sack",
+        "Fall"
+      ]
+    },
+    {
+      "id": "dock-lookout",
+      "name": "Dock lookout",
+      "group": "Citizens",
+      "action": "Scan horizon",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Scan horizon",
+        "Fall"
+      ]
+    },
+    {
+      "id": "pier-clerk",
+      "name": "Pier clerk",
+      "group": "Citizens",
+      "action": "Mark arrivals",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Mark arrivals",
+        "Fall"
+      ]
+    },
+    {
+      "id": "warehouse-clerk",
+      "name": "Warehouse clerk",
+      "group": "Citizens",
+      "action": "Check inventory",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Check inventory",
+        "Fall"
+      ]
+    },
+    {
+      "id": "trade-clerk",
+      "name": "Trade clerk",
+      "group": "Citizens",
+      "action": "Stamp seal",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Stamp seal",
+        "Fall"
+      ]
+    },
+    {
+      "id": "palace-steward",
+      "name": "Palace steward",
+      "group": "Citizens",
+      "action": "Announce visitor",
+      "sites": [
+        "palace"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Announce visitor",
+        "Fall"
+      ]
+    },
+    {
+      "id": "wrestler",
+      "name": "Wrestler",
+      "group": "Citizens",
+      "action": "Grapple",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Grapple",
+        "Fall"
+      ]
+    },
+    {
+      "id": "worshipper",
+      "name": "Worshipper",
+      "group": "Citizens",
+      "action": "Offer libation",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Offer libation",
+        "Fall"
+      ]
+    },
+    {
+      "id": "theater-chorus",
+      "name": "Theater chorus",
+      "group": "Citizens",
+      "action": "Sing chorus",
+      "sites": [
+        "theatre"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Sing chorus",
+        "Fall"
+      ]
+    },
+    {
+      "id": "orator",
+      "name": "Orator",
+      "group": "Citizens",
+      "action": "Address crowd",
+      "sites": [
+        "podium"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Address crowd",
+        "Fall"
+      ]
+    },
+    {
+      "id": "bronzesmith",
+      "name": "Bronzesmith",
+      "group": "Citizens",
+      "action": "Beat bronze",
+      "sites": [
+        "armor"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Beat bronze",
+        "Fall"
+      ]
+    },
+    {
+      "id": "hall-attendant",
+      "name": "Hall attendant",
+      "group": "Citizens",
+      "action": "Light brazier",
+      "sites": [
+        "hall"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Light brazier",
+        "Fall"
+      ]
+    },
+    {
+      "id": "rabble",
+      "name": "Rabble",
+      "group": "Soldiers",
+      "action": "Cast sling",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Cast sling",
+        "Recoil",
+        "Fall",
+        "Close strike"
+      ]
+    },
+    {
+      "id": "hoplite",
+      "name": "Hoplite",
+      "group": "Soldiers",
+      "action": "Thrust spear",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Thrust spear",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "horseman",
+      "name": "Horseman",
+      "group": "Soldiers",
+      "action": "Couch lance",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Couch lance",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "standard-bearer",
+      "name": "Standard bearer",
+      "group": "Soldiers",
+      "action": "Rally",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Rally",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "wall-sentry",
+      "name": "Wall sentry",
+      "group": "Soldiers",
+      "action": "Throw javelin",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Throw javelin",
+        "Recoil",
+        "Fall",
+        "Patrol",
+        "Close strike"
+      ]
+    },
+    {
+      "id": "tower-sentry",
+      "name": "Tower sentry",
+      "group": "Soldiers",
+      "action": "Draw bow",
+      "sites": [
+        "tower"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Draw bow",
+        "Recoil",
+        "Fall",
+        "Patrol"
+      ]
+    },
+    {
+      "id": "greek-hoplite",
+      "name": "Greek hoplite",
+      "group": "Soldiers",
+      "action": "Shield thrust",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Shield thrust",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "greek-skirmisher",
+      "name": "Greek skirmisher",
+      "group": "Soldiers",
+      "action": "Sling volley",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Sling volley",
+        "Recoil",
+        "Fall",
+        "Close strike"
+      ]
+    },
+    {
+      "id": "greek-horseman",
+      "name": "Greek horseman",
+      "group": "Soldiers",
+      "action": "Mounted charge",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Mounted charge",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "trojan-swordsman",
+      "name": "Trojan swordsman",
+      "group": "Soldiers",
+      "action": "Slash",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Slash",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "trojan-javelineer",
+      "name": "Trojan javelineer",
+      "group": "Soldiers",
+      "action": "Overarm cast",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Overarm cast",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "trojan-horseman",
+      "name": "Trojan horseman",
+      "group": "Soldiers",
+      "action": "Mounted slash",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Mounted slash",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "persian-infantry",
+      "name": "Persian infantry",
+      "group": "Soldiers",
+      "action": "Hook strike",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Hook strike",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "persian-archer",
+      "name": "Persian archer",
+      "group": "Soldiers",
+      "action": "Loose arrow",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Loose arrow",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "persian-cavalry",
+      "name": "Persian cavalry",
+      "group": "Soldiers",
+      "action": "Mounted shot",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Mounted shot",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "centaur-swordsman",
+      "name": "Centaur swordsman",
+      "group": "Soldiers",
+      "action": "Galloping cut",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Galloping cut",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "centaur-archer",
+      "name": "Centaur archer",
+      "group": "Soldiers",
+      "action": "Turning shot",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Turning shot",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "amazon-warrior",
+      "name": "Amazon warrior",
+      "group": "Soldiers",
+      "action": "Overhand thrust",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Overhand thrust",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "amazon-archer",
+      "name": "Amazon archer",
+      "group": "Soldiers",
+      "action": "Kneeling shot",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Kneeling shot",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "warrior-of-ares",
+      "name": "Warrior of Ares",
+      "group": "Soldiers",
+      "action": "Shield bash",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Shield bash",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "zeus",
+      "name": "Zeus",
+      "group": "Gods",
+      "action": "Call lightning",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Call lightning",
+        "Appear",
+        "Bless",
+        "Smite",
+        "Depart"
+      ]
+    },
+    {
+      "id": "poseidon",
+      "name": "Poseidon",
+      "group": "Gods",
+      "action": "Raise tide",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Raise tide",
+        "Appear",
+        "Bless",
+        "Smite",
+        "Depart"
+      ]
+    },
+    {
+      "id": "demeter",
+      "name": "Demeter",
+      "group": "Gods",
+      "action": "Scatter grain",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Scatter grain",
+        "Appear",
+        "Bless",
+        "Smite",
+        "Depart"
+      ]
+    },
+    {
+      "id": "apollo",
+      "name": "Apollo",
+      "group": "Gods",
+      "action": "Pluck lyre",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Pluck lyre",
+        "Appear",
+        "Bless",
+        "Smite",
+        "Depart"
+      ]
+    },
+    {
+      "id": "artemis",
+      "name": "Artemis",
+      "group": "Gods",
+      "action": "Moonshot",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Moonshot",
+        "Appear",
+        "Bless",
+        "Smite",
+        "Depart"
+      ]
+    },
+    {
+      "id": "ares",
+      "name": "Ares",
+      "group": "Gods",
+      "action": "Brandish blade",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Brandish blade",
+        "Appear",
+        "Bless",
+        "Smite",
+        "Depart"
+      ]
+    },
+    {
+      "id": "aphrodite",
+      "name": "Aphrodite",
+      "group": "Gods",
+      "action": "Scatter petals",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Scatter petals",
+        "Appear",
+        "Bless",
+        "Smite",
+        "Depart"
+      ]
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes",
+      "group": "Gods",
+      "action": "Swift salute",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Swift salute",
+        "Appear",
+        "Bless",
+        "Smite",
+        "Depart",
+        "Run"
+      ]
+    },
+    {
+      "id": "athena",
+      "name": "Athena",
+      "group": "Gods",
+      "action": "Aegis guard",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Aegis guard",
+        "Appear",
+        "Bless",
+        "Smite",
+        "Depart"
+      ]
+    },
+    {
+      "id": "hephaestus",
+      "name": "Hephaestus",
+      "group": "Gods",
+      "action": "Strike anvil",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Strike anvil",
+        "Appear",
+        "Bless",
+        "Smite",
+        "Depart"
+      ]
+    },
+    {
+      "id": "dionysus",
+      "name": "Dionysus",
+      "group": "Gods",
+      "action": "Lift grapes",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Lift grapes",
+        "Appear",
+        "Bless",
+        "Smite",
+        "Depart"
+      ]
+    },
+    {
+      "id": "hades",
+      "name": "Hades",
+      "group": "Gods",
+      "action": "Summon shades",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Summon shades",
+        "Appear",
+        "Bless",
+        "Smite",
+        "Depart"
+      ]
+    },
+    {
+      "id": "achilles",
+      "name": "Achilles",
+      "group": "Heroes",
+      "action": "Lunging strike",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Lunging strike",
+        "Recoil",
+        "Fall",
+        "Celebrate"
+      ]
+    },
+    {
+      "id": "hector",
+      "name": "Hector",
+      "group": "Heroes",
+      "action": "Brace shield",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Brace shield",
+        "Recoil",
+        "Fall",
+        "Celebrate",
+        "Counterattack"
+      ]
+    },
+    {
+      "id": "heracles",
+      "name": "Heracles",
+      "group": "Heroes",
+      "action": "Club sweep",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Club sweep",
+        "Recoil",
+        "Fall",
+        "Celebrate"
+      ]
+    },
+    {
+      "id": "jason",
+      "name": "Jason",
+      "group": "Heroes",
+      "action": "Rally crew",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Rally crew",
+        "Recoil",
+        "Fall",
+        "Celebrate"
+      ]
+    },
+    {
+      "id": "odysseus",
+      "name": "Odysseus",
+      "group": "Heroes",
+      "action": "Aim and loose",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Aim and loose",
+        "Recoil",
+        "Fall",
+        "Celebrate"
+      ]
+    },
+    {
+      "id": "perseus",
+      "name": "Perseus",
+      "group": "Heroes",
+      "action": "Leaping cut",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Leaping cut",
+        "Recoil",
+        "Fall",
+        "Celebrate"
+      ]
+    },
+    {
+      "id": "theseus",
+      "name": "Theseus",
+      "group": "Heroes",
+      "action": "Wide slash",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Wide slash",
+        "Recoil",
+        "Fall",
+        "Celebrate"
+      ]
+    },
+    {
+      "id": "calydonian-boar",
+      "name": "Calydonian boar",
+      "group": "Creatures",
+      "action": "Gore",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Gore",
+        "Recoil",
+        "Fall",
+        "Counterattack"
+      ]
+    },
+    {
+      "id": "cerberus",
+      "name": "Cerberus",
+      "group": "Creatures",
+      "action": "Triple bite",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Triple bite",
+        "Recoil",
+        "Fall",
+        "Counterattack"
+      ]
+    },
+    {
+      "id": "cyclops",
+      "name": "Cyclops",
+      "group": "Creatures",
+      "action": "Ground smash",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Ground smash",
+        "Recoil",
+        "Fall",
+        "Counterattack"
+      ]
+    },
+    {
+      "id": "dragon",
+      "name": "Dragon",
+      "group": "Creatures",
+      "action": "Wing buffet",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Wing buffet",
+        "Recoil",
+        "Fall",
+        "Counterattack"
+      ]
+    },
+    {
+      "id": "hydra",
+      "name": "Hydra",
+      "group": "Creatures",
+      "action": "Serpent strike",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Serpent strike",
+        "Recoil",
+        "Fall",
+        "Counterattack"
+      ]
+    },
+    {
+      "id": "kraken",
+      "name": "Kraken",
+      "group": "Creatures",
+      "action": "Sweep arms",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Sweep arms",
+        "Recoil",
+        "Fall",
+        "Counterattack"
+      ]
+    },
+    {
+      "id": "maenad",
+      "name": "Maenad",
+      "group": "Creatures",
+      "action": "Frenzied dance",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Frenzied dance",
+        "Recoil",
+        "Fall",
+        "Counterattack"
+      ]
+    },
+    {
+      "id": "medusa",
+      "name": "Medusa",
+      "group": "Creatures",
+      "action": "Petrifying gaze",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Petrifying gaze",
+        "Recoil",
+        "Fall",
+        "Counterattack"
+      ]
+    },
+    {
+      "id": "minotaur",
+      "name": "Minotaur",
+      "group": "Creatures",
+      "action": "Horn rush",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Horn rush",
+        "Recoil",
+        "Fall",
+        "Counterattack"
+      ]
+    },
+    {
+      "id": "satyr",
+      "name": "Satyr",
+      "group": "Creatures",
+      "action": "Pipe dance",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Pipe dance",
+        "Recoil",
+        "Fall",
+        "Counterattack"
+      ]
+    },
+    {
+      "id": "scylla",
+      "name": "Scylla",
+      "group": "Creatures",
+      "action": "Snap jaws",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Snap jaws",
+        "Recoil",
+        "Fall",
+        "Counterattack"
+      ]
+    },
+    {
+      "id": "talos",
+      "name": "Talos",
+      "group": "Creatures",
+      "action": "Bronze stomp",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Bronze stomp",
+        "Recoil",
+        "Fall",
+        "Counterattack"
+      ]
+    },
+    {
+      "id": "sheep",
+      "name": "Sheep",
+      "group": "Animals",
+      "action": "Graze",
+      "sites": [
+        "pasture"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Graze",
+        "Recoil",
+        "Fall",
+        "Lie down",
+        "Defend"
+      ]
+    },
+    {
+      "id": "shorn-sheep",
+      "name": "Shorn sheep",
+      "group": "Animals",
+      "action": "Browse",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Browse",
+        "Recoil",
+        "Fall",
+        "Lie down",
+        "Defend"
+      ]
+    },
+    {
+      "id": "goat",
+      "name": "Goat",
+      "group": "Animals",
+      "action": "Butt horns",
+      "sites": [
+        "goat"
+      ],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Butt horns",
+        "Recoil",
+        "Fall",
+        "Lie down",
+        "Defend"
+      ]
+    },
+    {
+      "id": "horse",
+      "name": "Horse",
+      "group": "Animals",
+      "action": "Rear",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Rear",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "donkey",
+      "name": "Donkey",
+      "group": "Animals",
+      "action": "Shake packs",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Shake packs",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "ox",
+      "name": "Ox",
+      "group": "Animals",
+      "action": "Pull yoke",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Pull yoke",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "boar",
+      "name": "Boar",
+      "group": "Animals",
+      "action": "Root in soil",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Root in soil",
+        "Recoil",
+        "Fall",
+        "Lie down",
+        "Pounce"
+      ]
+    },
+    {
+      "id": "wolf",
+      "name": "Wolf",
+      "group": "Animals",
+      "action": "Howl",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Howl",
+        "Recoil",
+        "Fall",
+        "Lie down",
+        "Pounce"
+      ]
+    },
+    {
+      "id": "leaping-fish",
+      "name": "Leaping fish",
+      "group": "Animals",
+      "action": "Leap",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Leap",
+        "Recoil",
+        "Fall"
+      ]
+    },
+    {
+      "id": "sacrificial-cow",
+      "name": "Sacrificial cow",
+      "group": "Animals",
+      "action": "Low",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Low",
+        "Recoil",
+        "Fall"
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@
 /[Uu]ser[Ss]ettings/
 /[Bb]uild/
 /[Bb]uilds/
+/Release/
 /[Mm]emoryCaptures/
 /[Rr]ecordings/
 /shots/now.png
@@ -24,7 +25,6 @@
 /Assets/Resources/Maps/map[0-9]*.bytes
 /Assets/Resources/Maps/tutorial[0-9]*.json
 /Assets/Resources/Maps/index.json
-/Assets/Resources/Walkers/*.png
 /Assets/Resources/AmbientGroups.json
 /Assets/Resources/CityRules.json
 /Assets/Resources/CityType.png

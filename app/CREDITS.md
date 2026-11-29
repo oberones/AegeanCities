@@ -1,5 +1,13 @@
 # Private asset inventory
 
+The city simulation and controls were written for this Unity game. The original Windows program (`Zeus.exe`) served as a reference during development. The Mac game runs the new code.
+
+The music, voices, narration and sound effects come from *Zeus: Master of Olympus*. Some on-screen lettering also comes from the original game. The character models and animation clips were made for this edition.
+
+The game reads converted data for 44 maps, the starting towns in 16 tutorials, and the adventures’ episode titles, goals and trade prices. Building costs, housing capacities, combat ratings and the layouts of the palace and sanctuaries also come from the original files. The 3D building models, trees and terrain rendering were created for this edition.
+
+## Original files and their uses
+
 Source root: /Users/oberon/Downloads/zeus
 
 - `Audio/Music/Afigisi.mp3` — Music.
@@ -365,10 +373,8 @@ Source root: /Users/oberon/Downloads/zeus
 - `data1.cab / Executable/Audio/Wavs/place_building.wav` — City sound.
 - `data1.cab / Executable/Audio/music.txt` — Music sequence.
 - `data1.cab / Executable/Audio/sound_fxU.txt` — Original ambient sound categories and weights.
-- `data1.cab / Executable/DATA/SprMain.555` — Original animated walker frames or bitmap type.
-- `data1.cab / Executable/DATA/SprMain.sg3` — Original animated walker frames or bitmap type.
-- `data1.cab / Executable/DATA/Zeus_Fonts.sg3` — Original animated walker frames or bitmap type.
-- `data1.cab / Executable/DATA/zeus_Fonts.555` — Original animated walker frames or bitmap type.
+- `data1.cab / Executable/DATA/Zeus_Fonts.sg3` — Bitmap type.
+- `data1.cab / Executable/DATA/zeus_Fonts.555` — Bitmap type.
 - `data1.cab / Executable/Model/Figure_model_easy.txt` — Soldier and walker ratings by difficulty.
 - `data1.cab / Executable/Model/Figure_model_hard.txt` — Soldier and walker ratings by difficulty.
 - `data1.cab / Executable/Model/Figure_model_impossible.txt` — Soldier and walker ratings by difficulty.
@@ -397,10 +403,148 @@ Source root: /Users/oberon/Downloads/zeus
 - `data1.cab / Executable/Zeus_MM.eng` — Short episode titles.
 - `data1.cab / Executable/Zeus_Text.eng` — Names of neighboring cities and evidence for patron blessings and hero roles.
 
-The 3D terrain, architecture, vegetation, interface and shaders were made for this project. No fal.ai asset was returned.
+## Project artwork and import tools
+
+The 3D terrain, architecture, vegetation, interface and shaders were made for this project.
 
 The carding shed, dairy, hunting lodge and urchin quay are original models built in Unity from the geometry in `Assets/Scripts/ProductionBuildings.cs`.
 
 `Assets/Scripts/IndustryBuildings.cs` contains the original Unity models for the Grower’s Lodge, Timber Mill, Marble Quarry, Winery and Mint, including their workshop tools, harvest baskets, amphorae and coinage.
 
 The offline importer uses unshield (MIT) and the map and sprite readers in [zeus-poseidon-arm64](https://github.com/nic0lasm/zeus-poseidon-arm64/tree/main/formats). The adventure record layout was cross-checked against the [eZeus campaign reader](https://github.com/MaurycyLiebner/eZeus/blob/6ba92be13551a5506cb71d450db2fd0933075c82/engine/ecampaignreadpak.cpp). Converter licenses are in Tools.
+
+## Character models and animation
+
+The following rigged models, vertex colors and embedded motions were created locally with the project’s original Python artwork in `Tools/characters/`. The catalog at `Assets/Resources/Characters/Cast.json` lists each figure’s clips and city role. Original figure tables and sprite index names supplied the roster. The animation categories and adventure encounter slots were checked against the [eZeus character reader](https://github.com/MaurycyLiebner/eZeus/blob/6ba92be13551a5506cb71d450db2fd0933075c82/textures/echaractertextures.cpp) and [campaign reader](https://github.com/MaurycyLiebner/eZeus/blob/6ba92be13551a5506cb71d450db2fd0933075c82/engine/ecampaignreadpak.cpp).
+
+- `Assets/Resources/Characters/immigrant.glb` — Immigrant.
+- `Assets/Resources/Characters/emigrant.glb` — Emigrant.
+- `Assets/Resources/Characters/homeless-wanderer.glb` — Homeless wanderer.
+- `Assets/Resources/Characters/new-arrival.glb` — New arrival.
+- `Assets/Resources/Characters/elite-immigrant.glb` — Elite immigrant.
+- `Assets/Resources/Characters/cart-pusher.glb` — Cart pusher.
+- `Assets/Resources/Characters/ox-driver.glb` — Ox driver.
+- `Assets/Resources/Characters/grower.glb` — Grower.
+- `Assets/Resources/Characters/clerk.glb` — Clerk.
+- `Assets/Resources/Characters/superintendent.glb` — Superintendent.
+- `Assets/Resources/Characters/storehouse-keeper.glb` — Storehouse keeper.
+- `Assets/Resources/Characters/competitor.glb` — Competitor.
+- `Assets/Resources/Characters/philosopher.glb` — Philosopher.
+- `Assets/Resources/Characters/athlete.glb` — Athlete.
+- `Assets/Resources/Characters/actor.glb` — Actor.
+- `Assets/Resources/Characters/caravan-merchant.glb` — Caravan merchant.
+- `Assets/Resources/Characters/disgruntled-citizen.glb` — Disgruntled citizen.
+- `Assets/Resources/Characters/thief.glb` — Thief.
+- `Assets/Resources/Characters/peddler.glb` — Peddler.
+- `Assets/Resources/Characters/mugger.glb` — Mugger.
+- `Assets/Resources/Characters/vandal.glb` — Vandal.
+- `Assets/Resources/Characters/outlaw.glb` — Outlaw.
+- `Assets/Resources/Characters/shepherd.glb` — Shepherd.
+- `Assets/Resources/Characters/goatherd.glb` — Goatherd.
+- `Assets/Resources/Characters/healer.glb` — Healer.
+- `Assets/Resources/Characters/worker.glb` — Worker.
+- `Assets/Resources/Characters/porter.glb` — Porter.
+- `Assets/Resources/Characters/firefighter.glb` — Firefighter.
+- `Assets/Resources/Characters/delivery-carrier.glb` — Delivery carrier.
+- `Assets/Resources/Characters/nobleman.glb` — Nobleman.
+- `Assets/Resources/Characters/urchin-collector.glb` — Urchin collector.
+- `Assets/Resources/Characters/vendor-assistant.glb` — Vendor assistant.
+- `Assets/Resources/Characters/hunter.glb` — Hunter.
+- `Assets/Resources/Characters/woodcutter.glb` — Woodcutter.
+- `Assets/Resources/Characters/contestant.glb` — Contestant.
+- `Assets/Resources/Characters/artisan.glb` — Artisan.
+- `Assets/Resources/Characters/water-bearer.glb` — Water bearer.
+- `Assets/Resources/Characters/watchman.glb` — Watchman.
+- `Assets/Resources/Characters/copper-miner.glb` — Copper miner.
+- `Assets/Resources/Characters/silver-miner.glb` — Silver miner.
+- `Assets/Resources/Characters/priest.glb` — Priest.
+- `Assets/Resources/Characters/plagued-walker.glb` — Plagued walker.
+- `Assets/Resources/Characters/entranced-citizen.glb` — Entranced citizen.
+- `Assets/Resources/Characters/petrified-citizen.glb` — Petrified citizen.
+- `Assets/Resources/Characters/horse-trainer.glb` — Horse trainer.
+- `Assets/Resources/Characters/fleece-vendor.glb` — Fleece vendor.
+- `Assets/Resources/Characters/arms-vendor.glb` — Arms vendor.
+- `Assets/Resources/Characters/food-vendor.glb` — Food vendor.
+- `Assets/Resources/Characters/oil-vendor.glb` — Oil vendor.
+- `Assets/Resources/Characters/wine-vendor.glb` — Wine vendor.
+- `Assets/Resources/Characters/horse-vendor.glb` — Horse vendor.
+- `Assets/Resources/Characters/stonecutter.glb` — Stonecutter.
+- `Assets/Resources/Characters/fisher.glb` — Fisher.
+- `Assets/Resources/Characters/wheat-reaper.glb` — Wheat reaper.
+- `Assets/Resources/Characters/onion-farmer.glb` — Onion farmer.
+- `Assets/Resources/Characters/carrot-farmer.glb` — Carrot farmer.
+- `Assets/Resources/Characters/vintner.glb` — Vintner.
+- `Assets/Resources/Characters/shipwright.glb` — Shipwright.
+- `Assets/Resources/Characters/dock-loader.glb` — Dock loader.
+- `Assets/Resources/Characters/dock-lookout.glb` — Dock lookout.
+- `Assets/Resources/Characters/pier-clerk.glb` — Pier clerk.
+- `Assets/Resources/Characters/warehouse-clerk.glb` — Warehouse clerk.
+- `Assets/Resources/Characters/trade-clerk.glb` — Trade clerk.
+- `Assets/Resources/Characters/palace-steward.glb` — Palace steward.
+- `Assets/Resources/Characters/wrestler.glb` — Wrestler.
+- `Assets/Resources/Characters/worshipper.glb` — Worshipper.
+- `Assets/Resources/Characters/theater-chorus.glb` — Theater chorus.
+- `Assets/Resources/Characters/orator.glb` — Orator.
+- `Assets/Resources/Characters/bronzesmith.glb` — Bronzesmith.
+- `Assets/Resources/Characters/hall-attendant.glb` — Hall attendant.
+- `Assets/Resources/Characters/rabble.glb` — Rabble.
+- `Assets/Resources/Characters/hoplite.glb` — Hoplite.
+- `Assets/Resources/Characters/horseman.glb` — Horseman.
+- `Assets/Resources/Characters/standard-bearer.glb` — Standard bearer.
+- `Assets/Resources/Characters/wall-sentry.glb` — Wall sentry.
+- `Assets/Resources/Characters/tower-sentry.glb` — Tower sentry.
+- `Assets/Resources/Characters/greek-hoplite.glb` — Greek hoplite.
+- `Assets/Resources/Characters/greek-skirmisher.glb` — Greek skirmisher.
+- `Assets/Resources/Characters/greek-horseman.glb` — Greek horseman.
+- `Assets/Resources/Characters/trojan-swordsman.glb` — Trojan swordsman.
+- `Assets/Resources/Characters/trojan-javelineer.glb` — Trojan javelineer.
+- `Assets/Resources/Characters/trojan-horseman.glb` — Trojan horseman.
+- `Assets/Resources/Characters/persian-infantry.glb` — Persian infantry.
+- `Assets/Resources/Characters/persian-archer.glb` — Persian archer.
+- `Assets/Resources/Characters/persian-cavalry.glb` — Persian cavalry.
+- `Assets/Resources/Characters/centaur-swordsman.glb` — Centaur swordsman.
+- `Assets/Resources/Characters/centaur-archer.glb` — Centaur archer.
+- `Assets/Resources/Characters/amazon-warrior.glb` — Amazon warrior.
+- `Assets/Resources/Characters/amazon-archer.glb` — Amazon archer.
+- `Assets/Resources/Characters/warrior-of-ares.glb` — Warrior of Ares.
+- `Assets/Resources/Characters/zeus.glb` — Zeus.
+- `Assets/Resources/Characters/poseidon.glb` — Poseidon.
+- `Assets/Resources/Characters/demeter.glb` — Demeter.
+- `Assets/Resources/Characters/apollo.glb` — Apollo.
+- `Assets/Resources/Characters/artemis.glb` — Artemis.
+- `Assets/Resources/Characters/ares.glb` — Ares.
+- `Assets/Resources/Characters/aphrodite.glb` — Aphrodite.
+- `Assets/Resources/Characters/hermes.glb` — Hermes.
+- `Assets/Resources/Characters/athena.glb` — Athena.
+- `Assets/Resources/Characters/hephaestus.glb` — Hephaestus.
+- `Assets/Resources/Characters/dionysus.glb` — Dionysus.
+- `Assets/Resources/Characters/hades.glb` — Hades.
+- `Assets/Resources/Characters/achilles.glb` — Achilles.
+- `Assets/Resources/Characters/hector.glb` — Hector.
+- `Assets/Resources/Characters/heracles.glb` — Heracles.
+- `Assets/Resources/Characters/jason.glb` — Jason.
+- `Assets/Resources/Characters/odysseus.glb` — Odysseus.
+- `Assets/Resources/Characters/perseus.glb` — Perseus.
+- `Assets/Resources/Characters/theseus.glb` — Theseus.
+- `Assets/Resources/Characters/calydonian-boar.glb` — Calydonian boar.
+- `Assets/Resources/Characters/cerberus.glb` — Cerberus.
+- `Assets/Resources/Characters/cyclops.glb` — Cyclops.
+- `Assets/Resources/Characters/dragon.glb` — Dragon.
+- `Assets/Resources/Characters/hydra.glb` — Hydra.
+- `Assets/Resources/Characters/kraken.glb` — Kraken.
+- `Assets/Resources/Characters/maenad.glb` — Maenad.
+- `Assets/Resources/Characters/medusa.glb` — Medusa.
+- `Assets/Resources/Characters/minotaur.glb` — Minotaur.
+- `Assets/Resources/Characters/satyr.glb` — Satyr.
+- `Assets/Resources/Characters/scylla.glb` — Scylla.
+- `Assets/Resources/Characters/talos.glb` — Talos.
+- `Assets/Resources/Characters/sheep.glb` — Sheep.
+- `Assets/Resources/Characters/shorn-sheep.glb` — Shorn sheep.
+- `Assets/Resources/Characters/goat.glb` — Goat.
+- `Assets/Resources/Characters/horse.glb` — Horse.
+- `Assets/Resources/Characters/donkey.glb` — Donkey.
+- `Assets/Resources/Characters/ox.glb` — Ox.
+- `Assets/Resources/Characters/boar.glb` — Boar.
+- `Assets/Resources/Characters/wolf.glb` — Wolf.
+- `Assets/Resources/Characters/leaping-fish.glb` — Leaping fish.
+- `Assets/Resources/Characters/sacrificial-cow.glb` — Sacrificial cow.

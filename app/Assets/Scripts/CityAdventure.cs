@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 
 [Serializable] public class EpisodeGoal { public int type,a,b,c; }
-[Serializable] public class CityEvent { public int id,kind,month,year,amount,resource,city,trigger;public bool onComplete; }
+[Serializable] public class CityEvent { public string[] cast;public int id,kind,month,year,amount,resource,city,trigger;public bool onComplete; }
 [Serializable] public class Episode { public string title,voice;public EpisodeGoal[] goals;public string[] allowed;public int[] gods;public CityEvent[] events;public bool nextColony; }
 [Serializable] public class Neighbor { public string name;public int kind,x,y,favor,strength;public int[] buys,sells; }
 [Serializable] public class Scenario { public int map,parent,year,funds;public Episode[] episodes;public Neighbor[] neighbors;public int[] prices; }
@@ -104,11 +104,23 @@ public partial class CitySimulation {
         else if((g.a&255)==21){count=WithdrawFood(need);}
         data.reserved[slot]+=count;News="Set aside "+count+" for this episode.";
     }
+    public Action<string,Site,string> heroShown;
+    public string EpisodeFigure(int kind){
+        var events=Episode?.events;
+        if(events==null)return null;
+        var matches=events.Where(e=>e.kind==kind&&e.cast!=null&&e.cast.Length>0);
+        var evt=matches.LastOrDefault(e=>data.eventsSeen.Contains(e.id))??matches.FirstOrDefault();
+        return evt?.cast[0];
+    }
     public void Petition(){
         if(!data.sites.Any(s=>s.key=="hall"&&s.net>=0)){News="Build a hero’s hall on a road.";return;}
         if(Population<160||Food<4||data.coins<200){News="The hero asks for 160 residents, 4 food loads and 200 drachmas.";return;}
         WithdrawFood(4);data.coins-=200;
-        if(data.monster>0||Episode?.goals.Any(g=>g.type==5&&data.slain==0)==true){data.monster=0;data.slain++;News="Your hero defeated the monster.";}else{data.quests++;News="Your hero returned from the quest.";}
+        string hero=data.questHero??EpisodeFigure(4);
+        if(data.monster>0)hero=CityCharacters.Slayer(data.monsterFigure??EpisodeFigure(26))??hero;
+        if(hero!=null)heroShown?.Invoke(hero,data.sites.First(s=>s.key=="hall"&&s.net>=0),
+            data.monster>0?"":"Celebrate");
+        if(data.monster>0||Episode?.goals.Any(g=>g.type==5&&data.slain==0)==true){data.monster=0;data.monsterFigure=null;data.slain++;News="Your hero defeated the monster.";}else{data.quests++;News="Your hero returned from the quest.";}
     }
     public void FulfillRequest(){
         if(data.requestQty<=0)return;int r=data.requestKind;
@@ -134,11 +146,11 @@ public partial class CitySimulation {
         switch(e.kind){
             case 1:data.requestKind=e.resource;data.requestSenderPlusOne=e.city+1;data.requestQty=qty;News=name+" requests "+qty+" "+RequestLabel+".";break;
             case 2:data.raiders=Mathf.Clamp(qty,2,12);data.enemyHp=data.raiders*figures["Non Player Greek Hoplite"].hp;data.invaderPlaced=false;News="An enemy company has reached the city.";break;
-            case 4:News="A god has entrusted the city with a quest. Open the adventure ledger.";break;
+            case 4:data.questHero=e.cast?.FirstOrDefault();News="A god has entrusted the city with a quest. Open the adventure ledger.";break;
             case 23:
                 if(good>=0){int delivered=Deliver(good,qty);News=name+" offered "+qty+" loads of "+Goods[good]+". Storage received "+delivered+".";}
                 else if(e.resource==19){data.coins+=qty;News="A gift of "+qty+" drachmas arrived from "+name+".";}break;
-            case 26:data.monster=1;News="A monster threatens the city. Petition a hero at the hall.";break;
+            case 26:data.monster=1;data.monsterFigure=e.cast?.FirstOrDefault();News="A monster threatens the city. Petition a hero at the hall.";break;
             case 15:case 16:if(good>=0)data.priceShift[Codes[good]]+=(e.kind==15?1:-1)*Mathf.Min(qty,20);News="The price of imported goods has changed.";break;
             case 3:case 5:case 24:case 25:case 28:var site=data.sites.FirstOrDefault(s=>!s.Road&&s.key!="palace");if(site!=null){site.wear+=320;News="A disaster damaged the "+site.rule.label.ToLowerInvariant()+".";}break;
             case 27:Withdraw(0,data.goods[0]-data.goods[0]/2);News="An angry god has struck the harvest.";break;
@@ -147,7 +159,7 @@ public partial class CitySimulation {
     }
     public void EndEpisode(){
         if(!EpisodeReady)return;foreach(var e in Episode.events.Where(e=>e.onComplete))Apply(e);
-        data.episode++;data.episodeMonth=0;data.eventsSeen.Clear();Array.Clear(data.reserved,0,data.reserved.Length);data.quests=data.slain=0;
+        data.episode++;data.episodeMonth=0;data.eventsSeen.Clear();Array.Clear(data.reserved,0,data.reserved.Length);data.quests=data.slain=0;data.questHero=null;
         data.requestQty=0;if(data.episode>=Scenario.episodes.Length)data.won=true;sound?.Invoke(data.won?"campaign_victory":"mission_victory");
     }
 }

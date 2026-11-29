@@ -244,7 +244,11 @@ public partial class CityMesh {
             Villa(.83f,.83f,.86f,.85f,.59f,seed);return;}
         if(key=="grape"){for(int k=-1;k<=1;k++){Box(k*.28f,.09f,0,.045f,.5f,.045f,Wood);Stone(k*.28f,.32f,0,.23f,.25f,Green,seed+k);}return;}
         if(key=="garden"||key=="olive"){Tree(0,.09f,0,key=="olive"?1.45f:1.13f,key=="garden",seed);return;}
-        if(key=="pasture"||key=="goat"){Ring(0,.18f,0,.25f,.18f,.18f,Cream,8,.7f);Ring(.20f,.20f,0,.095f,.075f,.15f,Dark,6);return;}
+        if(key=="pasture"||key=="goat"){
+            // The live animal is placed separately so it can graze.
+            for(int i=-1;i<=1;i+=2)Box(i*.40f,.09f,-.39f,.06f,.19f,.06f,Wood);
+            Box(0,.195f,-.39f,.86f,.044f,.035f,Wood);return;
+        }
         if(key=="granary"||key=="store"){Villa(-.34f,.05f,w*.51f,d*.78f,1.2f,seed);
             for(int i=0;i<2;i++){float z=(i-.5f)*1.15f;Ring(.78f,.1f,z,.48f,.46f,1.05f,Marble,12);Ring(.78f,1.15f,z,.54f,.045f,.44f,Tile,12);Ring(.78f,.44f,z,.475f,.475f,.052f,Bronze,12);}return;}
         if(key=="theatre"||key=="stadium"){

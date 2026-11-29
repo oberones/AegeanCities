@@ -34,6 +34,7 @@ public partial class CitySimulation {
         }
         News=home?"The company is returning to the palace.":"The company is marching to its standard.";
     }
+    public Vector2 invaderHeading;public bool invaderMarching,invaderAttacking;
     public void StepCompanies(float dt){
         if(data.companies.Count==0&&data.raiders<=0)return;
         var goal=data.sites.FirstOrDefault(s=>s.key=="palace")??data.sites.FirstOrDefault(s=>s.key=="house");
@@ -46,13 +47,21 @@ public partial class CitySimulation {
             var rating=figures[u.kind];var current=new Vector2(u.x,u.z);var target=new Vector2(u.tx,u.tz);
             float distance=Vector2.Distance(current,enemies);bool incoming=data.raiders>0&&distance<6&&!u.home;
             bool ranged=rating.missile>0;float range=ranged?rating.range:1.4f;
-            if(incoming&&distance<=range){engaged=true;int living=Math.Max(1,(u.hp+rating.hp-1)/rating.hp);
+            u.marching=false;u.engaged=incoming&&distance<=range;
+            if(u.engaged){u.heading=enemies-current;engaged=true;int living=Math.Max(1,(u.hp+rating.hp-1)/rating.hp);
                 damage+=living*Math.Max(1,(ranged?rating.missile:rating.attack)-(ranged?figures["Non Player Greek Hoplite"].missileArmor:figures["Non Player Greek Hoplite"].armor));}
-            else {if(incoming)target=enemies;var p=Travel(current,target,dt*FigureSpeed(rating));u.x=p.x;u.z=p.y;}
+            else {if(incoming)target=enemies;var p=Travel(current,target,dt*FigureSpeed(rating));u.marching=(p-current).sqrMagnitude>.0000001f;if(u.marching)u.heading=p-current;u.x=p.x;u.z=p.y;}
         }
         if(data.raiders<=0||goal==null)return;
         var enemyRating=figures["Non Player Greek Hoplite"];
-        var enemyTarget=new Vector2(goal.x,goal.z);if(!engaged){enemies=Travel(enemies,enemyTarget,dt*FigureSpeed(enemyRating));data.invaderX=enemies.x;data.invaderZ=enemies.y;}
+        var previous=enemies;var enemyTarget=new Vector2(goal.x,goal.z);if(!engaged){enemies=Travel(enemies,enemyTarget,dt*FigureSpeed(enemyRating));data.invaderX=enemies.x;data.invaderZ=enemies.y;}
+        invaderAttacking=engaged||Vector2.Distance(enemies,enemyTarget)<1.8f;
+        invaderMarching=!invaderAttacking&&(enemies-previous).sqrMagnitude>.0000001f;
+        if(invaderMarching)invaderHeading=enemies-previous;
+        if(invaderAttacking){
+            var defender=data.companies.FirstOrDefault(u=>u.engaged);
+            invaderHeading=defender!=null?new Vector2(defender.x,defender.z)-enemies:enemyTarget-enemies;
+        }
         data.combatTime+=dt;if(data.combatTime<1)return;data.combatTime-=1;
         damage+=data.sites.Count(s=>s.key=="tower"&&s.workers>0&&Vector2.Distance(enemies,new Vector2(s.x,s.z))<=7)*12;
         data.enemyHp-=damage;if(data.enemyHp<=0){data.raiders=0;data.invaderPlaced=false;News="Your defenders drove the invaders from the city.";return;}

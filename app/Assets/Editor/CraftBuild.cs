@@ -1,12 +1,19 @@
 using System;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
-using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+
+public class PackageMechanicsSheet : UnityEditor.Build.BuildPlayerProcessor {
+    public override void PrepareForBuild(UnityEditor.Build.BuildPlayerContext context) {
+        if (context.BuildPlayerOptions.extraScriptingDefines?.Contains(CraftBuild.CheckDefine) == true)
+            context.AddAdditionalPathToStreamingAssets(Path.GetFullPath("mechanics.json"), "mechanics.json");
+    }
+}
 
 public static class CraftBuild {
+    internal const string CheckDefine = "AEGEAN_BUILD_CHECK";
     public static void Build(){
         try{
             PlayerSettings.productName="Aegean Cities";PlayerSettings.companyName="Coastal Workshop";PlayerSettings.bundleVersion="1.0";
@@ -20,18 +27,61 @@ public static class CraftBuild {
                 if(imp.textureCompression==TextureImporterCompression.Uncompressed&&!imp.mipmapEnabled&&imp.npotScale==TextureImporterNPOTScale.None)continue;
                 imp.textureCompression=TextureImporterCompression.Uncompressed;imp.mipmapEnabled=false;imp.alphaIsTransparency=true;imp.npotScale=TextureImporterNPOTScale.None;imp.wrapMode=TextureWrapMode.Clamp;imp.SaveAndReimport();
             }
-            Directory.CreateDirectory("Assets/Scenes");var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
-            var main=new GameObject("City");main.tag="MainCamera";main.AddComponent<Camera>();main.AddComponent<AegeanGame>();
-            const string scenePath="Assets/Scenes/Aegean.unity";EditorSceneManager.SaveScene(scene,scenePath);
-            EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(scenePath,true)};AssetDatabase.SaveAssets();
-            Directory.CreateDirectory("Build");
-            var report=BuildPipeline.BuildPlayer(new[]{scenePath},"Build/Game.app",BuildTarget.StandaloneOSX,BuildOptions.None);
-            if(report.summary.result!=BuildResult.Succeeded){Debug.LogError("Standalone build ended with "+report.summary.result);EditorApplication.Exit(1);return;}
+            const string scenePath = "Assets/Scenes/Aegean.unity";
+            AssetDatabase.SaveAssets();
+            var editorArchitecture = UnityEditor.OSXStandalone.UserBuildSettings.architecture;
+            try {
+                UnityEditor.OSXStandalone.UserBuildSettings.architecture = UnityEditor.Build.OSArchitecture.x64ARM64;
+                BuildMacPlayer(scenePath, "Release/Aegean Cities.app", Array.Empty<string>());
+            } finally {
+                UnityEditor.OSXStandalone.UserBuildSettings.architecture = editorArchitecture;
+            }
+            VerifyReleaseLaunch();
+            BuildMacPlayer(scenePath, "Build/Game.app", new[] { CheckDefine });
             var launchBuild = new System.Diagnostics.ProcessStartInfo("/bin/sh", "Tools/package_launcher.sh") { UseShellExecute=false };
             using(var process=System.Diagnostics.Process.Start(launchBuild)){process.WaitForExit();if(process.ExitCode!=0)throw new IOException("Could not package the quiet capture launcher.");}
             CaptureBuiltGame();
-            Debug.Log("Built Aegean Cities: "+report.summary.totalSize+" bytes");
         }catch(Exception e){Debug.LogException(e);EditorApplication.Exit(1);}
+    }
+    static void BuildMacPlayer(string scene, string path, string[] defines) {
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
+        var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
+            scenes = new[] { scene },
+            locationPathName = path,
+            target = BuildTarget.StandaloneOSX,
+            options = BuildOptions.None,
+            extraScriptingDefines = defines
+        });
+        if (report.summary.result != BuildResult.Succeeded)
+            throw new IOException(path + " build ended with " + report.summary.result);
+        Debug.Log("Built " + path + " (" + report.summary.totalSize + " bytes)");
+    }
+    static void VerifyReleaseLaunch() {
+        string log = Path.GetFullPath("Logs/release-launch.log");
+        Directory.CreateDirectory(Path.GetDirectoryName(log));
+        File.Delete(log);
+        var start = new System.Diagnostics.ProcessStartInfo {
+            FileName = Path.GetFullPath("Release/Aegean Cities.app/Contents/MacOS/Aegean Cities"),
+            Arguments = "-batchmode -logFile \"" + log + "\"",
+            UseShellExecute = false
+        };
+        using (var player = System.Diagnostics.Process.Start(start)) {
+            try {
+                var timer = System.Diagnostics.Stopwatch.StartNew();
+                while (!player.WaitForExit(250) && timer.ElapsedMilliseconds < 30000) {
+                    if (!File.Exists(log) || !File.ReadAllText(log).Contains("UnloadTime:")) continue;
+                    // Let the first scene run so startup exceptions also reach the player log.
+                    if (player.WaitForExit(2500)) break;
+                    string output = File.ReadAllText(log);
+                    if (output.Contains("Exception:") || output.Contains("Error:"))
+                        throw new IOException("Release player reported an error. See " + log);
+                    return;
+                }
+                throw new IOException("Release player did not reach the opening city. See " + log);
+            } finally {
+                if (!player.HasExited) { player.Kill(); player.WaitForExit(); }
+            }
+        }
     }
     static void CaptureBuiltGame(){
         string root=Directory.GetParent(Application.dataPath).FullName;
