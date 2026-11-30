@@ -43,12 +43,12 @@
         },
         {
             "step": "hud",
-            "detail": "Rendered treasury, residents, food, date and settlement objective in 956 frames.",
+            "detail": "Rendered treasury, residents, food, date and settlement objective in 953 frames.",
             "passed": true
         },
         {
             "step": "display",
-            "detail": "1920 × 1080 at 119.3 frames per second on the starting settlement.",
+            "detail": "1920 × 1080 at 119.1 frames per second on the starting settlement.",
             "passed": true
         },
         {
@@ -89,6 +89,21 @@
         {
             "step": "trade and saved storage",
             "detail": "Checked refusal across separate roads, sale of retained stock, fish imports, saved orders and goods lost with a cleared granary.",
+            "passed": true
+        },
+        {
+            "step": "individual character inspection",
+            "detail": "Picked the serving water bearer between tiles: True. Same individual reported a new action and direction: True. Switched to a moving neighbor from the same tile: True. Closed when they left: True.",
+            "passed": true
+        },
+        {
+            "step": "character home location",
+            "detail": "Clicked a resident's From location during a fountain errand. Centered the house: True. Kept the resident selected: True. Kept zoom: True.",
+            "passed": true
+        },
+        {
+            "step": "household errand descriptions",
+            "detail": "Followed the fountain trip home: True. Followed the food trip to the agora and back: True. Showed a neighborhood stroll with no provider: True.",
             "passed": true
         },
         {

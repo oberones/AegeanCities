@@ -17,7 +17,54 @@ public partial class CitySimulation {
     public static readonly string[] Goods={"Wheat","Fleece","Olives","Olive oil","Timber","Marble","Bronze","Armor","Grapes","Wine","Sculpture","Horses","Fish","Cheese","Onions","Carrots","Meat","Sea urchins"};
     public static readonly int[] FoodIds={0,12,13,14,15,16,17};
     public int Food=>FoodIds.Sum(i=>data.goods[i]);
-    public class Walker { public string role; public Site source; public Vector2Int pos,next,last; public float phase; public int steps,dir; public List<Vector2Int> route; public bool delivered; public float service; public int lastServiceStep=-3; }
+    public class Walker {
+        public string role;
+        public Site source, destination;
+        public Vector2Int pos, next, last;
+        public List<Vector2Int> route;
+        public int steps, lastServiceStep = -3, deliveredGoods;
+        public float phase, service;
+        public bool Resident => role == "house" || role == "elite";
+
+        public string Activity {
+            get {
+                if (service > 0) {
+                    switch (role) {
+                        case "well": return "Giving water to a household";
+                        case "healer": return "Treating residents";
+                        case "maintenance": return "Inspecting a building";
+                        case "college": return "Teaching philosophy";
+                        case "gym": return "Coaching local athletes";
+                        case "drama": return "Performing for residents";
+                        case "market":
+                            switch (deliveredGoods) {
+                                case 1: return "Delivering food to a household";
+                                case 2: return "Delivering fleece to a household";
+                                case 4: return "Delivering olive oil to a household";
+                                default: return "Delivering goods to a household";
+                            }
+                    }
+                }
+                if (destination == source && destination != null) return "Returning home";
+                switch (destination?.key) {
+                    case "well": return "Fetching water from the fountain";
+                    case "market": return "Going to the agora for food";
+                    case "podium": return "Going to the podium to teach";
+                    case "stadium": return "Going to the stadium to compete";
+                    case "theatre": return "Going to the theater to perform";
+                }
+                switch (role) {
+                    case "house": case "elite": return "Strolling through the neighborhood";
+                    case "well": return "Bringing water to nearby homes";
+                    case "healer": return "Making house calls";
+                    case "maintenance": return "Checking buildings for damage";
+                    case "guard": case "tower": return "Patrolling the streets";
+                    case "market": return source.vendors == 0 ? "Making the rounds for the agora" : "Visiting homes to offer goods";
+                    default: return "Making the rounds for the " + source.rule.label.ToLowerInvariant();
+                }
+            }
+        }
+    }
     int nextSpawn;
     public CitySimulation(CitySave state,bool found) {
         data=state;land=new CityLand(state.map);grid=new Site[land.size*land.size];
@@ -89,6 +136,13 @@ public partial class CitySimulation {
         foreach(var s in data.sites.Where(s=>!s.Road)){var gate=Gate(s);s.net=At(gate.x,gate.y)?.net??-1;if(s.net>=0)reach++;}
         Staff();
         RefreshStorage();
+        foreach(var walker in walkers){
+            var stop=walker.destination;
+            if(stop==null)continue;
+            if(At(stop.x,stop.z)==stop&&stop.net>=0&&stop.net==walker.source.net&&
+               walker.route.All(p=>At(p.x,p.y)?.Road==true))continue;
+            walker.destination=null;walker.route=null;
+        }
     }
     static int VendorJobs(Site s)=>s.key=="market"?4*((s.vendors&1)+((s.vendors>>1)&1)+((s.vendors>>2)&1)):0;
     public int VendorCost=>data.difficulty=="Impossible"?30:data.difficulty=="Hard"?24:data.difficulty=="VeryEasy"?10:data.difficulty=="Easy"?16:20;
@@ -277,8 +331,14 @@ public partial class CitySimulation {
         StepCompanies(dt);clock++;if(++nextSpawn>=12){nextSpawn=0;Spawn();}
         for(int i=walkers.Count-1;i>=0;i--){var w=walkers[i];w.service=Mathf.Max(0,w.service-dt);w.phase+=dt*FigureSpeed(figures[w.role=="well"?"Water Bearer":w.role=="college"?"Actor":"Peddler"]);
             if(w.phase<1)continue;w.phase-=1;w.last=w.pos;w.pos=w.next;w.steps++;
-            if(Serve(w)&&w.steps-w.lastServiceStep>=3){w.service=1;w.lastServiceStep=w.steps;}
-            if(w.steps>=48||At(w.pos.x,w.pos.y)?.Road!=true){walkers.RemoveAt(i);continue;}
+            if(Serve(w,out int deliveredGoods)&&w.steps-w.lastServiceStep>=3){w.service=1;w.lastServiceStep=w.steps;w.deliveredGoods=deliveredGoods;}
+            if(At(w.pos.x,w.pos.y)?.Road!=true){walkers.RemoveAt(i);continue;}
+            if(w.destination!=null&&w.route.Count==0){
+                if(w.Resident){
+                    if(w.destination==w.source||w.pos==Gate(w.source)||!SetDestination(w,w.source)){walkers.RemoveAt(i);continue;}
+                }else w.destination=null;
+            }
+            if(w.steps>=48&&!(w.Resident&&w.destination!=null)){walkers.RemoveAt(i);continue;}
             if(w.route!=null&&w.route.Count>0){w.next=w.route[0];w.route.RemoveAt(0);continue;}
             var choices=Dirs.Select(d=>w.pos+d).Where(p=>At(p.x,p.y)?.Road==true&&At(p.x,p.y).key!="block").ToList();
             if(choices.Count>1)choices.Remove(w.last);
@@ -289,17 +349,43 @@ public partial class CitySimulation {
     void Spawn(){
         if(walkers.Count>=Mathf.Clamp(data.sites.Count/3,3,95))return;
         var eligible=data.sites.Where(s=>s.net>=0&&(s.workers>0||s.key=="house"&&s.people>0)&&!walkers.Any(w=>w.source==s)).ToList();
-        if(eligible.Count==0)return;var s=eligible[UnityEngine.Random.Range(0,eligible.Count)];var p=Gate(s);
-        var w=new Walker{source=s,role=s.key,pos=p,last=p,next=p,phase=UnityEngine.Random.value};
-        if(s.key=="college"||s.key=="gym"||s.key=="drama"){string dest=s.key=="college"?"podium":s.key=="gym"?"stadium":"theatre";var venue=data.sites.FirstOrDefault(o=>o.key==dest&&o.net==s.net);if(venue!=null)w.route=Path(p,Gate(venue));}
-        walkers.Add(w);
+        if(eligible.Count==0)return;
+        walkers.Add(CreateWalker(eligible[UnityEngine.Random.Range(0,eligible.Count)]));
+    }
+    internal Walker CreateWalker(Site source){
+        var gate=Gate(source);
+        var w=new Walker{source=source,role=source.key,pos=gate,last=gate,next=gate,phase=UnityEngine.Random.value};
+        if(w.Resident){
+            // Household errands animate visits. Water bearers and peddlers still handle the city's supplies.
+            bool wantWater=source.water==source.food?UnityEngine.Random.value<.5f:source.water<source.food;
+            var providers=data.sites.Where(s=>s.net==source.net&&s.workers>0&&
+                (s.key=="well"||s.key=="market"&&(s.vendors&1)!=0&&FoodIds.Any(i=>AvailableLoads(i,s.net)>0)));
+            var stop=providers.OrderByDescending(s=>(s.key=="well")==wantWater)
+                .ThenBy(s=>Math.Abs(source.x-s.x)+Math.Abs(source.z-s.z)).FirstOrDefault();
+            if(stop!=null)SetDestination(w,stop);
+        }else{
+            string venue=source.key=="college"?"podium":source.key=="gym"?"stadium":source.key=="drama"?"theatre":null;
+            if(venue!=null){
+                var stop=data.sites.FirstOrDefault(s=>s.key==venue&&s.net==source.net);
+                if(stop!=null)SetDestination(w,stop);
+            }
+        }
+        return w;
+    }
+    bool SetDestination(Walker w,Site destination){
+        var goal=Gate(destination);
+        var path=Path(w.pos,goal);
+        if(w.pos!=goal&&path.Count==0)return false;
+        w.route=path;w.destination=destination;
+        return true;
     }
     List<Vector2Int> Path(Vector2Int a,Vector2Int b){
         var prev=new Dictionary<Vector2Int,Vector2Int>{{a,a}};var q=new Queue<Vector2Int>();q.Enqueue(a);
         while(q.Count>0&&!prev.ContainsKey(b)){var cur=q.Dequeue();foreach(var d in Dirs){var p=cur+d;if(At(p.x,p.y)?.Road==true&&!prev.ContainsKey(p)){prev[p]=cur;q.Enqueue(p);}}}
         var path=new List<Vector2Int>();if(!prev.ContainsKey(b))return path;for(var p=b;p!=a;p=prev[p])path.Add(p);path.Reverse();return path;
     }
-    bool Serve(Walker w){
+    bool Serve(Walker w,out int deliveredGoods){
+        deliveredGoods=0;
         bool served=false;
         foreach(var d in Dirs){var house=At(w.pos.x+d.x,w.pos.y+d.y);if(house==null||house.Road)continue;
             if(w.role=="maintenance"){house.risk=house.wear=0;served=true;continue;}
@@ -312,9 +398,9 @@ public partial class CitySimulation {
             if(culture){house.culture=Mathf.Min(80,house.culture+18);served=true;}
             if(w.role=="healer"){house.health=100;served=true;}
             if(w.role=="market"){
-                if((w.source.vendors&1)!=0&&house.food<3&&WithdrawFood(1,w.source.net)>0){house.food=12;served=true;}
-                if((w.source.vendors&2)!=0&&house.fleece<3&&Withdraw(1,1,w.source.net)>0){house.fleece=16;served=true;}
-                if((w.source.vendors&4)!=0&&house.oil<3&&Withdraw(3,1,w.source.net)>0){house.oil=16;served=true;}
+                if((w.source.vendors&1)!=0&&house.food<3&&WithdrawFood(1,w.source.net)>0){house.food=12;served=true;deliveredGoods|=1;}
+                if((w.source.vendors&2)!=0&&house.fleece<3&&Withdraw(1,1,w.source.net)>0){house.fleece=16;served=true;deliveredGoods|=2;}
+                if((w.source.vendors&4)!=0&&house.oil<3&&Withdraw(3,1,w.source.net)>0){house.oil=16;served=true;deliveredGoods|=4;}
             }
         }
         return served;

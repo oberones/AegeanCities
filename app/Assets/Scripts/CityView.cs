@@ -6,6 +6,7 @@ using UnityEngine.Rendering;
 using Object=UnityEngine.Object;
 
 public partial class CityView {
+    const int SiteLayer=10;
     public Camera camera;public Texture2D minimap;public Dictionary<string,RenderTexture> icons=new Dictionary<string,RenderTexture>();
     readonly GameObject root;readonly CitySimulation sim;readonly Material stone,walkerMat;
     readonly Dictionary<string,Mesh> models=new Dictionary<string,Mesh>();readonly Dictionary<Site,GameObject> sites=new Dictionary<Site,GameObject>();
@@ -151,15 +152,20 @@ public partial class CityView {
         foreach(var s in sim.data.sites){
             if(sites.ContainsKey(s)&&!sim.changed.Contains(s))continue;
             var mesh=Model(s.key,s.level,(s.x*13+s.z)%5,s.width,s.depth);
-            if(!sites.TryGetValue(s,out var go)){go=Shape(s.rule.label,mesh,stone,root.transform);sites[s]=go;}else go.GetComponent<MeshFilter>().sharedMesh=mesh;
-            go.transform.position=new Vector3(s.x+(s.W-1)*.5f,sim.land.Y(s.x,s.z)+.012f,s.z+(s.H-1)*.5f);go.transform.rotation=Quaternion.Euler(0,s.rotated?90:0,0);go.transform.localScale=Vector3.one;
+            if(!sites.TryGetValue(s,out var go)){
+                go=Shape(s.rule.label,mesh,stone,root.transform);sites[s]=go;
+                if(!s.Road){go.layer=SiteLayer;go.AddComponent<MeshCollider>();}
+            }else go.GetComponent<MeshFilter>().sharedMesh=mesh;
+            if(!s.Road)go.GetComponent<MeshCollider>().sharedMesh=mesh;
+            var midpoint=s.Center;
+            go.transform.position=new Vector3(midpoint.x,sim.land.Y(s.x,s.z)+.012f,midpoint.y);go.transform.rotation=Quaternion.Euler(0,s.rotated?90:0,0);go.transform.localScale=Vector3.one;
         }
         sim.changed.Clear();SyncLivestock();MakeAtlas();
     }
     public void CameraMove(float panelWidth){
         panel=panelWidth;float frac=Mathf.Clamp(panel/Screen.width,.15f,.42f);
         camera.rect=new Rect(0,0,1-frac,1);camera.orthographicSize=zoom;camera.transform.rotation=Quaternion.Euler(34,-45,0);
-        center=new Vector2(Mathf.Clamp(center.x,2,sim.land.size-3),Mathf.Clamp(center.y,2,sim.land.size-3));
+        center=new Vector2(Mathf.Clamp(center.x,0,sim.land.size-1),Mathf.Clamp(center.y,0,sim.land.size-1));
         Vector3 p=new Vector3(center.x,sim.land.Y(Mathf.RoundToInt(center.x),Mathf.RoundToInt(center.y)),center.y);
         camera.transform.position=p-camera.transform.forward*68;
         int cx=(int)center.x/12,cz=(int)center.y/12,r=Mathf.CeilToInt(zoom*(Mathf.Max(camera.aspect,1)+1)/12)+1;

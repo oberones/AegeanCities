@@ -51,6 +51,12 @@ public partial class AegeanGame {
     }
     void OnGUI(){
         if(sim==null||view==null)return;Prepare();Metrics();GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
+#if AEGEAN_BUILD_CHECK
+        if(testPointerEvent!=null && Event.current.type==EventType.Layout){DrawTestPointerEvent();return;}
+#endif
+        DrawInterface();
+    }
+    void DrawInterface(){
         if(atTitle){
             GUI.enabled=page=="welcome";
             WelcomePanel();
@@ -83,6 +89,7 @@ public partial class AegeanGame {
     void Sidebar(float x){
         float w=rail;Fill(new Rect(x,52,w,screenH-52),Paper);Fill(new Rect(x,52,3,screenH-52),Brass);
         float left=x+15,inner=w-30;
+        if(page=="inspect"&&selectedCharacter!=null){CharacterPanel(left,inner,selectedCharacter);Atlas(left,inner);return;}
         if(page=="inspect"&&selected!=null){InspectPanel(left,inner);Atlas(left,inner);return;}
         Fill(new Rect(x+3,52,w-3,74),Ink);T(new Rect(left,59,inner,18),"CONSTRUCTION",10,Brass,false,true);
         T(new Rect(left,77,inner,39),groupHead[category],27,Bone,true);
@@ -118,7 +125,7 @@ public partial class AegeanGame {
             Line(left,dy,inner,Rule);T(new Rect(left,dy+5,inner-55,26),selectedRule.label,19,Ink,true);
             T(new Rect(left+inner-64,dy+5,64,26),selectedRule.cost+" dr",14,TealInk,false,true,TextAnchor.MiddleRight);
             T(new Rect(left,dy+34,inner,44),tool=="clear"?"Click a building to remove it, or drag across several. Each highlighted site costs "+selectedRule.cost+" dr.":selectedRule.desc,12,Muted,false,false,TextAnchor.UpperLeft,true);
-        }else T(new Rect(left,dy+5,inner,40),"Choose a building to place in the city.",13,Muted,false,false,TextAnchor.UpperLeft,true);
+        }else T(new Rect(left,dy+5,inner,40),"Click a character or building to inspect it.",13,Muted,false,false,TextAnchor.UpperLeft,true);
         Atlas(left,inner);
     }
     void Atlas(float x,float w){
@@ -156,10 +163,42 @@ public partial class AegeanGame {
         if(B(new Rect(5,by+3,69,25),paused?"Resume":"Pause",true))paused=!paused;
         if(B(new Rect(80,by+3,23,25),"−",true))ChangeSpeed(-10);T(new Rect(105,by,45,31),sim.data.speed+"%",12,Bone,false,true,TextAnchor.MiddleCenter);
         if(B(new Rect(151,by+3,23,25),"+",true))ChangeSpeed(10);
-        string hint=noticeUntil>Time.realtimeSinceStartup?notice:tool=="road"||tool=="avenue"?"Drag to preview   ·   Release to build   ·   Right-click to cancel   ·   Right-drag to pan":tool!=""?"Click to place    ·    R rotates    ·    Right-click to cancel    ·    Right-drag to pan":"Click to inspect    ·    Right-drag or arrow keys to pan    ·    Scroll to zoom";
+        string hint=noticeUntil>Time.realtimeSinceStartup?notice:tool=="road"||tool=="avenue"?"Drag to build   ·   Right-click to cancel or inspect a character   ·   Right-drag to pan":tool!=""?"Click to place   ·   R rotates   ·   Right-click to cancel or inspect a character":"Click a character or building to inspect   ·   Right-drag to pan   ·   Scroll to zoom";
         if(tool=="clear" && (clearHint!=null || noticeUntil<=Time.realtimeSinceStartup))
             hint=(clearHint??"Click a building or drag an area to clear")+"   ·   Right-click to cancel";
         T(new Rect(190,by,side-207,30),hint,12,Bone);
+    }
+    void CharacterPanel(float x,float w,CharacterFigure figure){
+        T(new Rect(x,61,w-62,24),figure.design.group.ToUpperInvariant(),11,Muted,false,true);
+        if(B(new Rect(x+w-50,61,50,25),"Close")){ClosePanel();return;}
+        T(new Rect(x,88,w,32),figure.design.name,22,Ink,true);
+        var frame=new Rect(x,127,w,128);
+        Fill(frame,CityMesh.C("e4dbc2"));
+        if(Event.current.type==EventType.Repaint)
+            Texture(frame,view.ShowCharacter(figure.design,figure.Action,153,anim,figure));
+        Edge(frame,Rule);
+        float y=265;
+        void Detail(string label,string value,bool wrap=false){
+            T(new Rect(x,y,w,18),label,12,Muted);
+            float height=wrap?46:25;
+            T(new Rect(x,y+17,w,height),value,16,Ink,false,true,wrap?TextAnchor.UpperLeft:TextAnchor.MiddleLeft,wrap);
+            y+=height+20;Line(x,y,w,Rule);y+=7;
+        }
+        Detail("Current action",figure.Activity,true);
+        if(figure.site!=null){
+            var site=figure.site;
+            T(new Rect(x,y,w,18),"From",12,Muted);
+            var location=new Rect(x,y+20,w,30);
+            bool enabled=GUI.enabled;
+            GUI.enabled=enabled && sim.At(site.x,site.z)==site;
+            if(B(location,site.rule.label+"  ("+site.x+", "+site.z+")"))view.center=site.Center;
+            GUI.enabled=enabled;
+            y=location.yMax+7;
+        }
+        if(figure.formationSlot>=0){
+            string unit=figure.company==null?"Invaders":"Company "+(figure.company.id+1);
+            Detail("Formation",unit+"  ·  Soldier "+(figure.formationSlot+1));
+        }
     }
     void InspectPanel(float x,float w){
         var s=selected;T(new Rect(x,61,w-52,32),s.rule.label,22,Ink,true);if(B(new Rect(x+w-50,65,50,25),"Close")){page="";selected=null;return;}

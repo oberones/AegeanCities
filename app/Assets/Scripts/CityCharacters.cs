@@ -50,6 +50,31 @@ public class CharacterFigure {
     public readonly CharacterDesign design;
     public readonly GameObject gameObject;
     public Transform transform=>gameObject.transform;
+    public readonly Bounds modelBounds;
+    public readonly Site site;
+    readonly CitySimulation.Walker walker;
+    public readonly Company company;
+    public readonly int formationSlot;
+    public bool Present => gameObject != null && gameObject.activeInHierarchy;
+    public string Action { get; private set; }
+    public bool Walking => current == "Walk";
+    public string Activity {
+        get {
+            if(walker!=null)return walker.Activity;
+            if(formationSlot>=0){
+                if(company==null){
+                    if(Walking)return "Advancing on the city";
+                    return Action=="Idle"?"Holding position":"Attacking the city";
+                }
+                if(company.engaged)return "Fighting the invaders";
+                if(company.marching)return company.home?"Returning to the palace":"Marching with the company";
+                return "Holding position";
+            }
+            return Action;
+        }
+    }
+    static readonly string[] compass = {"North","Northeast","East","Southeast","South","Southwest","West","Northwest"};
+    public string Facing => compass[Mathf.RoundToInt(transform.eulerAngles.y / 45f) % 8];
     readonly Animation animation;
     readonly Transform[] joints;
     readonly Vector3[] rest;
@@ -60,11 +85,14 @@ public class CharacterFigure {
     string current;
     AnimationClip clip;
     float started,lastSample=-1;
-    public CharacterFigure(CharacterDesign d,Transform parent,float scale){
+    public CharacterFigure(CharacterDesign d,Transform parent,float scale,Site site=null,Company company=null,int formationSlot=-1,CitySimulation.Walker walker=null){
         design=d;gameObject=Object.Instantiate(d.Prefab,parent,false);
+        this.site=site;this.company=company;this.formationSlot=formationSlot;this.walker=walker;
         gameObject.name=d.name;transform.localScale=Vector3.one*scale;
         animation=gameObject.GetComponent<Animation>();
-        joints=gameObject.GetComponent<SkinnedMeshRenderer>().bones;
+        var skin=gameObject.GetComponent<SkinnedMeshRenderer>();
+        modelBounds=skin.sharedMesh.bounds;
+        joints=skin.bones;
         rest=Array.ConvertAll(joints,b=>b.localPosition);
         walkingBones=Array.FindAll(joints,b=>b.name=="Spine"||b.name=="Root"||b.name.StartsWith("Thigh")||b.name.StartsWith("Knee"));
         walkPositions=new Vector3[walkingBones.Length];walkRotations=new Quaternion[walkingBones.Length];
@@ -72,6 +100,7 @@ public class CharacterFigure {
     }
     // Sample against the simulation clock so pausing, changing speed and resuming are exact.
     public void Pose(string action,float time,float phase=0,bool loop=true){
+        Action=action;
         if(action!=current){
             for(int i=0;i<joints.Length;i++){joints[i].localPosition=rest[i];joints[i].localRotation=Quaternion.identity;}
             current=action;clip=animation.GetClip(action);started=time;lastSample=-1;
@@ -82,6 +111,7 @@ public class CharacterFigure {
         clip.SampleAnimation(gameObject,t);lastSample=t;
     }
     public void Serve(float progress){
+        Action=design.action;
         // Keep both feet on their travel cycle while the hands perform the service.
         for(int i=0;i<walkingBones.Length;i++){
             walkPositions[i]=walkingBones[i].localPosition;walkRotations[i]=walkingBones[i].localRotation;
@@ -94,6 +124,14 @@ public class CharacterFigure {
     public void Face(Vector2 heading){
         if(heading.sqrMagnitude>.00001f)
             transform.rotation=Quaternion.LookRotation(new Vector3(heading.x,0,heading.y));
+    }
+    public void CopyPoseFrom(CharacterFigure other){
+        for(int i=0;i<joints.Length;i++){
+            joints[i].localPosition=other.joints[i].localPosition;
+            joints[i].localRotation=other.joints[i].localRotation;
+        }
+        // Resume gallery sampling from scratch if this portrait is reused there.
+        current=null;
     }
     public void Remove(){gameObject.SetActive(false);Object.Destroy(gameObject);}
 }

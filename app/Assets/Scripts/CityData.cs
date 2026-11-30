@@ -25,6 +25,7 @@ using UnityEngine;
     [NonSerialized] public BuildingRule rule;
     public int W => width>0?width:rotated ? rule.h : rule.w;
     public int H => depth>0?depth:rotated ? rule.w : rule.h;
+    public Vector2 Center => new Vector2(x+(W-1)*.5f,z+(H-1)*.5f);
     public bool Road => key=="road"||key=="avenue"||key=="block"||key=="bridge";
 }
 [Serializable] public class CitySave {

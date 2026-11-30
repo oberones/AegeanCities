@@ -15,6 +15,7 @@ public partial class AegeanGame {
     }
 
     void ClosePanel() {
+        if(page=="inspect"){selectedCharacter=null;selected=null;}
         fileMessage = "";
         if (page == "quit" || page == "load") page = atTitle ? "welcome" : "menu";
         else if (page == "tutorials") page = catalogOrigin;

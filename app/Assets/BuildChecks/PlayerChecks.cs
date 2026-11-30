@@ -279,6 +279,7 @@ public partial class AegeanGame {
         r.steps.Add(new TestStep("sanctuary",grain&&sim.data.goods[0]==0&&sim.rules["temple"].w==12&&sim.rules["temple"].h==18,"Demeter supplied a granary, observed the prayer cooldown and used a 12 × 18 tile construction plan."));
         Open("workforce");yield return null;TestWorkforce(r);
         TestStorageOrders(r);
+        yield return TestCharacterInspection(r);
         TestClearLand(r);
         StartCity(new CitySave{map=0,campaign=true},true);yield return null;
         r.Measure("Zeus and Europa", "Starting treasury", sim.data.coins, "drachmas");

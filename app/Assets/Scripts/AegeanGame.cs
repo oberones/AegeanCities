@@ -10,6 +10,7 @@ public partial class AegeanGame:MonoBehaviour {
     bool paused, rotated, muted, drag, startNewConfirm, musicWasBattle;
     float noticeUntil,tick,walkDebt,anim,scale,screenW,screenH,rail,volume=.32f;
     Vector2 pointer,lastPointer; Vector2Int cell,dragStart;Site selected;
+    CharacterFigure selectedCharacter,pressedCharacter;
     string clearHint;
     const float RightPanThreshold=5f;
     Vector2 rightPressPosition;
@@ -55,7 +56,7 @@ public partial class AegeanGame:MonoBehaviour {
         atTitle=false;fileMessage="";
         sim.heroShown=(id,site,action)=>view.Visit(id,site,action,anim);
         sim.blessingShown=(patron,site)=>view.Visit(CitySimulation.Gods[patron].ToLowerInvariant(),site,"Bless",anim);
-        page="";selected=null;tool="road";category=0;companyMask=0;palettePage=0;tick=walkDebt=anim=0;rotated=paused=drag=false;rightPressedOnMap=false;startNewConfirm=false;
+        page="";selected=null;selectedCharacter=pressedCharacter=null;tool="road";category=0;companyMask=0;palettePage=0;tick=walkDebt=anim=0;rotated=paused=drag=false;rightPressedOnMap=false;startNewConfirm=false;
         pendingLesson=-1;tutorialOverlay=null;
         if(found&&state.campaign&&sim.Episode!=null){Say(ActiveLesson>=0?lessons[ActiveLesson].title:sim.Episode.title);page="adventure";Briefing();}else if(found&&state.map!=-1)Say("Lay roads and connect housing to welcome your first residents.");
     }
@@ -69,7 +70,7 @@ public partial class AegeanGame:MonoBehaviour {
             if(tick>=8){tick-=8;sim.TickMonth();if(sim.changed.Count>0)view.SyncSites();}
         }
         view.CameraMove(rail*scale);view.MovePeople(anim);view.DrawCompanies(anim);
-        if(page!="characters")view.CloseCharacterPreview();
+        RefreshCharacterInspection();
         if(!automated&&!muted){
             bool battle=sim.data.raiders>0;
             if(!music.isPlaying||battle!=musicWasBattle){musicWasBattle=battle;music.clip=Resources.Load<AudioClip>("Music/"+(battle?BattleTracks[battleTrack++%BattleTracks.Length]:Tracks[playlist++%Tracks.Length]));music.volume=volume;music.Play();}
@@ -107,7 +108,10 @@ public partial class AegeanGame:MonoBehaviour {
     }
     void HandleMapGesture(Vector2 at,bool pressed,bool held,bool released,bool usingRightMouse=false){
         bool on=OnMap(at)&&!MapOverlayHit(at)&&!usingRightMouse;
-        if(pressed&&on){dragStart=cell;drag=true;}
+        if(pressed&&on){
+            dragStart=cell;drag=true;
+            pressedCharacter=tool==""?CharacterAt(at):null;
+        }
         if (tool == "clear") {
             HandleClearGesture(on, released);
             return;
@@ -119,10 +123,17 @@ public partial class AegeanGame:MonoBehaviour {
         if(preview)view.PreviewRoad(tool,PlacementPath(dragStart,cell),rotated);
         if(released&&drag){
             drag=false;if(!on)return;
-            if(page=="inspect"){Inspect(cell);return;}
             if(rule==null){
+                var figure=pressedCharacter;
+                pressedCharacter=null;
+                if(figure!=null&&figure.Present&&(companyMask==0||figure.company!=null)){
+                    InspectCharacter(figure);
+                    if(figure.company!=null)SelectCompany(figure.company);
+                    return;
+                }
+                if(page=="inspect"&&companyMask==0){Inspect(cell);return;}
                 var company=sim.data.companies.FirstOrDefault(c=>Mathf.Abs(c.x-cell.x)<1.25f&&Mathf.Abs(c.z-cell.y)<1.25f);
-                if(company!=null&&company.id<30){int bit=1<<company.id;companyMask=Input.GetKey(KeyCode.LeftShift)?companyMask^bit:bit;Say("Company "+(company.id+1)+" selected. Click ground to move.");}
+                if(company!=null&&company.id<30)SelectCompany(company);
                 else if(companyMask!=0){sim.Order(companyMask,cell);Say(sim.News);}else Inspect(cell);return;}
             if(dragStart!=cell&&(tool=="road"||tool=="wall"||tool=="avenue")){
                 int n=0;string why="";
@@ -181,7 +192,7 @@ public partial class AegeanGame:MonoBehaviour {
             rightPressedOnMap=OnMap(at)&&!MapOverlayHit(at);
             rightPressPosition=at;
             rightPanStarted=false;
-            if(rightPressedOnMap)drag=false;
+            if(rightPressedOnMap){drag=false;pressedCharacter=CharacterAt(at);}
         }
         if(!rightPressedOnMap)return false;
 
@@ -194,20 +205,47 @@ public partial class AegeanGame:MonoBehaviour {
         if(released){
             rightPressedOnMap=false;
             if(!rightPanStarted&&OnMap(at)&&!MapOverlayHit(at)){
-                if(tool!=""||companyMask!=0){tool="";companyMask=0;selected=null;page="";}
+                if(pressedCharacter!=null&&pressedCharacter.Present){
+                    companyMask=0;InspectCharacter(pressedCharacter);
+                }
+                else if(tool!=""||companyMask!=0){tool="";companyMask=0;selected=null;selectedCharacter=null;page="";}
                 else Inspect(cell);
             }
+            pressedCharacter=null;
         }
         return true;
     }
     void Pan(float h,float v,float dt){var east=cam.transform.right;var north=new Vector3(-east.z,0,east.x);var d=(east*h+north*v)*view.zoom*dt*1.2f;view.center+=new Vector2(d.x,d.z);}
     void Act(Vector2Int p){if(tool=="")return;if(sim.Place(tool,p.x,p.y,rotated,out var why)){view.SyncSites();Say(sim.rules[tool].label+"  ·  "+sim.rules[tool].cost+" dr");}else Say(why);}
-    void Choose(string key){drag=false;companyMask=0;tool=key;selected=null;page="";if(key!="clear")category=sim.rules[key].group;clearHint=null;noticeUntil=0;rotated=false;Play("button");}
+    void Choose(string key){drag=false;companyMask=0;tool=key;selected=null;selectedCharacter=pressedCharacter=null;page="";if(key!="clear")category=sim.rules[key].group;clearHint=null;noticeUntil=0;rotated=false;Play("button");}
+    void SelectCompany(Company company){
+        if(company.id>=30)return;
+        int bit=1<<company.id;
+        companyMask=Input.GetKey(KeyCode.LeftShift)?companyMask^bit:bit;
+        Say(companyMask==0?"Company selection cleared.":"Click ground to move the selected companies.");
+    }
+    CharacterFigure CharacterAt(Vector2 at){
+        return view.PickCharacter(new Vector2(at.x*scale,Screen.height-at.y*scale),3*scale);
+    }
+    void InspectCharacter(CharacterFigure figure){
+        selectedCharacter=figure;selected=null;tool="";page="inspect";
+        var key=figure.site?.key;
+        Play(figure.design.group!="Citizens"?"button":key=="well"?"wtb_i_1":key=="college"?"art_i_1":"pdl_i_1");
+    }
+    void RefreshCharacterInspection(){
+        if(page!="inspect")selectedCharacter=null;
+        if(selectedCharacter!=null&&!selectedCharacter.Present){
+            Say(selectedCharacter.design.name+" has left the scene.");
+            selectedCharacter=null;page="";
+        }
+        view.MarkCharacter(selectedCharacter);
+        if(selectedCharacter==null&&page!="characters")view.CloseCharacterPreview();
+    }
     void Inspect(Vector2Int p){
+        selectedCharacter=null;
         var site=sim.At(p.x,p.y);
-        var w=sim.walkers.FirstOrDefault(a=>a.pos==p);
-        if(w!=null&&(site==null||site.Road)){Say(CityCharacters.Worker(w.source).name+" from "+w.source.rule.label.ToLowerInvariant());Play(w.role=="well"?"wtb_i_1":w.role=="college"?"art_i_1":"pdl_i_1");return;}
         if(site!=null){selected=site;page="inspect";tool="";SoundAt(p,true);return;}
+        selected=null;page="";
         Say(sim.land.Get(p.x,p.y).ToString()+"  ·  "+p.x+", "+p.y);
     }
     void ChangeSpeed(int delta){sim.data.speed=Mathf.Clamp(sim.data.speed+delta,10,100);Say("Game speed "+sim.data.speed+"%");}
