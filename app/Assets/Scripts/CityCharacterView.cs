@@ -101,12 +101,13 @@ public partial class CityView {
         }
         foreach(var u in sim.data.companies){
             string id=u.kind=="Horseman"?"horseman":u.kind=="Rabble"?"rabble":"hoplite";
+            if(sim.Adventure!=null)id=u.affiliation=="arcadian"?sim.Adventure.allyFigure:sim.Adventure.localFigure;
             int count=Mathf.Min(8,Mathf.CeilToInt((float)u.hp/sim.figures[u.kind].hp));
             for(int n=0;n<count;n++)Unit(u,u.x,u.z,n,id,u.marching,u.engaged,u.heading);
         }
         if(sim.data.raiders>0&&sim.data.invaderPlaced){
             int count=Mathf.Min(12,Mathf.CeilToInt((float)sim.data.enemyHp/sim.figures["Non Player Greek Hoplite"].hp));
-            for(int n=0;n<count;n++)Unit(null,sim.data.invaderX,sim.data.invaderZ,n,"greek-hoplite",sim.invaderMarching,sim.invaderAttacking,sim.invaderHeading);
+            for(int n=0;n<count;n++)Unit(null,sim.data.invaderX,sim.data.invaderZ,n,sim.Adventure?.hostileFigure??"greek-hoplite",sim.invaderMarching,sim.invaderAttacking,sim.invaderHeading);
         }
         foreach(var key in retiredForces){forces[key].Remove();forces.Remove(key);}
         retiredForces.Clear();

@@ -1,0 +1,40 @@
+# Repository Guidelines
+
+## Project Structure
+
+`app/` is the Unity project for Aegean Cities. Open `Assets/Scenes/Aegean.unity` and press Play to run the game in the Editor. Paths below are relative to `app/`.
+
+- `Assets/Scripts/` contains runtime C#. Extend the relevant partial class, such as `CitySimulation` for city rules or `AegeanGame` for player interaction.
+- `Assets/Resources/` holds maps, rules, models, shaders, and audio. Keep each Unity asset with its `.meta` file to preserve references.
+- `Assets/Editor/` contains import and build code. `Tools/` contains the disc importer, character generators, and mechanics comparison script. Standalone player checks live in `Assets/BuildChecks/`.
+
+## Local Setup and Build
+
+Run `cd app` from the repository root. Use Unity 6000.6.10f1 with macOS build support. On a fresh checkout, run `Tools/import_disc.sh "/path/to/Zeus"` with CMake and Python 3 installed. Point it at your original installation media folder containing `data1.cab`. Keep imported game files and builds containing them private.
+
+```sh
+UNITY="/Applications/Unity/Hub/Editor/6000.6.10f1/Unity.app/Contents/MacOS/Unity"
+"$UNITY" -batchmode -quit -projectPath . -executeMethod CraftBuild.Build
+open "Release/Aegean Cities.app"
+```
+
+The build produces a universal macOS release, checks that it launches, and captures a screenshot from the separate verification player in `Build/Game.app`.
+
+## Coding Style
+
+Use four-space indentation. Follow the surrounding C# style with opening braces on the declaration line, PascalCase types and methods, and camelCase locals. Use snake_case for Python functions and scripts. Preserve serialized field names when editing save models.
+
+## Testing
+
+After rebuilding, run the standalone self-test and compare its measurements with `mechanics.json`.
+
+```sh
+"Build/Game.app/Contents/MacOS/Aegean Cities" --self-test "$PWD/Logs/self-test.json"
+python3 Tools/check_mechanics.py Logs/self-test.json
+```
+
+The player exits with status 1 if a step fails. Inspect that step in the fresh JSON report. The mechanics comparison requires its `measurements` array, which some archived reports omit. Add behavior checks as `Test<Behavior>` methods in the relevant `*Checks.cs` file and call them from the player check sequence.
+
+## Commits and Pull Requests
+
+Recent commits use lowercase, imperative subjects such as `feat: add character inspection` and `refactor: player facing release readiness`. In a pull request, describe the player-visible change and report the checks run. Link a related issue when available and include a screenshot for visual changes.

@@ -25,6 +25,7 @@ public partial class AegeanGame {
         narrator.Stop();narrator.clip=clip;narrator.volume=Mathf.Clamp01(volume*2);narrator.Play();
     }
     void Briefing(){
+        if(sim.Adventure!=null){Narrate(sim.Chapter.narration);return;}
         if(sim.data.campaign&&!string.IsNullOrEmpty(sim.Episode?.voice))Narrate(sim.Episode.voice+"_i");
     }
     string SoundGroup(Site site, Land land){

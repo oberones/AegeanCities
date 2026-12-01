@@ -95,6 +95,8 @@ public partial class AegeanGame {
         report.Measure("production", "Storage capacity per good", granary.stored[12], "loads/connected storage building");
     }
 
+    const string CampaignMechanics="Mycenaean campaign observations";
+
     static bool RequiredBuildingRow(string group, string name) {
         if (!group.EndsWith(" buildings", StringComparison.Ordinal)) return false;
         if (name.EndsWith(" cost", StringComparison.Ordinal) || name.EndsWith(" jobs", StringComparison.Ordinal)) return true;
@@ -130,7 +132,7 @@ public partial class AegeanGame {
                     else result.differences.Add($"{key}: expected {value?.Value} {unit}, observed {sample.observed} {sample.unit}");
                 }
                 foreach (var key in expected.Select(entry => entry.Key)) {
-                    if (RequiredBuildingRow(key.Item1, key.Item2) && !seen.Contains(key))
+                    if ((key.Item1==CampaignMechanics || RequiredBuildingRow(key.Item1,key.Item2)) && !seen.Contains(key))
                         result.differences.Add($"{key}: missing runtime measurement");
                 }
             }

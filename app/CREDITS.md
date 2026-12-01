@@ -407,9 +407,13 @@ Source root: /Users/oberon/Downloads/zeus
 
 The 3D terrain, architecture, vegetation, interface and shaders were made for this project.
 
+*The Broken Route* and *The Coastal Watch* use imported terrain 38 and 41. Their towns, layouts, briefings, trade arrangements, displaced households, battles and endings were written for this project. The Mycenaean levy uses the project’s rabble model, the Arcadian relief company uses its hoplite, and the Sea Peoples use its Greek hoplite. Their affiliations are fictional. The Uluburun cargo informed the bronze trade and environmental research near Pylos informed the harvest story. [Institute of Nautical Archaeology](https://nauticalarch.org/projects/uluburun-late-bronze-age-shipwreck-excavation/) · [Finné et al., PLOS ONE](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0189447)
+
 The Mac application icon in `Assets/Generated/AegeanIcon.png` adapts the temple emblem from the game’s interface.
 
 The carding shed, dairy, hunting lodge and urchin quay are original models built in Unity from the geometry in `Assets/Scripts/ProductionBuildings.cs`.
+
+The trading post was modeled in Blender for Aegean Cities. Its storehouse, timber hoist and sling of cargo are in `Art/Buildings/TradingPost.blend`. Unity uses the vertex-colored export in `Assets/Resources/Buildings/TradingPost.fbx`.
 
 `Assets/Scripts/IndustryBuildings.cs` contains the original Unity models for the Grower’s Lodge, Timber Mill, Marble Quarry, Winery and Mint, including their workshop tools, harvest baskets, amphorae and coinage.
 

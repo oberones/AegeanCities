@@ -9,6 +9,10 @@ public partial class CitySimulation {
     int homeCity;
 
     void InitDiplomacy() {
+        if (Adventure != null) {
+            Array.Resize(ref data.favorChange,Adventure.partners.Length);
+            return;
+        }
         if (Scenario == null) return;
         if (data.loanedCompanies == null) data.loanedCompanies = new List<Company>();
         Array.Resize(ref data.favorChange, Scenario.neighbors.Length);
@@ -20,26 +24,42 @@ public partial class CitySimulation {
         }
     }
 
-    public bool IsPartner(int city) => Scenario != null && city >= 0 && city < Scenario.neighbors.Length && city != homeCity;
-    public int Favor(int city) => Mathf.Clamp(Scenario.neighbors[city].favor + data.favorChange[city], 0, 100);
+    public bool IsPartner(int city) => Adventure!=null ? city>=0 && city<Adventure.partners.Length && Visible(Adventure.partners[city]) : Scenario != null && city >= 0 && city < Scenario.neighbors.Length && city != homeCity;
+    public int Favor(int city) => Mathf.Clamp((Adventure == null ? Scenario.neighbors[city].favor : 50) + data.favorChange[city], 0, 100);
 
     void ChangeFavor(int city, int change) {
-        data.favorChange[city] = Mathf.Clamp(Favor(city) + change, 0, 100) - Scenario.neighbors[city].favor;
+        data.favorChange[city] = Mathf.Clamp(Favor(city) + change, 0, 100) - (Adventure == null ? Scenario.neighbors[city].favor : 50);
     }
 
-    public bool PrefersGift(int city, int good) => good >= 0 && (Scenario.neighbors[city].buys.Contains(Codes[good])
+    public bool PrefersGift(int city, int good) => Adventure!=null ? IsPartner(city) && Quote(Adventure.partners[city].id,good,false)>0 : good >= 0 && (Scenario.neighbors[city].buys.Contains(Codes[good])
         || (data.requestQty > 0 && data.requestSenderPlusOne == city + 1 &&
             (data.requestKind == Codes[good] || (data.requestKind == 21 && IsFood(good)))));
+
+    public bool OffersAid(int city,int good) => IsPartner(city) && (Adventure==null
+        ? Scenario.neighbors[city].sells.Contains(Codes[good]) : Quote(Adventure.partners[city].id,good,true)>0);
+
+    Site CampaignPost(int city) {
+        var p=Adventure.partners[city];
+        if(RouteState(p)!="Open"){News=p.name+" · "+RouteState(p);return null;}
+        var post=data.sites.FirstOrDefault(s=>s.key=="trade" && s.net>=0 && s.workers>0);
+        if(post==null)News="Connect and staff a trading post.";
+        return post;
+    }
 
     public bool SendGift(int city, int good, int amount) {
         if (!IsPartner(city) || good < MoneyGift || good >= Goods.Length || amount <= 0) return false;
         bool money = good == MoneyGift;
-        if (amount > (money ? data.coins : data.goods[good])) {
+        Site post=null;
+        if(Adventure!=null){
+            post=CampaignPost(city);
+            if(post==null || (!money && !PrefersGift(city,good)))return false;
+        }
+        if (amount > (money ? data.coins : AvailableLoads(good,post?.net))) {
             News = money ? "The treasury cannot cover this gift." : "You need more goods for this gift.";
             return false;
         }
         if (money) data.coins -= amount;
-        else Withdraw(good, amount);
+        else Withdraw(good, amount,post?.net);
         int gain = money ? Mathf.Clamp(amount / 25, 1, 20) : Math.Min(amount, 10) * (PrefersGift(city, good) ? 2 : 1);
         ChangeFavor(city, gain);
         string gift = money ? amount + " drachmas" : amount + " loads of " + Goods[good].ToLowerInvariant();
@@ -48,9 +68,11 @@ public partial class CitySimulation {
     }
 
     public bool RequestAid(int city, int good) {
-        if (!IsPartner(city) || good < 0 || good >= Goods.Length || !Scenario.neighbors[city].sells.Contains(Codes[good])) return false;
+        if (!IsPartner(city) || good < 0 || good >= Goods.Length || !OffersAid(city,good)) return false;
+        var post=Adventure!=null ? CampaignPost(city) : null;
+        if(Adventure!=null && post==null)return false;
         if (Favor(city) < AidFavor) { News = NameOf(city) + " needs at least " + AidFavor + " favor to send aid."; return false; }
-        int received = Deliver(good, 4);
+        int received = Deliver(good, 4, post?.net);
         if (received == 0) { News = "Connect and staff storage that accepts " + Goods[good].ToLowerInvariant() + "."; return false; }
         ChangeFavor(city, -received * 2);
         News = NameOf(city) + " sent " + received + " loads of " + Goods[good].ToLowerInvariant() + ".";

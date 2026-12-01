@@ -1,0 +1,906 @@
+{
+  "civilizations": [
+    {
+      "id": "greek",
+      "name": "Greek",
+      "adventures": []
+    },
+    {
+      "id": "mycenaean",
+      "name": "Mycenaean",
+      "adventures": [
+        "broken-route",
+        "coastal-watch"
+      ]
+    }
+  ],
+  "adventures": [
+    {
+      "id": "broken-route",
+      "civilization": "mycenaean",
+      "map": 38,
+      "year": 1200,
+      "funds": 4500,
+      "title": "The Broken Route",
+      "settlement": "Asine",
+      "premise": "The palace at Mycenae relies on this Argolid port for oil exports and bronze.",
+      "preview": "Open Alashiya, sell olive oil and buy bronze.",
+      "ending": "The armor ship has reached the allied harbor. The palace scribes seal your account.",
+      "layout": {
+        "roads": [
+          {
+            "x": 114,
+            "z": 145,
+            "dx": -1,
+            "dz": 0,
+            "length": 29
+          }
+        ],
+        "sites": [
+          {
+            "key": "house",
+            "x": 113,
+            "z": 143,
+            "people": 12,
+            "level": 1
+          },
+          {
+            "key": "house",
+            "x": 111,
+            "z": 143,
+            "people": 12,
+            "level": 1
+          },
+          {
+            "key": "house",
+            "x": 109,
+            "z": 143,
+            "people": 12,
+            "level": 1
+          },
+          {
+            "key": "house",
+            "x": 107,
+            "z": 143,
+            "people": 12,
+            "level": 1
+          },
+          {
+            "key": "well",
+            "x": 105,
+            "z": 143
+          },
+          {
+            "key": "market",
+            "x": 102,
+            "z": 142,
+            "vendors": 1
+          },
+          {
+            "key": "maintenance",
+            "x": 100,
+            "z": 143
+          },
+          {
+            "key": "tax",
+            "x": 98,
+            "z": 143
+          },
+          {
+            "key": "house",
+            "x": 96,
+            "z": 143,
+            "people": 12,
+            "level": 1
+          },
+          {
+            "key": "house",
+            "x": 94,
+            "z": 143,
+            "people": 12,
+            "level": 1
+          },
+          {
+            "key": "house",
+            "x": 92,
+            "z": 143,
+            "people": 12,
+            "level": 1
+          },
+          {
+            "key": "house",
+            "x": 90,
+            "z": 143,
+            "people": 12,
+            "level": 1
+          },
+          {
+            "key": "house",
+            "x": 88,
+            "z": 143,
+            "people": 12,
+            "level": 1
+          },
+          {
+            "key": "house",
+            "x": 86,
+            "z": 143,
+            "people": 12,
+            "level": 1
+          },
+          {
+            "key": "wheat",
+            "x": 112,
+            "z": 146
+          },
+          {
+            "key": "granary",
+            "x": 109,
+            "z": 146
+          },
+          {
+            "key": "store",
+            "x": 106,
+            "z": 146
+          },
+          {
+            "key": "press",
+            "x": 104,
+            "z": 146
+          },
+          {
+            "key": "grower",
+            "x": 102,
+            "z": 146
+          },
+          {
+            "key": "olive",
+            "x": 101,
+            "z": 146
+          },
+          {
+            "key": "olive",
+            "x": 100,
+            "z": 146
+          },
+          {
+            "key": "armor",
+            "x": 98,
+            "z": 146
+          },
+          {
+            "key": "trade",
+            "x": 95,
+            "z": 146
+          }
+        ],
+        "cameraX": 100,
+        "cameraZ": 145,
+        "expansion": [
+          {
+            "key": "house",
+            "x": 93,
+            "z": 146
+          },
+          {
+            "key": "house",
+            "x": 91,
+            "z": 146
+          },
+          {
+            "key": "house",
+            "x": 89,
+            "z": 146
+          }
+        ],
+        "stock": [
+          {
+            "good": "Olive oil",
+            "loads": 3
+          },
+          {
+            "good": "Wheat",
+            "loads": 8
+          }
+        ]
+      },
+      "local": "Mycenaean levy",
+      "ally": "Inland Arcadians",
+      "hostile": "Sea Peoples",
+      "localFigure": "rabble",
+      "allyFigure": "hoplite",
+      "hostileFigure": "greek-hoplite",
+      "buildings": [
+        "road",
+        "house",
+        "well",
+        "maintenance",
+        "market",
+        "granary",
+        "store",
+        "trade",
+        "tax",
+        "garden",
+        "gym",
+        "college",
+        "podium",
+        "guard",
+        "palace",
+        "tower",
+        "temple",
+        "god6",
+        "god0",
+        "god9",
+        "grower",
+        "olive",
+        "press",
+        "wheat",
+        "armor"
+      ],
+      "partners": [
+        {
+          "id": "alashiya",
+          "name": "Alashiya",
+          "role": "Copper ships",
+          "transport": "sea",
+          "reveal": 0,
+          "offers": [
+            {
+              "good": "Bronze",
+              "buy": true,
+              "prices": [
+                110,
+                130,
+                0
+              ]
+            },
+            {
+              "good": "Olive oil",
+              "buy": false,
+              "prices": [
+                145,
+                145,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kythera",
+          "name": "Kythera",
+          "role": "Island transshipment port",
+          "transport": "sea",
+          "reveal": 2,
+          "offers": [
+            {
+              "good": "Bronze",
+              "buy": true,
+              "prices": [
+                0,
+                0,
+                130
+              ]
+            },
+            {
+              "good": "Olive oil",
+              "buy": false,
+              "prices": [
+                0,
+                0,
+                145
+              ]
+            },
+            {
+              "good": "Wheat",
+              "buy": false,
+              "prices": [
+                0,
+                0,
+                30
+              ]
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "id": "last-cargo",
+          "title": "The Last Cargo",
+          "briefing": "The palace has weighed the oil jars. Open trade with Alashiya, sell a load of oil, then buy bronze for the armory.",
+          "completion": "Settle both orders to continue.",
+          "goals": [
+            {
+              "kind": "route",
+              "label": "Open Alashiya",
+              "target": 1,
+              "unit": "route",
+              "partner": "alashiya",
+              "good": ""
+            },
+            {
+              "kind": "oil",
+              "label": "Sell oil to Alashiya",
+              "target": 1,
+              "unit": "load",
+              "partner": "alashiya",
+              "good": "Olive oil"
+            },
+            {
+              "kind": "bronze",
+              "label": "Buy Alashiyan bronze",
+              "target": 1,
+              "unit": "load",
+              "partner": "alashiya",
+              "good": "Bronze"
+            }
+          ],
+          "entry": "",
+          "loss": "",
+          "ordinal": 1,
+          "buildings": [
+            "road",
+            "house",
+            "well",
+            "maintenance",
+            "market",
+            "granary",
+            "store",
+            "trade",
+            "tax",
+            "garden",
+            "gym",
+            "college",
+            "podium",
+            "guard",
+            "palace",
+            "tower",
+            "temple",
+            "god6",
+            "god0",
+            "god9",
+            "grower",
+            "olive",
+            "press",
+            "wheat",
+            "armor"
+          ]
+        },
+        {
+          "id": "fewer-sails",
+          "title": "Fewer Sails",
+          "briefing": "Only one ship made the crossing. Alashiya now asks 130 drachmas per bronze load. Bring metal in and have the armory store fresh armor.",
+          "completion": "Receive bronze at the higher price and make armor.",
+          "goals": [
+            {
+              "kind": "bronze",
+              "label": "Buy at the higher price",
+              "target": 1,
+              "unit": "load",
+              "partner": "alashiya",
+              "good": "Bronze"
+            },
+            {
+              "kind": "armor",
+              "label": "Produce local armor",
+              "target": 1,
+              "unit": "load",
+              "partner": "",
+              "good": "Armor"
+            }
+          ],
+          "entry": "",
+          "loss": "",
+          "ordinal": 2,
+          "buildings": [
+            "road",
+            "house",
+            "well",
+            "maintenance",
+            "market",
+            "granary",
+            "store",
+            "trade",
+            "tax",
+            "garden",
+            "gym",
+            "college",
+            "podium",
+            "guard",
+            "palace",
+            "tower",
+            "temple",
+            "god6",
+            "god0",
+            "god9",
+            "grower",
+            "olive",
+            "press",
+            "wheat",
+            "armor"
+          ]
+        },
+        {
+          "id": "empty-berth",
+          "title": "An Empty Berth",
+          "briefing": "Alashiya has closed its route. Kytheran ships will bring bronze in exchange for oil or wheat. An allied harbor requests four loads of armor against the Sea Peoples.",
+          "completion": "Send the armor, receive Kytheran bronze and keep four food at home.",
+          "goals": [
+            {
+              "kind": "receipt",
+              "label": "Receive Kytheran bronze",
+              "target": 1,
+              "unit": "load",
+              "partner": "kythera",
+              "good": "Bronze"
+            },
+            {
+              "kind": "shipment",
+              "label": "Dispatch local armor",
+              "target": 4,
+              "unit": "loads",
+              "partner": "",
+              "good": "Armor"
+            },
+            {
+              "kind": "food",
+              "label": "Keep food at home",
+              "target": 4,
+              "unit": "loads",
+              "partner": "",
+              "good": ""
+            }
+          ],
+          "entry": "",
+          "loss": "",
+          "ordinal": 3,
+          "buildings": [
+            "road",
+            "house",
+            "well",
+            "maintenance",
+            "market",
+            "granary",
+            "store",
+            "trade",
+            "tax",
+            "garden",
+            "gym",
+            "college",
+            "podium",
+            "guard",
+            "palace",
+            "tower",
+            "temple",
+            "god6",
+            "god0",
+            "god9",
+            "grower",
+            "olive",
+            "press",
+            "wheat",
+            "armor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coastal-watch",
+      "civilization": "mycenaean",
+      "map": 41,
+      "year": 1200,
+      "funds": 4500,
+      "title": "The Coastal Watch",
+      "settlement": "Pylian Harbor",
+      "premise": "A Messenian fishing town must feed displaced families and defend its harbor.",
+      "preview": "House 40, bring local fish to market and import wheat.",
+      "ending": "The harbor fires burn again. The surviving households bring their final tally to the palace.",
+      "layout": {
+        "roads": [
+          {
+            "x": 126,
+            "z": 101,
+            "dx": -1,
+            "dz": 0,
+            "length": 25
+          }
+        ],
+        "sites": [
+          {
+            "key": "fish",
+            "x": 125,
+            "z": 102
+          },
+          {
+            "key": "granary",
+            "x": 122,
+            "z": 102
+          },
+          {
+            "key": "market",
+            "x": 119,
+            "z": 102
+          },
+          {
+            "key": "house",
+            "x": 117,
+            "z": 102,
+            "people": 6,
+            "level": 2
+          },
+          {
+            "key": "house",
+            "x": 115,
+            "z": 102,
+            "people": 6,
+            "level": 2
+          },
+          {
+            "key": "house",
+            "x": 113,
+            "z": 102,
+            "people": 6,
+            "level": 2
+          },
+          {
+            "key": "well",
+            "x": 111,
+            "z": 102
+          },
+          {
+            "key": "gym",
+            "x": 108,
+            "z": 102
+          },
+          {
+            "key": "house",
+            "x": 106,
+            "z": 102,
+            "people": 6,
+            "level": 2
+          },
+          {
+            "key": "house",
+            "x": 104,
+            "z": 102,
+            "people": 6,
+            "level": 2
+          },
+          {
+            "key": "house",
+            "x": 102,
+            "z": 102,
+            "people": 6,
+            "level": 2
+          },
+          {
+            "key": "trade",
+            "x": 124,
+            "z": 98
+          },
+          {
+            "key": "store",
+            "x": 121,
+            "z": 98
+          },
+          {
+            "key": "maintenance",
+            "x": 119,
+            "z": 99
+          },
+          {
+            "key": "palace",
+            "x": 113,
+            "z": 92
+          },
+          {
+            "key": "garden",
+            "x": 112,
+            "z": 100
+          },
+          {
+            "key": "garden",
+            "x": 111,
+            "z": 100
+          },
+          {
+            "key": "tax",
+            "x": 109,
+            "z": 99
+          }
+        ],
+        "cameraX": 114,
+        "cameraZ": 101,
+        "expansion": [
+          {
+            "key": "house",
+            "x": 107,
+            "z": 99
+          },
+          {
+            "key": "house",
+            "x": 105,
+            "z": 99
+          },
+          {
+            "key": "house",
+            "x": 103,
+            "z": 99
+          }
+        ],
+        "stock": [],
+        "landing": {
+          "x": 126,
+          "y": 101
+        },
+        "target": {
+          "x": 118,
+          "y": 101
+        },
+        "inland": {
+          "x": 102,
+          "y": 101
+        }
+      },
+      "local": "Mycenaean levy",
+      "ally": "Inland Arcadians",
+      "hostile": "Sea Peoples",
+      "localFigure": "rabble",
+      "allyFigure": "hoplite",
+      "hostileFigure": "greek-hoplite",
+      "buildings": [
+        "road",
+        "house",
+        "well",
+        "maintenance",
+        "market",
+        "granary",
+        "store",
+        "trade",
+        "tax",
+        "garden",
+        "gym",
+        "college",
+        "podium",
+        "guard",
+        "palace",
+        "tower",
+        "temple",
+        "god6",
+        "god0",
+        "god9",
+        "fish",
+        "wheat"
+      ],
+      "arrivals": 20,
+      "warningMonths": 3,
+      "raiders": 2,
+      "reliefSize": 4,
+      "integrity": 100,
+      "partners": [
+        {
+          "id": "methone",
+          "name": "Methone",
+          "role": "Coastal grain partner",
+          "transport": "sea",
+          "reveal": 0,
+          "offers": [
+            {
+              "good": "Wheat",
+              "buy": true,
+              "prices": [
+                30,
+                0,
+                0
+              ]
+            },
+            {
+              "good": "Fleece",
+              "buy": true,
+              "prices": [
+                60,
+                60,
+                60
+              ]
+            },
+            {
+              "good": "Olive oil",
+              "buy": false,
+              "prices": [
+                145,
+                145,
+                145
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arcadia",
+          "name": "Arcadia",
+          "role": "Inland ally",
+          "transport": "land",
+          "reveal": 1,
+          "offers": []
+        }
+      ],
+      "episodes": [
+        {
+          "id": "harbor-stores",
+          "title": "The Harbor Stores",
+          "briefing": "House forty residents. Open a food vendor at the agora. When a home needs food, the vendor takes a load from the granary. Serve local fish this way and import wheat from Methone.",
+          "completion": "Serve local fish, house forty and receive the grain.",
+          "goals": [
+            {
+              "kind": "population",
+              "label": "House residents",
+              "target": 40,
+              "unit": "residents",
+              "partner": "",
+              "good": ""
+            },
+            {
+              "kind": "fish",
+              "label": "Serve local fish through the agora",
+              "target": 1,
+              "unit": "load",
+              "partner": "",
+              "good": "Fish"
+            },
+            {
+              "kind": "wheat",
+              "label": "Import coastal wheat",
+              "target": 1,
+              "unit": "load",
+              "partner": "methone",
+              "good": "Wheat"
+            }
+          ],
+          "entry": "",
+          "loss": "",
+          "ordinal": 1,
+          "buildings": [
+            "road",
+            "house",
+            "well",
+            "maintenance",
+            "market",
+            "granary",
+            "store",
+            "trade",
+            "tax",
+            "garden",
+            "gym",
+            "college",
+            "podium",
+            "guard",
+            "palace",
+            "tower",
+            "temple",
+            "god6",
+            "god0",
+            "god9",
+            "fish",
+            "wheat"
+          ]
+        },
+        {
+          "id": "more-mouths",
+          "title": "More Mouths to Feed",
+          "briefing": "Methone lost its harvest and has withdrawn wheat. Twenty people wait for homes. The inland Arcadians will send a company if you send four loads of food.",
+          "completion": "House the newcomers, secure four food and choose whether to send provisions.",
+          "goals": [
+            {
+              "kind": "settled",
+              "label": "House displaced residents",
+              "target": 20,
+              "unit": "residents",
+              "partner": "",
+              "good": ""
+            },
+            {
+              "kind": "population",
+              "label": "House residents",
+              "target": 60,
+              "unit": "residents",
+              "partner": "",
+              "good": ""
+            },
+            {
+              "kind": "food",
+              "label": "Gather provisions",
+              "target": 4,
+              "unit": "loads",
+              "partner": "",
+              "good": ""
+            }
+          ],
+          "entry": "arrivals",
+          "loss": "",
+          "ordinal": 2,
+          "buildings": [
+            "road",
+            "house",
+            "well",
+            "maintenance",
+            "market",
+            "granary",
+            "store",
+            "trade",
+            "tax",
+            "garden",
+            "gym",
+            "college",
+            "podium",
+            "guard",
+            "palace",
+            "tower",
+            "temple",
+            "god6",
+            "god0",
+            "god9",
+            "fish",
+            "wheat"
+          ]
+        },
+        {
+          "id": "coastal-watch",
+          "title": "The Coastal Watch",
+          "briefing": "The lookout has sighted Sea Peoples ships. You have three city months to muster and order your companies to the harbor.",
+          "completion": "Repel the raid and restore housing and food.",
+          "goals": [
+            {
+              "kind": "defense",
+              "label": "Repel the Sea Peoples",
+              "target": 1,
+              "unit": "raid",
+              "partner": "",
+              "good": ""
+            },
+            {
+              "kind": "population",
+              "label": "House residents",
+              "target": 60,
+              "unit": "residents",
+              "partner": "",
+              "good": ""
+            },
+            {
+              "kind": "food",
+              "label": "Restore food reserves",
+              "target": 4,
+              "unit": "loads",
+              "partner": "",
+              "good": ""
+            }
+          ],
+          "entry": "warning",
+          "loss": "The town falls if the harbor is sacked or fighting costs your last defending company.",
+          "ordinal": 3,
+          "buildings": [
+            "road",
+            "house",
+            "well",
+            "maintenance",
+            "market",
+            "granary",
+            "store",
+            "trade",
+            "tax",
+            "garden",
+            "gym",
+            "college",
+            "podium",
+            "guard",
+            "palace",
+            "tower",
+            "temple",
+            "god6",
+            "god0",
+            "god9",
+            "fish",
+            "wheat"
+          ]
+        }
+      ]
+    }
+  ]
+}

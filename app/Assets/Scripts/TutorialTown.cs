@@ -79,10 +79,7 @@ public partial class AegeanGame {
         var map = chosenMap >= 0 ? maps[chosenMap] : maps.First(m => m.adventure == lessons[index].map && m.colony == 0);
         var previous = sim.data.tutorialReturn;
         if (ActiveLesson < 0) {
-            sim.data.cx = view.center.x;
-            sim.data.cz = view.center.y;
-            sim.data.zoom = view.zoom;
-            previous = JsonUtility.ToJson(sim.data);
+            previous = CaptureCity();
         }
         StartCity(new CitySave {map = map.id, difficulty = level, campaign = true, tutorialReturn = previous}, true);
         pendingLesson = -1;
@@ -96,7 +93,8 @@ public partial class AegeanGame {
             OpenTutorials("menu");
             return;
         }
-        StartCity(JsonUtility.FromJson<CitySave>(original), false);
+        var previous=PrepareReturn(original);
+        if(previous!=null)InstallCity(previous,false);
     }
 
     Rect OverlayKey => new Rect(16,145,235,56);

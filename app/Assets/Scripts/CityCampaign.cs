@@ -1,0 +1,218 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+public partial class CitySimulation {
+    public readonly CampaignAdventure Adventure;
+    public CampaignProgress ProgressRecord => data.progress;
+    public CampaignChapter Chapter => Adventure?.episodes[data.episode];
+    public bool Defeated => Adventure != null && ProgressRecord.lifecycle == "defeated";
+    public static readonly string[] CampaignGoalKinds = {
+        "route", "oil", "bronze", "armor", "receipt", "shipment", "food", "population", "fish", "wheat", "settled", "defense"
+    };
+    public int GoalAmount(CampaignGoal goal) {
+        var p = ProgressRecord;
+        switch (goal.kind) {
+            case "route": return p.routes.Contains(goal.partner) ? 1 : 0;
+            case "oil": return p.oilSold;
+            case "bronze": return p.bronzeBought;
+            case "armor": return p.armorMade;
+            case "receipt": return p.kytheraReceived;
+            case "shipment": return p.armorSent;
+            case "food": return Food;
+            case "population": return Population;
+            case "fish": return p.fishServed;
+            case "wheat": return p.wheatBought;
+            case "settled": return Adventure.arrivals - p.waiting;
+            case "defense": return p.raid == "repelled" ? 1 : 0;
+            default: throw new ArgumentException(goal.kind);
+        }
+    }
+    CampaignGoal Outstanding => Chapter.goals.FirstOrDefault(g => GoalAmount(g) < g.target);
+    public bool CampaignReady => ProgressRecord.lifecycle == "active" && Outstanding == null;
+    public bool BargainDue => Adventure?.id == "coastal-watch" && data.episode == 1;
+    public double CityMonths => -(double)data.year * 12 + data.month + data.monthSeconds / 8.0;
+
+    internal void MoveResidents(Site house, int capacity, int rate) {
+        if (BargainDue) {
+            int lost = Math.Min(house.displaced, Math.Max(0, house.people - capacity));
+            house.displaced -= lost;
+            house.people -= lost;
+            ProgressRecord.waiting += lost;
+            int admitted = Math.Min(ProgressRecord.waiting, Math.Max(0, capacity - house.people));
+            house.people += admitted;
+            house.displaced += admitted;
+            ProgressRecord.waiting -= admitted;
+        }
+        house.people = (int)Mathf.MoveTowards(house.people, capacity, rate);
+    }
+
+    public bool CoastalBattle => Adventure?.id == "coastal-watch" && ProgressRecord.raid == "fighting";
+
+    public void CheckRaidDeadline() {
+        if (Adventure?.id != "coastal-watch" || ProgressRecord.raid != "preparing" || CityMonths < ProgressRecord.deadline) return;
+        var layout = Adventure.layout;
+        ProgressRecord.raid = "fighting";
+        data.raiders = Adventure.raiders;
+        data.enemyHp = data.raiders * figures["Non Player Greek Hoplite"].hp;
+        data.combatTime = 0;
+        data.invaderPlaced = true;
+        data.invaderX = layout.landing.x;
+        data.invaderZ = layout.landing.y;
+        if (ProgressRecord.bargain == "sent" && !ProgressRecord.reliefDelivered) {
+            data.companies.Add(new Company { id=29, affiliation="arcadian", kind="Hoplite", size=Adventure.reliefSize,
+                hp=Adventure.reliefSize*figures["Hoplite"].hp, x=layout.inland.x, z=layout.inland.y,
+                tx=layout.inland.x, tz=layout.inland.y });
+            ProgressRecord.reliefDelivered = true;
+            data.armyHp = data.companies.Sum(c => c.hp);
+        }
+        News = "The Sea Peoples have landed. Defend the harbor.";
+    }
+
+    void FinishRaid(string result) {
+        ProgressRecord.raid = result;
+        if (result == "repelled") {
+            News = "The Sea Peoples have withdrawn. Restore food and housing at the harbor.";
+        } else {
+            ProgressRecord.lifecycle = "defeated";
+            News = result == "sacked" ? "The Sea Peoples sacked the harbor." : "The last defending company fell.";
+        }
+    }
+
+    void FoundCampaign() {
+        data.progress = new CampaignProgress();
+        data.year = Adventure.year;
+        data.coins = Adventure.funds;
+        var layout = Adventure.layout;
+        data.cx = layout.cameraX;
+        data.cz = layout.cameraZ;
+        foreach (var road in layout.roads) {
+            CampaignCatalogue.Require(Math.Abs(road.dx) + Math.Abs(road.dz) == 1 && road.length > 0, "Road direction");
+            for (int i = 0; i < road.length; i++) PlaceFoundingSite("road", road.x + i * road.dx, road.z + i * road.dz);
+        }
+        foreach (var plot in layout.sites) {
+            var site = PlaceFoundingSite(plot.key, plot.x, plot.z);
+            site.people = plot.people;
+            site.level = plot.level;
+            site.vendors = plot.vendors;
+            site.health = 100;
+            if (plot.key == "house") {
+                CampaignCatalogue.Require(plot.people >= 0 && plot.people <= housing[plot.level].capacity, "Founding occupants");
+                site.water = 12;
+            }
+        }
+        foreach (var stock in layout.stock) data.goods[Array.IndexOf(Goods,stock.good)] = stock.loads;
+        Refresh();
+        CampaignCatalogue.Require(data.sites.All(s => s.net == data.sites[0].net), Adventure.id + " road access");
+        string[] essential=Adventure.id=="broken-route" ?
+            new[]{"house","wheat","granary","trade","store","armor","olive","grower","press","maintenance","tax"} :
+            new[]{"house","granary","fish","market","palace","trade","store","well","gym","maintenance"};
+        CampaignCatalogue.Require(essential.All(key=>data.sites.Any(s=>s.key==key)) &&
+            layout.expansion.Any(s=>s.key=="house") && data.sites.Where(s=>s.key=="trade" || IsStorage(s)).All(s=>s.workers>0),
+            Adventure.id+" municipal services");
+        if(Adventure.id=="broken-route")CampaignCatalogue.Require(data.sites.Any(s=>s.key=="grower" && Nearby(s,"olive",8)) &&
+            !data.sites.Any(s=>s.key=="bronze") && data.goods[7]==0,"Argolid metal and oil sources");
+        if (Adventure.id == "coastal-watch") {
+            CampaignCatalogue.Require(Population<40 && data.goods[12]==0 && layout.landing.x!=layout.inland.x &&
+                data.sites.Any(s=>s.key=="fish" && s.workers>0), "Messenian harbor sources");
+
+        }
+    }
+    Site PlaceFoundingSite(string key, int x, int z) {
+        CampaignCatalogue.Require(CanPlace(key,x,z,false,out var why), Adventure.id + " " + key + " " + why);
+        return Add(key,x,z);
+    }
+
+    public bool AdvanceCampaign(string bargain = null) {
+        if (Adventure == null || !CampaignReady) return false;
+        var p = ProgressRecord;
+        if (BargainDue) {
+            if (bargain != "sent" && bargain != "kept") return false;
+            if (bargain == "sent") WithdrawFood(Chapter.goals.Single(g => g.kind == "food").target);
+            p.bargain = bargain;
+            p.settled = Adventure.arrivals - p.waiting;
+            foreach (var house in data.sites) house.displaced = 0;
+        }
+        if (data.episode == Adventure.episodes.Length - 1) {
+            p.ending = new CampaignResult { adventureId=Adventure.id, armor=p.armorSent, food=Food, housed=Population,
+                bargain=p.bargain, defense=p.raid, relief=p.reliefDelivered };
+            p.lifecycle = "victorious";
+            data.won = true;
+            sound?.Invoke("campaign_victory");
+        } else {
+            data.episode++;
+            data.episodeMonth = 0;
+            p.oilSold = p.bronzeBought = p.armorMade = p.wheatBought = p.fishServed = 0;
+            if (Chapter.entry == "arrivals") p.waiting = Adventure.arrivals;
+            if (Chapter.entry == "warning") {
+                p.raid = "preparing";
+                p.integrity = Adventure.integrity;
+                p.deadline = CityMonths + Adventure.warningMonths;
+            }
+            sound?.Invoke("mission_victory");
+        }
+        return true;
+    }
+
+    public bool DispatchArmor() {
+        if (Adventure?.id!="broken-route" || data.episode!=2 || ProgressRecord.lifecycle!="active") return false;
+        int target=Chapter.goals.Single(g=>g.kind=="shipment").target;
+        if (ProgressRecord.armorSent==target) { News="The harbor already received its armor."; return false; }
+        if (data.goods[7]<target) { News="The harbor needs "+target+" armor. The city holds "+data.goods[7]+"."; return false; }
+        ProgressRecord.armorSent=Withdraw(7,target);
+        News="Dispatched "+target+" armor to the allied harbor.";
+        return true;
+    }
+
+    internal void ValidateCampaign() {
+        var p = data.progress;
+        CampaignCatalogue.Require(p != null && p.routes != null && p.routes.Distinct().Count() == p.routes.Count &&
+            p.routes.All(id => Adventure.partners.Any(partner => partner.id == id && partner.reveal <= data.episode)) &&
+            (p.lifecycle == "active" || p.lifecycle == "victorious" || p.lifecycle == "defeated") &&
+            data.won == (p.lifecycle == "victorious") && (!data.won || (data.episode == 2 && p.ending?.adventureId == Adventure.id)),
+            "Inconsistent campaign progress");
+        void Require(bool ok,string field) => CampaignCatalogue.Require(ok,"Inconsistent saved "+field);
+        int episode=data.episode;
+        bool coastal=Adventure.id=="coastal-watch";
+        Require(new[]{p.oilSold,p.bronzeBought,p.armorMade,p.kytheraReceived,p.armorSent,p.wheatBought,p.fishServed,
+                p.waiting,p.settled}.All(n=>n>=0),"campaign counters");
+        Require(data.goods.All(n=>n>=0) && data.sites.All(h=>h.people>=0 && h.displaced>=0 && h.displaced<=h.people &&
+            (h.displaced==0 || h.key=="house" || h.key=="elite")),"residents and goods");
+        Require(!p.routes.Contains("arcadia") && (episode==0 || p.routes.Contains(coastal?"methone":"alashiya")),"opened trade partners");
+        Require(p.kytheraReceived==0 || !coastal && episode==2 && p.routes.Contains("kythera"),"replacement trade");
+        Require(p.armorSent==0 || !coastal && episode==2 && p.armorSent==4,"armor dispatch");
+        Require((episode==0 && !coastal || p.oilSold==0) && (!coastal && episode<2 || p.bronzeBought==0) &&
+            (!coastal && episode==1 || p.armorMade==0) && (coastal && episode==0 || p.fishServed==0 && p.wheatBought==0),"episode receipts");
+        long displaced=data.sites.Sum(h=>(long)h.displaced);
+        Require(BargainDue ? p.waiting+displaced==Adventure.arrivals : p.waiting==0 && displaced==0,"resettlement queue");
+        bool finalCoast=coastal && episode==2;
+        Require(finalCoast ? p.settled==Adventure.arrivals && (p.bargain=="sent" || p.bargain=="kept") :
+            p.settled==0 && p.bargain=="undecided","provisions bargain");
+        Require(data.companies.Select(c=>c.id).Distinct().Count()==data.companies.Count &&
+            data.companies.All(c=>c.id>=0 && c.id<30 && figures.ContainsKey(c.kind) && c.size>0 && c.hp>0 &&
+                c.hp<=(long)c.size*figures[c.kind].hp && WithinMap(c.x,c.z) && WithinMap(c.tx,c.tz) &&
+                (c.id==29 ? c.affiliation=="arcadian" && p.reliefDelivered : string.IsNullOrEmpty(c.affiliation) || c.affiliation=="local")),"companies");
+        Require(finalCoast ? new[]{"preparing","fighting","repelled","sacked","defenders-lost"}.Contains(p.raid) :
+            p.raid=="dormant","raid stage");
+        bool landed=finalCoast && p.raid!="preparing";
+        Require(p.reliefDelivered==(landed && p.bargain=="sent") && (!p.engaged || landed) &&
+            Defeated==(p.raid=="sacked" || p.raid=="defenders-lost"),"defense outcome");
+        Require(finalCoast ? !double.IsNaN(p.deadline) && !double.IsInfinity(p.deadline) &&
+            (landed ? p.deadline<=CityMonths+.00001 : p.deadline>=CityMonths-.00001 && p.deadline<=CityMonths+Adventure.warningMonths+.00001)
+            && p.integrity>=0 && p.integrity<=Adventure.integrity : p.deadline==0 && p.integrity==0,"warning and harbor");
+        bool attackers=landed && p.raid!="repelled";
+        Require(attackers ? data.raiders==Adventure.raiders && data.enemyHp>0 &&
+            data.enemyHp<=data.raiders*figures["Non Player Greek Hoplite"].hp && data.invaderPlaced && WithinMap(data.invaderX,data.invaderZ) :
+            data.raiders==0 && !data.invaderPlaced,"invaders");
+        Require(!finalCoast || ((p.integrity==0)==(p.raid=="sacked") &&
+            (p.raid!="defenders-lost" || p.engaged && data.companies.Count==0)),"harbor loss");
+        if(data.won){
+            var e=p.ending;
+            Require(e.food>=4 && (coastal ? p.raid=="repelled" && e.defense==p.raid && e.housed>=60 &&
+                e.bargain==p.bargain && e.relief==p.reliefDelivered : e.armor==p.armorSent && p.armorSent==4 && p.kytheraReceived>0),"ending");
+        }else Require(string.IsNullOrEmpty(p.ending?.adventureId),"unearned ending");
+    }
+
+    bool WithinMap(float x,float z) => x>=0 && z>=0 && x<land.size && z<land.size;
+}

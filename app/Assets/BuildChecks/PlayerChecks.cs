@@ -16,9 +16,11 @@ public partial class AegeanGame {
             int i = Array.IndexOf(args, key);
             return i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
         }
+        replayAction=Option("--campaign-replay");
         screenshot = Option("--screenshot");
         testPath = Option("--self-test");
         if (automated) savePath = Path.Combine(Path.GetTempPath(), "AegeanCheck-" + Guid.NewGuid().ToString("N"), "city-v1.json");
+        if (replayAction!=null){savePath=Option("--campaign-slot");StartCoroutine(ReplaySave());}
         if (screenshot != null) StartCoroutine(Capture());
         if (testPath != null) StartCoroutine(Test());
     }
@@ -281,6 +283,7 @@ public partial class AegeanGame {
         TestStorageOrders(r);
         yield return TestCharacterInspection(r);
         TestClearLand(r);
+        yield return TestTradingPostModel(r);
         StartCity(new CitySave{map=0,campaign=true},true);yield return null;
         r.Measure("Zeus and Europa", "Starting treasury", sim.data.coins, "drachmas");
         r.Measure("Zeus and Europa", "Starting year", sim.data.year, "BC");
@@ -293,9 +296,28 @@ public partial class AegeanGame {
         StartCity(new CitySave{map=tutorial,campaign=true},true);yield return null;
         r.steps.Add(new TestStep("tutorial",sim.data.campaign&&sim.Population==88&&sim.data.sites.Count(o=>o.key=="house")==11,"Restored "+sim.Population+" residents in "+sim.data.sites.Count(o=>o.key=="house")+" homes from the first tutorial save."));
         yield return TestTutorialViews(r);
-        CompareMechanics(r);
         TestCharacterCast(r);
+        TestCampaignFounding(r);
+        TestOpeningTrade(r);
+        TestBronzeRouteClosure(r);
+        if(sim.Adventure?.id=="broken-route" && sim.data.episode==2){
+            page="world";yield return CaptureCampaignFrame("argolid-replacement");
+        }
+        TestArmorDispatchAndEnding(r);
+        TestCoastalFishService(r);
+        TestCoastalStoresAndResettlement(r);
+        TestProvisionsChoice(r);
+        TestCoastalRaid(r);
+        yield return TestFoundingInterface(r);
+        TestLegacyCityAndRecovery(r);
+        TestCampaignResume(r);
+        TestCampaignParity(r);
+        if(campaignSaves.ContainsKey("bargain-kept"))yield return TestCampaignFrameRates(r);
+        if(lostDefenders!=null)yield return TestDefeatInterface(r);
+        yield return TestCampaignViews(r);
+        yield return TestProcessResume(r);
         TestSavedCityMenu(r);
+        CompareMechanics(r);
         Write(testPath,System.Text.Encoding.UTF8.GetBytes(JsonUtility.ToJson(r,true)));QuitGame(r.steps.All(a=>a.passed)?0:1);
     }
     void TestSavedCityMenu(Report report) {
@@ -330,6 +352,8 @@ public partial class AegeanGame {
                 report.steps.Add(new TestStep("quit confirmation",intercepted&&cancelled&&stayed,
                     $"Offered to save before leaving: {intercepted}. Cancelled safely: {cancelled}. Stayed open after a failed save: {stayed}."));
             } finally {savePath=realCheckPath;}
+            report.steps.Add(new TestStep("retry saving after a write failure",SaveGame() && LoadGame() &&
+                sim.data.coins==originalCoins,"Restored the writable path and explicitly saved the open city."));
         } finally {
             string folder=Path.GetDirectoryName(savePath);
             if(Directory.Exists(folder))Directory.Delete(folder,true);

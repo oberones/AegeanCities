@@ -9,12 +9,13 @@ public partial class CitySimulation {
     public void Muster(){
         if(data.monthsUntilReturn>0){News="Your relief expedition returns in "+data.monthsUntilReturn+" months.";return;}
         var palace=data.sites.FirstOrDefault(s=>s.key=="palace");if(palace==null){News="Build a palace to muster defenders.";return;}
-        if(data.companies.Any(c=>!c.home)){News="Your companies are already in the field.";return;}
-        data.companies.Clear();int elite=Recruitable(true),rabble=Recruitable(false);int horse=Math.Min(elite,Math.Min(data.goods[7],data.goods[11]));int hop=Math.Min(elite-horse,Math.Max(0,data.goods[7]-horse));int remaining=horse+hop+rabble;
+        if(data.companies.Any(c=>c.affiliation!="arcadian" && !c.home) || (CoastalBattle && ProgressRecord.engaged)){News="Your companies are already in the field.";return;}
+        data.companies.RemoveAll(c=>c.affiliation!="arcadian");int nextId=0;int elite=Recruitable(true),rabble=Recruitable(false);int horse=Math.Min(elite,Math.Min(data.goods[7],data.goods[11]));int hop=Math.Min(elite-horse,Math.Max(0,data.goods[7]-horse));int remaining=horse+hop+rabble;
         foreach(var type in new[]{("Horseman",horse),("Hoplite",hop),("Rabble",remaining-hop-horse)}){
             for(int n=0;n<type.Item2;n+=8){
-                int id=data.companies.Count,count=Math.Min(8,type.Item2-n);var gate=Gate(palace);if(gate.x<0)gate=new Vector2Int(palace.x,palace.z);
-                data.companies.Add(new Company{id=id,kind=type.Item1,size=count,hp=count*figures[type.Item1].hp,x=gate.x+(id%3)*.25f,z=gate.y,tx=gate.x+(id%3),tz=gate.y+(id/3)});
+                if(Adventure!=null && nextId>=29)break;
+                int id=nextId++,count=Math.Min(8,type.Item2-n);var gate=Gate(palace);if(gate.x<0)gate=new Vector2Int(palace.x,palace.z);
+                data.companies.Add(new Company{id=id,affiliation=Adventure!=null?"local":null,kind=type.Item1,size=count,hp=count*figures[type.Item1].hp,x=gate.x+(id%3)*.25f,z=gate.y,tx=gate.x+(id%3),tz=gate.y+(id/3)});
             }
         }
         data.armyHp=data.companies.Sum(c=>c.hp);News="Mustered "+remaining+" defenders in "+data.companies.Count+" companies.";
@@ -28,6 +29,7 @@ public partial class CitySimulation {
         }return from;
     }
     public void Order(int mask,Vector2Int pos,bool home=false){
+        if(Adventure!=null && !home && !WithinMap(pos.x,pos.y)){News="Choose a destination inside the city.";return;}
         foreach(var u in data.companies.Where(u=>u.id<30&&(mask&(1<<u.id))!=0)){
             u.tx=pos.x;u.tz=pos.y;u.home=home;
             if(home){var palace=data.sites.FirstOrDefault(s=>s.key=="palace");if(palace!=null){u.tx=palace.x;u.tz=palace.z;}}
@@ -36,7 +38,7 @@ public partial class CitySimulation {
     }
     public Vector2 invaderHeading;public bool invaderMarching,invaderAttacking;
     public void StepCompanies(float dt){
-        if(data.companies.Count==0&&data.raiders<=0)return;
+        if(Defeated || (data.companies.Count==0 && data.raiders<=0))return;
         var goal=data.sites.FirstOrDefault(s=>s.key=="palace")??data.sites.FirstOrDefault(s=>s.key=="house");
         if(data.raiders>0&&!data.invaderPlaced&&goal!=null){
             var entry=data.sites.Where(s=>s.Road&&Mathf.Abs(s.x-goal.x)+Mathf.Abs(s.z-goal.z)<40).OrderByDescending(s=>Mathf.Abs(s.x-goal.x)+Mathf.Abs(s.z-goal.z)).FirstOrDefault();
@@ -52,9 +54,10 @@ public partial class CitySimulation {
                 damage+=living*Math.Max(1,(ranged?rating.missile:rating.attack)-(ranged?figures["Non Player Greek Hoplite"].missileArmor:figures["Non Player Greek Hoplite"].armor));}
             else {if(incoming)target=enemies;var p=Travel(current,target,dt*FigureSpeed(rating));u.marching=(p-current).sqrMagnitude>.0000001f;if(u.marching)u.heading=p-current;u.x=p.x;u.z=p.y;}
         }
-        if(data.raiders<=0||goal==null)return;
+        if(data.raiders<=0 || (!CoastalBattle && goal==null))return;
+        if(CoastalBattle && engaged)ProgressRecord.engaged=true;
         var enemyRating=figures["Non Player Greek Hoplite"];
-        var previous=enemies;var enemyTarget=new Vector2(goal.x,goal.z);if(!engaged){enemies=Travel(enemies,enemyTarget,dt*FigureSpeed(enemyRating));data.invaderX=enemies.x;data.invaderZ=enemies.y;}
+        var previous=enemies;Vector2 enemyTarget=CoastalBattle?(Vector2)Adventure.layout.target:new Vector2(goal.x,goal.z);if(!engaged){enemies=Travel(enemies,enemyTarget,dt*FigureSpeed(enemyRating));data.invaderX=enemies.x;data.invaderZ=enemies.y;}
         invaderAttacking=engaged||Vector2.Distance(enemies,enemyTarget)<1.8f;
         invaderMarching=!invaderAttacking&&(enemies-previous).sqrMagnitude>.0000001f;
         if(invaderMarching)invaderHeading=enemies-previous;
@@ -64,10 +67,19 @@ public partial class CitySimulation {
         }
         data.combatTime+=dt;if(data.combatTime<1)return;data.combatTime-=1;
         damage+=data.sites.Count(s=>s.key=="tower"&&s.workers>0&&Vector2.Distance(enemies,new Vector2(s.x,s.z))<=7)*12;
-        data.enemyHp-=damage;if(data.enemyHp<=0){data.raiders=0;data.invaderPlaced=false;News="Your defenders drove the invaders from the city.";return;}
+        data.enemyHp-=damage;if(data.enemyHp<=0){data.enemyHp=0;data.raiders=0;data.invaderPlaced=false;News="Your defenders drove the invaders from the city.";if(CoastalBattle)FinishRaid("repelled");return;}
         if(engaged){var closest=data.companies.Where(c=>!c.home).OrderBy(c=>Vector2.Distance(enemies,new Vector2(c.x,c.z))).FirstOrDefault();
             if(closest!=null&&Vector2.Distance(enemies,new Vector2(closest.x,closest.z))<=2){closest.hp-=Math.Max(1,enemyRating.attack-figures[closest.kind].armor)*Math.Max(1,data.enemyHp/enemyRating.hp);data.companies.RemoveAll(c=>c.hp<=0);}}
         data.armyHp=data.companies.Sum(c=>c.hp);
+        if(CoastalBattle){
+            if(Vector2.Distance(enemies,enemyTarget)<1.8f){
+                int hit=enemyRating.attack*Math.Max(1,data.enemyHp/enemyRating.hp);
+                ProgressRecord.integrity=Math.Max(0,ProgressRecord.integrity-hit);
+                if(ProgressRecord.integrity==0){FinishRaid("sacked");return;}
+            }
+            if(ProgressRecord.engaged && data.companies.Count==0)FinishRaid("defenders-lost");
+            return;
+        }
         if(Vector2.Distance(enemies,enemyTarget)<1.8f){goal.health-=enemyRating.attack*Math.Max(1,data.enemyHp/enemyRating.hp);if(goal.health<=0){
             RemoveSite(goal);
             if(goal.key=="palace"){data.coins/=2;News="The palace fell. The city paid tribute.";}else News="The raiders sacked the settlement.";

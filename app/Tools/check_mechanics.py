@@ -29,6 +29,7 @@ def compare(report, sheet):
             ("Zeus and Europa", "Starting year"), ("Zeus and Europa", "Founding of Thebes goal 1"),
         })
 
+    required.update(key for key in rows if key[0] == "Mycenaean campaign observations")
     seen = set()
     failures = []
     for sample in report["measurements"]:

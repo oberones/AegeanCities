@@ -7,8 +7,11 @@ using UnityEngine;
 
 public class PackageMechanicsSheet : UnityEditor.Build.BuildPlayerProcessor {
     public override void PrepareForBuild(UnityEditor.Build.BuildPlayerContext context) {
-        if (context.BuildPlayerOptions.extraScriptingDefines?.Contains(CraftBuild.CheckDefine) == true)
+        if (context.BuildPlayerOptions.extraScriptingDefines?.Contains(CraftBuild.CheckDefine) == true) {
             context.AddAdditionalPathToStreamingAssets(Path.GetFullPath("mechanics.json"), "mechanics.json");
+            foreach (string name in new[] { "greek-v1.json", "greek-v1-won.json" })
+                context.AddAdditionalPathToStreamingAssets(Path.GetFullPath("Assets/BuildChecks/Fixtures/" + name), "Fixtures/" + name);
+        }
     }
 }
 

@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import re
 app=Path(__file__).resolve().parents[1]
 rules=json.loads((app/'Assets/Resources/CityRules.json').read_text())
 plans={p['key']:p for p in json.loads((app/'Assets/Resources/MonumentPlans.json').read_text())['items']}
@@ -39,9 +40,12 @@ for name,group,v,unit in [
     value(name,group,v,unit)
 maps=json.loads((app/'Assets/Resources/Maps/index.json').read_text())['maps']
 scenarios=json.loads((app/'Assets/Resources/Scenarios.json').read_text())['items']
+# The importer records the exact archive filenames alongside the converted resources.
+archives = re.findall(r'`data1.cab / Executable/Adventures/([^`]+\.pak)`', (app / 'CREDITS.md').read_text())
+archive_by_adventure = {Path(name).stem.lstrip('[#&@]^{}'): name for name in archives}
 for m,scenario in zip(maps,scenarios):
     group=m['adventure']+((' colony '+str(m['colony'])) if m['colony'] else '')
-    src='data1.cab/Executable/Adventures/'+next(p.name for p in (app/'Tools/disc/Executable/Adventures').glob('*.pak') if p.stem.lstrip('[#&@]^{}')==m['adventure'])
+    src='data1.cab/Executable/Adventures/'+archive_by_adventure[m['adventure']]
     if m['kind']!=2:
         value('Starting treasury',group,scenario['funds'],'drachmas',src+' offset 7172')
         value('Starting year',group,scenario['year'],'BC',src+' offset 7140')
@@ -79,6 +83,42 @@ value('Aid threshold','diplomacy',65,'favor')
 value('Aid shipment','diplomacy','Up to four loads, spending two favor per load received')
 value('Fulfilled request','diplomacy',8,'favor')
 value('Relief expedition duration','diplomacy',3,'months')
+# Campaign quantities are authored design estimates. The original difficulty tables
+# still supply the workers, soldiers and production mechanics used to earn them.
+campaign_path = 'Assets/Resources/Campaigns/Mycenaean.json'
+campaigns = json.loads((app / campaign_path).read_text())['adventures']
+observed_group = 'Mycenaean campaign observations'
+
+def campaign_value(name, group, number, unit):
+    value(name, group, number, unit, 'Authored estimate in ' + campaign_path)
+    values[-1]['estimated'] = True
+
+for adventure in campaigns:
+    group = adventure['title']
+    campaign_value('Founding treasury', group, adventure['funds'], 'drachmas')
+    campaign_value('Founding year', group, adventure['year'], 'BC')
+    for stock in adventure['layout']['stock']:
+        campaign_value('Starting ' + stock['good'], group, stock['loads'], 'loads')
+    for partner in adventure['partners']:
+        for offer in partner['offers']:
+            for episode, price in enumerate(offer['prices']):
+                if price:
+                    campaign_value(f"{partner['name']} {offer['good']} · episode {episode + 1}", group, price, 'drachmas/load')
+                    if offer['good'] == 'Bronze':
+                        key = ['Opening bronze', 'Shortage bronze', 'Replacement bronze'][episode]
+                        campaign_value(key, observed_group, price, 'drachmas/load')
+    for episode in adventure['episodes']:
+        for goal in episode['goals']:
+            campaign_value(episode['title'] + ' · ' + goal['label'], group, goal['target'], goal['unit'])
+            if goal['kind'] == 'shipment':
+                campaign_value('Armor shipment', observed_group, goal['target'], 'loads')
+            if episode['id'] == 'more-mouths' and goal['kind'] == 'food':
+                campaign_value('Provisions sent', observed_group, goal['target'], 'loads')
+    if adventure['id'] == 'coastal-watch':
+        for field, name, unit in [('arrivals','Displaced wave','residents'), ('warningMonths','Lookout warning','city months'),
+                                  ('raiders','Sea Peoples landing','soldiers'), ('reliefSize','Inland relief','soldiers'),
+                                  ('integrity','Harbor integrity','points')]:
+            campaign_value(name, observed_group, adventure[field], unit)
 (app/'mechanics.json').write_text(json.dumps({'version':1,'values':values},indent=2)+'\n')
 md=['# Aegean Cities mechanics','','This is a city governor simulation. Movement means moving the map camera and dispatching road walkers. Combat is simulated at company level. There is no avatar, first-person aiming, magazine, jump, or respawn.','','## Executable evidence','','The unmodified disc program selects the building table at 0x568d40 and the figure table at 0x568f80 using the chosen difficulty. Its sanctuary dispatcher at 0x5178d0 associates twelve plans with structure IDs 84–95. Its diagnostics at 0x5578c0 and 0x558c40 inspect buildings, immigration and road networks. The static lifter recovered these accesses, but the indexed references did not establish the complete movement, injury or production algorithms. No decompiled implementation is included.','','## Implemented values','','Sourced entries describe original data. Estimated entries describe the game built here, including design choices made for this version. Fire and damage increments are sourced; their monthly application is estimated. Prices, jobs and desirability use the selected difficulty. The company simulation reads the figure ratings for the selected difficulty. Armor, melee and missile attack, defense and movement ratings feed an estimated company combat model. Scenario fields are read from original version-five adventure records. Tutorial snapshots supply original positions and roads for supported structures. Tiles are orthographic world units.','','| Group | Mechanic | Value | Evidence |','|---|---|---|---|']
 md.extend(f"| {s['group']} | {s['name']} | {s['value']} {s.get('unit','')} | {s.get('source','estimated')} |" for s in values)

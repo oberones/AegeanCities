@@ -4052,3 +4052,50 @@ Sourced entries describe original data. Estimated entries describe the game buil
 | diplomacy | Aid shipment | Up to four loads, spending two favor per load received  | estimated |
 | diplomacy | Fulfilled request | 8 favor | estimated |
 | diplomacy | Relief expedition duration | 3 months | estimated |
+| The Broken Route | Founding treasury | 4500 drachmas | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | Founding year | 1200 BC | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | Starting Olive oil | 3 loads | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | Starting Wheat | 8 loads | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | Alashiya Bronze · episode 1 | 110 drachmas/load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| Mycenaean campaign observations | Opening bronze | 110 drachmas/load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | Alashiya Bronze · episode 2 | 130 drachmas/load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| Mycenaean campaign observations | Shortage bronze | 130 drachmas/load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | Alashiya Olive oil · episode 1 | 145 drachmas/load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | Alashiya Olive oil · episode 2 | 145 drachmas/load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | Kythera Bronze · episode 3 | 130 drachmas/load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| Mycenaean campaign observations | Replacement bronze | 130 drachmas/load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | Kythera Olive oil · episode 3 | 145 drachmas/load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | Kythera Wheat · episode 3 | 30 drachmas/load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | The Last Cargo · Open Alashiya | 1 route | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | The Last Cargo · Sell oil to Alashiya | 1 load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | The Last Cargo · Buy Alashiyan bronze | 1 load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | Fewer Sails · Buy at the higher price | 1 load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | Fewer Sails · Produce local armor | 1 load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | An Empty Berth · Receive Kytheran bronze | 1 load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | An Empty Berth · Dispatch local armor | 4 loads | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| Mycenaean campaign observations | Armor shipment | 4 loads | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Broken Route | An Empty Berth · Keep food at home | 4 loads | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | Founding treasury | 4500 drachmas | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | Founding year | 1200 BC | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | Methone Wheat · episode 1 | 30 drachmas/load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | Methone Fleece · episode 1 | 60 drachmas/load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | Methone Fleece · episode 2 | 60 drachmas/load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | Methone Fleece · episode 3 | 60 drachmas/load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | Methone Olive oil · episode 1 | 145 drachmas/load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | Methone Olive oil · episode 2 | 145 drachmas/load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | Methone Olive oil · episode 3 | 145 drachmas/load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | The Harbor Stores · House residents | 40 residents | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | The Harbor Stores · Serve local fish through the agora | 1 load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | The Harbor Stores · Import coastal wheat | 1 load | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | More Mouths to Feed · House displaced residents | 20 residents | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | More Mouths to Feed · House residents | 60 residents | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | More Mouths to Feed · Gather provisions | 4 loads | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| Mycenaean campaign observations | Provisions sent | 4 loads | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | The Coastal Watch · Repel the Sea Peoples | 1 raid | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | The Coastal Watch · House residents | 60 residents | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| The Coastal Watch | The Coastal Watch · Restore food reserves | 4 loads | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| Mycenaean campaign observations | Displaced wave | 20 residents | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| Mycenaean campaign observations | Lookout warning | 3 city months | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| Mycenaean campaign observations | Sea Peoples landing | 2 soldiers | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| Mycenaean campaign observations | Inland relief | 4 soldiers | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |
+| Mycenaean campaign observations | Harbor integrity | 100 points | Authored estimate in Assets/Resources/Campaigns/Mycenaean.json |

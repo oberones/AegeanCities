@@ -8,6 +8,7 @@ public partial class CitySimulation {
 
     public void Pray(Site shrine) {
         int patron = God(shrine.key);
+        if (CoastalBattle && (patron == 0 || patron == 9)) { News = "The harbor must be defended by its companies."; return; }
         if (shrine.workers == 0) { News = "The sanctuary needs priests."; return; }
         if (data.prayerMonths[patron] > 0) {
             News = Gods[patron] + " asks you to wait " + data.prayerMonths[patron] + " months.";
@@ -22,12 +23,13 @@ public partial class CitySimulation {
         string effect;
         switch (patron) {
             case 0: case 9:
-                if (data.raiders <= 0) return false;
+                if (CoastalBattle || data.raiders <= 0) return false;
                 data.raiders = data.enemyHp = 0;
                 data.invaderPlaced = false;
                 effect = patron == 0 ? "drove the invaders away." : "sent Talos to drive away the invaders.";
                 break;
             case 1:
+                if (Adventure?.id=="coastal-watch") return false;
                 if (Deliver(12, 12) == 0) return false;
                 effect = "brought fresh fish to the granaries."; break;
             case 2:
@@ -46,7 +48,8 @@ public partial class CitySimulation {
                 foreach (var s in data.sites.Where(s => s.net >= 0 && (s.key == "house" || s.key == "elite" && s.level > 0))) {
                     int capacity = housing[s.key == "house" ? s.level : 6 + s.level].capacity;
                     int immigrants = Math.Max(0, capacity - s.people);
-                    s.people += immigrants; arrivals += immigrants;
+                    if (immigrants > 0) MoveResidents(s, capacity, immigrants);
+                    arrivals += immigrants;
                 }
                 if (arrivals == 0) return false;
                 Staff(); effect = "welcomed " + arrivals + " residents."; break;
@@ -69,7 +72,7 @@ public partial class CitySimulation {
         return true;
     }
 
-    void MonthOfFaith() {
+    internal void MonthOfFaith() {
         for (int patron = 0; patron < Gods.Length; patron++) {
             if (data.prayerMonths[patron] > 0) data.prayerMonths[patron]--;
             if ((data.pendingBlessings & (1 << patron)) != 0) Grant(patron);

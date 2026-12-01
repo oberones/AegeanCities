@@ -192,6 +192,22 @@ public partial class CityMesh {
             }
         }
     }
+    static Mesh tradingPost;
+    void TradingPost(float width, float depth) {
+        if (tradingPost == null) {
+            var model = Resources.Load<GameObject>("Buildings/TradingPost");
+            tradingPost = model.GetComponentInChildren<MeshFilter>().sharedMesh;
+        }
+
+        // The Blender mesh sits on the common plinth. Tutorial lots can be one tile wide.
+        float fit = Mathf.Min(width, depth) / 3f;
+        int first = verts.Count;
+        var rotation = Quaternion.Euler(0, angle, 0);
+        foreach (var vertex in tradingPost.vertices) verts.Add(V(vertex * fit + Vector3.up * .09f));
+        foreach (var normal in tradingPost.normals) normals.Add(rotation * normal);
+        colors.AddRange(tradingPost.colors32);
+        foreach (var index in tradingPost.triangles) indices.Add(first + index);
+    }
     public void Building(string key,float w,float d,int level=0,int seed=0){
         if(key=="fish"){FishingWharf();return;}
         if(key=="urchin"){UrchinQuay();return;}
@@ -233,7 +249,8 @@ public partial class CityMesh {
             angle=savedAngle;return;
         }
         if(key=="well"){Box(0,.1f,0,1.4f,.14f,1.2f,Marble);Ring(0,.22f,0,.55f,.55f,.2f,Cream,12);Ring(0,.425f,0,.47f,.47f,.012f,Teal,12);Ring(0,.43f,0,.11f,.085f,.58f,Marble);Ring(0,1,0,.13f,.25f,.09f,Bronze);return;}
-        if(key=="market"||key=="trade"){Villa(0,d*.31f,w*.77f,.7f,.71f,seed);Stall(-.6f,-.41f,1.04f,Wine);Stall(.62f,-.41f,1.04f,Blue);Ring(.94f,.1f,.3f,.14f,.16f,.32f,Tile);return;}
+        if(key=="trade"){TradingPost(w,d);return;}
+        if(key=="market"){Villa(0,d*.31f,w*.77f,.7f,.71f,seed);Stall(-.6f,-.41f,1.04f,Wine);Stall(.62f,-.41f,1.04f,Blue);Ring(.94f,.1f,.3f,.14f,.16f,.32f,Tile);return;}
         if(key=="wheat"||key=="onion"||key=="carrot"){
             Box(0,.085f,0,w-.23f,.05f,d-.26f,C("917444"));
             var crop=key=="wheat"?Gold:key=="carrot"?Green:Leaf;

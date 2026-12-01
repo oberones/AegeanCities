@@ -43,30 +43,33 @@ public partial class CitySimulation {
     static bool CanDeliverTo(Site site, int? network) =>
         site.net >= 0 && site.workers > 0 && (!network.HasValue || site.net == network.Value);
 
-    int Shelve(int good, int requested, int? network) {
+    int Shelve(int good, int requested, int? network, Action<Site,int> moved = null) {
         int remaining = requested;
         foreach (var site in stores) {
             if (!CanDeliverTo(site, network) || !Accepts(site, good)) continue;
             int amount = Math.Min(remaining, Math.Max(0, StorageLimit - site.stored[good]));
             site.stored[good] += amount;
+            if (amount > 0) moved?.Invoke(site,amount);
             remaining -= amount;
             if (remaining == 0) break;
         }
         return requested - remaining;
     }
 
-    public int Deliver(int good, int requested, int? network = null) {
-        int delivered = Shelve(good, requested, network);
+    public int Deliver(int good, int requested, int? network = null, Action<Site,int> moved = null) {
+        int delivered = Shelve(good, requested, network, moved);
         data.goods[good] += delivered;
         return delivered;
     }
+
+    public bool HasBronze(Site site) => AvailableLoads(6,site.net)>0;
 
     int AvailableLoads(int good, int? network) {
         if (!network.HasValue) return data.goods[good];
         return stores.Where(s => CanDeliverTo(s, network)).Sum(s => s.stored[good]);
     }
 
-    public int Withdraw(int good, int requested, int? network = null) {
+    public int Withdraw(int good, int requested, int? network = null, Action<Site,int> moved = null) {
         int remaining = requested;
         if (!network.HasValue) {
             int loose = Math.Min(unassigned[good], remaining);
@@ -78,6 +81,7 @@ public partial class CitySimulation {
             if (network.HasValue && !CanDeliverTo(site, network)) continue;
             int amount = Math.Min(remaining, site.stored[good]);
             site.stored[good] -= amount;
+            if (amount > 0) moved?.Invoke(site,amount);
             remaining -= amount;
         }
         int taken = requested - remaining;
@@ -85,16 +89,30 @@ public partial class CitySimulation {
         return taken;
     }
 
-    int WithdrawFood(int requested, int? network = null) {
+    int WithdrawFood(int requested, int? network = null, Action<Site,int,int> moved = null) {
         int taken = 0;
         foreach (int good in FoodIds) {
-            taken += Withdraw(good, requested - taken, network);
+            Action<Site,int> record = null;
+            if (moved != null) record = (shelf, loads) => moved(shelf, good, loads);
+            taken += Withdraw(good, requested - taken, network, record);
             if (taken == requested) break;
         }
         return taken;
     }
 
+    bool ServeHouseholdFood(Site market, Site house) {
+        if ((market.vendors & 1) == 0 || house.food >= 3) return false;
+        if (Adventure?.id != "coastal-watch") return WithdrawFood(1, market.net) == 1;
+        if (house.people == 0 || market.workers == 0 || market.net < 0 || house.net != market.net) return false;
+        void Served(Site shelf, int good, int loads) {
+            RecordTransfer(market, shelf, good, loads, market.rule.label, false, house);
+            if (good == 12 && data.episode == 0) ProgressRecord.fishServed += loads;
+        }
+        return WithdrawFood(1, market.net, Served) == 1;
+    }
+
     void RemoveSite(Site site) {
+        if (BargainDue) ProgressRecord.waiting += site.displaced;
         if (stores.Remove(site)) {
             for (int i = 0; i < Goods.Length; i++) data.goods[i] -= site.stored[i];
         }

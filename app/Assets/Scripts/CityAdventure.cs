@@ -28,8 +28,8 @@ public partial class CitySimulation {
     }
     public int BuyPrice(int good)=>Price(good);
     public void LoadScenario(bool found){
-        if(scenarios==null)scenarios=JsonUtility.FromJson<ScenarioFile>(Resources.Load<TextAsset>("Scenarios").text).items;
-        Scenario=data.map<0?null:scenarios[data.map];
+        scenarios=CampaignCatalogue.Current.greek;
+        Scenario=Adventure!=null||data.map<0?null:scenarios[data.map];
         InitDiplomacy();
         if(found&&Scenario!=null){data.year=Scenario.year;data.coins=Scenario.funds;}
         if(data.prayerMonths==null||data.prayerMonths.Length!=12)data.prayerMonths=new int[12];
@@ -37,37 +37,41 @@ public partial class CitySimulation {
         if(data.lastProduced==null||data.lastProduced.Length!=Goods.Length)data.lastProduced=new int[Goods.Length];
     }
     public bool Available(string key){
+        if(Adventure!=null)return key=="clear" || Chapter.buildings.Contains(key);
         if(key=="clear"||!data.campaign||Episode==null)return true;
         if(IsSanctuary(key))return Episode.gods.Contains(God(key));
         if(key=="hall"&&Episode.goals.Any(g=>g.type==4||g.type==5))return true;
         return Episode.allowed.Contains(key);
     }
     public bool CanTrade(int good,bool buy){
+        if(Adventure!=null)return false;
         if(Scenario==null||!data.campaign)return true;
         return data.treaties.Any(i=>i>=0&&i<Scenario.neighbors.Length&&(buy?Scenario.neighbors[i].sells:Scenario.neighbors[i].buys).Contains(Codes[good]));
     }
     public void Treaty(int i){
+        if(Adventure!=null){News="Choose a named partner to open trade.";return;}
         if(data.treaties.Contains(i)){News="The route is already open.";return;}
         if(!data.sites.Any(s=>s.key=="trade"&&s.net>=0)){News="Connect a trading post to the city roads.";return;}
         if(!IsPartner(i))return;
         data.treaties.Add(i);News="Opened trade with "+Scenario.neighbors[i].name+".";
     }
     public void Expedition(int i){
-        if(i<0||i>=Scenario.neighbors.Length||data.subjects.Contains(i))return;
+        if(Adventure!=null){News="These partners receive trading ships.";return;}
+        if(Scenario==null||i<0||i>=Scenario.neighbors.Length||data.subjects.Contains(i))return;
         var target=Scenario.neighbors[i];int strength=Mathf.Max(200,target.strength*12);
         int support=(data.pendingBlessings&(1<<5))!=0?240:0;
         if(data.armyHp<=0||data.armyHp+support<strength){News="Muster at least "+strength+" company strength to march on "+target.name+".";return;}
         data.pendingBlessings&=~(1<<5);int loss=Math.Max(0,strength-support)/3;foreach(var troop in data.companies){int hit=Math.Min(loss,troop.hp);troop.hp-=hit;loss-=hit;}data.companies.RemoveAll(c=>c.hp<=0);data.armyHp=data.companies.Sum(c=>c.hp);data.subjects.Add(i);if(!data.treaties.Contains(i))data.treaties.Add(i);
         News=target.name+" now pays tribute to your city.";
     }
-    public string NameOf(int id)=>Scenario!=null&&id>=0&&id<Scenario.neighbors.Length?Scenario.neighbors[id].name:"a neighboring city";
+    public string NameOf(int id)=>Adventure!=null && id>=0 && id<Adventure.partners.Length ? Adventure.partners[id].name : Scenario!=null&&id>=0&&id<Scenario.neighbors.Length?Scenario.neighbors[id].name:"a neighboring city";
     int ActiveGoalIndex {
         get{var goals=Episode?.goals;if(goals==null)return -1;for(int i=0;i<goals.Length;i++)if(Progress(goals[i],i)<Target(goals[i]))return i;return -1;}
     }
-    public bool EpisodeReady=>Episode!=null&&Episode.goals.Length>0&&ActiveGoalIndex<0&&!data.won;
-    public int CurrentTarget=>ActiveGoalIndex<0?1:Target(Episode.goals[ActiveGoalIndex]);
-    public int CurrentValue=>ActiveGoalIndex<0?1:Progress(Episode.goals[ActiveGoalIndex],ActiveGoalIndex);
-    public string CurrentGoal=>data.won?"Adventure complete":Episode==null||Episode.goals.Length==0?"Open play":ActiveGoalIndex<0?"Episode complete":Describe(Episode.goals[ActiveGoalIndex]);
+    public bool EpisodeReady=>Adventure != null ? CampaignReady : Episode!=null&&Episode.goals.Length>0&&ActiveGoalIndex<0&&!data.won;
+    public int CurrentTarget=>Adventure != null ? Outstanding?.target ?? 1 : ActiveGoalIndex<0?1:Target(Episode.goals[ActiveGoalIndex]);
+    public int CurrentValue=>Adventure != null ? (Outstanding == null ? 1 : GoalAmount(Outstanding)) : ActiveGoalIndex<0?1:Progress(Episode.goals[ActiveGoalIndex],ActiveGoalIndex);
+    public string CurrentGoal=>Adventure != null ? (data.won ? "Adventure complete" : Defeated ? "Town lost" : Outstanding?.label ?? "Episode complete") : data.won?"Adventure complete":Episode==null||Episode.goals.Length==0?"Open play":ActiveGoalIndex<0?"Episode complete":Describe(Episode.goals[ActiveGoalIndex]);
     public int Target(EpisodeGoal g){
         switch(g.type){case 0:case 1:case 8:case 10:return g.a;case 2:return g.a==65535?Math.Max(1,g.c):1;case 3:case 6:case 9:case 14:return g.b;default:return 1;}
     }
@@ -161,5 +165,81 @@ public partial class CitySimulation {
         if(!EpisodeReady)return;foreach(var e in Episode.events.Where(e=>e.onComplete))Apply(e);
         data.episode++;data.episodeMonth=0;data.eventsSeen.Clear();Array.Clear(data.reserved,0,data.reserved.Length);data.quests=data.slain=0;data.questHero=null;
         data.requestQty=0;if(data.episode>=Scenario.episodes.Length)data.won=true;sound?.Invoke(data.won?"campaign_victory":"mission_victory");
+    }
+}
+
+public partial class CitySimulation {
+    public sealed class Transfer {
+        public Site origin, shelf, household;
+        public int good, loads;
+        public string source;
+        public bool inbound;
+        public string Description => household != null
+            ? source + " served " + Goods[good].ToLowerInvariant() + " from " + shelf.rule.label + " (" + shelf.x + ", " + shelf.z +
+                ") to the home at (" + household.x + ", " + household.z + ")."
+            : loads + " " + Goods[good].ToLowerInvariant() + (inbound ? " from " : " sent to ") + source +
+            (inbound ? " to " : " from ") + shelf.rule.label + " (" + shelf.x + ", " + shelf.z + ")";
+    }
+    public Transfer LastTransfer { get; private set; }
+    readonly System.Collections.Generic.Dictionary<Site,Transfer> deliveries = new System.Collections.Generic.Dictionary<Site,Transfer>();
+    public Transfer DeliveryAt(Site site) => deliveries.TryGetValue(site, out var transfer) ? transfer : null;
+    void RecordTransfer(Site origin, Site shelf, int good, int loads, string source, bool inbound, Site household = null) {
+        LastTransfer = new Transfer { origin=origin, shelf=shelf, good=good, loads=loads, source=source, inbound=inbound, household=household };
+        deliveries[origin] = deliveries[shelf] = LastTransfer;
+        if (household != null) deliveries[household] = LastTransfer;
+    }
+    public bool Visible(CampaignPartner p) => Adventure != null && data.episode >= p.reveal;
+    public string RouteState(CampaignPartner p) {
+        if (!Visible(p)) return "Undiscovered";
+        if (p.transport=="land") return "Overland";
+        if (!p.offers.Any(o => o.prices[data.episode] > 0)) return "Closed";
+        if (ProgressRecord.raid=="fighting") return "Suspended during raid";
+        return ProgressRecord.routes.Contains(p.id) ? "Open" : "Unopened";
+    }
+    public bool OpenRoute(string id) {
+        var p = Adventure?.partners.FirstOrDefault(n => n.id==id);
+        if (p == null || !Visible(p) || Defeated) return false;
+        string state = RouteState(p);
+        if (state == "Open") { News = p.name + " is already open."; return true; }
+        if (state != "Unopened") { News = p.name + " · " + state; return false; }
+        if (!data.sites.Any(s=>s.key=="trade" && s.net>=0)) { News="Connect a trading post to the city roads."; return false; }
+        ProgressRecord.routes.Add(id);
+        News = "Opened trade with " + p.name + ".";
+        return true;
+    }
+    public int Quote(string id, int good, bool buy) {
+        var p = Adventure?.partners.FirstOrDefault(n => n.id == id);
+        if (p == null || !Visible(p) || Defeated || p.transport != "sea" || ProgressRecord.raid=="fighting") return 0;
+        var offer = p.offers.FirstOrDefault(o => o.Good==good && o.buy==buy);
+        return offer?.prices[data.episode] ?? 0;
+    }
+    public bool OrderTrade(string id, int good, bool buy, int displayed) {
+        var partner = Adventure?.partners.FirstOrDefault(n => n.id==id);
+        if (partner == null || !Visible(partner)) return false;
+        int price = Quote(id,good,buy);
+        if (price <= 0 || price != displayed) { News="Offer changed. Review the current quote for " + partner.name + "."; return false; }
+        if (RouteState(partner)!="Open") { News="Open trade with " + partner.name + " first."; return false; }
+        if (buy && data.coins<price) { News="Insufficient drachmas for this order."; return false; }
+        var posts = data.sites.Where(s => s.key=="trade" && s.workers>0 && s.net>=0);
+        News="Connect and staff a trading post.";
+        foreach (var post in posts) {
+            void Moved(Site shelf, int n) => RecordTransfer(post,shelf,good,n,partner.name,buy);
+            int moved = buy ? Deliver(good,1,post.net,Moved) : Withdraw(good,1,post.net,Moved);
+            if (moved == 0) {
+                News = buy ? "The post needs connected, staffed storage accepting this load." : "No stock on this post’s road network.";
+                continue;
+            }
+            int payment = buy ? -price : price;
+            data.coins += payment;
+            data.annualProfit += payment;
+            data.tradeBalance += payment;
+            if (id=="alashiya" && buy && good==6 && data.episode<=1) ProgressRecord.bronzeBought++;
+            if (id=="alashiya" && !buy && good==3 && data.episode==0) ProgressRecord.oilSold++;
+            if (id=="kythera" && buy && good==6 && data.episode==2) ProgressRecord.kytheraReceived++;
+            if (id=="methone" && buy && good==0 && data.episode==0) ProgressRecord.wheatBought++;
+            News = LastTransfer.Description + " · treasury " + (payment>0 ? "+" : "") + payment + " dr.";
+            return true;
+        }
+        return false;
     }
 }

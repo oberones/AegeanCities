@@ -67,6 +67,7 @@ public partial class CitySimulation {
     }
     int nextSpawn;
     public CitySimulation(CitySave state,bool found) {
+        Adventure = CampaignCatalogue.Current.Resolve(state, found || state.version == 1);
         data=state;land=new CityLand(state.map);grid=new Site[land.size*land.size];
         var file=JsonUtility.FromJson<RulesFile>(Resources.Load<TextAsset>("CityRules").text);
         foreach(var r in file.buildings.Where(r=>r.difficulty==state.difficulty))rules[r.key]=r;
@@ -79,7 +80,7 @@ public partial class CitySimulation {
         for (int i = 0; i < data.laborPriorities.Length; i++)
             data.laborPriorities[i] = Mathf.Clamp(data.laborPriorities[i], 0, PriorityNames.Length - 1);
         LoadScenario(found);
-        if(!found && data.campaign && data.map>=0)ReadTutorialStart();
+        if(Adventure == null && !found && data.campaign && data.map>=0)ReadTutorialStart();
         state.sites.RemoveAll(site => {
             site.rule = rules[site.key];
             // Early starter saves listed the road at one junction twice.
@@ -87,7 +88,8 @@ public partial class CitySimulation {
             Mark(site,site);
             return false;
         });
-        if(found&&state.map==-1)SeedPort();
+        if(found && Adventure != null) FoundCampaign();
+        else if(found&&state.map==-1)SeedPort();
         else if(found&&!RestoreTutorial()){
             for(int z=1;z<land.size-1;z++)for(int x=1;x<land.size-1;x++)if(land.oldRoad[land.Index(x,z)]) Add("road",x,z);
             var middle=new Vector2Int(114,114);
@@ -203,9 +205,13 @@ public partial class CitySimulation {
         }
         if(key=="clear"){if(At(x,z)==null&&land.Get(x,z)!=Land.Wood){why="Nothing to clear here";return false;}return true;}
         if(key=="block"||key=="avenue"&&At(x,z)?.Road==true){if(At(x,z)?.key!="road"){why="Choose an ordinary road";return false;}return true;}
+        return FitsGround(land,key,x,z,w,h,(i,j)=>At(i,j)!=null,out why);
+    }
+    internal static bool FitsGround(CityLand land,string key,int x,int z,int w,int h,Func<int,int,bool> occupied,out string why) {
+        why="";
         bool fertile=false,shore=false;
         for(int j=z;j<z+h;j++)for(int i=x;i<x+w;i++){
-            if(At(i,j)!=null){why="This site is occupied";return false;}
+            if(occupied(i,j)){why="This site is occupied";return false;}
             if(!land.Buildable(i,j)){why=land.Get(i,j)==Land.Wood?"Clear the trees first":"Choose buildable ground";return false;}
             if(Mathf.Abs(land.Y(i,j)-land.Y(x,z))>.1f){why="Choose level ground";return false;}
             fertile|=land.Get(i,j)==Land.Meadow;
@@ -233,6 +239,7 @@ public partial class CitySimulation {
         }return result;
     }
     public void TickMonth(){
+        if(Defeated)return;
         MonthSerial++;data.month++;if(data.month>=12){data.month=0;data.year--;data.priorProfit=data.annualProfit;data.annualProfit=0;Array.Copy(data.produced,data.lastProduced,Goods.Length);Array.Clear(data.produced,0,Goods.Length);}
         foreach(var s in data.sites.ToArray()){
             if(s.key=="house"){
@@ -243,7 +250,7 @@ public partial class CitySimulation {
                 if(s.net>=0&&s.level<6&&can){s.level++;changed.Add(s);}
                 else if(s.level>0&&(appeal<level.low||s.net<0||(housing[s.level-1].food>0&&s.food==0))){s.level--;changed.Add(s);}
                 int cap=s.net<0?0:housing[s.level].capacity;
-                s.people=(int)Mathf.MoveTowards(s.people,cap,Mathf.Max(1,4+TaxSentiment()));
+                MoveResidents(s,cap,Math.Max(1,4+TaxSentiment()));
                 s.health=Mathf.Clamp(s.health+(s.water>0&&s.food>0?2:-3),0,100);s.water=Math.Max(0,s.water-1);s.food=Math.Max(0,s.food-1);s.fleece=Math.Max(0,s.fleece-1);s.oil=Math.Max(0,s.oil-1);s.culture=Math.Max(0,s.culture-3);
                 if(Has(s,"tax"))data.coins+=s.people*TaxRates[data.tax]*housing[s.level].tax/100;
             }
@@ -261,7 +268,7 @@ public partial class CitySimulation {
                        (next.wine==0||AvailableLoads(9,s.net)>0)&&(next.armor==0||AvailableLoads(7,s.net)>0)&&(next.horses==0||AvailableLoads(11,s.net)>0)&&
                        (next.education==0||Has(s,"college")))s.level++;
                 }
-                if(e!=s.level)changed.Add(s);if(s.level>0&&Has(s,"tax"))data.coins+=s.people*TaxRates[data.tax]*housing[6+s.level].tax/100;int cap=s.level>0?housing[6+s.level].capacity:0;s.people=(int)Mathf.MoveTowards(s.people,cap,4);
+                if(e!=s.level)changed.Add(s);if(s.level>0&&Has(s,"tax"))data.coins+=s.people*TaxRates[data.tax]*housing[6+s.level].tax/100;int cap=s.level>0?housing[6+s.level].capacity:0;MoveResidents(s,s.net<0?0:cap,4);
                 s.food=Math.Max(0,s.food-1);s.water=Math.Max(0,s.water-1);s.fleece=Math.Max(0,s.fleece-1);s.oil=Math.Max(0,s.oil-1);
             }
             if(s.workers>0){
@@ -289,9 +296,11 @@ public partial class CitySimulation {
                     case "armor":if(AvailableLoads(6,s.net)>0){good=7;amount=1;}break;
                 }
                 if(good>=0&&s.progress>=1){
-                    int added=Deliver(good,amount,s.net);
+                    int added=Deliver(good,amount,s.net, Adventure == null ? (Action<Site,int>)null :
+                        (shelf,loads) => RecordTransfer(s, shelf, good, loads, s.rule.label, true));
                     if(added>0){
                         data.produced[good]+=added;
+                        if(Adventure?.id=="broken-route" && data.episode==1 && good==7) ProgressRecord.armorMade+=added;
                         if(good==3)Withdraw(2,1,s.net);
                         if(good==7||good==10)Withdraw(6,1,s.net);
                         if(good==9)Withdraw(8,1,s.net);
@@ -311,6 +320,10 @@ public partial class CitySimulation {
     }
     bool NearLand(Site s,Land t){for(int x=s.x-5;x<=s.x+s.W+5;x++)for(int z=s.z-5;z<=s.z+s.H+5;z++)if(land.Get(x,z)==t)return true;return false;}
     bool Needs(int value)=>value>0;
+    public string GoalDescription(EpisodeGoal goal, Scenario preview) {
+        if(goal.type==7 && goal.a>=0 && goal.a<preview.neighbors.Length)return "Rule "+preview.neighbors[goal.a].name;
+        return Describe(goal);
+    }
     public int GoalTarget=>data.campaign?CurrentTarget:data.stage==0?320:data.stage==1?32:6000;
     public int GoalValue=>data.campaign?CurrentValue:data.stage==0?Population:data.stage==1?Food:data.coins;
     public string GoalName=>data.campaign?CurrentGoal:data.freePlay?"Open play":data.won?"City established":data.stage==0?"Welcome 320 residents":data.stage==1?"Store 32 loads of food":"Save 6,000 drachmas";
@@ -328,6 +341,7 @@ public partial class CitySimulation {
         data.coins+=payment;data.tradeBalance+=payment;data.annualProfit+=payment;
         News=(buy?"Bought":"Sold")+" one load of "+Goods[good].ToLowerInvariant()+".";return true;}
     public void Walk(float dt){
+        if(Defeated)return;
         StepCompanies(dt);clock++;if(++nextSpawn>=12){nextSpawn=0;Spawn();}
         for(int i=walkers.Count-1;i>=0;i--){var w=walkers[i];w.service=Mathf.Max(0,w.service-dt);w.phase+=dt*FigureSpeed(figures[w.role=="well"?"Water Bearer":w.role=="college"?"Actor":"Peddler"]);
             if(w.phase<1)continue;w.phase-=1;w.last=w.pos;w.pos=w.next;w.steps++;
@@ -398,7 +412,7 @@ public partial class CitySimulation {
             if(culture){house.culture=Mathf.Min(80,house.culture+18);served=true;}
             if(w.role=="healer"){house.health=100;served=true;}
             if(w.role=="market"){
-                if((w.source.vendors&1)!=0&&house.food<3&&WithdrawFood(1,w.source.net)>0){house.food=12;served=true;deliveredGoods|=1;}
+                if(ServeHouseholdFood(w.source,house)){house.food=12;served=true;deliveredGoods|=1;}
                 if((w.source.vendors&2)!=0&&house.fleece<3&&Withdraw(1,1,w.source.net)>0){house.fleece=16;served=true;deliveredGoods|=2;}
                 if((w.source.vendors&4)!=0&&house.oil<3&&Withdraw(3,1,w.source.net)>0){house.oil=16;served=true;deliveredGoods|=4;}
             }

@@ -20,6 +20,7 @@ using UnityEngine;
     public int width,depth;public bool rotated,crewOffDuty; public float progress;
     public int philosophy, athletics, theater;
     public int CulturalServices => (philosophy>0?1:0)+(athletics>0?1:0)+(theater>0?1:0);
+    public int displaced;
     public int refusedGoods;
     public int[] stored;
     [NonSerialized] public BuildingRule rule;
@@ -29,6 +30,9 @@ using UnityEngine;
     public bool Road => key=="road"||key=="avenue"||key=="block"||key=="bridge";
 }
 [Serializable] public class CitySave {
+    public string civilizationId, adventureId;
+    public CampaignProgress progress;
+    public float monthSeconds, stepSeconds;
     public int version=1,map=-1,coins=3600,month,year=700,speed=100,tax=3,stage,aid,raidTimer,raiders,armyHp,enemyHp;
     public string difficulty="Normal"; public float cx,cz,zoom=13;
     public int[] goods=new int[7];
@@ -83,4 +87,20 @@ public class CityLand {
     }
 }
 
-[Serializable] public class Company {public int id,hp,size;public string kind;public float x,z;public int tx,tz;public bool home; [NonSerialized] public Vector2 heading; [NonSerialized] public bool marching,engaged;}
+[Serializable] public class Company {public int id,hp,size;public string kind, affiliation;public float x,z;public int tx,tz;public bool home; [NonSerialized] public Vector2 heading; [NonSerialized] public bool marching,engaged;}
+
+[Serializable] public class CampaignProgress {
+    public string lifecycle = "active", bargain = "undecided", raid = "dormant";
+    public List<string> routes = new List<string>();
+    public int oilSold, bronzeBought, armorMade, kytheraReceived, armorSent, wheatBought, fishServed;
+    public int waiting, settled, integrity;
+    public double deadline;
+    public bool engaged, reliefDelivered;
+    public CampaignResult ending;
+}
+
+[Serializable] public class CampaignResult {
+    public string adventureId, bargain, defense;
+    public int armor, food, housed;
+    public bool relief;
+}

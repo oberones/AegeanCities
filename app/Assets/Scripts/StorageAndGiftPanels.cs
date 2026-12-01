@@ -34,7 +34,6 @@ public partial class AegeanGame {
     }
 
     void DiplomacyPanel(float x, float y, float w) {
-        var partner = sim.Scenario.neighbors[diplomaticCity];
         T(new Rect(x, y, w * .5f, 28), "Favor   " + sim.Favor(diplomaticCity) + " / 100", 19, Ink, true);
         T(new Rect(x + w * .50f, y, w * .50f, 28), "Treasury   " + sim.data.coins.ToString("N0") + " drachmas", 15, Ink, false, true, TextAnchor.MiddleRight);
         y += 34;
@@ -48,7 +47,7 @@ public partial class AegeanGame {
         y += 34;
         int amount = GiftLoads[giftSize], drachmas = amount * 50;
         int[] goods = Enumerable.Range(0, CitySimulation.Goods.Length).Where(i => sim.data.goods[i] > 0 ||
-            sim.PrefersGift(diplomaticCity, i) || partner.sells.Contains(CitySimulation.Codes[i])).ToArray();
+            sim.PrefersGift(diplomaticCity, i) || sim.OffersAid(diplomaticCity,i)).ToArray();
         float rowWidth = w - 21;
         giftScroll = GUI.BeginScrollView(new Rect(x, y, w, 267), giftScroll, new Rect(0, 0, rowWidth, (goods.Length + 1) * 35));
         T(new Rect(0, 0, rowWidth * .46f, 29), "Drachmas", 15, Ink);
@@ -60,9 +59,9 @@ public partial class AegeanGame {
             Line(0, top - 2, rowWidth, Rule);
             T(new Rect(0, top, rowWidth * .29f, 28), CitySimulation.Goods[good] + "   (" + sim.data.goods[good] + ")", 15, Ink);
             if (sim.PrefersGift(diplomaticCity, good)) T(new Rect(rowWidth * .29f, top, rowWidth * .18f, 28), "Preferred", 13, TealInk);
-            if (B(new Rect(rowWidth * .48f, top, rowWidth * .25f, 27), "Give " + amount))
+            if ((sim.Adventure==null || sim.PrefersGift(diplomaticCity,good)) && B(new Rect(rowWidth * .48f, top, rowWidth * .25f, 27), "Give " + amount))
                 sim.SendGift(diplomaticCity, good, amount);
-            if (partner.sells.Contains(CitySimulation.Codes[good]) && B(new Rect(rowWidth * .75f, top, rowWidth * .25f, 27), "Request aid"))
+            if (sim.OffersAid(diplomaticCity,good) && B(new Rect(rowWidth * .75f, top, rowWidth * .25f, 27), "Request aid"))
                 sim.RequestAid(diplomaticCity, good);
         }
         GUI.EndScrollView();

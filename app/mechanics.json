@@ -27475,6 +27475,382 @@
       "value": 3,
       "unit": "months",
       "estimated": true
+    },
+    {
+      "name": "Founding treasury",
+      "group": "The Broken Route",
+      "value": 4500,
+      "unit": "drachmas",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Founding year",
+      "group": "The Broken Route",
+      "value": 1200,
+      "unit": "BC",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Starting Olive oil",
+      "group": "The Broken Route",
+      "value": 3,
+      "unit": "loads",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Starting Wheat",
+      "group": "The Broken Route",
+      "value": 8,
+      "unit": "loads",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Alashiya Bronze \u00b7 episode 1",
+      "group": "The Broken Route",
+      "value": 110,
+      "unit": "drachmas/load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Opening bronze",
+      "group": "Mycenaean campaign observations",
+      "value": 110,
+      "unit": "drachmas/load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Alashiya Bronze \u00b7 episode 2",
+      "group": "The Broken Route",
+      "value": 130,
+      "unit": "drachmas/load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Shortage bronze",
+      "group": "Mycenaean campaign observations",
+      "value": 130,
+      "unit": "drachmas/load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Alashiya Olive oil \u00b7 episode 1",
+      "group": "The Broken Route",
+      "value": 145,
+      "unit": "drachmas/load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Alashiya Olive oil \u00b7 episode 2",
+      "group": "The Broken Route",
+      "value": 145,
+      "unit": "drachmas/load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Kythera Bronze \u00b7 episode 3",
+      "group": "The Broken Route",
+      "value": 130,
+      "unit": "drachmas/load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Replacement bronze",
+      "group": "Mycenaean campaign observations",
+      "value": 130,
+      "unit": "drachmas/load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Kythera Olive oil \u00b7 episode 3",
+      "group": "The Broken Route",
+      "value": 145,
+      "unit": "drachmas/load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Kythera Wheat \u00b7 episode 3",
+      "group": "The Broken Route",
+      "value": 30,
+      "unit": "drachmas/load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "The Last Cargo \u00b7 Open Alashiya",
+      "group": "The Broken Route",
+      "value": 1,
+      "unit": "route",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "The Last Cargo \u00b7 Sell oil to Alashiya",
+      "group": "The Broken Route",
+      "value": 1,
+      "unit": "load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "The Last Cargo \u00b7 Buy Alashiyan bronze",
+      "group": "The Broken Route",
+      "value": 1,
+      "unit": "load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Fewer Sails \u00b7 Buy at the higher price",
+      "group": "The Broken Route",
+      "value": 1,
+      "unit": "load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Fewer Sails \u00b7 Produce local armor",
+      "group": "The Broken Route",
+      "value": 1,
+      "unit": "load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "An Empty Berth \u00b7 Receive Kytheran bronze",
+      "group": "The Broken Route",
+      "value": 1,
+      "unit": "load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "An Empty Berth \u00b7 Dispatch local armor",
+      "group": "The Broken Route",
+      "value": 4,
+      "unit": "loads",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Armor shipment",
+      "group": "Mycenaean campaign observations",
+      "value": 4,
+      "unit": "loads",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "An Empty Berth \u00b7 Keep food at home",
+      "group": "The Broken Route",
+      "value": 4,
+      "unit": "loads",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Founding treasury",
+      "group": "The Coastal Watch",
+      "value": 4500,
+      "unit": "drachmas",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Founding year",
+      "group": "The Coastal Watch",
+      "value": 1200,
+      "unit": "BC",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Methone Wheat \u00b7 episode 1",
+      "group": "The Coastal Watch",
+      "value": 30,
+      "unit": "drachmas/load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Methone Fleece \u00b7 episode 1",
+      "group": "The Coastal Watch",
+      "value": 60,
+      "unit": "drachmas/load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Methone Fleece \u00b7 episode 2",
+      "group": "The Coastal Watch",
+      "value": 60,
+      "unit": "drachmas/load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Methone Fleece \u00b7 episode 3",
+      "group": "The Coastal Watch",
+      "value": 60,
+      "unit": "drachmas/load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Methone Olive oil \u00b7 episode 1",
+      "group": "The Coastal Watch",
+      "value": 145,
+      "unit": "drachmas/load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Methone Olive oil \u00b7 episode 2",
+      "group": "The Coastal Watch",
+      "value": 145,
+      "unit": "drachmas/load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Methone Olive oil \u00b7 episode 3",
+      "group": "The Coastal Watch",
+      "value": 145,
+      "unit": "drachmas/load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "The Harbor Stores \u00b7 House residents",
+      "group": "The Coastal Watch",
+      "value": 40,
+      "unit": "residents",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "The Harbor Stores \u00b7 Serve local fish through the agora",
+      "group": "The Coastal Watch",
+      "value": 1,
+      "unit": "load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "The Harbor Stores \u00b7 Import coastal wheat",
+      "group": "The Coastal Watch",
+      "value": 1,
+      "unit": "load",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "More Mouths to Feed \u00b7 House displaced residents",
+      "group": "The Coastal Watch",
+      "value": 20,
+      "unit": "residents",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "More Mouths to Feed \u00b7 House residents",
+      "group": "The Coastal Watch",
+      "value": 60,
+      "unit": "residents",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "More Mouths to Feed \u00b7 Gather provisions",
+      "group": "The Coastal Watch",
+      "value": 4,
+      "unit": "loads",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Provisions sent",
+      "group": "Mycenaean campaign observations",
+      "value": 4,
+      "unit": "loads",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "The Coastal Watch \u00b7 Repel the Sea Peoples",
+      "group": "The Coastal Watch",
+      "value": 1,
+      "unit": "raid",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "The Coastal Watch \u00b7 House residents",
+      "group": "The Coastal Watch",
+      "value": 60,
+      "unit": "residents",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "The Coastal Watch \u00b7 Restore food reserves",
+      "group": "The Coastal Watch",
+      "value": 4,
+      "unit": "loads",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Displaced wave",
+      "group": "Mycenaean campaign observations",
+      "value": 20,
+      "unit": "residents",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Lookout warning",
+      "group": "Mycenaean campaign observations",
+      "value": 3,
+      "unit": "city months",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Sea Peoples landing",
+      "group": "Mycenaean campaign observations",
+      "value": 2,
+      "unit": "soldiers",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Inland relief",
+      "group": "Mycenaean campaign observations",
+      "value": 4,
+      "unit": "soldiers",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
+    },
+    {
+      "name": "Harbor integrity",
+      "group": "Mycenaean campaign observations",
+      "value": 100,
+      "unit": "points",
+      "source": "Authored estimate in Assets/Resources/Campaigns/Mycenaean.json",
+      "estimated": true
     }
   ]
 }
