@@ -22,6 +22,7 @@ public partial class AegeanGame {
             s.pendingBlessings.ToString(),string.Join(",",s.prayerMonths)
         };
         fields.AddRange(s.sites.Select(h=>JsonUtility.ToJson(h)));
+        fields.AddRange(s.households.Select(t=>JsonUtility.ToJson(t)));
         fields.AddRange(s.companies.Select(c=>JsonUtility.ToJson(c)));
         if(sim.Adventure!=null)foreach(var partner in sim.Adventure.partners){
             fields.Add(sim.RouteState(partner));
@@ -73,9 +74,14 @@ public partial class AegeanGame {
         string dir=Path.Combine(Path.GetTempPath(),"AegeanRelaunch-"+Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(dir);
         string slot=Path.Combine(dir,"city.json");
-        var bundle=new DirectoryInfo(Application.dataPath);
-        while(bundle!=null && !bundle.Name.EndsWith(".app",StringComparison.OrdinalIgnoreCase))bundle=bundle.Parent;
-        string binary=Path.Combine(bundle.FullName,"Contents","MacOS","Aegean Cities");
+        // Unity can change the working directory after a relative command-line launch.
+        var data = new DirectoryInfo(Application.dataPath);
+#if UNITY_STANDALONE_WIN
+        string binary = Path.Combine(data.Parent.FullName, Application.productName + ".exe");
+#else
+        while (data != null && !data.Name.EndsWith(".app",StringComparison.OrdinalIgnoreCase)) data = data.Parent;
+        string binary = Path.Combine(data.FullName, "Contents", "MacOS", Application.productName);
+#endif
         var saves=new Dictionary<string,string>(campaignSaves);
         foreach(string name in new[]{"greek-v1","greek-v1-won"})
             saves[name]=File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"Fixtures",name+".json"));

@@ -6,6 +6,8 @@ using Object=UnityEngine.Object;
 
 public partial class CityView {
     readonly Dictionary<CitySimulation.Walker,CharacterFigure> people=new Dictionary<CitySimulation.Walker,CharacterFigure>();
+    readonly Dictionary<HouseholdJourney,CharacterFigure> incoming = new Dictionary<HouseholdJourney,CharacterFigure>();
+    readonly HashSet<HouseholdJourney> retiredCarts = new HashSet<HouseholdJourney>();
     readonly Dictionary<Site,CharacterFigure> livestock=new Dictionary<Site,CharacterFigure>();
     readonly Dictionary<(Company,int),CharacterFigure> forces=new Dictionary<(Company,int),CharacterFigure>();
     readonly HashSet<(Company,int)> retiredForces=new HashSet<(Company,int)>();
@@ -45,6 +47,7 @@ public partial class CityView {
         foreach(var pair in livestock){
             var f=pair.Value;f.Pose(f.design.action,time,pair.Key.x*.28f);
         }
+        DrawHouseholds();
         DrawMonster(time);
         if(visitor!=null){
             float elapsed=time-visitStart;
@@ -52,6 +55,27 @@ public partial class CityView {
             else visitor.Pose(visitAction,time);
         }
     }
+    void DrawHouseholds() {
+        retiredCarts.UnionWith(incoming.Keys);
+        foreach (var trip in sim.data.households) {
+            var pos = trip.Position(sim.land.size);
+            float y = Mathf.Lerp(sim.land.height[trip.Cell],sim.land.height[trip.Next],trip.phase);
+            var world = new Vector3(pos.x,y+.05f,pos.y);
+            var screen = camera.WorldToViewportPoint(world);
+            if (screen.x < -.08f || screen.y < -.08f || screen.x > 1.08f || screen.y > 1.08f) continue;
+            retiredCarts.Remove(trip);
+            if (!incoming.TryGetValue(trip,out var figure)) {
+                figure = new CharacterFigure(CityCharacters.Get("moving-household"),root.transform,.46f,sim.At(trip.homeX,trip.homeZ));
+                incoming.Add(trip,figure);
+            }
+            figure.transform.position = world;
+            figure.Face(new Vector2(trip.facingX,trip.facingZ));
+            figure.PoseJourney(trip);
+        }
+        foreach (var trip in retiredCarts) { incoming[trip].Remove(); incoming.Remove(trip); }
+        retiredCarts.Clear();
+    }
+
     void DrawMonster(float time){
         if(sim.data.monster<=0){
             if(monster==null)return;
@@ -135,6 +159,7 @@ public partial class CityView {
             nearest=distance;best=figure;bestDirect=direct;
         }
         foreach(var figure in people.Values)Consider(figure);
+        foreach(var figure in incoming.Values)Consider(figure);
         foreach(var figure in livestock.Values)Consider(figure);
         foreach(var figure in forces.Values)Consider(figure);
         Consider(visitor);Consider(monster);

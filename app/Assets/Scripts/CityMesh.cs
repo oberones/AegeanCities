@@ -209,7 +209,43 @@ public partial class CityMesh {
         colors.AddRange(mesh.colors32);
         foreach (var index in mesh.triangles) indices.Add(first + index);
     }
+    // A low dirt pad keeps the reserved footprint easy to pick. The tied stock leaves most of it bare.
+    void HousingPlot(float w, float d, int seed) {
+        Box(0,.012f,0,w-.08f,.04f,d-.08f,C("ac916c"));
+        float savedAngle = angle;
+        angle += (seed % 4) * 90f;
+        Color earth = C("b19875");
+        Face(new Vector3(-.41f,.054f,-.36f),new Vector3(-.29f,.054f,.17f),
+            new Vector3(.48f,.054f,.21f),earth,new Vector3(.72f,.054f,-.32f));
+        Face(new Vector3(-.41f,.054f,-.36f),new Vector3(.72f,.054f,-.32f),
+            new Vector3(.23f,.054f,-.55f),earth);
+        var poles = new[] { new Vector3(-.68f,.10f,-.21f), new Vector3(-.55f,.10f,-.26f), new Vector3(-.62f,.18f,-.18f) };
+        foreach (var pole in poles) Beam(pole, pole + new Vector3(.19f,.012f,.98f),.085f,.076f,Wood);
+        foreach (float z in new[] { .02f,.47f }) {
+            float x = -.62f + (z+.20f)*.19f;
+            Box(x,.085f,z,.245f,.133f,.045f,C("ccaf77"));
+        }
+        // A folded skin with a rolled lip and a loose coil of lashings beside it.
+        var p = new Vector3(.19f,.064f,.29f);
+        var q = new Vector3(.15f,.071f,.65f);
+        var r = new Vector3(.51f,.079f,.70f);
+        var tip = new Vector3(.59f,.056f,.35f);
+        Face(p,q,r,C("bb9369"),tip);
+        Face(q,q+Vector3.up*.083f,r+Vector3.up*.065f,C("997653"),r);
+        Face(q+Vector3.up*.083f,q+new Vector3(.015f,.034f,.15f),
+            r+new Vector3(-.025f,.025f,.12f),C("d2b18a"),r+Vector3.up*.065f);
+        for (int i=0;i<15;i++) {
+            float a=i*Mathf.PI/5, b=a+Mathf.PI/5;
+            float ra=.116f-i*.003f, rb=ra-.003f;
+            Beam(new Vector3(.68f+ra*Mathf.Cos(a),.066f,.02f+ra*Mathf.Sin(a)),
+                new Vector3(.68f+rb*Mathf.Cos(b),.068f,.02f+rb*Mathf.Sin(b)),.022f,.02f,C("d6b785"));
+        }
+        Stone(.57f,.054f,.25f,.105f,.07f,Rock,seed);
+        angle = savedAngle;
+    }
+
     public void Building(string key,float w,float d,int level=0,int seed=0){
+        if(key=="house" && level == -1){HousingPlot(w,d,seed);return;}
         if(key=="fish"){FishingWharf();return;}
         if(key=="urchin"){UrchinQuay();return;}
         if(key=="bridge"){for(int j=0;j<6;j++)Box(0,.17f,(j-2.5f)*.166f,.98f,.1f,.157f,Wood);for(int i=-1;i<=1;i+=2){Box(i*.45f,.27f,0,.05f,.19f,.96f,Bronze);Ring(i*.43f,0,.40f,.055f,.05f,.60f,Wood,6);}return;}

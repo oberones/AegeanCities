@@ -210,7 +210,7 @@ def human(m,f,base=0):
         m.bone('Elbow'+side,elbow,'Arm'+side);m.oval(elbow,(.051,.055,.052),skin)
         m.rod(elbow,hand,.056,.036,skin);m.oval(hand,(.046,.065,.046),skin)
         if broad:m.rod(plus(elbow,(0,-.06,.012)),plus(hand,(0,.035,0)),.06,.045,f.trim)
-        if s==1:implement(m,plus(hand,(0,0,.047)),f)
+        if s==1 and f.prop!='handcart':implement(m,plus(hand,(0,0,.047)),f)
         if s==-1 and f.id=='superintendent':
             from dataclasses import replace
             implement(m,plus(hand,(0,-.14,.06)),replace(f,prop='bucket'))
@@ -342,4 +342,7 @@ def model(f):
     if f.form in BEASTS|MOUNTS:quadruped(m,f)
     elif f.form in SEA:marine(m,f)
     else:human(m,f)
+    if f.prop == 'handcart':
+        from handcart import household_cart
+        household_cart(m)
     return m

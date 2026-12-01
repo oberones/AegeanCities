@@ -10,7 +10,9 @@
 
 ## Local Setup and Build
 
-Run `cd app` from the repository root. Use Unity 6000.6.10f1 with macOS build support. On a fresh checkout, run `Tools/import_disc.sh "/path/to/Zeus"` with CMake and Python 3 installed. Point it at your original installation media folder containing `data1.cab`. Keep imported game files and builds containing them private.
+From the repository root, run `make help` to list commands. Use `make doctor` to check build prerequisites, `make build` to rebuild both players, and `make validate` for a rebuild followed by the standalone tests and mechanics comparison. Use `make test` to verify an existing build.
+
+For the underlying commands below, run `cd app` from the repository root. Use Unity 6000.6.10f1 with macOS build support. On a fresh checkout, run `Tools/import_disc.sh "/path/to/Zeus"` with CMake and Python 3 installed. Point it at your original installation media folder containing `data1.cab`. Keep imported game files and builds containing them private.
 
 ```sh
 UNITY="/Applications/Unity/Hub/Editor/6000.6.10f1/Unity.app/Contents/MacOS/Unity"
@@ -19,6 +21,8 @@ open "Release/Aegean Cities.app"
 ```
 
 The build produces a universal macOS release, checks that it launches, and captures a screenshot from the separate verification player in `Build/Game.app`.
+
+With **Windows Build Support (Mono)** installed for the same Mac editor, `make build-windows` creates `app/Release/Aegean-Cities-Windows-x64.zip` and `app/Build/Aegean-Cities-Windows-x64-checks.zip`. Extract each to its own folder on Windows. In PowerShell, run the verification player with `$p = Start-Process ".\Aegean Cities.exe" -ArgumentList '--self-test self-test.json -logFile self-test.log' -Wait -PassThru` and check `$p.ExitCode`. Copy the report back to the Mac and run `make mechanics REPORT=/path/to/self-test.json`.
 
 ## Coding Style
 

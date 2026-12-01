@@ -42,6 +42,11 @@ public partial class AegeanGame {
                     if (key == "clear") continue;
 
                     var site = city.At(x, z);
+                    if (key == "house") {
+                        PlaceForCheck(city,"road",x,z-1);
+                        FinishIncoming(city);
+                        if (site.awaitingHousehold) throw new InvalidOperationException("Household did not build its hut.");
+                    }
                     int risk = site.risk, wear = site.wear;
                     city.TickMonth();
                     report.Measure(group, building.label + " fire", site.risk-risk, "risk increment");
@@ -54,6 +59,7 @@ public partial class AegeanGame {
                         if (difficulty == "Normal") report.Measure("markets", "Vendor staffing", city.Jobs-jobs, "people");
                     }
                     PlaceForCheck(city, "clear", x, z);
+                    if (key=="house") PlaceForCheck(city,"clear",x,z-1);
                 }
             } catch (Exception error) {
                 report.steps.Add(new TestStep("construction " + difficulty, false, error.Message));

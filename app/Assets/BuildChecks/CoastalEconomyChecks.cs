@@ -12,13 +12,19 @@ public partial class AegeanGame {
             report.Measure(CampaignMechanics,"Displaced wave",sim.ProgressRecord.waiting,"residents");
             var houses=sim.data.sites.Where(s=>s.key=="house").ToArray();
             string entry=JsonUtility.ToJson(sim.data);
-            foreach(var h in houses)h.people=sim.housing[h.level].capacity;
+            foreach(var h in houses) {
+                h.people=sim.housing[h.level].capacity;
+                sim.MoveResidents(h,h.people,4);
+            }
             var shrine=new Site{key="god6",workers=1};
             sim.Pray(shrine);
             ExpectCampaign((sim.data.pendingBlessings & 64)!=0 && sim.ProgressRecord.waiting==20,"Immigration blessing should wait");
             houses[0].people-=6;
             sim.data.prayerMonths[6]=0;
             sim.Pray(shrine);
+            ExpectCampaign(houses[0].displaced==0 && sim.ProgressRecord.waiting==20 &&
+                sim.data.households.Sum(t=>t.displaced)==6,"Blessing must reserve the six places before settlement");
+            FinishIncoming(sim);
             ExpectCampaign(houses[0].displaced==6 && sim.ProgressRecord.waiting==14,"Six vacancies at the sanctuary");
             ExpectCampaign(SaveGame() && LoadGame() && sim.ProgressRecord.waiting==14,"Partial settlement on disk");
             RememberCampaign("partial-resettlement");
@@ -28,6 +34,7 @@ public partial class AegeanGame {
             vacancy.people-=6;
             retry.data.pendingBlessings|=64;
             retry.MonthOfFaith();
+            FinishIncoming(retry);
             ExpectCampaign(vacancy.displaced==6 && retry.ProgressRecord.waiting==8 && (retry.data.pendingBlessings&64)==0,"Pending blessing allocation");
             var reduced=new CitySimulation(JsonUtility.FromJson<CitySave>(JsonUtility.ToJson(sim.data)),false);
             var home=reduced.data.sites.Single(h=>h.displaced==6);
@@ -45,7 +52,8 @@ public partial class AegeanGame {
             for(int n=0;n<36 && !sim.CampaignReady;n++)RunCityMonth();
             ExpectCampaign(sim.ProgressRecord.waiting==0 && sim.data.sites.Sum(h=>h.displaced)==20 &&
                 sim.data.sites.All(h=>h.displaced<=h.people) && sim.Population>=60 && sim.Food>=4 &&
-                (sim.data.pendingBlessings & 64)==0,"Resettlement or provisions: "+sim.Population+" housed, "+sim.Food+" food, "+sim.ProgressRecord.waiting+" waiting");
+                (sim.data.pendingBlessings & 64)==0,"Resettlement or provisions: "+sim.Population+" housed, "+sim.Food+" food, "+sim.ProgressRecord.waiting+" waiting, "+
+                sim.data.sites.Sum(h=>h.displaced)+" displaced residents housed, pending blessings "+sim.data.pendingBlessings);
             // Replay the actual port without the sanctuary probe for the two defenses.
             StartCity(JsonUtility.FromJson<CitySave>(entry),false);
             foreach(var plot in sim.Adventure.layout.expansion)sim.Place(plot.key,plot.x,plot.z,false,out _);
@@ -105,6 +113,7 @@ public partial class AegeanGame {
             }
             int served = sim.ProgressRecord.fishServed;
             bool reopened = SaveGame() && LoadGame() && sim.ProgressRecord.fishServed == served;
+            for (int month=0; month<36 && !sim.CampaignReady; month++) RunCityMonth();
             bool advanced = sim.CampaignReady && sim.AdvanceCampaign() && sim.Chapter.title == "More Mouths to Feed";
             report.steps.Add(new TestStep("coastal fish served by the agora",
                 catchStored && imported && resumed && installed && wheatServed && countedActualFish && traced && reopened && advanced,

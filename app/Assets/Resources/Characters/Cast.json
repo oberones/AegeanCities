@@ -16,6 +16,20 @@
       ]
     },
     {
+      "id": "moving-household",
+      "name": "Moving household",
+      "group": "Citizens",
+      "action": "Set down cart",
+      "sites": [],
+      "clips": [
+        "Idle",
+        "Walk",
+        "Set down cart",
+        "Fall",
+        "Pull cart"
+      ]
+    },
+    {
       "id": "emigrant",
       "name": "Emigrant",
       "group": "Citizens",

@@ -95,7 +95,7 @@ public partial class CityView {
         }
         foreach (var r in sim.rules.Values) {
             if (r.key == "house") {
-                for (int level = 0; level <= 6; level++) RenderIcon(r, level, 0);
+                for (int level = -1; level <= 6; level++) RenderIcon(r, level, 0);
             } else RenderIcon(r, 1, 2);
         }
         preview.targetTexture=null;Object.Destroy(cameraGo);
@@ -105,7 +105,7 @@ public partial class CityView {
         int n=sim.land.size;var pixels=new Color32[n*n];
         for(int z=0;z<n;z++)for(int x=0;x<n;x++){
             var land=sim.land.Get(x,z);Color c=LandColor(x,z,land);var s=sim.At(x,z);
-            if(s!=null)c=s.Road?CityMesh.Cream:s.key=="temple"?CityMesh.Marble:CityMesh.Roof;
+            if(s!=null)c=s.awaitingHousehold?CityMesh.Sand:s.Road?CityMesh.Cream:s.key=="temple"?CityMesh.Marble:CityMesh.Roof;
             pixels[z*n+x]=c;
         }minimap.SetPixels32(pixels);minimap.Apply();
     }
@@ -158,7 +158,7 @@ public partial class CityView {
         foreach(var s in sites.Keys.Where(k=>!sim.data.sites.Contains(k)).ToArray()){Object.Destroy(sites[s]);sites.Remove(s);}
         foreach(var s in sim.data.sites){
             if(sites.ContainsKey(s)&&!sim.changed.Contains(s))continue;
-            var mesh=Model(s.key,s.level,(s.x*13+s.z)%5,s.width,s.depth);
+            var mesh=Model(s.key,s.awaitingHousehold ? -1 : s.level,(s.x*13+s.z)%5,s.width,s.depth);
             if(!sites.TryGetValue(s,out var go)){
                 go=Shape(s.rule.label,mesh,stone,root.transform);sites[s]=go;
                 if(!s.Road){go.layer=SiteLayer;go.AddComponent<MeshCollider>();}

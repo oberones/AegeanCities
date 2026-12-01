@@ -260,7 +260,8 @@ public partial class AegeanGame {
         var road=new Vector2Int(54,37);var home=new Vector2Int(54,38);int money=sim.data.coins;Choose("road");Act(road);Choose("house");Act(home);
         var s=sim.At(home.x,home.y);bool acted=s!=null&&s.key=="house"&&s.net>=0&&sim.At(road.x,road.y)?.Road==true&&money-sim.data.coins==sim.rules["house"].cost+sim.rules["road"].cost;
         r.steps.Add(new TestStep("act",acted,"Placed a road and connected housing; treasury change "+(money-sim.data.coins)+" drachmas."));
-        float until=Time.realtimeSinceStartup+10;while(s!=null&&s.people==0&&Time.realtimeSinceStartup<until)yield return null;
+        for (int step=0; s!=null && s.people==0 && step<12000; step++) AdvanceCityTime(1f/30);
+        yield return null;
         r.steps.Add(new TestStep("households",s!=null&&s.people>0,"New housing welcomed "+(s?.people??0)+" residents."));
         if (s!=null) r.Measure("housing", "Base monthly immigration", s.people, "people/house");
         r.steps.Add(new TestStep("hud",hudFrames>=3,"Rendered treasury, residents, food, date and settlement objective in "+hudFrames+" frames."));
@@ -284,6 +285,8 @@ public partial class AegeanGame {
         yield return TestCharacterInspection(r);
         TestClearLand(r);
         yield return TestTradingPostModel(r);
+        TestArrivalRoads(r);
+        TestArrivalSides(r);
         yield return TestHousingModels(r);
         StartCity(new CitySave{map=0,campaign=true},true);yield return null;
         r.Measure("Zeus and Europa", "Starting treasury", sim.data.coins, "drachmas");

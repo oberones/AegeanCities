@@ -426,6 +426,7 @@ The offline importer uses unshield (MIT) and the map and sprite readers in [zeus
 The following rigged models, vertex colors and embedded motions were created locally with the project’s original Python artwork in `Tools/characters/`. The catalog at `Assets/Resources/Characters/Cast.json` lists each figure’s clips and city role. Original figure tables and sprite index names supplied the roster. The animation categories and adventure encounter slots were checked against the [eZeus character reader](https://github.com/MaurycyLiebner/eZeus/blob/6ba92be13551a5506cb71d450db2fd0933075c82/textures/echaractertextures.cpp) and [campaign reader](https://github.com/MaurycyLiebner/eZeus/blob/6ba92be13551a5506cb71d450db2fd0933075c82/engine/ecampaignreadpak.cpp).
 
 - `Assets/Resources/Characters/immigrant.glb` — Immigrant.
+- `Assets/Resources/Characters/moving-household.glb` — Original household handcart, possessions, pulling gait and set-down animation, authored with the project’s character workshop in `Tools/characters/handcart.py`. The supplied dirt plot uses the game’s painted geometry in `Assets/Scripts/CityMesh.cs`.
 - `Assets/Resources/Characters/emigrant.glb` — Emigrant.
 - `Assets/Resources/Characters/homeless-wanderer.glb` — Homeless wanderer.
 - `Assets/Resources/Characters/new-arrival.glb` — New arrival.

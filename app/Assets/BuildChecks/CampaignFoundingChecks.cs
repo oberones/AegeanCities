@@ -14,7 +14,7 @@ public partial class AegeanGame {
         yield return null;
         yield return new WaitForEndOfFrame();
         checkButton=null;
-        if(!checkButtonCenter.HasValue)yield break;
+        if(!checkButtonCenter.HasValue){Debug.LogWarning("Missing test button "+label);yield break;}
         foreach(var type in new[]{EventType.MouseDown,EventType.MouseUp}){
             testPointerEvent=new Event {type=type, mousePosition=checkButtonCenter.Value, button=0, clickCount=1};
             yield return new WaitForEndOfFrame();
@@ -29,6 +29,21 @@ public partial class AegeanGame {
         Destroy(frame);
     }
     IEnumerator TestFoundingInterface(Report r) {
+        bool shared=true;
+        foreach(bool mycenaean in new[]{false,true}){
+            foreach(bool lesson in new[]{false,true}){
+                StartCity(new CitySave(),true);atTitle=true;page="welcome";
+                yield return ClickCampaignButton("Found a city");
+                if(mycenaean)yield return ClickCampaignButton("Mycenaean");
+                // Scroll to the shared rows on the longer Greek list.
+                firstFoundingRow=mycenaean ? 0 : 7;
+                string label=lesson ? "Lesson · "+lessons[0].title : "Open Play Sandbox";
+                yield return ClickCampaignButton(label);
+                yield return ClickCampaignButton("Start city");
+                shared &= lesson ? ActiveLesson==0 : sim.data.freePlay && sim.data.coins==100000;
+            }
+        }
+        r.steps.Add(new TestStep("shared founding choices",shared,"Started the first lesson and the sandbox from each civilization tab."));
         bool both=true,trade=false;
         foreach(string id in new[]{"coastal-watch","broken-route"}){
             StartCity(new CitySave(),true);atTitle=true;page="welcome";

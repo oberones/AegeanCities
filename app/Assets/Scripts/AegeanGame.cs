@@ -17,7 +17,7 @@ public partial class AegeanGame:MonoBehaviour {
     const float RightPanThreshold=5f;
     Vector2 rightPressPosition;
     bool rightPressedOnMap, rightPanStarted;
-    string difficulty="Normal";MapInfo[] maps;int newMap=-1;Vector2 mapScroll;
+    string difficulty="Normal";MapInfo[] maps;int newMap=-1;int firstFoundingRow;
     int newMode,palettePage;string[] modeNames={"Adventure","Military open play","Sandbox"};
     static readonly string[] Months={"January","February","March","April","May","June","July","August","September","October","November","December"};
     static readonly string[] Tracks={"Amolfi","Perifanos","Proi","Eplitha","Eilavia","Mnimio","Oyonos","Zoi","Iremos","Afigisi","Naoss","Fengari"};
@@ -100,12 +100,12 @@ public partial class AegeanGame:MonoBehaviour {
             if(tick>=8-epsilon){
                 tick=0;
                 sim.TickMonth();
-                if(sim.changed.Count>0)view.SyncSites();
             }
             sim.data.monthSeconds=Mathf.Min((float)tick,7.9999995f);
             sim.data.stepSeconds=Mathf.Min((float)walkDebt,.03333333f);
             sim.CheckRaidDeadline();
         }
+        if(sim.changed.Count>0)view.SyncSites();
         if(sim.Defeated){page="defeat";tool="";companyMask=0;RefreshSaveAvailability();}
     }
     void RestartCoastalCity() {

@@ -25,6 +25,7 @@ class Figure:
 groups = {
     'Citizens': """
 Immigrant | travel | bundle | 548e82 f1bb6b | Set down bundle | house
+Moving household | travel | handcart | 4d8880 d7a35e | Set down cart
 Emigrant | shawl | staff | 9f704d bfd285 | Shoulder pack
 Homeless wanderer | ragged | bowl | 8a8177 dca362 | Ask for alms
 New arrival | shawl | jar | ad695f f7e3ad | Steady jar

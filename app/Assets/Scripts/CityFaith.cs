@@ -48,11 +48,10 @@ public partial class CitySimulation {
                 foreach (var s in data.sites.Where(s => s.net >= 0 && (s.key == "house" || s.key == "elite" && s.level > 0))) {
                     int capacity = housing[s.key == "house" ? s.level : 6 + s.level].capacity;
                     int immigrants = Math.Max(0, capacity - s.people);
-                    if (immigrants > 0) MoveResidents(s, capacity, immigrants);
-                    arrivals += immigrants;
+                    if (immigrants > 0) arrivals += MoveResidents(s, capacity, immigrants);
                 }
                 if (arrivals == 0) return false;
-                Staff(); effect = "welcomed " + arrivals + " residents."; break;
+                Staff(); effect = "found homes for " + arrivals + " residents."; break;
             case 7:
                 if (data.requestQty == 0) return false;
                 CompleteRequest(); effect = "fulfilled the city's outstanding request."; break;

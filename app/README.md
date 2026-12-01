@@ -2,11 +2,11 @@ This build contains the original game's own files, for the private use of the pe
 
 # Aegean Cities
 
-Open **Aegean Cities** on an Apple silicon or Intel Mac running macOS 12 or later. On the start screen, choose **Tutorials → Housing and People → Start tutorial** for a guided first session, or **Enter Kallipolis** to explore an established coastal town. **Continue saved city** appears when you have a save.
+On a Mac running macOS 12 or later, open **Aegean Cities**. On a 64-bit Intel or AMD Windows PC, extract the entire ZIP to a folder and open **Aegean Cities.exe** inside it. On the start screen, choose **Tutorials → Housing and People → Start tutorial** for a guided first session, or **Enter Kallipolis** to explore an established coastal town. **Continue saved city** appears when you have a save.
 
-In Kallipolis, extend one of the roads, place common housing alongside it and let a month pass. Right-click to put down the tool, then click the house to see who moved in and which services reach it.
+In Kallipolis, extend a road and place common housing alongside it. The cleared plot holds building supplies while a household pulls its loaded cart in from the closest reachable side of the map. When the cart reaches the plot and the resident sets it down, the hut appears. Right-click to put down the tool, then click the plot or house to check on the arrival.
 
-Choose **Menu → Found a city** to start over. Pick an adventure, an original tutorial town, an open-play landscape or a colony. The game includes the terrain from 44 maps, including the seven named adventures. Adventure mode uses episode objectives, available buildings, dates, starting funds and trade prices read from the game files. The selected difficulty changes construction costs, labor requirements, housing and figure ratings. The military and sandbox options also work on other landscapes. Starting a new city requires a second click and leaves the disk save available through **Load saved city**.
+Choose **Menu → Found a city** to start over. Choose Greek or Mycenaean to see its starting adventures. Both tabs also offer Kallipolis, the same tutorial towns and the three open-play landscapes. In adventures with colonies, use **Continue episode** after meeting the objectives to travel there when the story calls for it. The game includes the terrain from 44 maps, including the seven named adventures. Adventure mode uses episode objectives, available buildings, dates, starting funds and trade prices read from the game files. The selected difficulty changes construction costs, labor requirements, housing and figure ratings. The military and sandbox options also work on other landscapes. Starting a new city requires a second click and leaves the disk save available through **Load saved city**.
 
 ## Tutorials
 

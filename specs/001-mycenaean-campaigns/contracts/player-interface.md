@@ -4,7 +4,7 @@
 
 | Action | What the player sees and what changes |
 | --- | --- |
-| Open **Found a city** from the title or city menu | Greek and Mycenaean choices. Greek includes the seven named adventures, tutorials, open-play and colony entries. The title also offers direct entry to Kallipolis. |
+| Open **Found a city** from the title or city menu | Greek and Mycenaean choices. Both tabs use the same landscape list and city setup controls. Each lists its own adventures alongside Kallipolis, the shared tutorials and open-play settings. Players reach colonies through episode progression. The title also offers direct entry to Kallipolis. |
 | Select a civilization, then an adventure | Preview the settlement, premise, first objective and difficulty. Both Mycenaean adventures are immediately selectable. Selecting another row clears any pending replacement confirmation. Greek open-play entries describe their own mode. |
 | Start or cancel | At the title, Start begins the previewed adventure. In a city, explicitly confirm replacement. Cancel returns to the origin with the same city, view and play progress. Starting or browsing writes nothing to the save slot. |
 

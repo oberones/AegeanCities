@@ -57,7 +57,7 @@ public class CharacterFigure {
     public readonly int formationSlot;
     public bool Present => gameObject != null && gameObject.activeInHierarchy;
     public string Action { get; private set; }
-    public bool Walking => current == "Walk";
+    public bool Walking => current == "Walk" || current == "Pull cart";
     public string Activity {
         get {
             if(walker!=null)return walker.Activity;
@@ -84,6 +84,7 @@ public class CharacterFigure {
     readonly AnimationClip serviceClip;
     string current;
     AnimationClip clip;
+    readonly Transform[] cartWheels;
     float started,lastSample=-1;
     public CharacterFigure(CharacterDesign d,Transform parent,float scale,Site site=null,Company company=null,int formationSlot=-1,CitySimulation.Walker walker=null){
         design=d;gameObject=Object.Instantiate(d.Prefab,parent,false);
@@ -97,6 +98,7 @@ public class CharacterFigure {
         walkingBones=Array.FindAll(joints,b=>b.name=="Spine"||b.name=="Root"||b.name.StartsWith("Thigh")||b.name.StartsWith("Knee"));
         walkPositions=new Vector3[walkingBones.Length];walkRotations=new Quaternion[walkingBones.Length];
         serviceClip=animation.GetClip(d.action);
+        if (d.id == "moving-household") cartWheels = Array.FindAll(joints,b => b.name == "WheelL" || b.name == "WheelR");
     }
     // Sample against the simulation clock so pausing, changing speed and resuming are exact.
     public void Pose(string action,float time,float phase=0,bool loop=true){
@@ -109,6 +111,15 @@ public class CharacterFigure {
         t=loop?Mathf.Repeat(t,clip.length):Mathf.Clamp(t,0,clip.length);
         if(t==lastSample)return;
         clip.SampleAnimation(gameObject,t);lastSample=t;
+    }
+    public void PoseJourney(HouseholdJourney trip) {
+        const float wheelRadius = .34f;
+        float revolutions = trip.distance / (2 * Mathf.PI * wheelRadius * transform.localScale.x);
+        string action = trip.AtDestination ? design.action : "Pull cart";
+        float progress = trip.AtDestination ? trip.unloading / CitySimulation.UnloadSeconds : Mathf.Repeat(revolutions,1);
+        var motion = action == current ? clip : animation.GetClip(action);
+        Pose(action,0,progress * motion.length,false);
+        foreach (var wheel in cartWheels) wheel.localRotation = Quaternion.AngleAxis(360 * revolutions,Vector3.right);
     }
     public void Serve(float progress){
         Action=design.action;

@@ -34,18 +34,27 @@ public partial class CitySimulation {
     public bool BargainDue => Adventure?.id == "coastal-watch" && data.episode == 1;
     public double CityMonths => -(double)data.year * 12 + data.month + data.monthSeconds / 8.0;
 
-    internal void MoveResidents(Site house, int capacity, int rate) {
+    internal int MoveResidents(Site house, int capacity, int rate) {
         if (BargainDue) {
             int lost = Math.Min(house.displaced, Math.Max(0, house.people - capacity));
             house.displaced -= lost;
             house.people -= lost;
             ProgressRecord.waiting += lost;
-            int admitted = Math.Min(ProgressRecord.waiting, Math.Max(0, capacity - house.people));
+            AssignDisplacedPassengers();
+        }
+        if (house.key == "house") {
+            TrimReservations(house, Math.Max(0, capacity - house.people));
+            if (capacity > house.people) return DispatchHousehold(house, capacity, rate);
+        }
+        int previous = house.people;
+        if (BargainDue && house.key == "elite") {
+            int admitted = Math.Min(UnreservedDisplaced, Math.Max(0, capacity - house.people));
             house.people += admitted;
             house.displaced += admitted;
             ProgressRecord.waiting -= admitted;
         }
         house.people = (int)Mathf.MoveTowards(house.people, capacity, rate);
+        return Math.Max(0, house.people - previous);
     }
 
     public bool CoastalBattle => Adventure?.id == "coastal-watch" && ProgressRecord.raid == "fighting";
@@ -144,7 +153,10 @@ public partial class CitySimulation {
             data.episode++;
             data.episodeMonth = 0;
             p.oilSold = p.bronzeBought = p.armorMade = p.wheatBought = p.fishServed = 0;
-            if (Chapter.entry == "arrivals") p.waiting = Adventure.arrivals;
+            if (Chapter.entry == "arrivals") {
+                p.waiting = Adventure.arrivals;
+                AssignDisplacedPassengers();
+            }
             if (Chapter.entry == "warning") {
                 p.raid = "preparing";
                 p.integrity = Adventure.integrity;

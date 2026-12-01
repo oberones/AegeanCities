@@ -24116,6 +24116,13 @@
       "estimated": true
     },
     {
+      "name": "Household unloading time",
+      "group": "housing",
+      "value": 1400,
+      "unit": "simulation milliseconds",
+      "estimated": true
+    },
+    {
       "name": "Starting treasury",
       "group": "Zeus and Europa",
       "value": 5000,

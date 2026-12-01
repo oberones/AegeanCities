@@ -167,6 +167,9 @@ def poses(f,m,clip,t):
             for i in range(8):
                 turn('Arm'+str(i),48*math.sin(TAU*t+i*.40),23*hit,27*prep)
                 turn('Curl'+str(i),-38*hit,16*wave,12*prep)
+    if f.prop == 'handcart' and clip in {'Pull cart','Walk','Set down cart'}:
+        from handcart import cart_pose
+        cart_pose(pose,clip,t)
     return pose
 
 def make_clips(f,m):
@@ -184,6 +187,7 @@ def make_clips(f,m):
         'rabble':['Close strike'],'greek-skirmisher':['Close strike'],
         'tower-sentry':['Patrol'],'wall-sentry':['Patrol','Close strike'],'watchman':['Defend']
     }
+    if f.prop == 'handcart':names.append('Pull cart')
     names+=extra.get(f.id,[])
     if f.id in {'copper-miner','silver-miner','woodcutter','hunter','porter'}:names+=['Carry']
     if f.id in {'wolf','boar','sheep','shorn-sheep','goat'}:names+=['Lie down','Pounce' if f.id in {'wolf','boar'} else 'Defend']

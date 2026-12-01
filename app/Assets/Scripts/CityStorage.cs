@@ -116,6 +116,8 @@ public partial class CitySimulation {
         if (stores.Remove(site)) {
             for (int i = 0; i < Goods.Length; i++) data.goods[i] -= site.stored[i];
         }
+        arrivalMapDirty = true;
+        if (site.key == "house") data.households.RemoveAll(trip => trip.homeX == site.x && trip.homeZ == site.z);
         Mark(site, null);
         data.sites.Remove(site);
         changed.Add(site);

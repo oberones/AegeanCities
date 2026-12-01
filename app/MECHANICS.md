@@ -10,6 +10,8 @@ The unmodified disc program selects the building table at 0x568d40 and the figur
 
 Sourced entries describe original data. Estimated entries describe the game built here, including design choices made for this version. Fire and damage increments are sourced; their monthly application is estimated. Prices, jobs and desirability use the selected difficulty. The company simulation reads the figure ratings for the selected difficulty. Armor, melee and missile attack, defense and movement ratings feed an estimated company combat model. Scenario fields are read from original version-five adventure records. Tutorial snapshots supply original positions and roads for supported structures. Tiles are orthographic world units.
 
+New common housing reserves beds at dispatch. The first cart leaves when a plot gains a reachable road. Each household enters from the closest map side that can reach its home, preferring a road entrance on that side. Subsequent households use the monthly immigration allowance. Occupancy takes effect after the cart arrives and unloads. Boundary approaches, travel timing and the waiting plot are project design choices.
+
 | Group | Mechanic | Value | Evidence |
 |---|---|---|---|
 | VeryEasy buildings | Road cost | 2 drachmas | data1.cab/Executable/Model/Zeus_Model_VeryEasy.txt, BUILD_ROAD; loader 0x568d40 |
@@ -3568,6 +3570,7 @@ Sourced entries describe original data. Estimated entries describe the game buil
 | settlement | Goal 2 | 32 food loads | estimated |
 | settlement | Goal 3 | 6000 drachmas | estimated |
 | graphics | Display target | 120 frames/s | estimated |
+| housing | Household unloading time | 1400 simulation milliseconds | estimated |
 | Zeus and Europa | Starting treasury | 5000 drachmas | data1.cab/Executable/Adventures/#Zeus and Europa.pak offset 7172 |
 | Zeus and Europa | Starting year | 1150 BC | data1.cab/Executable/Adventures/#Zeus and Europa.pak offset 7140 |
 | Zeus and Europa | Founding of Thebes goal 1 | 1000 goal units | data1.cab/Executable/Adventures/#Zeus and Europa.pak V5 episode goal record 1 |
