@@ -7,7 +7,9 @@ using Object=UnityEngine.Object;
 
 public partial class CityView {
     const int SiteLayer=10;
-    public Camera camera;public Texture2D minimap;public Dictionary<string,RenderTexture> icons=new Dictionary<string,RenderTexture>();
+    public Camera camera;public Texture2D minimap;
+    readonly Dictionary<(string, int), RenderTexture> icons = new Dictionary<(string, int), RenderTexture>();
+    public RenderTexture Icon(string key, int level = 0) => icons[(key, key == "house" ? level : 0)];
     readonly GameObject root;readonly CitySimulation sim;readonly Material stone,walkerMat;
     readonly Dictionary<string,Mesh> models=new Dictionary<string,Mesh>();readonly Dictionary<Site,GameObject> sites=new Dictionary<Site,GameObject>();
     readonly Dictionary<Vector2Int,GameObject> chunks=new Dictionary<Vector2Int,GameObject>();
@@ -83,13 +85,18 @@ public partial class CityView {
         var cameraGo=new GameObject("Palette camera");var preview=cameraGo.AddComponent<Camera>();preview.enabled=false;preview.cullingMask=1<<8;preview.orthographic=true;preview.clearFlags=CameraClearFlags.SolidColor;preview.backgroundColor=new Color(0,0,0,0);
         // A separate layer allows previews to use the exact models placed in the city.
         Vector3 basePos=new Vector3(400,0,400);
-        foreach(var r in sim.rules.Values){
-            var obj=Shape("Preview "+r.key,Model(r.key,1,2),stone,root.transform);obj.layer=8;obj.transform.position=basePos;
+        void RenderIcon(BuildingRule r, int level, int seed) {
+            var obj=Shape("Preview "+r.key,Model(r.key,level,seed),stone,root.transform);obj.layer=8;obj.transform.position=basePos;
             var bounds=obj.GetComponent<MeshRenderer>().bounds;var focus=bounds.center;
             preview.transform.rotation=Quaternion.Euler(33, -42,0);preview.transform.position=focus-preview.transform.forward*22;
             var rt=new RenderTexture(176,128,16,RenderTextureFormat.ARGB32){antiAliasing=2};rt.Create();preview.targetTexture=rt;preview.aspect=176f/128;
             preview.orthographicSize=Mathf.Max(.78f,Mathf.Max(r.w,r.h)*.57f+bounds.size.y*.20f);
-            preview.Render();icons[r.key]=rt;obj.SetActive(false);Object.Destroy(obj);
+            preview.Render();icons[(r.key, r.key == "house" ? level : 0)]=rt;obj.SetActive(false);Object.Destroy(obj);
+        }
+        foreach (var r in sim.rules.Values) {
+            if (r.key == "house") {
+                for (int level = 0; level <= 6; level++) RenderIcon(r, level, 0);
+            } else RenderIcon(r, 1, 2);
         }
         preview.targetTexture=null;Object.Destroy(cameraGo);
     }

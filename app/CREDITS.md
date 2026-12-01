@@ -415,6 +415,8 @@ The carding shed, dairy, hunting lodge and urchin quay are original models built
 
 The trading post was modeled in Blender for Aegean Cities. Its storehouse, timber hoist and sling of cargo are in `Art/Buildings/TradingPost.blend`. Unity uses the vertex-colored export in `Assets/Resources/Buildings/TradingPost.fbx`.
 
+The hut, shack, and hovel are original Blender models for Aegean Cities. Their editable sources are `Hut.blend`, `Shack.blend`, and `Hovel.blend` in `Art/Buildings/`. The matching vertex-colored FBX exports in `Assets/Resources/Buildings/` supply the city models and housing icons.
+
 `Assets/Scripts/IndustryBuildings.cs` contains the original Unity models for the Grower’s Lodge, Timber Mill, Marble Quarry, Winery and Mint, including their workshop tools, harvest baskets, amphorae and coinage.
 
 The offline importer uses unshield (MIT) and the map and sprite readers in [zeus-poseidon-arm64](https://github.com/nic0lasm/zeus-poseidon-arm64/tree/main/formats). The adventure record layout was cross-checked against the [eZeus campaign reader](https://github.com/MaurycyLiebner/eZeus/blob/6ba92be13551a5506cb71d450db2fd0933075c82/engine/ecampaignreadpak.cpp). Converter licenses are in Tools.

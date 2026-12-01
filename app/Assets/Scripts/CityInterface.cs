@@ -126,7 +126,7 @@ public partial class AegeanGame {
             var b=choices[i];float bx=left+(i%2)*(cw+gap),by=cardsTop+(i/2)*row;var r=new Rect(bx,by,cw,row-gap);
             bool chosen=tool==b.key;Fill(r,chosen?CityMesh.C("e1dfbb"):LightPaper);Edge(r,chosen?TealInk:Rule);
             if(chosen)Fill(new Rect(bx,by,3,r.height),TealInk);
-            float artH=r.height-21;Texture(new Rect(bx+2,by+1,cw-4,artH),view.icons[b.key]);
+            float artH=r.height-21;Texture(new Rect(bx+2,by+1,cw-4,artH),view.Icon(b.key));
             T(new Rect(bx+3,r.yMax-22,cw-6,20),b.label,Mathf.RoundToInt(cw<120?10.5f:12),Ink,false,true,TextAnchor.MiddleCenter);
             if(Hit(r))Choose(b.key);
         }
@@ -236,7 +236,7 @@ public partial class AegeanGame {
     }
     void InspectPanel(float x,float w){
         var s=selected;T(new Rect(x,61,w-52,32),s.rule.label,22,Ink,true);if(B(new Rect(x+w-50,65,50,25),"Close")){page="";selected=null;return;}
-        Texture(new Rect(x+10,109,w-20,101),view.icons[s.key]);
+        Texture(new Rect(x+10,109,w-20,101),view.Icon(s.key, s.level));
         T(new Rect(x,217,w,42),s.rule.desc,13,Muted,false,false,TextAnchor.UpperLeft,true);
         float y=270;void Row(string a,string b){T(new Rect(x,y,w*.60f,25),a,13,Muted);T(new Rect(x+w*.55f,y,w*.45f,25),b,14,Ink,false,true,TextAnchor.MiddleRight);Line(x,y+26,w,Rule);y+=31;}
         Row("Road access",s.net>=0?"Connected":"Disconnected");

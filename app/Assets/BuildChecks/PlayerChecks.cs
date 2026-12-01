@@ -284,6 +284,7 @@ public partial class AegeanGame {
         yield return TestCharacterInspection(r);
         TestClearLand(r);
         yield return TestTradingPostModel(r);
+        yield return TestHousingModels(r);
         StartCity(new CitySave{map=0,campaign=true},true);yield return null;
         r.Measure("Zeus and Europa", "Starting treasury", sim.data.coins, "drachmas");
         r.Measure("Zeus and Europa", "Starting year", sim.data.year, "BC");

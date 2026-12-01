@@ -192,21 +192,22 @@ public partial class CityMesh {
             }
         }
     }
-    static Mesh tradingPost;
-    void TradingPost(float width, float depth) {
-        if (tradingPost == null) {
-            var model = Resources.Load<GameObject>("Buildings/TradingPost");
-            tradingPost = model.GetComponentInChildren<MeshFilter>().sharedMesh;
+    static readonly string[] earlyHomes = { "Hut", "Shack", "Hovel" };
+    static readonly Dictionary<string, Mesh> buildingAssets = new Dictionary<string, Mesh>();
+    void ImportedBuilding(string name, float fit) {
+        if (!buildingAssets.TryGetValue(name, out var mesh)) {
+            var model = Resources.Load<GameObject>("Buildings/" + name);
+            mesh = model.GetComponentInChildren<MeshFilter>().sharedMesh;
+            buildingAssets.Add(name, mesh);
         }
 
-        // The Blender mesh sits on the common plinth. Tutorial lots can be one tile wide.
-        float fit = Mathf.Min(width, depth) / 3f;
+        // The Blender meshes have ground-level origins and sit on the common plinth.
         int first = verts.Count;
         var rotation = Quaternion.Euler(0, angle, 0);
-        foreach (var vertex in tradingPost.vertices) verts.Add(V(vertex * fit + Vector3.up * .09f));
-        foreach (var normal in tradingPost.normals) normals.Add(rotation * normal);
-        colors.AddRange(tradingPost.colors32);
-        foreach (var index in tradingPost.triangles) indices.Add(first + index);
+        foreach (var vertex in mesh.vertices) verts.Add(V(vertex * fit + Vector3.up * .09f));
+        foreach (var normal in mesh.normals) normals.Add(rotation * normal);
+        colors.AddRange(mesh.colors32);
+        foreach (var index in mesh.triangles) indices.Add(first + index);
     }
     public void Building(string key,float w,float d,int level=0,int seed=0){
         if(key=="fish"){FishingWharf();return;}
@@ -240,16 +241,19 @@ public partial class CityMesh {
             if(large){Ring(w*.33f,.1f,-d*.2f,.032f,.025f,2.23f,Bronze,6);Box(w*.33f+.225f,1.96f,-d*.2f,.44f,.32f,.032f,Wine);Box(w*.33f+.22f,2.17f,-d*.221f,.44f,.045f,.02f,Gold);}return;}
         if(key=="house"){
             float savedAngle=angle;angle+=new[]{0,90f,180f,0,270f}[Mathf.Abs(seed)%5];
-            float h=.60f+level*.13f;Villa(-.19f,.08f,1.12f,1.34f,h,seed);
-            Villa(.48f,.23f,.55f,.88f,.55f,seed+3);
-            Box(.33f,.09f,-.74f,.92f,.22f,.09f,Marble);Box(.79f,.09f,-.47f,.09f,.22f,.63f,Marble);
-            Ring(-.45f,.09f,-.75f,.093f,.12f,.19f,Tile,9);Tree(.59f,.09f,-.40f,.60f,false,seed);
-            if(level>=2){Column(-.53f,.09f,-.65f,.055f,.59f);Column(.05f,.09f,-.65f,.055f,.59f);Box(-.24f,.69f,-.65f,.84f,.085f,.37f,Tile);}
-            else if(seed%2==0)Stall(-.18f,-.66f,.54f,Teal);
+            if (level < earlyHomes.Length) {
+                ImportedBuilding(earlyHomes[level], Mathf.Min(w, d) / 2f);
+            } else {
+                float h=.60f+level*.13f;Villa(-.19f,.08f,1.12f,1.34f,h,seed);
+                Villa(.48f,.23f,.55f,.88f,.55f,seed+3);
+                Box(.33f,.09f,-.74f,.92f,.22f,.09f,Marble);Box(.79f,.09f,-.47f,.09f,.22f,.63f,Marble);
+                Ring(-.45f,.09f,-.75f,.093f,.12f,.19f,Tile,9);Tree(.59f,.09f,-.40f,.60f,false,seed);
+                Column(-.53f,.09f,-.65f,.055f,.59f);Column(.05f,.09f,-.65f,.055f,.59f);Box(-.24f,.69f,-.65f,.84f,.085f,.37f,Tile);
+            }
             angle=savedAngle;return;
         }
         if(key=="well"){Box(0,.1f,0,1.4f,.14f,1.2f,Marble);Ring(0,.22f,0,.55f,.55f,.2f,Cream,12);Ring(0,.425f,0,.47f,.47f,.012f,Teal,12);Ring(0,.43f,0,.11f,.085f,.58f,Marble);Ring(0,1,0,.13f,.25f,.09f,Bronze);return;}
-        if(key=="trade"){TradingPost(w,d);return;}
+        if(key=="trade"){ImportedBuilding("TradingPost", Mathf.Min(w,d) / 3f);return;}
         if(key=="market"){Villa(0,d*.31f,w*.77f,.7f,.71f,seed);Stall(-.6f,-.41f,1.04f,Wine);Stall(.62f,-.41f,1.04f,Blue);Ring(.94f,.1f,.3f,.14f,.16f,.32f,Tile);return;}
         if(key=="wheat"||key=="onion"||key=="carrot"){
             Box(0,.085f,0,w-.23f,.05f,d-.26f,C("917444"));
