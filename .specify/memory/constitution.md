@@ -1,23 +1,25 @@
 <!--
 Sync Impact Report — temporary, remove after human review and before commit.
-Version change: 1.0.0 → 1.1.0 (expanded art and model authoring guidance)
-Modified principle: III. Modern graphics and independent simulation time (title retained).
-Sections added: none.
-Sections removed: none.
-Deferred items: none.
+Version change: 1.1.0 → 2.0.0
+Modified principles:
+I. Evidence for city mechanics → I. Independently authored city balance
+IV. Saved-city continuity → IV. Save compatibility begins at general availability
+Sections added or removed: none.
+Deferred placeholders: none.
 -->
 
 # Aegean Cities Constitution
 
 ## Core Principles
 
-### I. Evidence for city mechanics
+### I. Independently authored city balance
 
-Changes to a city rule MUST preserve values established by the original game data, including
-units and difficulty settings. A changed value MUST be traceable in `app/mechanics.json` to
-its source or identified there as an estimate. When the data establishes a value but leaves
-its application uncertain, `app/MECHANICS.md` MUST explain that distinction. For example, the
-disc supplies fire-risk increments, while their monthly application is a project estimate.
+Designers MAY consult the original Zeus balance as a reference when considering pacing,
+difficulty, or trade-offs. Aegean Cities MUST set its own balance targets. Record the
+chosen values, units, and difficulty settings in `app/mechanics.json` and explain the
+intended player outcome of balance changes in `app/MECHANICS.md`. Verify observed play
+against those targets. Standalone builds and their verification MUST run without Zeus
+assets, data tables, or expectations copied from them.
 
 ### II. Private media and asset provenance
 
@@ -39,13 +41,17 @@ usable in the affected window sizes and display modes. At a fixed simulation spe
 target MUST preserve the rate at which city time advances. A player choosing a higher refresh
 rate must be able to manage the same city at the same pace.
 
-### IV. Saved-city continuity
+### IV. Save compatibility begins at general availability
 
-Save-model changes MUST preserve existing serialized field names and allow a previously saved
-city to resume through the game's load action. When persistent state changes, verification MUST
-load an existing save and check the affected state after saving and reopening the city.
-Changes to save handling MUST preserve recovery from the previous save when the latest save
-is damaged.
+Aegean Cities is a greenfield application. Before general availability (GA), contributors
+MAY change save formats, serialized field names, content identifiers, and maps freely.
+Earlier development builds and private editions create no compatibility obligation.
+Pre-GA changes require no migration, legacy reader, or cross-version save test. When
+testing save and resume, create the city with the build under test and reopen it in that
+same build.
+
+The first GA release establishes the save compatibility baseline. Subsequent releases
+MUST support saves from that baseline onward. Pre-GA saves remain outside that commitment.
 
 ### V. Standalone player verification
 
@@ -80,6 +86,10 @@ against the standalone build results. `AGENTS.md` supplies the build and coding 
 
 ## Governance
 
+This constitution takes precedence over earlier feature specifications and contributor
+guidance on balance parity and pre-GA backward compatibility. Planning and review MUST
+apply Principles I and IV wherever earlier documents still require either.
+
 A change to a principle MUST be proposed as an amendment identifying the rule, the reason
 for the change, and any effect on existing saves, assets, or verification. The project
 maintainer reviews and accepts amendments. A feature that conflicts with a principle MUST
@@ -90,4 +100,4 @@ version. A major version removes or incompatibly redefines a rule. A minor versi
 principle or section, or materially expands its requirements. A patch version clarifies
 wording without changing what contributors must do.
 
-**Version**: 1.1.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29
+**Version**: 2.0.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-12-01
