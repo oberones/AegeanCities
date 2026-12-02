@@ -1,0 +1,1618 @@
+{
+  "version": 1,
+  "required": [
+    "Assets/Resources/Starts.json",
+    "Assets/Resources/Landscapes/Argolid.json",
+    "Assets/Resources/Layouts/ArgolidPort.json",
+    "Assets/Resources/Campaigns/Mycenaean.json",
+    "Assets/Generated/AegeanIcon.png",
+    "Assets/Resources/CityRules.json",
+    "Assets/Resources/TypeMetrics.json",
+    "Assets/Resources/CityType.png",
+    "Assets/Resources/MonumentPlans.json",
+    "Assets/Resources/AmbientGroups.json",
+    "CREDITS.md",
+    "README.md",
+    "mechanics.json",
+    "Tools/QuietLaunch.mm",
+    "Assets/Resources/Tutorials.json",
+    "Assets/Resources/Landscapes/Kallipolis.json",
+    "Assets/Resources/Landscapes/OpenPlay.json",
+    "Assets/Resources/Landscapes/Messenia.json",
+    "Assets/Resources/Layouts/Kallipolis.json",
+    "Assets/Resources/Layouts/OpenPlay.json",
+    "Assets/Resources/Layouts/CoastalWatch.json",
+    "Assets/Resources/Layouts/TutorialTown.json"
+  ],
+  "records": [
+    {
+      "id": "building-workshop",
+      "creator": "Coastal Workshop",
+      "source": "Art/Buildings/*.blend; repository commits 816e77d and 2536988",
+      "permission": "Project artwork credit and editable source for each of the four models.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Vertex-colored FBX exported from the corresponding Blender scene.",
+      "dependencies": [],
+      "derivedOutputs": [
+        "Assets/Resources/Buildings/Hut.fbx",
+        "Assets/Resources/Buildings/Hovel.fbx",
+        "Assets/Resources/Buildings/TradingPost.fbx",
+        "Assets/Resources/Buildings/Shack.fbx"
+      ],
+      "members": [
+        {
+          "path": "Art/Buildings/Hovel.blend",
+          "sha256": "bedaf826f18e5e7f491d4a29b343db860ecdc8a2e244c86263bb8e898d74d66b"
+        },
+        {
+          "path": "Art/Buildings/Hut.blend",
+          "sha256": "03f7c33ede9e5815e89ed83bdd33f3d7fb2e05d3e0d84c0fa778c3b21d59fd9e"
+        },
+        {
+          "path": "Art/Buildings/Shack.blend",
+          "sha256": "e6af6a216c4d89daeb60e6b1448b774f95b60232e67baf1381dbf8d710db185d"
+        },
+        {
+          "path": "Art/Buildings/TradingPost.blend",
+          "sha256": "b52c9cd67d9abed51586d96875559e11d64bef15121a03a45c18f7fb2c6e8b7d"
+        },
+        {
+          "path": "Assets/Resources/Buildings/Hovel.fbx",
+          "sha256": "1c3522a8be16637f8b515661cd90fe72523ee4e5da8ad5b9c8d40dc7f5bfac7f",
+          "guid": "d997f862205045eca954c2fae409136c",
+          "metaSha256": "49e6c93115699281749c88c21ca4497aa0366c78101f04e45977350456a1a220"
+        },
+        {
+          "path": "Assets/Resources/Buildings/Hut.fbx",
+          "sha256": "6240570ed5610ee9073373aa0fd6fee035ecb4646326edddfda9d44e1538cc05",
+          "guid": "16e9ce5da7bf458dbd2a05ee20582afc",
+          "metaSha256": "c7321027de7f8b10b5d76e723b4ce5ee438678b8d50b1f934cc9cec015b16b0f"
+        },
+        {
+          "path": "Assets/Resources/Buildings/Shack.fbx",
+          "sha256": "f94fec7f1c36e78d964d8f5c6219debe9770f91f2275f18be96f2e9c4935e704",
+          "guid": "c2da587042dd4497a26912efb26cbd0e",
+          "metaSha256": "22a69f38542d79883ae933a226731fe0f0314569a15b45f52e01ba8cb6a25858"
+        },
+        {
+          "path": "Assets/Resources/Buildings/TradingPost.fbx",
+          "sha256": "53522317471fc783535eb1940f0b7bb9e971efce7f94fa19c7c8427cc84fb73c",
+          "guid": "96762f40c5d364e779186bcf16d9d301",
+          "metaSha256": "7f7c015a7cdfa25860d0447a30ad612be3679cdfea158a5f2359014518d39420"
+        }
+      ]
+    },
+    {
+      "id": "scene-shaders",
+      "creator": "Coastal Workshop",
+      "source": "Project scene and shader sources, revision c45e7e5",
+      "permission": "Prior project artwork credits identify the terrain, shaders and interface as created for Aegean Cities.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Assets/Resources/CharacterPortrait.shader",
+          "sha256": "6412f762b58d99d10b8592962c0bd15fcf1c614c9ddd6d48f5f68a5b982e2b90",
+          "guid": "cddbde285e13340da93fb0158c2e36bf",
+          "metaSha256": "9ea15cdba70ea44585087a70a20974638da77c5fc2757265b70d2ece8349f54a"
+        },
+        {
+          "path": "Assets/Resources/CitySprite.shader",
+          "sha256": "091ff39d08d8fee31330c47549631385bdea3457e452cfc2be7c32bb9b1956cb",
+          "guid": "ac21a91896bf8487687b31aaac24b528",
+          "metaSha256": "34623bd97528f2a36dd84d879671c67fa06b851d574350359e1110c3b153ee74"
+        },
+        {
+          "path": "Assets/Resources/CitySurface.shader",
+          "sha256": "3b0f4ca057e5fab6b1c7ef348d94f1f1b4388fb29268e387b37d9fda545c8310",
+          "guid": "d9f18ed1c33a648c185a82faea99b387",
+          "metaSha256": "dac24adbcd01ebbd9fd1402a3e332a646f0b0999c114260451bd4a7c4d180d9e"
+        },
+        {
+          "path": "Assets/Scenes/Aegean.unity",
+          "sha256": "8fbd061457945817f57ffe3248242ca28c46a9ab76a279788004b02c8c850076",
+          "guid": "965f248e8de944644bb367b282addea7",
+          "metaSha256": "469675a7364145d47b0bbfa8dbc4674d4fb0fa6806231922721f5b20c9bbb220"
+        }
+      ]
+    },
+    {
+      "id": "desktop-toolchain",
+      "creator": "Coastal Workshop and Unity Technologies",
+      "source": "ProjectVersion.txt and the seven built-in Unity modules in packages-lock.json",
+      "permission": "Project configuration for the licensed Unity Editor and its desktop redistribution modules.",
+      "revision": "standalone-1",
+      "credit": "Unity runtime and bundled third-party notices",
+      "transformation": "Direct project source",
+      "dependencies": [],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Packages/manifest.json",
+          "sha256": "35840c2ccf85d4bc10872f83e540533d9fee96deb928a982fa21480a2ef6ec3e"
+        },
+        {
+          "path": "Packages/packages-lock.json",
+          "sha256": "30d131956fca328036aa1baeb1080dd35047a59bc3f4292ee92b069396f26621"
+        },
+        {
+          "path": "ProjectSettings/AudioManager.asset",
+          "sha256": "9543c41dbfc7d3951217c4dd9481ed026eb8e529b85ecf4463969a0fea747729"
+        },
+        {
+          "path": "ProjectSettings/ClusterInputManager.asset",
+          "sha256": "40e65dd214bf254955d2c8829ca8ce2130fd3510485560ce012e9a1ddd93e623"
+        },
+        {
+          "path": "ProjectSettings/DynamicsManager.asset",
+          "sha256": "785919ec02924b9125bd572087d9e3ceb1844b1cceb3ff6144c1c1f56cd79047"
+        },
+        {
+          "path": "ProjectSettings/EditorBuildSettings.asset",
+          "sha256": "92ec61c5e223544cbb2db91f18ecd08f5200992a256ec96456059f826154c89e"
+        },
+        {
+          "path": "ProjectSettings/EditorSettings.asset",
+          "sha256": "9ec69aa9706b50c1104067e9347ce1ec23d8f9ad0ea996ea1eeb64c5d01d41f8"
+        },
+        {
+          "path": "ProjectSettings/GraphicsSettings.asset",
+          "sha256": "87bac5a6c9c3246744f81dd6b6df6db039b519976a9b0e552760754ee8ac3816"
+        },
+        {
+          "path": "ProjectSettings/InputManager.asset",
+          "sha256": "d0f454ddb880912abcae92e3e12957a7446786ba89e24937e019ff3bbc0d4300"
+        },
+        {
+          "path": "ProjectSettings/MemorySettings.asset",
+          "sha256": "25fb3fdd1ce94347ccdcf23d5d5e446055ca81d8b3756a7df85d614645a71ac4"
+        },
+        {
+          "path": "ProjectSettings/MultiplayerManager.asset",
+          "sha256": "aba89fd1a1ddad182727ad82727e536d27372e90328a8196da2a4560398983dd"
+        },
+        {
+          "path": "ProjectSettings/NavMeshAreas.asset",
+          "sha256": "7ebbf8f53b8033104e1878b95ca07a28d0954092d81c220f14196a42f651e658"
+        },
+        {
+          "path": "ProjectSettings/PackageManagerSettings.asset",
+          "sha256": "1087e19fa462bb6e5fae348c5784ea98887fbd0840a1988946999c01c221c73c"
+        },
+        {
+          "path": "ProjectSettings/Physics2DSettings.asset",
+          "sha256": "7280037ac908e26d4519825446c92c80a8520308016b171522760b535aadcbc0"
+        },
+        {
+          "path": "ProjectSettings/PhysicsCoreProjectSettings2D.asset",
+          "sha256": "bedc5339a832c60dc3f11b84abc4f4384dbfa20b0cd9ad6c444b907e751fc35e"
+        },
+        {
+          "path": "ProjectSettings/PresetManager.asset",
+          "sha256": "29c125923fe6e29f90190d4fce1c82d660e7051546e2c9d02908d18c9cf2436c"
+        },
+        {
+          "path": "ProjectSettings/ProjectAuditorSettings.asset",
+          "sha256": "9e68444b9bda981e2927a98df9edf69ea88362f0c6b7f3c81b39b9d515d2a416"
+        },
+        {
+          "path": "ProjectSettings/ProjectSettings.asset",
+          "sha256": "53fb8c11d687a6e043a19ab0d78bcf93341698dc8c1ca163086bddf564e72e47"
+        },
+        {
+          "path": "ProjectSettings/ProjectVersion.txt",
+          "sha256": "506de9a75cce597f4b897deace2de3e4a1958bc71b788bec3630d82620d996c3"
+        },
+        {
+          "path": "ProjectSettings/QualitySettings.asset",
+          "sha256": "afe3e41c298799c74fe8bf0480cb7e31dc7a396859d9311addb920d6467f46ea"
+        },
+        {
+          "path": "ProjectSettings/SceneTemplateSettings.json",
+          "sha256": "bb9098b3bfcde78d93e264b96f7b77b5430e64e8c57a7aad7f5a5d9c3945e16a"
+        },
+        {
+          "path": "ProjectSettings/TagManager.asset",
+          "sha256": "996628fdc904025b83606bbfbda4fe08c0bbe916475146110e77cdc2f22c2013"
+        },
+        {
+          "path": "ProjectSettings/TimeManager.asset",
+          "sha256": "3396f52fdc16d445024e01d7a2d99db6f0a37569d1d73c0302e9ffb857d90287"
+        },
+        {
+          "path": "ProjectSettings/UnityConnectSettings.asset",
+          "sha256": "bfd9b4ad7ba0f6044f0957cd427df1d8e49dcf9453fdfc35dac74c64bbffa8f3"
+        },
+        {
+          "path": "ProjectSettings/VFXManager.asset",
+          "sha256": "d2937fe93ff49c2ce60f888056b70ebc0a1df7dd5e22dab3fa41678c2a3f3858"
+        },
+        {
+          "path": "ProjectSettings/VersionControlSettings.asset",
+          "sha256": "e199cdfa6a8f2bf33cfd47e549198f13e3eb2a5099e908fdb4e0f14d939ccc6b"
+        }
+      ]
+    },
+    {
+      "id": "verification-launcher",
+      "creator": "Coastal Workshop",
+      "source": "Tools/QuietLaunch.mm at revision c45e7e5",
+      "permission": "Project-specific native entry point integrates the Unity player with Cocoa for verification.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Compiled with Apple Clang and linked to the matching macOS player.",
+      "dependencies": [
+        "desktop-toolchain"
+      ],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Tools/QuietLaunch.mm",
+          "sha256": "c0fad82bca9c671d60cf714ed7e9d6f90872fde35a4ae58cc152a2e0a8779bd6",
+          "lines": [
+            1,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "argolid-chart",
+      "creator": "Coastal Workshop",
+      "source": "New 64 by 52 cell coastal chart, shoreline, orchard, road and farm placements for Asine. Revision 1 of the Argolid landscape.",
+      "permission": "Authored from an empty grid for this edition. Terrain symbols and elevations are recorded per cell. The two arrival points, contiguous road, lots and local trade chain were placed on this chart.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Assets/Resources/Landscapes/Argolid.json",
+          "sha256": "952877334c124463a684225d33b473580c59817744ca3976c98f3d0ee3fcf2c1",
+          "guid": "cf2503346fd644c298dc84080e125353",
+          "metaSha256": "7b202e5f33a49336fa92aa5e45727d56055c5d9300a93057a47847b9cce0336a"
+        },
+        {
+          "path": "Assets/Resources/Layouts/ArgolidPort.json",
+          "sha256": "e8399aa0a07359fbda2ab49c81c3e9d9f9ea33e7a52f696af836b49af50f8723",
+          "guid": "1840c082459643f18cbb80e87a3c2cea",
+          "metaSha256": "1b6b7e619e84bac999e4de16869f57e85664807e3bea3c03849329ed93636562"
+        }
+      ]
+    },
+    {
+      "id": "harbor-sound",
+      "creator": "Coastal Workshop",
+      "source": "Art/harbor_sound.py. Procedural offline synthesis and authored cue groups.",
+      "permission": "Project-created envelopes, note sequences, random noise and cue definitions, regenerated from their source.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [],
+      "derivedOutputs": [
+        "Assets/Resources/HarborAudio/harbor-home.wav",
+        "Assets/Resources/HarborAudio/boat-timbers.wav",
+        "Assets/Resources/HarborAudio/ledger-open.wav",
+        "Assets/Resources/HarborAudio/evening-kilns.wav",
+        "Assets/Resources/HarborAudio/pegs-seated.wav",
+        "Assets/Resources/HarborAudio/chapter-seal.wav",
+        "Assets/Resources/HarborAudio/stones-fall.wav",
+        "Assets/Resources/HarborAudio/oil-lamp.wav",
+        "Assets/Resources/HarborAudio/inlet.wav",
+        "Assets/Resources/HarborAudio/lines-of-sail.wav",
+        "Assets/Resources/HarborAudio/clay-standards.wav",
+        "Assets/Resources/HarborAudio/outer-water.wav",
+        "Assets/Resources/HarborAudio/field-wind.wav",
+        "Assets/Resources/HarborAudio/reed-tap.wav",
+        "Assets/Resources/HarborAudio/courtyard.wav",
+        "Assets/Resources/AmbientGroups.json"
+      ],
+      "members": [
+        {
+          "path": "Art/harbor_sound.py",
+          "sha256": "104865a4c2408496807047c1def468455ee223daffd1439f336caacd86d57b78"
+        },
+        {
+          "path": "Assets/Resources/AmbientGroups.json",
+          "sha256": "0d0ed33da7ed1ae95d995c8786d26bfd108b8d4633b2f3dd6649297bc81aa590",
+          "guid": "8b358ae8ba8a74f1990b2bbd699b3f4a",
+          "metaSha256": "d3c3e02d172cb866a57cafd2771ac300d61ddca2163a6788464577c97dc95be7"
+        },
+        {
+          "path": "Assets/Resources/HarborAudio/boat-timbers.wav",
+          "sha256": "14b89f883f4be56e01fe7f04fb22ff65ec6f6aa7ec34fa65502a9f948e57f36f",
+          "guid": "f5aecfb4ea2e5d5e9dd9057f2cc9daa4",
+          "metaSha256": "a6f908daf920408a9f6e8d5db0bd84db853967141bb31e34c5802ee455d7d999"
+        },
+        {
+          "path": "Assets/Resources/HarborAudio/chapter-seal.wav",
+          "sha256": "7311ef582c5b945fb868ba50880441a2d63fb17dd3b57e82118312869177bcb0",
+          "guid": "15791e7c41b85304886eb8b844691575",
+          "metaSha256": "f90e541edab34993648bfbc51e3830f0e9c145115c82b7222b71995ea48819aa"
+        },
+        {
+          "path": "Assets/Resources/HarborAudio/clay-standards.wav",
+          "sha256": "56b77f8edf4026e22bea6be8e90f3d1cade8bc2fb06704eb4a82da9e6c8af298",
+          "guid": "166d4d3ef24456549cc508744d475433",
+          "metaSha256": "4e479808d410827e7283dca3f9a4738a30bb8b8fba7d65988b59cb6a42d344b6"
+        },
+        {
+          "path": "Assets/Resources/HarborAudio/courtyard.wav",
+          "sha256": "a31f4378ffe0a52628880f628848246b64e067ea604e92b44a3c9542c50507cb",
+          "guid": "4f29802598e354888e0263a760ea9e58",
+          "metaSha256": "fa1ab7831e246e93da3ba1bf6903d6f205791c66d1523db838cbcdb2f92c653d"
+        },
+        {
+          "path": "Assets/Resources/HarborAudio/evening-kilns.wav",
+          "sha256": "5ed124719b67029196fb46625dd0600cbc1c8158ba9f3e29ca2b45a262799c11",
+          "guid": "395bde99ebd45ffdabedb67e559d45ec",
+          "metaSha256": "445a37a38d90f12f5ad1070ddaaa9e6c5e54bcc7f8d7415cd837e355ef05db54"
+        },
+        {
+          "path": "Assets/Resources/HarborAudio/field-wind.wav",
+          "sha256": "51592bf31b5f9d90b6193d4ee9b19537ebde1e7aa451b87b4fc1318f58c2b7b8",
+          "guid": "54ca533397e250008b506394ac9a8c23",
+          "metaSha256": "fb7dda45c8a8d1811a3a920b09503feb0497340b120e5a519cbfe6381a48a479"
+        },
+        {
+          "path": "Assets/Resources/HarborAudio/harbor-home.wav",
+          "sha256": "ee0e47e5c1c744b8cbe5cd946506cc4e0751139472924684aba8649aa62f3488",
+          "guid": "bfe1fa452d39504bb089b024fc2e0d81",
+          "metaSha256": "044a38a4fce481857400fda0372ace4ba905dd6733b02d90f55476ac7166fc62"
+        },
+        {
+          "path": "Assets/Resources/HarborAudio/inlet.wav",
+          "sha256": "e4cb9d70d4d688db0d8b5e1c4a4da043f626f20454c563a02036661f6371b618",
+          "guid": "9f69a0e1e1435350bb7999217799196b",
+          "metaSha256": "654af37d12bcfc6ae71632afd626d273bc1002feba22a30119dc35d4cfedfab7"
+        },
+        {
+          "path": "Assets/Resources/HarborAudio/ledger-open.wav",
+          "sha256": "3240e72d8fa6587592ce3dea66f6ceb4ec0f78a7ef382fb6480ba2ecdc6cf0aa",
+          "guid": "16f95e797d6b5858a2a20b9cbcdf1512",
+          "metaSha256": "039444329dfe23789d06a9bc56c6bb3a74e4a75fb4e4ad0c262ff0af22e63c01"
+        },
+        {
+          "path": "Assets/Resources/HarborAudio/lines-of-sail.wav",
+          "sha256": "accb20a8936fff38c1537dd943ee87110691c5d708ba1acd564fe8e9bd0e759d",
+          "guid": "bbfb92e1b5a8548097d1b52dc1fdc21d",
+          "metaSha256": "cc209d4614d00ee226bd53bf6a54f735e95a7702fa40480ccd7fe2e4d7cc2806"
+        },
+        {
+          "path": "Assets/Resources/HarborAudio/oil-lamp.wav",
+          "sha256": "acab55e6cd3e8f0eb1f2b1ae7336b552cf1b3d878b85149fe05b7c9d61409ce0",
+          "guid": "09d91de9faaa53c3974b566a31a83fd7",
+          "metaSha256": "b4ad2e52a33e68fa1e9e80888c2fba0e46f7d3716851286abcda2a4da8cc44d0"
+        },
+        {
+          "path": "Assets/Resources/HarborAudio/outer-water.wav",
+          "sha256": "9fb2e8e8a6e937f5e8933e22c025d68159530884c90dfdb865f55b4a60d480c4",
+          "guid": "51a2e05129675d1bbb0221dd504e8c0c",
+          "metaSha256": "bd8f3a5c47341115605e3ced9c4b839015947ff1fd8e665db8a73bcbe895b8d0"
+        },
+        {
+          "path": "Assets/Resources/HarborAudio/pegs-seated.wav",
+          "sha256": "e26d4f8d0fb87dcf7dfc5da5579ab21fde6a024ec4d44cd9600e19dc73dce25d",
+          "guid": "87938eb849b35e28ad3dcbdb9bd88a4c",
+          "metaSha256": "6d20a8de7397ea5bdf48d20a0bb63c4ab435d1fece47783c123a872aa7edf31f"
+        },
+        {
+          "path": "Assets/Resources/HarborAudio/reed-tap.wav",
+          "sha256": "a7f3b74f167dee8819f824e95d817450e8be2845023b37f31085df6e1b5cd663",
+          "guid": "51908cf28cac5285919e6c78a1c85e69",
+          "metaSha256": "0d694ddf9992ade03ec3a2011101d5cdf6d39ed9a8cce5bb925e144d8bc4c84d"
+        },
+        {
+          "path": "Assets/Resources/HarborAudio/stones-fall.wav",
+          "sha256": "36f98d207b2b0ea7cce13f8d39536f511f3986a9384047754452730df0f8c737",
+          "guid": "470521a173ea5d8b9ee0b21e11e6a220",
+          "metaSha256": "98d24d078de44f3b590923c7f1991ec186100a46508b8f2890fca0b329322286"
+        }
+      ]
+    },
+    {
+      "id": "harbor-lettering",
+      "creator": "Coastal Workshop",
+      "source": "Art/harbor_lettering.py, original glyph paths, advances and harbor icon artwork.",
+      "permission": "Project-created lettering and icon drawing. The deterministic export contains no external font or image.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [],
+      "derivedOutputs": [
+        "Assets/Resources/CityType.png",
+        "Assets/Resources/TypeMetrics.json",
+        "Assets/Generated/AegeanIcon.png"
+      ],
+      "members": [
+        {
+          "path": "Art/harbor_lettering.py",
+          "sha256": "dc467831786a6dd875a3c3dbc7df837e27cf65ef93a16edac0b96cb5afeb8d57"
+        },
+        {
+          "path": "Assets/Generated/AegeanIcon.png",
+          "sha256": "79e3e535825b531c62c7fd0a22270642278ecf4a5bb361d8e0f3e56f93953e39",
+          "guid": "6888595976c4413580b8ef2479720fff",
+          "metaSha256": "a7b1781493276097cb15e8348e30939fff35c4dd0bd831b96a68f12b4c7db5ee"
+        },
+        {
+          "path": "Assets/Resources/CityType.png",
+          "sha256": "dedea282e1d80306f9931a48cf4bda6df33d50cc55b514e673f9330e76ee7e98",
+          "guid": "ac41922597f464a5f9c5dab440d89be5",
+          "metaSha256": "4d26789b730b88fc6afedf97ac8eccffc975342d7b83d41db13a5a99932f8c8d"
+        },
+        {
+          "path": "Assets/Resources/TypeMetrics.json",
+          "sha256": "4e8afa57cead98d0abac634db73b931522e9ba466d16ff88a458af8b7158dd04",
+          "guid": "ba2c250fe28ec4d6c9eb55920e2c5b16",
+          "metaSha256": "0494b9d2abc3db7ca4c2be94f283d20d1fecee8c9e6d3c4a576e113a0ae99fdd"
+        }
+      ]
+    },
+    {
+      "id": "character-workshop",
+      "creator": "Coastal Workshop",
+      "source": "Project character workshop, mesh/sculpt/motion/handcart scripts, curated roster and matching Unity scripted importer.",
+      "permission": "Original source geometry, animation construction, independently selected 47 roles and corresponding verified byte-reproducible exports.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Python constructs GLB meshes and animations. Unity importer reflects coordinates and emits a skinned mesh, hierarchy and clips.",
+      "dependencies": [],
+      "derivedOutputs": [
+        "Assets/Resources/Characters/actor.glb",
+        "Assets/Resources/Characters/rabble.glb",
+        "Assets/Resources/Characters/dionysus.glb",
+        "Assets/Resources/Characters/oil-vendor.glb",
+        "Assets/Resources/Characters/water-bearer.glb",
+        "Assets/Resources/Characters/immigrant.glb",
+        "Assets/Resources/Characters/poseidon.glb",
+        "Assets/Resources/Characters/worker.glb",
+        "Assets/Resources/Characters/artemis.glb",
+        "Assets/Resources/Characters/apollo.glb",
+        "Assets/Resources/Characters/hephaestus.glb",
+        "Assets/Resources/Characters/peddler.glb",
+        "Assets/Resources/Characters/philosopher.glb",
+        "Assets/Resources/Characters/hermes.glb",
+        "Assets/Resources/Characters/zeus.glb",
+        "Assets/Resources/Characters/moving-household.glb",
+        "Assets/Resources/Characters/aphrodite.glb",
+        "Assets/Resources/Characters/grower.glb",
+        "Assets/Resources/Characters/wheat-reaper.glb",
+        "Assets/Resources/Characters/caravan-merchant.glb",
+        "Assets/Resources/Characters/horse-trainer.glb",
+        "Assets/Resources/Characters/vintner.glb",
+        "Assets/Resources/Characters/storehouse-keeper.glb",
+        "Assets/Resources/Characters/goat.glb",
+        "Assets/Resources/Characters/clerk.glb",
+        "Assets/Resources/Characters/superintendent.glb",
+        "Assets/Resources/Characters/athena.glb",
+        "Assets/Resources/Characters/hoplite.glb",
+        "Assets/Resources/Characters/fisher.glb",
+        "Assets/Resources/Characters/hall-attendant.glb",
+        "Assets/Resources/Characters/woodcutter.glb",
+        "Assets/Resources/Characters/shepherd.glb",
+        "Assets/Resources/Characters/watchman.glb",
+        "Assets/Resources/Characters/bronzesmith.glb",
+        "Assets/Resources/Characters/demeter.glb",
+        "Assets/Resources/Characters/nobleman.glb",
+        "Assets/Resources/Characters/shipwright.glb",
+        "Assets/Resources/Characters/ares.glb",
+        "Assets/Resources/Characters/hunter.glb",
+        "Assets/Resources/Characters/priest.glb",
+        "Assets/Resources/Characters/horseman.glb",
+        "Assets/Resources/Characters/healer.glb",
+        "Assets/Resources/Characters/sheep.glb",
+        "Assets/Resources/Characters/hades.glb",
+        "Assets/Resources/Characters/athlete.glb",
+        "Assets/Resources/Characters/greek-hoplite.glb",
+        "Assets/Resources/Characters/stonecutter.glb",
+        "Assets/Resources/Characters/Cast.json"
+      ],
+      "members": [
+        {
+          "path": "Assets/Editor/CityCharacterImporter.cs",
+          "sha256": "df9ed6ae240e66dc1953a84d3bd92d73b75d9d54b3f6681df09c52a7383e5493",
+          "guid": "eff688ea0a53949fe9498b2847f08008",
+          "metaSha256": "52df6278c4c4256296a9ee9de2378d8d2e5c5c4748bb4000bf9b0dbbe571cafc",
+          "lines": [
+            1,
+            113
+          ]
+        },
+        {
+          "path": "Assets/Resources/Characters/Cast.json",
+          "sha256": "bf531cccd1138ae06f4c6939e3b0d142f4f61c1dd11d27bb1406a13588c3dc21",
+          "guid": "95c46b4a723ea47af9f9c1379b6fca23",
+          "metaSha256": "1d8ca666432a62e373da43b51430290bf1d6ea55c2012a0851dd33e3fbb826f9"
+        },
+        {
+          "path": "Assets/Resources/Characters/actor.glb",
+          "sha256": "c7164ec6d324ac31d808c076fad19d8f78d4abfc9f215fc4d8d6b522bcd19d63",
+          "guid": "05777575a87314053b588494df70fa1e",
+          "metaSha256": "e9581751edd25dfb6bf3531e2effd805fc6596b1a350a68c3c5618d3ae5fcc6a"
+        },
+        {
+          "path": "Assets/Resources/Characters/aphrodite.glb",
+          "sha256": "6623271bcfbe8787a5fd5b2c8f6dfad9261fcb390cb69c4a9df59271a771a3c2",
+          "guid": "98921746881914630975a916f5304ff2",
+          "metaSha256": "ba76c27d03c1083ed3014d04655b6dc5ae0c20e13128760bf1f8acc9a1021888"
+        },
+        {
+          "path": "Assets/Resources/Characters/apollo.glb",
+          "sha256": "c267f7cfc54bae9bf8dd6ae2e789d467c0385a28309e02a401c335dc65be9219",
+          "guid": "b9dd98f0faa324dc29c8bf8b06a2a386",
+          "metaSha256": "aac2393dbb3423f980e0f4273cd3c9b5897d1be0abf99a6c69f999b14f1ab150"
+        },
+        {
+          "path": "Assets/Resources/Characters/ares.glb",
+          "sha256": "05639961a664df843772cdf817eaf99f69b9330038590d91b412325463f2c803",
+          "guid": "25a96bb58d08b4e1a95917852f7f0cdc",
+          "metaSha256": "67237ea27c45c146631bb0cd702c352a3b9e56f54961258c64a7ddae360affa0"
+        },
+        {
+          "path": "Assets/Resources/Characters/artemis.glb",
+          "sha256": "e5ccda771001821a5f29f309e269a74aae44869aa08cabf58b10585bf11dc6be",
+          "guid": "5b93a22a534774537bc2af5b44e428fc",
+          "metaSha256": "b015276c47e02c61e97af12fc42919b7e6e5eeba928ce7e8dcb9cd4cba7eb558"
+        },
+        {
+          "path": "Assets/Resources/Characters/athena.glb",
+          "sha256": "5d650673aeb21291e810129a442d253e1efffe037d95790a430d433cbcf00e42",
+          "guid": "865eab6c5df75406396196cf1e32621d",
+          "metaSha256": "6200d963182575217dd820aaab2a9bd8a59ff5149b5eed878aea2d8936ff1a6c"
+        },
+        {
+          "path": "Assets/Resources/Characters/athlete.glb",
+          "sha256": "e29c66f5bc0dd5b1b040f54d7e4d6dcbe826b470e92caaf20f9d631c266da040",
+          "guid": "3b2d388d87ff7478e9aa0883332be9f2",
+          "metaSha256": "aabfbdf1e7f1b4f58fe2a1607c5a3f75cb4abf0b17fc7b48a46e773253f260e6"
+        },
+        {
+          "path": "Assets/Resources/Characters/bronzesmith.glb",
+          "sha256": "f6a73e4c8d12d5ed155a5cab78c1bed0a7e363ba2929756f76d4fe26d1914df9",
+          "guid": "df5bf66ff2e39490a8fab926e4be589f",
+          "metaSha256": "61162edacedcfe970ef43ea95e5ea96be46a524bc2205c09f8d21d8ce9d18fb6"
+        },
+        {
+          "path": "Assets/Resources/Characters/caravan-merchant.glb",
+          "sha256": "07df7f1b52781794303230dba02017986c7181534288871fb80eac7f0cd516e9",
+          "guid": "cdd90225231554704aab91505b2c0bfa",
+          "metaSha256": "3e11f7c2e58020ada24cbb7d4c2adde58d06fea3d23c8bb4b2a253bb140ca983"
+        },
+        {
+          "path": "Assets/Resources/Characters/clerk.glb",
+          "sha256": "6de14fa0249eefabec9351a462e7cb9403a3077a33c63a5d0bb8b991b70d81a1",
+          "guid": "08f7b5f6946ea4ca4bba00126cfa85f8",
+          "metaSha256": "e2a4680a6bc6600425cbb3ccea61e4d5f27daf5c8c91142e6efcc0c619dc125c"
+        },
+        {
+          "path": "Assets/Resources/Characters/demeter.glb",
+          "sha256": "74facad59df384f17edc0f12dcc9f3aa6f078f0b8b1c7794b8ff595565966a5b",
+          "guid": "28af573b9a5fb4309a9f94b9a3810708",
+          "metaSha256": "161accd2183914cbd1a1e7985c2d1efadabca0e8df4c19ec94197e98f34e272e"
+        },
+        {
+          "path": "Assets/Resources/Characters/dionysus.glb",
+          "sha256": "d4bfbd196927321269a34820475da01f0b099bc25dcf3ba7e4cceecf2d3d67f5",
+          "guid": "b25fb2df303a24fe487b8c0891439f45",
+          "metaSha256": "bfd244a0ef4775dda412c73ab8b1cbd00e8d3543f152105192d4ec89e52fcb44"
+        },
+        {
+          "path": "Assets/Resources/Characters/fisher.glb",
+          "sha256": "3f58f5196e40fa7948663f655b9d06ffb1a51ac96b8512158172287baadb3972",
+          "guid": "f392ae8a46a9e4124a197080a66d182a",
+          "metaSha256": "88bdaa6f31d6a27aa968eb14c991c326802310d2a79f0072d87b0963a614256f"
+        },
+        {
+          "path": "Assets/Resources/Characters/goat.glb",
+          "sha256": "c25486c29276123065e91889a8611f7df6862b41d0bcfe05b36c70830687077e",
+          "guid": "8407e31a39708453bb91da9e35dbd966",
+          "metaSha256": "f196a9a55434a1d2db11adbdbc40e460ec0553d70c7cde87934cdab0d481c808"
+        },
+        {
+          "path": "Assets/Resources/Characters/greek-hoplite.glb",
+          "sha256": "5a401a829a25c5a38d2e078fb3b84240397479f873f96cc26922c672bf203139",
+          "guid": "0f7167a01c6d34b31b3c1bb8dc2f2ef8",
+          "metaSha256": "2fd7e17a9d38c17a39c014590f3e4404f5309ed5ddef0b7482cf3901aac5db87"
+        },
+        {
+          "path": "Assets/Resources/Characters/grower.glb",
+          "sha256": "a5f0d636b37b4998e26dd75adaf8326b3b790aecd42290671049c57de93af61a",
+          "guid": "280dda36ce68a46e2805f41ef26ef889",
+          "metaSha256": "f36d49818a0e36d9dc6b97e6b37fe1390e6396ce7eef94ddbb27175ced679050"
+        },
+        {
+          "path": "Assets/Resources/Characters/hades.glb",
+          "sha256": "f2d2906ca9804e170e719878c11a1f6ee8c7a2545db27df5e52100d651cd8fc8",
+          "guid": "d2c676ae636854e229c4ba3a7b4f3858",
+          "metaSha256": "4f1c9e4c064bd1ba1ea0cf97fe2e406fc9a8ec5e05dd107aabfc926b5ccf68b5"
+        },
+        {
+          "path": "Assets/Resources/Characters/hall-attendant.glb",
+          "sha256": "7dbe9acb5847612ebe5ca4ce8f0bfb8c42e19bd4646c8c9c22be4012dcb3f40f",
+          "guid": "5ec77a35913ab41c2b8e1d9583a04210",
+          "metaSha256": "668cea0fafe16cc4b0430b7e138831bfc136ed60181c0d8cdd216c23cdd4dd4b"
+        },
+        {
+          "path": "Assets/Resources/Characters/healer.glb",
+          "sha256": "d020d5c67e462e9d7ece60c1b87c924f829fc39e733518e7d605eaf1dec146d3",
+          "guid": "f9da44deec1e14377930e8384069320b",
+          "metaSha256": "bc05f2971b7fc3e39d5cde7c14785b17d68ae68143fe883daf6dc3ed57c26904"
+        },
+        {
+          "path": "Assets/Resources/Characters/hephaestus.glb",
+          "sha256": "1e860b0a7ed84ac7ab073910e8718f5bce685cae34b8e7ab97a9bbffae19653a",
+          "guid": "9f969dae2f073405481a9c9e6e96ee72",
+          "metaSha256": "346e2d56ad7f1ccce76ae88fc18a444fea60777758c7d4262416d636087befae"
+        },
+        {
+          "path": "Assets/Resources/Characters/hermes.glb",
+          "sha256": "f24b791dd904d6316323076140ee0785d99177557dd500de579751341cae4a93",
+          "guid": "102296180331c44e594093d3285bb510",
+          "metaSha256": "681bb599c575f317ecdf278953a5c991be9839dfc422bc1bea5ed935c6d5f64a"
+        },
+        {
+          "path": "Assets/Resources/Characters/hoplite.glb",
+          "sha256": "da54f7c728d50240d57624dc1462fb096b39ca609c3126e181c19d8638bb3799",
+          "guid": "16b278688d66a480bb1c85299b8bd10f",
+          "metaSha256": "4c1f14e197bcf956fed333e7b82484d3c3096ca33242de14daf9bc1339c819b2"
+        },
+        {
+          "path": "Assets/Resources/Characters/horse-trainer.glb",
+          "sha256": "4a79cfe75b259d79785ffc568a9fe0827f8832c34c89ce5a1dbb65b2a90ca69c",
+          "guid": "7022257c9ad27432b940f7c0017cb628",
+          "metaSha256": "bdc7e04d3c346803b40ba9e4f52a728a2d46286926c7b5885f8f8e8ceaabce98"
+        },
+        {
+          "path": "Assets/Resources/Characters/horseman.glb",
+          "sha256": "7f2543acdbbde0de157a78435908da3282b4ce970c3f4e0c07522ff996dfe5b8",
+          "guid": "07cd2ce94ba73450f866f786e25f4561",
+          "metaSha256": "1b69d967f2bc1454fa97b45699377be3a679eadbb10500f1d4b133719a40e65d"
+        },
+        {
+          "path": "Assets/Resources/Characters/hunter.glb",
+          "sha256": "8c41cd6bdf7bb24385146b2bdddad570c92076de3972d877af7d6627cafb4085",
+          "guid": "7afa43f4b2b2442ec9b2fb20214bef9d",
+          "metaSha256": "bdc506bc872394975409dc1ff59d14a4f714c1911f72850e76f6a3f5f9ad036d"
+        },
+        {
+          "path": "Assets/Resources/Characters/immigrant.glb",
+          "sha256": "93eb7b32dd8e3623d3f7c189a5effb1a481eb7ad23bfc93c2a1193e8baea98dd",
+          "guid": "0b95421ce6db64d5e8cf41eaf6a61c2d",
+          "metaSha256": "c4afb4da0fdb7e31a54bf6786c4b22e00598ca78f738b0e1ee0df280b20d7b37"
+        },
+        {
+          "path": "Assets/Resources/Characters/moving-household.glb",
+          "sha256": "9aed2c2ee0a59859c165a9eaf26a5d4431407b2427fe2d83e8daaf682235e379",
+          "guid": "cd7b7398ba0a47a6904f3e8a8c67ce03",
+          "metaSha256": "cfc58ca163b4ed4fef786f954652eb04ec771044fa68002e1a0ba0a690c8997b"
+        },
+        {
+          "path": "Assets/Resources/Characters/nobleman.glb",
+          "sha256": "42c28a0c8e2ea1fe3c8482b9c2e1492e1d529a0c617601994c6a72d37c1a6413",
+          "guid": "298c8ca0ab2f8480eb384e4554c4e0d4",
+          "metaSha256": "146aba2cc12b151f6d110f3f111e819aabf5401c871f3d48417ab09463965b17"
+        },
+        {
+          "path": "Assets/Resources/Characters/oil-vendor.glb",
+          "sha256": "14fb316c115c9380ff533436909e30c63a9240c3112348887cbb5b262a822ecd",
+          "guid": "869fba3766c3b496ebdfff0183997661",
+          "metaSha256": "a3e628e7759e2db341b17d32c9b786dfc8a3e513844089e8aac35b4fd6aeb4a9"
+        },
+        {
+          "path": "Assets/Resources/Characters/peddler.glb",
+          "sha256": "dabc467f61389fffeb4e48c2eae7a2bd7db535341149bff9c1d6a55bae04360d",
+          "guid": "6a3d3737fa3304ab3a8a323f9d22856e",
+          "metaSha256": "5373f0c499451b6e91bd7e8fe8bb7dac30ee3325876d13de2cfeb84cd737633f"
+        },
+        {
+          "path": "Assets/Resources/Characters/philosopher.glb",
+          "sha256": "f2c6c4c0e56a34872e7899bb6c9276bafc091f209e19e6a1cb8a88f2b33f8df8",
+          "guid": "226069476dfd24711bbdcc7a30289bd3",
+          "metaSha256": "02e2db6f23ee877a368df8663a10b6df533419054a8af329511d4a38337a521e"
+        },
+        {
+          "path": "Assets/Resources/Characters/poseidon.glb",
+          "sha256": "7420f84b24ee9a3ec975f2748cef1b4bcd2cf24fa1c571300c97536e7839f1e3",
+          "guid": "2b7a1116af4b542c7bca5a7551f2e17d",
+          "metaSha256": "7ec1dd43235702b050bd1163635d950603598a8b6c15eec386ade4b0a65db851"
+        },
+        {
+          "path": "Assets/Resources/Characters/priest.glb",
+          "sha256": "aa302181de74cd337eab9040c0ae9c0b25dfbca18c6a759d13e629499200ff74",
+          "guid": "0c3bde2dbf2e8403e9a9b14e367cfe12",
+          "metaSha256": "61b4e9b6e591c08239a69037463baaaa27b31e5252002db5a5c04e6b6b41c23c"
+        },
+        {
+          "path": "Assets/Resources/Characters/rabble.glb",
+          "sha256": "f17b19640cbfa00298e9b920e381267c55f90f2d3b1d0de8e337b38d62bfa849",
+          "guid": "d2690025b1ac94d4aa6193d24f3da496",
+          "metaSha256": "3b70de5dc124042394d770eb0c0f56de370a0143c8500183d5515f0735cf5b6c"
+        },
+        {
+          "path": "Assets/Resources/Characters/sheep.glb",
+          "sha256": "401757a4e1b2a45e8af2577f65c6210bee35b68a08a20afe6121dc1f21e03518",
+          "guid": "fa4dd6063d1b84dc3b5ac6e6fc0aa106",
+          "metaSha256": "6f84d0242fc105ea2af848b641a974454d6674a129e6bac3bdf73981f75d3800"
+        },
+        {
+          "path": "Assets/Resources/Characters/shepherd.glb",
+          "sha256": "16132a174359423458d9b1e831a90d7a46ef46cb13643ccfe270b920e635fa2d",
+          "guid": "12ce0885b2ff549d486e648b66ea263f",
+          "metaSha256": "a251d03cbcf1e501e996606384a5ad3fc5879999a722893ddc1c98f7360ac98f"
+        },
+        {
+          "path": "Assets/Resources/Characters/shipwright.glb",
+          "sha256": "0b323ba95aac58ac49cf4d2a57b928567443441b4525aaa9691dfff84984aca9",
+          "guid": "556934414445348b19c6dd94e442e81a",
+          "metaSha256": "40269a8dd9689824b6cb770a92f14f1e173709065dcb1e469497f2cf69af2492"
+        },
+        {
+          "path": "Assets/Resources/Characters/stonecutter.glb",
+          "sha256": "cd2b379061c710a02f8606333da2ce4c31d8d64ac78af512bc48d803fa6efc0e",
+          "guid": "4079acc9b911542368c55596666136c3",
+          "metaSha256": "a5667b4e832875ebeed9714775e82c32a12af1b28574de6982086aaff23942a5"
+        },
+        {
+          "path": "Assets/Resources/Characters/storehouse-keeper.glb",
+          "sha256": "7f97efb5e0db95b150b64948c55171b83fa421e38812eef67de53428ef124e15",
+          "guid": "5ace88dc3e07a4c24b2d44c842534aac",
+          "metaSha256": "36744bf15466411872399a1207225495c6cde4b281baa2447e87ad6bd0b39d0a"
+        },
+        {
+          "path": "Assets/Resources/Characters/superintendent.glb",
+          "sha256": "7930669cbaf31cfdf8166a37d5670aa4bac6408fbcdd65e6f28e64d73a531455",
+          "guid": "939e80c1225dd43f6bef955493893bb2",
+          "metaSha256": "d0ca0615ad4ae4483f7c91504ca4b6eab924e329ad25ad61d5f5e914d036837a"
+        },
+        {
+          "path": "Assets/Resources/Characters/vintner.glb",
+          "sha256": "4fb5bbc5389ecf59150a6c1a4129d5135b90bd35ad930276e753aa21bd99c217",
+          "guid": "d3afe1564d5f341a2926f1ea86ef9594",
+          "metaSha256": "6158c55f03dc4c2cffc762437b91872469da5c02f8f61cdaa038be9fece9e8bc"
+        },
+        {
+          "path": "Assets/Resources/Characters/watchman.glb",
+          "sha256": "902f9b933db854a61410ffad5c6767e6c1af56b677f4ee77f63b1cd5c5352296",
+          "guid": "b3581ea3ac44b4696857f27e10e308e5",
+          "metaSha256": "1c54831f7956b5d48ec62a66927f2752e151ba005a80e320c79d6a06fd605492"
+        },
+        {
+          "path": "Assets/Resources/Characters/water-bearer.glb",
+          "sha256": "d061856c596fe1cea7ba4193a3bbb8e12d93de14f679c515b11fa96ae900e22b",
+          "guid": "15dcd7c3bf6a84e0380585efacd94743",
+          "metaSha256": "122ffd2a2397eb32de9c69dbf9ff8bc534495bdc66625143f37dfd54ecaceba7"
+        },
+        {
+          "path": "Assets/Resources/Characters/wheat-reaper.glb",
+          "sha256": "70680b2b4159cecd9944861918c15605dcb588231b493c7d01eea25de3c3e94b",
+          "guid": "29a32c50a1a8941ac9d897cba64f3a37",
+          "metaSha256": "31840fa8e0fca46f6da89b79ecf673cbca924f9f5a9ce083f3654936b097d879"
+        },
+        {
+          "path": "Assets/Resources/Characters/woodcutter.glb",
+          "sha256": "9c56aa0d79cb8560d45caddef8f3ccc73bf81bfb4c4d440ac43486b5ee7f3a42",
+          "guid": "7b46f36ef5f25470fb4138003369d143",
+          "metaSha256": "a1af70698d0494f3d07a66ff82f357be8873702b895062eb1a11159126609b61"
+        },
+        {
+          "path": "Assets/Resources/Characters/worker.glb",
+          "sha256": "1f7aa3a01951169f9236e3714463d225a305ef7565b79878e361482a53eea1ab",
+          "guid": "e1411983c46314ec2bea53c663d4346c",
+          "metaSha256": "e520eae1e9beff626f3f0f6620bb6fc7d7664c194fc9e2c0865ea7b91dba54b1"
+        },
+        {
+          "path": "Assets/Resources/Characters/zeus.glb",
+          "sha256": "d28c0c0b3b9307c5aaff3d4408f4f3180bb6f427989e35bc98589de05f0df3be",
+          "guid": "c4e44d4f2b2314368adb9abb279fb21e",
+          "metaSha256": "fcdbe72943da49b4ffc34391edc51a3124406673f16ff0fc4efd8400c998e1fa"
+        },
+        {
+          "path": "Tools/characters/cast.py",
+          "sha256": "ab8050ab400910f3d1f6097b2a57f0b68861b405904013a743fc9af704042059"
+        },
+        {
+          "path": "Tools/characters/generate.py",
+          "sha256": "d0fec83feb74396dc5610905cd3ef4ee4da63e905448634714fb78e71a3e2191"
+        },
+        {
+          "path": "Tools/characters/handcart.py",
+          "sha256": "9966e4560734900e1697f8f102f9e48cc6fa0531c632d8dcf0d10321c4caba97"
+        },
+        {
+          "path": "Tools/characters/mesh.py",
+          "sha256": "ec588f5ee7ff8c93dac426a83131289fc75d5aead11052db8bcf34d139b0a190"
+        },
+        {
+          "path": "Tools/characters/motion.py",
+          "sha256": "c1dfa4587c22903c71122d9579790e3f87769f69613981e4e877e1e172a3f901"
+        },
+        {
+          "path": "Tools/characters/sculpt.py",
+          "sha256": "b8c8b79e57510a849d3c4ef4fb2fcf02f3abce3c262c3c35fb8e8116b509c577"
+        }
+      ]
+    },
+    {
+      "id": "standalone-balance",
+      "creator": "Coastal Workshop",
+      "source": "Independently chosen public rules and player outcomes in MECHANICS.md.",
+      "permission": "Project design for the five difficulty profiles, labor, yields, market prices, hazards and company sizes. Each expected value has a measured scope and unit.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Assets/Resources/CityRules.json",
+          "sha256": "81f4562dfe190c2d31858b631737c5080d757e8f3682e1642b457aba9055e77b",
+          "guid": "7a4bce6618a24d6792ef2b3faf261a3b",
+          "metaSha256": "398a06939e8cf1b2ab61e9347a95f7bb615e96595d143896a6e27a6b65fe5659"
+        },
+        {
+          "path": "MECHANICS.md",
+          "sha256": "73a49f03811cb85e14503c7b57cc23fb74046111b01bb152327454877f823d7d"
+        },
+        {
+          "path": "mechanics.json",
+          "sha256": "680f216e47fa6330b021a2dc86e18a0168826d0cea104250aa0f4c8e93a97ec9"
+        }
+      ]
+    },
+    {
+      "id": "courtyard-plans",
+      "creator": "Coastal Workshop",
+      "source": "Original rectangular courtyard diagrams for the palace and 12 sanctuaries.",
+      "permission": "Site-specific hall, tree, paving, workshop, colonnade and altar placements authored for the public edition. The procedural renderer builds the plans with project mesh primitives.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Assets/Resources/MonumentPlans.json",
+          "sha256": "6900519a9df13de20d8abde7a8b2891937a767f529b75eb41cbb2f194bb7946f",
+          "guid": "f9a2586a63b140cd802801e1353ff6e2",
+          "metaSha256": "bc5e53342461114564aacea4ccb788212d8bb467a2db894b4e0554c9801fbaea"
+        },
+        {
+          "path": "Assets/Scripts/MonumentPlan.cs",
+          "sha256": "9ce571314705f368df5c41fc4ad8afab87b9d50b7466cc83ce4b9a14b36e46b4",
+          "guid": "4d09917076aff433b9e86c26c6fc79fb",
+          "metaSha256": "dca11df44b4f534b6357e90af7fab6e071d436e6c6a2a86b6bef4d783feb5da6",
+          "lines": [
+            1,
+            71
+          ]
+        }
+      ]
+    },
+    {
+      "id": "building-meshes",
+      "creator": "Coastal Workshop",
+      "source": "Original programmatic project models, including the documented industrial buildings and four Blender exports. Mesh functions define component geometry and project colors.",
+      "permission": "Original project implementation and standalone replacements. Each listed digest covers the complete compiled source range.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [
+        "standalone-balance",
+        "campaign-writing",
+        "harbor-sound",
+        "harbor-lettering",
+        "building-workshop",
+        "character-workshop",
+        "courtyard-plans"
+      ],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Assets/Scripts/CityMesh.cs",
+          "sha256": "580d473f920356bf7eb30b4c862af01f321ee5ac2a53e68fc149a4420edac39f",
+          "guid": "9182d9d8e3ef04f69b5b9882811580e1",
+          "metaSha256": "65e7fd5d7f2370059f5abb357100153685e7ddee97bd83066a54432e8336c3cb",
+          "lines": [
+            1,
+            340
+          ]
+        },
+        {
+          "path": "Assets/Scripts/IndustryBuildings.cs",
+          "sha256": "e806a7ff5e451989540e11a44203d45c4921bd6b397c363c1a4c554f0b251239",
+          "guid": "2cb4ca273f78434c8ebbd8682f71f038",
+          "metaSha256": "e26bce7efa912fdce25ded2e1dbdfc6d863d24514dd77c381aa6b27e3355e0ee",
+          "lines": [
+            1,
+            219
+          ]
+        },
+        {
+          "path": "Assets/Scripts/ProductionBuildings.cs",
+          "sha256": "ccbfa5360b279d88aac0b1c5c1145225e1d52f32fa18f687dad15f1094c9edce",
+          "guid": "91bddcfa9f864c7985c214a4c2d3c615",
+          "metaSha256": "a29d5cb86c9b38dfcfe02b934ecc061bea1619bfb0c0a1450979af54ab1f6a6b",
+          "lines": [
+            1,
+            226
+          ]
+        }
+      ]
+    },
+    {
+      "id": "city-view",
+      "creator": "Coastal Workshop",
+      "source": "Project camera, minimap, character instancing, panels, glyph rendering and audio selection. Retired cast mappings, ambient selections and legacy menus were removed in this edition.",
+      "permission": "Original project implementation and standalone replacements. Each listed digest covers the complete compiled source range.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [
+        "standalone-balance",
+        "campaign-writing",
+        "harbor-sound",
+        "harbor-lettering",
+        "building-workshop",
+        "character-workshop",
+        "courtyard-plans"
+      ],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Assets/Scripts/CharacterGallery.cs",
+          "sha256": "c46a431fe250b6a6d6672477c64009e66812ccb78aeb55c2ca5a2541cdbdfdd9",
+          "guid": "cb85f57f1aa0b4a3d9d40ea1896f1a70",
+          "metaSha256": "aa4472412715f956a9683c59cad3d2ba6bfc49a6c105c68e450c779b5cbf7558",
+          "lines": [
+            1,
+            44
+          ]
+        },
+        {
+          "path": "Assets/Scripts/CityCharacterView.cs",
+          "sha256": "07899e03512746d3ef0b0912bc8eec43f946316295e267fbf2d50d038856a940",
+          "guid": "56c662ce33ca847098632abbe024892f",
+          "metaSha256": "bc697215676f85138336473860a00b9b8f2bfa5f6f1468ec514594bb6b036dab",
+          "lines": [
+            1,
+            203
+          ]
+        },
+        {
+          "path": "Assets/Scripts/CityCharacters.cs",
+          "sha256": "7fd1de6ea6b729e2e5f7080089c84adc9a77cac251955115debe19cc1d8d3ba2",
+          "guid": "61f8547837ac2419b94505cad3688e7f",
+          "metaSha256": "33bd516ba897f8465079ebf41bf378183bfa49e8c6ec984f86661e5d595d1310",
+          "lines": [
+            1,
+            137
+          ]
+        },
+        {
+          "path": "Assets/Scripts/CityInterface.cs",
+          "sha256": "6f05cb495ebb4886192176999f4a80ac22c5e9e1a1167d00a7716f096f5594fe",
+          "guid": "76ea26ae9ba884983a388b5a21d4eff7",
+          "metaSha256": "2194eb95cb3cc0de8186dc2052e87f77ea8413337e0ffe1d1dfedbf186018ba0",
+          "lines": [
+            1,
+            420
+          ]
+        },
+        {
+          "path": "Assets/Scripts/CitySoundscape.cs",
+          "sha256": "f2788ffa6b7a97d1fbf2ab656c157026cea4abcfe8329bbe1d3035d9776778ba",
+          "guid": "951b4236992f74d30bbd264f2ac2fe5e",
+          "metaSha256": "e270cd8c80a637aa26eacf44f7ea346859fb599aeaf459ad2693ec163da154c0",
+          "lines": [
+            1,
+            100
+          ]
+        },
+        {
+          "path": "Assets/Scripts/CityView.cs",
+          "sha256": "bfe75afc7efe123726ead63e6e3d6d66718751676621ff368ae7354b2bf8263f",
+          "guid": "8577d58e7e1c44adaa2dd33669894efe",
+          "metaSha256": "d177f281c3ab7e04c867af863da3c7c0edced3b31838ea6075c719ab77de3911",
+          "lines": [
+            1,
+            195
+          ]
+        }
+      ]
+    },
+    {
+      "id": "land-town-slot",
+      "creator": "Coastal Workshop",
+      "source": "Project routing, clock and port management code. Rectangular standalone landscape, new catalogue, independent save identity and validator, staged restoration and original episode commitments.",
+      "permission": "Original project implementation and standalone replacements. Each listed digest covers the complete compiled source range.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [
+        "standalone-balance",
+        "campaign-writing",
+        "harbor-sound",
+        "harbor-lettering",
+        "building-workshop",
+        "character-workshop",
+        "courtyard-plans"
+      ],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Assets/Scripts/AegeanGame.cs",
+          "sha256": "249de036e0f2aa6dd4f08258275852115cb843db4617a808c8f78d1af3e87efb",
+          "guid": "fc833a918a1a64b3e8f7bc6fd478f3f7",
+          "metaSha256": "143655c1434f5bc90da43d016988dd37a8c51d5a887721b4d5ac9e588be8d163",
+          "lines": [
+            1,
+            303
+          ]
+        },
+        {
+          "path": "Assets/Scripts/CampaignCatalogue.cs",
+          "sha256": "c1063b8e3bbfcb8ef3bf857bdaf693f32b043dd967439d46713289104a29ec27",
+          "guid": "a3bf87ec009b748c981b28ca48a521eb",
+          "metaSha256": "803a5904ad469e67fddc54e31bb11c05d67405db5a850af5b176e75208aadf22",
+          "lines": [
+            1,
+            254
+          ]
+        },
+        {
+          "path": "Assets/Scripts/CityCampaign.cs",
+          "sha256": "d5cb8d3741bec015b929d0810458f12ca91009e793c2f40d3c2fc96dc630f1f1",
+          "guid": "0d49d14e9e1904f2082f1589937a4ca3",
+          "metaSha256": "bcc58b60d16453c22055a71bd44572422d7af1af1f0356a132826c0677d24c33",
+          "lines": [
+            1,
+            239
+          ]
+        },
+        {
+          "path": "Assets/Scripts/CityData.cs",
+          "sha256": "25f06ca0dc38b80c96bfd5e9a9c40bbefb5d2ba64c6c721e1eadd0adbca94136",
+          "guid": "6ad6b945d1d0a4952b19f00f21c9d523",
+          "metaSha256": "202010f2fab5617d197643b8ba9f4a059005f2500245cb3ac092715036160401",
+          "lines": [
+            1,
+            193
+          ]
+        },
+        {
+          "path": "Assets/Scripts/CityHouseholds.cs",
+          "sha256": "a0b486bb93f0f0e367dcb4c68dfc24c8be5b159ae1e393bfc1a2c5b636e92737",
+          "guid": "5e26c3901ed14eb0bb4b5efa2f6a19c0",
+          "metaSha256": "d906fc321f9478c2056df6945f0ec5413737a09b0a6574e1fcebba17beb65b74",
+          "lines": [
+            1,
+            187
+          ]
+        },
+        {
+          "path": "Assets/Scripts/HouseholdRoads.cs",
+          "sha256": "beec8241e0a1e1760dd46cc93e636d4ea283d25cfb893cd652060eca9d885c22",
+          "guid": "7a769ec268cf43778c687e96e1a6d454",
+          "metaSha256": "09b77aae0f807bf011027dbc531a27c2541f3b26289b8f1730f99ef5c55ef29e",
+          "lines": [
+            1,
+            199
+          ]
+        },
+        {
+          "path": "Assets/Scripts/PlayerMenu.cs",
+          "sha256": "d21decca40520d8cd562d2c988e751234b54aa5d455138897632462122a86719",
+          "guid": "6a4771acb32e473cab532d73d4bf021f",
+          "metaSha256": "02f45b11d4ea3ab1470bc766a2a4c341334b49152ce5a32e7760220c82c6f048",
+          "lines": [
+            1,
+            192
+          ]
+        },
+        {
+          "path": "Assets/Scripts/TutorialTown.cs",
+          "sha256": "1372d38c43d3b36faa5e36dfc432ea798b21d7477991efdd1b94784b80811765",
+          "guid": "f23311dfa36b2435c820d0d7a8256131",
+          "metaSha256": "da70b7ec3db75ce32063494ecf5dd48f9f1dc5a8da4a2c10eae19a2f491cfd1e",
+          "lines": [
+            1,
+            91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "city-economy",
+      "creator": "Coastal Workshop",
+      "source": "Project simulation and UI operations. Source tables for tax, figure movement/combat, prices, legacy scenarios, buildings, sanctuary layouts and costs replaced with standalone rules.",
+      "permission": "Original project implementation and standalone replacements. Each listed digest covers the complete compiled source range.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [
+        "standalone-balance",
+        "campaign-writing",
+        "harbor-sound",
+        "harbor-lettering",
+        "building-workshop",
+        "character-workshop",
+        "courtyard-plans"
+      ],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Assets/Scripts/AdventureInterface.cs",
+          "sha256": "a4281fea8b9eab74fd23421cfbb25befc99c692987e0afdacc1aefe40be5aa8e",
+          "guid": "103bfdaf7f40c43b1b1f2a84ad9ca641",
+          "metaSha256": "65d74474378d404703ebfd1dbd8c5d203b8417b298389005418d8ad24e3cd723",
+          "lines": [
+            1,
+            121
+          ]
+        },
+        {
+          "path": "Assets/Scripts/CityAdventure.cs",
+          "sha256": "c865c79d167b30dc482d1e2589ede96e66e47ca8cc4bc27b836ffca0c06746ad",
+          "guid": "6076d4e768d1448f084d5c3fa85b9fd3",
+          "metaSha256": "10317af0eb2a1e21f506424090e1b273155aaea759a709289266aa5eb328dcde",
+          "lines": [
+            1,
+            93
+          ]
+        },
+        {
+          "path": "Assets/Scripts/CityCompanies.cs",
+          "sha256": "76fa0b4ae76e1d73aa4edc5831ea5b834e741c59bf9be6e0529e6b9da4a42335",
+          "guid": "7c5b7db87a12d4383a22fb3fc20c573e",
+          "metaSha256": "324edc089119dbc281d5805940401c2747c0a595b437c8695af4d538f1d87a9c",
+          "lines": [
+            1,
+            89
+          ]
+        },
+        {
+          "path": "Assets/Scripts/CityDiplomacy.cs",
+          "sha256": "98b51a9df7f2c34277d6e58f75534bc70db486864dda3706bf5530359d3ebd05",
+          "guid": "1c3f3ba500274f058c8e83beb572c2b5",
+          "metaSha256": "789c2ff8491cd0c57301b020b7dca6393a564c9ce6261a41ca74628425856f7e",
+          "lines": [
+            1,
+            59
+          ]
+        },
+        {
+          "path": "Assets/Scripts/CityFaith.cs",
+          "sha256": "57574edfdcf85d4092139a78641612a1f1c3c0c2bea7ce0c872062e378588906",
+          "guid": "f2fc70c9ead26424583bf05f691af808",
+          "metaSha256": "8964ef16e7237535d23be741ace0174dd0671a305e209e13acf2d72d2baec61a",
+          "lines": [
+            1,
+            74
+          ]
+        },
+        {
+          "path": "Assets/Scripts/CitySimulation.cs",
+          "sha256": "4714b57a3d69414d9d1661a47ec12b492a4b6b05e05dbbd8b008afe61c301519",
+          "guid": "59d95e745bd2d4e8c94cffcffa2259aa",
+          "metaSha256": "025828ccb3781ff3586040da49ecb2845311847957f72f9856e8b56ac560bbea",
+          "lines": [
+            1,
+            465
+          ]
+        },
+        {
+          "path": "Assets/Scripts/CityStorage.cs",
+          "sha256": "6553d9a570f3960c6313966234664a14392faf464393a3622eb18c605b72e3c3",
+          "guid": "d5e39e69bf5e4e6da09f66eb6e604410",
+          "metaSha256": "c24218720d01f830f27387bab72e1fc9077bedce3fe56db218eba1e2d590a159",
+          "lines": [
+            1,
+            131
+          ]
+        },
+        {
+          "path": "Assets/Scripts/CityWorkforce.cs",
+          "sha256": "cacaba4221bbab5b699eb7199374a5617fb0ea375279b207a21b4ac961b6ccaf",
+          "guid": "5cf96d54bebb74feab8aaac2eea7fdc6",
+          "metaSha256": "fc149012bed58ad2651e2bdb01ab0f4b51a33a02164b2be8f39972e6151ee7fa",
+          "lines": [
+            1,
+            82
+          ]
+        },
+        {
+          "path": "Assets/Scripts/StorageAndGiftPanels.cs",
+          "sha256": "e531ef2bed7f8be4d70b50e87aca50abad62c8343d3dc2cd3fd2e632c611f67f",
+          "guid": "4277eee7bf534defb629dd8b01eeb986",
+          "metaSha256": "e83411f6a439647abfa3655170ba5853cfb41aa0767a0cf1bcc93468a4edc99a",
+          "lines": [
+            1,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "id": "package-assembly",
+      "creator": "Coastal Workshop",
+      "source": "Standalone Unity build processor and project-authored package inventory and comparison tools.",
+      "permission": "Project build and acceptance code. Reviewed final members are traced to Unity inputs, signed launcher, delivered documents and versioned Unity runtime.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [
+        "desktop-toolchain",
+        "verification-launcher"
+      ],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Assets/Editor/CraftBuild.cs",
+          "sha256": "341b33db0defd9e67a0b316fb1cdd5c6c06ad29184ec8309516df7f6ae00377f",
+          "guid": "d2077ceffc17b4784afdf50934071a08",
+          "metaSha256": "101a58465db9762432c6cc2a1db9413f62b145db079804120c9601c26e507a2d",
+          "lines": [
+            1,
+            213
+          ]
+        },
+        {
+          "path": "Tools/build_windows.sh",
+          "sha256": "599719a6ce8acb4699d5bf6da8c806f66a5423194fad6d57059c57793d65ef29"
+        },
+        {
+          "path": "Tools/check_content.py",
+          "sha256": "5af0a4feb4927e12ed0e360478f4168e16fd017d4f979988185bb25ee3a8c564"
+        },
+        {
+          "path": "Tools/check_mechanics.py",
+          "sha256": "22eb65185ef1bccf57d6c67b9ef41afd57c06f484079eb0af073163f5761df94"
+        },
+        {
+          "path": "Tools/package_launcher.sh",
+          "sha256": "d277aeff61d4912edda43a9d408f3dee06d1a8f305585fd4fd51c2892171b73a"
+        }
+      ]
+    },
+    {
+      "id": "unity-notices-macos",
+      "creator": "Unity Technologies",
+      "source": "https://storage.googleapis.com/live-platform-resources-prd/templates/assets/Player_mac_OS_Mono_6000_6_10f1_5661656b67/Player_mac_OS_Mono_6000_6_10f1_5661656b67.pdf",
+      "permission": "Official Unity third-party notices for redistribution with this exact platform and player version.",
+      "revision": "Unity 6000.6.10f1 (40e81493c67d)",
+      "credit": "Unity Player third-party notices",
+      "transformation": "Direct project source",
+      "dependencies": [],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Notices/Player-macOS-Mono-6000.6.10f1.pdf",
+          "sha256": "8345172b08893a32cf0f8468cbdfbfaf0f859924d0ad554696939d219b94ac63"
+        }
+      ]
+    },
+    {
+      "id": "unity-notices-windows",
+      "creator": "Unity Technologies",
+      "source": "https://storage.googleapis.com/live-platform-resources-prd/templates/assets/Player_Windows_Mono_6000_6_10f1_8e366a026c/Player_Windows_Mono_6000_6_10f1_8e366a026c.pdf",
+      "permission": "Official Unity third-party notices for redistribution with this exact platform and player version.",
+      "revision": "Unity 6000.6.10f1 (40e81493c67d)",
+      "credit": "Unity Player third-party notices",
+      "transformation": "Direct project source",
+      "dependencies": [],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Notices/Player-Windows-Mono-6000.6.10f1.pdf",
+          "sha256": "ceaa38654b256576909742f21c197736d4ea5d49dac4b887d640c81ac1a74635"
+        }
+      ]
+    },
+    {
+      "id": "messenian-coast",
+      "creator": "Coastal Workshop",
+      "source": "Original 70 by 47 Messenian chart, harbor, fishing grounds, town, land approach and relief entry for the Pylian Harbor campaign.",
+      "permission": "Terrain rows, resources, elevations and placement coordinates were written directly for the standalone simulation. Harbor landing, inland company and target are tested on this chart.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Assets/Resources/Landscapes/Messenia.json",
+          "sha256": "1c236cc27cbaf55fda24656f18335fa7b51c669bf8219e85aba6266b12f8503f",
+          "guid": "ba38a8c4e5f54b26bdc278be4f606adb",
+          "metaSha256": "95b1ee012440bd458a2446d1922439499dd346574ea2e7311bd29d822d4d5345"
+        },
+        {
+          "path": "Assets/Resources/Layouts/CoastalWatch.json",
+          "sha256": "3a457c7145e49512d7f533ba547037bab14ba01cea3fb9bd201dff090bb199d8",
+          "guid": "bda1105b2c384cabb0b2efa554529b0d",
+          "metaSha256": "9ca6cd083f0148a7056e25cd0e7d95f57ebbcd93ed8f6adfff411211c227010c"
+        }
+      ]
+    },
+    {
+      "id": "kallipolis-coast",
+      "creator": "Coastal Workshop",
+      "source": "Original 58 by 48 Kallipolis grid, staffed fishing settlement, ready housing expansions and street design.",
+      "permission": "The hand-authored resource files specify the coastline, elevations, entries, roads, homes, food sources, workers and founding stocks.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Assets/Resources/Landscapes/Kallipolis.json",
+          "sha256": "a81c369289c1176cbe3a4f573e21c52b1bde2e7429e3c7cf59e7dd560e135016",
+          "guid": "b2c46ed2762d52398fc5477d42535976",
+          "metaSha256": "0ac862d36cbc4412c4fd7efbf348454b88b6528a00a69faa612b6e4e1c695cab"
+        },
+        {
+          "path": "Assets/Resources/Layouts/Kallipolis.json",
+          "sha256": "d29e284818bbcfb3e3a20b9dd53a541f1bcb792fafd046dd8d3edfb77d2072ae",
+          "guid": "20884ef0445751e8ac4c5dff773f462d",
+          "metaSha256": "231dc36b3c9889932c3881c76427990423cf6feb1866715a153d16a8f975c0d1"
+        }
+      ]
+    },
+    {
+      "id": "open-founding-coast",
+      "creator": "Coastal Workshop",
+      "source": "Original 52 by 52 tidal inlet, waterfront service strip, unoccupied neighborhood choices and starting economy.",
+      "permission": "Shore and meadow positions, arrivals, infrastructure and zero-population opening conditions were independently laid out for this unguided start.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Assets/Resources/Landscapes/OpenPlay.json",
+          "sha256": "79269666f617b7ac044f84aa26e8541467151b2a6e7fa12305f246db91f2830c",
+          "guid": "10c18165ee0d5a8bb40decfc4c19dc41",
+          "metaSha256": "d26b069dbab05bf4b83ae38a266d78a0c6df23421bded7861265d862d6a268d4"
+        },
+        {
+          "path": "Assets/Resources/Layouts/OpenPlay.json",
+          "sha256": "5b833ce2ad19b749db19233a17ca3be749d462d765a7fc54a352ee0117180072",
+          "guid": "8d3bbaa84dd75296b53d6dd2b827cd70",
+          "metaSha256": "c6afeb455e5c20d67a830d21485bb84b0e55cbfcb6df6b80cff2ff1920e52e69"
+        }
+      ]
+    },
+    {
+      "id": "first-household-lesson",
+      "creator": "Coastal Workshop",
+      "source": "Original first-household guide, objectives and small Argolid village layout.",
+      "permission": "Written for the actual disconnected housing plot, cart arrival and market delivery in the standalone city; source JSON contains all text and layout coordinates.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [
+        "argolid-chart"
+      ],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Assets/Resources/Layouts/TutorialTown.json",
+          "sha256": "923a91bb6b30162ccc539ff743ea666aa181be16e64ff876cacff9054db7062a",
+          "guid": "ee88e46e3dbe40b0a182a3fddd3372f9",
+          "metaSha256": "f63106bd620bfe96922c6e8b9946d7612324ac9094f0af17983312852f80f41a"
+        },
+        {
+          "path": "Assets/Resources/Tutorials.json",
+          "sha256": "fbd86a14c98c9ded464f91a7b533356d99bacff21fe69722618e09d287625526",
+          "guid": "8172529315744c43b779e5461e79337a",
+          "metaSha256": "3ad4cb4ed04cc2fa55b31600efa6d73c10df63962b2bc97f2955beab1a1a4632"
+        }
+      ]
+    },
+    {
+      "id": "campaign-writing",
+      "creator": "Coastal Workshop",
+      "source": "Project-authored Mycenaean stories from revision 816e77d. Five-start catalogue, independently priced trade sequences and new layouts for the standalone edition.",
+      "permission": "Project writing credits identify the adventure design. Each episode references the standalone town and its new trade, economic and defense rules. Only the two original Mycenaean adventures are included.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [
+        "argolid-chart",
+        "messenian-coast",
+        "first-household-lesson",
+        "kallipolis-coast",
+        "open-founding-coast"
+      ],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Assets/Resources/Campaigns/Mycenaean.json",
+          "sha256": "8dde5917ed3a186fb061572a4ed00a26ed4efaa6857b6088a9ce8e337cb9a058",
+          "guid": "98597cd9f5259485899171933fe95bd5",
+          "metaSha256": "73acd08020f9ef09bdf05e5d410fa1b77238f2692559d7a9f7f98edee4e7454f"
+        },
+        {
+          "path": "Assets/Resources/Starts.json",
+          "sha256": "ad6bba19b11ac36d79c2607bf3ca1d6505e959fb23ce87b103310b3f54ad2680",
+          "guid": "fbaf71bfe52f4c18b4e467ec9bd91bf7",
+          "metaSha256": "d3e03f26ff7894cf22c6112407db9ec86039846f7f7e01fb65e1328ca7f7ab83"
+        }
+      ]
+    },
+    {
+      "id": "credits",
+      "creator": "Coastal Workshop",
+      "source": "Standalone attribution and player guide for the five available starts.",
+      "permission": "Project documentation written against the founding, tutorial, trade, defense and save controls released in this build.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "CREDITS.md",
+          "sha256": "e63c5c8a8d66e143179772306a2ba692981b85fa018f7c7b319e0cf1f1ed7fa0"
+        },
+        {
+          "path": "README.md",
+          "sha256": "12df0782f0d20e9da041acb3134dc6cdfcf4433cbb2580cd18361dcd4dd86816"
+        }
+      ]
+    },
+    {
+      "id": "player-verification",
+      "creator": "Coastal Workshop",
+      "source": "Standalone native tests for all five starts, tutorial results, city economies, both Mycenaean campaigns, save/relaunch/recovery, presentation and timing.",
+      "permission": "Project-authored checks run with the catalogue and newly constructed city records, independently chosen outcomes and native process checkpoints.",
+      "revision": "standalone-1",
+      "credit": "Aegean Cities credits",
+      "transformation": "Direct project source",
+      "dependencies": [
+        "standalone-balance",
+        "campaign-writing"
+      ],
+      "derivedOutputs": [],
+      "members": [
+        {
+          "path": "Assets/BuildChecks/CampaignEndingChecks.cs",
+          "sha256": "1e63cc8e22f157c6616aa68d015aebd9265bc07c8eb73f0f64a58ff4f83d7db3",
+          "guid": "7eb9f897c19b4491ba80532273ca665b",
+          "metaSha256": "9fbbe2361eaf746d9a987b632525ad50f21ebac809d80e313e6854ca1db6ccac",
+          "lines": [
+            1,
+            47
+          ]
+        },
+        {
+          "path": "Assets/BuildChecks/CampaignFoundingChecks.cs",
+          "sha256": "abd648c9ca8c58d05dda41bbcf1fcd42ac6cb564c0bd359efcf49336dd0c99a7",
+          "guid": "3cd3302c18e1b4849ac3a68893bb2dd9",
+          "metaSha256": "2622babecfd78edb0b230ffafb9724e99497a34cfa69ec32163384bed6c50cb6",
+          "lines": [
+            1,
+            152
+          ]
+        },
+        {
+          "path": "Assets/BuildChecks/CampaignResumeChecks.cs",
+          "sha256": "05dffb194aa1d3199d3f6aeafeab00140fe6c9a6d7eff7495857d8c162c344e1",
+          "guid": "01f9c1ec4d54f485cb5158332674fd2c",
+          "metaSha256": "5172247f2b47244e5b2663b4d78c1c6c6781554ddaa64987002d205feb1c9b57",
+          "lines": [
+            1,
+            117
+          ]
+        },
+        {
+          "path": "Assets/BuildChecks/CampaignSaveChecks.cs",
+          "sha256": "22df1ca0d978a2a42937fa3636d145c5ada2b777ddab8ead74cd30033855d308",
+          "guid": "10bfd9ae07aa54de8bd726866f7b5e42",
+          "metaSha256": "5248c5ae5a6aeaa50ff79c14818648f7ae852a8b3ec4310e9d82f7e10159926b",
+          "lines": [
+            1,
+            71
+          ]
+        },
+        {
+          "path": "Assets/BuildChecks/CampaignTradeChecks.cs",
+          "sha256": "6a6e399ca3bd4247cb55fe233784e70d83e4b28a36fbec9900d22217bb17fe57",
+          "guid": "53b4bcf8056bb47368fd6c6d179a1a9d",
+          "metaSha256": "9d957817328a163e9548d47996094129b5670671c9f4ee5938566d60be9e0262",
+          "lines": [
+            1,
+            70
+          ]
+        },
+        {
+          "path": "Assets/BuildChecks/CityEconomyChecks.cs",
+          "sha256": "ba4cf328218170daae485b714d3d9d758690553f03953ce3c2459f11b42804f0",
+          "guid": "e2759056e1f94caca1ab1076ee797e71",
+          "metaSha256": "7e7b825ae43e16ecaec60f9ccfad87cd4d96fc921295490537e3e216f987e20a",
+          "lines": [
+            1,
+            74
+          ]
+        },
+        {
+          "path": "Assets/BuildChecks/CoastalEconomyChecks.cs",
+          "sha256": "2dff635e18b7fe328e731ba33811bf2489ebd9989a4e0884da1992ca93ace9b4",
+          "guid": "cc66d6ebb55e493ca0a520788d14ed16",
+          "metaSha256": "d6e0cc0dba797821432c5ca7fcd80133aefcbe2ac4935896e3de39801eb1d14f",
+          "lines": [
+            1,
+            44
+          ]
+        },
+        {
+          "path": "Assets/BuildChecks/CoastalRaidChecks.cs",
+          "sha256": "5c84890d70bbcbad9ed4c9b27dbb720694bd745229c5dc8f71cdb2aa56af56d5",
+          "guid": "733f094ce47f4ae4b739b97e2f8150f0",
+          "metaSha256": "13a9fa9f5d25b0ee9c01ebc40adc2e0560759615390f6a729b5553fa704dcc7a",
+          "lines": [
+            1,
+            107
+          ]
+        },
+        {
+          "path": "Assets/BuildChecks/HouseholdChecks.cs",
+          "sha256": "b79d51be8d103d67afc909cb264516d67ecb0142ab7a5cd612ae4445839e6156",
+          "guid": "460cb9046cab489eb96e428818a4d24a",
+          "metaSha256": "8891987add1ca3b9191e52b1983ff5005f3e5915b39ed95911dc7fca9bf2e20c",
+          "lines": [
+            1,
+            94
+          ]
+        },
+        {
+          "path": "Assets/BuildChecks/MechanicsChecks.cs",
+          "sha256": "dc5c1063318dcc66a46a0d884cf7e801ac692f9039205c80051a5ab6ff2e96c0",
+          "guid": "ca2d8e7545918408abe885f6fed97a15",
+          "metaSha256": "305220076bd8a48eda1082e6c0c13501ca1112ee7a58df51ade98e9cfdb3b731",
+          "lines": [
+            1,
+            51
+          ]
+        },
+        {
+          "path": "Assets/BuildChecks/PlayerChecks.cs",
+          "sha256": "b888e1b32663b7d767e8894028c5ea4ad14efdc9dc8796870dd5b2536567ecda",
+          "guid": "15c774b8d7c94f10b74a0e1072cc9021",
+          "metaSha256": "f4d7a63fa5eb6825a13cd75dec84c40d9310d2e238c1409670085f45a1890206",
+          "lines": [
+            1,
+            89
+          ]
+        },
+        {
+          "path": "Assets/BuildChecks/PresentationChecks.cs",
+          "sha256": "7b91cb23c2b5f4aca5b0bb09e4b387703600b1eb2d6bc713a5407b668e69af8a",
+          "guid": "6d1995b8e20d5335943d7a61231444dd",
+          "metaSha256": "c8241bdc61ce6884579e6832223a40c1d7fb1241936a1e209c267bcd9db8d51e",
+          "lines": [
+            1,
+            63
+          ]
+        },
+        {
+          "path": "Assets/BuildChecks/TutorialChecks.cs",
+          "sha256": "b0cbe577afcd102ec1ef4cb7e966745d0cf907f6983611c96145619552774cce",
+          "guid": "004cc63ee37341ed800adfcad8a08788",
+          "metaSha256": "3f21607edb94e7744850b92abdefc4dc0cf3c41f470239a83e6ee0e62c4c34a2",
+          "lines": [
+            1,
+            79
+          ]
+        }
+      ]
+    }
+  ]
+}

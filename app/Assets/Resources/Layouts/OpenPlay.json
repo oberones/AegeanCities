@@ -1,0 +1,60 @@
+{
+  "id": "OpenPlay",
+  "landscapeId": "OpenPlay",
+  "landscapeRevision": 1,
+  "year": 1195,
+  "month": 0,
+  "funds": 2600,
+  "cameraX": 33,
+  "cameraZ": 26,
+  "roads": [
+    {
+      "x": 34,
+      "z": 19,
+      "dx": 0,
+      "dz": 1,
+      "length": 15
+    }
+  ],
+  "sites": [
+    {
+      "key": "fish",
+      "x": 35,
+      "z": 26
+    },
+    {
+      "key": "granary",
+      "x": 31,
+      "z": 22
+    },
+    {
+      "key": "market",
+      "x": 31,
+      "z": 25,
+      "vendors": 1
+    },
+    {
+      "key": "well",
+      "x": 32,
+      "z": 28
+    }
+  ],
+  "expansion": [
+    {
+      "key": "house",
+      "x": 32,
+      "z": 19
+    },
+    {
+      "key": "house",
+      "x": 35,
+      "z": 30
+    },
+    {
+      "key": "house",
+      "x": 32,
+      "z": 31
+    }
+  ],
+  "stock": []
+}

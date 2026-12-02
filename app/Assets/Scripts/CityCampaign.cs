@@ -64,7 +64,7 @@ public partial class CitySimulation {
         var layout = Adventure.layout;
         ProgressRecord.raid = "fighting";
         data.raiders = Adventure.raiders;
-        data.enemyHp = data.raiders * figures["Non Player Greek Hoplite"].hp;
+        data.enemyHp = data.raiders * figures["Raider"].hp;
         data.combatTime = 0;
         data.invaderPlaced = true;
         data.invaderX = layout.landing.x;
@@ -72,7 +72,7 @@ public partial class CitySimulation {
         if (ProgressRecord.bargain == "sent" && !ProgressRecord.reliefDelivered) {
             data.companies.Add(new Company { id=29, affiliation="arcadian", kind="Hoplite", size=Adventure.reliefSize,
                 hp=Adventure.reliefSize*figures["Hoplite"].hp, x=layout.inland.x, z=layout.inland.y,
-                tx=layout.inland.x, tz=layout.inland.y });
+                tx=layout.target.x, tz=layout.target.y });
             ProgressRecord.reliefDelivered = true;
             data.armyHp = data.companies.Sum(c => c.hp);
         }
@@ -89,11 +89,14 @@ public partial class CitySimulation {
         }
     }
 
-    void FoundCampaign() {
-        data.progress = new CampaignProgress();
-        data.year = Adventure.year;
-        data.coins = Adventure.funds;
-        var layout = Adventure.layout;
+    void FoundStart() {
+        var layout = Start.layout;
+        data.progress = Adventure == null ? null : new CampaignProgress {
+            lifecycle = "active", bargain = "undecided", raid = "dormant"
+        };
+        data.year = layout.year;
+        data.month = layout.month;
+        data.coins = layout.funds;
         data.cx = layout.cameraX;
         data.cz = layout.cameraZ;
         foreach (var road in layout.roads) {
@@ -101,18 +104,20 @@ public partial class CitySimulation {
             for (int i = 0; i < road.length; i++) PlaceFoundingSite("road", road.x + i * road.dx, road.z + i * road.dz);
         }
         foreach (var plot in layout.sites) {
-            var site = PlaceFoundingSite(plot.key, plot.x, plot.z);
+            var site = PlaceFoundingSite(plot.key, plot.x, plot.z, plot.rotated);
             site.people = plot.people;
             site.level = plot.level;
             site.vendors = plot.vendors;
             site.health = 100;
             if (plot.key == "house") {
                 CampaignCatalogue.Require(plot.people >= 0 && plot.people <= housing[plot.level].capacity, "Founding occupants");
-                site.water = 12;
+                site.awaitingHousehold = plot.people == 0;
+                site.water = plot.people > 0 ? 12 : 0;
             }
         }
         foreach (var stock in layout.stock) data.goods[Array.IndexOf(Goods,stock.good)] = stock.loads;
         Refresh();
+        if (Adventure == null) return;
         CampaignCatalogue.Require(data.sites.All(s => s.net == data.sites[0].net), Adventure.id + " road access");
         string[] essential=Adventure.id=="broken-route" ?
             new[]{"house","wheat","granary","trade","store","armor","olive","grower","press","maintenance","tax"} :
@@ -124,13 +129,13 @@ public partial class CitySimulation {
             !data.sites.Any(s=>s.key=="bronze") && data.goods[7]==0,"Argolid metal and oil sources");
         if (Adventure.id == "coastal-watch") {
             CampaignCatalogue.Require(Population<40 && data.goods[12]==0 && layout.landing.x!=layout.inland.x &&
-                data.sites.Any(s=>s.key=="fish" && s.workers>0), "Messenian harbor sources");
-
+                data.sites.Any(s=>s.key=="fish" && s.workers>0) && data.sites.Any(s=>s.key=="market" && s.workers>0),
+                "Messenian harbor sources");
         }
     }
-    Site PlaceFoundingSite(string key, int x, int z) {
-        CampaignCatalogue.Require(CanPlace(key,x,z,false,out var why), Adventure.id + " " + key + " " + why);
-        return Add(key,x,z);
+    Site PlaceFoundingSite(string key, int x, int z, bool rotated = false) {
+        CampaignCatalogue.Require(CanPlace(key,x,z,rotated,out var why), Start.id + " " + key + " " + why);
+        return Add(key,x,z,rotated);
     }
 
     public bool AdvanceCampaign(string bargain = null) {
@@ -148,10 +153,9 @@ public partial class CitySimulation {
                 bargain=p.bargain, defense=p.raid, relief=p.reliefDelivered };
             p.lifecycle = "victorious";
             data.won = true;
-            sound?.Invoke("campaign_victory");
+            sound?.Invoke(CityCue.Ending);
         } else {
             data.episode++;
-            data.episodeMonth = 0;
             p.oilSold = p.bronzeBought = p.armorMade = p.wheatBought = p.fishServed = 0;
             if (Chapter.entry == "arrivals") {
                 p.waiting = Adventure.arrivals;
@@ -162,7 +166,7 @@ public partial class CitySimulation {
                 p.integrity = Adventure.integrity;
                 p.deadline = CityMonths + Adventure.warningMonths;
             }
-            sound?.Invoke("mission_victory");
+            sound?.Invoke(CityCue.Chapter);
         }
         return true;
     }
@@ -171,6 +175,7 @@ public partial class CitySimulation {
         if (Adventure?.id!="broken-route" || data.episode!=2 || ProgressRecord.lifecycle!="active") return false;
         int target=Chapter.goals.Single(g=>g.kind=="shipment").target;
         if (ProgressRecord.armorSent==target) { News="The harbor already received its armor."; return false; }
+        if (ProgressRecord.localArmorProduced < target) { News="Produce "+target+" armor in this city before dispatch."; return false; }
         if (data.goods[7]<target) { News="The harbor needs "+target+" armor. The city holds "+data.goods[7]+"."; return false; }
         ProgressRecord.armorSent=Withdraw(7,target);
         News="Dispatched "+target+" armor to the allied harbor.";
@@ -193,9 +198,12 @@ public partial class CitySimulation {
             (h.displaced==0 || h.key=="house" || h.key=="elite")),"residents and goods");
         Require(!p.routes.Contains("arcadia") && (episode==0 || p.routes.Contains(coastal?"methone":"alashiya")),"opened trade partners");
         Require(p.kytheraReceived==0 || !coastal && episode==2 && p.routes.Contains("kythera"),"replacement trade");
+        Require(coastal ? p.localArmorProduced == 0 :
+            p.localArmorProduced >= p.armorMade && (long)p.armorSent + data.goods[7] <= p.localArmorProduced, "local armor receipts");
         Require(p.armorSent==0 || !coastal && episode==2 && p.armorSent==4,"armor dispatch");
         Require((episode==0 && !coastal || p.oilSold==0) && (!coastal && episode<2 || p.bronzeBought==0) &&
             (!coastal && episode==1 || p.armorMade==0) && (coastal && episode==0 || p.fishServed==0 && p.wheatBought==0),"episode receipts");
+        Require(coastal ? p.fishLanded>=(long)data.goods[12]+p.fishServed : p.fishLanded==0,"local fish receipts");
         long displaced=data.sites.Sum(h=>(long)h.displaced);
         Require(BargainDue ? p.waiting+displaced==Adventure.arrivals : p.waiting==0 && displaced==0,"resettlement queue");
         bool finalCoast=coastal && episode==2;
@@ -209,14 +217,15 @@ public partial class CitySimulation {
             p.raid=="dormant","raid stage");
         bool landed=finalCoast && p.raid!="preparing";
         Require(p.reliefDelivered==(landed && p.bargain=="sent") && (!p.engaged || landed) &&
+            (!p.alliesEngaged || p.reliefDelivered && p.engaged) &&
             Defeated==(p.raid=="sacked" || p.raid=="defenders-lost"),"defense outcome");
         Require(finalCoast ? !double.IsNaN(p.deadline) && !double.IsInfinity(p.deadline) &&
             (landed ? p.deadline<=CityMonths+.00001 : p.deadline>=CityMonths-.00001 && p.deadline<=CityMonths+Adventure.warningMonths+.00001)
             && p.integrity>=0 && p.integrity<=Adventure.integrity : p.deadline==0 && p.integrity==0,"warning and harbor");
         bool attackers=landed && p.raid!="repelled";
         Require(attackers ? data.raiders==Adventure.raiders && data.enemyHp>0 &&
-            data.enemyHp<=data.raiders*figures["Non Player Greek Hoplite"].hp && data.invaderPlaced && WithinMap(data.invaderX,data.invaderZ) :
-            data.raiders==0 && !data.invaderPlaced,"invaders");
+            data.enemyHp<=data.raiders*figures["Raider"].hp && data.invaderPlaced && WithinMap(data.invaderX,data.invaderZ) :
+            data.raiders==0 && data.enemyHp==0 && !data.invaderPlaced,"invaders");
         Require(!finalCoast || ((p.integrity==0)==(p.raid=="sacked") &&
             (p.raid!="defenders-lost" || p.engaged && data.companies.Count==0)),"harbor loss");
         if(data.won){
@@ -226,5 +235,5 @@ public partial class CitySimulation {
         }else Require(string.IsNullOrEmpty(p.ending?.adventureId),"unearned ending");
     }
 
-    bool WithinMap(float x,float z) => x>=0 && z>=0 && x<land.size && z<land.size;
+    bool WithinMap(float x,float z) => x>=0 && z>=0 && x<land.width && z<land.depth;
 }

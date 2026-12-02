@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 public partial class CitySimulation {
-    public const int StorageLimit = 32;
+    public static int StorageLimit => RulesFile.Current.storageLimit;
     readonly List<Site> stores = new List<Site>();
     readonly int[] unassigned = new int[Goods.Length];
 
@@ -102,6 +102,11 @@ public partial class CitySimulation {
 
     bool ServeHouseholdFood(Site market, Site house) {
         if ((market.vendors & 1) == 0 || house.food >= 3) return false;
+        if (Lesson!=null) {
+            if (house.people==0 || market.workers==0 || market.net<0 || house.net!=market.net || WithdrawFood(1,market.net)!=1) return false;
+            ObserveTutorialDelivery(house);
+            return true;
+        }
         if (Adventure?.id != "coastal-watch") return WithdrawFood(1, market.net) == 1;
         if (house.people == 0 || market.workers == 0 || market.net < 0 || house.net != market.net) return false;
         void Served(Site shelf, int good, int loads) {

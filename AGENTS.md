@@ -12,7 +12,7 @@
 
 From the repository root, run `make help` to list commands. Use `make doctor` to check build prerequisites, `make build` to rebuild both players, and `make validate` for a rebuild followed by the standalone tests and mechanics comparison. Use `make test` to verify an existing build.
 
-For the underlying commands below, run `cd app` from the repository root. Use Unity 6000.6.10f1 with macOS build support. On a fresh checkout, run `Tools/import_disc.sh "/path/to/Zeus"` with CMake and Python 3 installed. Point it at your original installation media folder containing `data1.cab`. Keep imported game files and builds containing them private.
+For the underlying commands below, run `cd app` from the repository root. Use Unity 6000.6.10f1 with macOS build support. Use the tracked standalone content on a fresh checkout. Qualify from an empty Library and build directory with `make doctor`, `make validate` and `make build-windows`. Follow the native install and content reconciliation steps in `specs/002-standalone-release/quickstart.md`. Historical imports are optional and private. `make private-import DISC="/path/to/Zeus"` extracts owner media under `.private-edition/import/` outside the Unity project.
 
 ```sh
 UNITY="/Applications/Unity/Hub/Editor/6000.6.10f1/Unity.app/Contents/MacOS/Unity"

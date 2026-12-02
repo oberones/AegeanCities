@@ -1,7 +1,7 @@
 from pathlib import Path
 import json
 import re
-app=Path(__file__).resolve().parents[1]
+app = Path(__file__).resolve().parents[2] / '.private-edition/import'
 rules=json.loads((app/'Assets/Resources/CityRules.json').read_text())
 plans={p['key']:p for p in json.loads((app/'Assets/Resources/MonumentPlans.json').read_text())['items']}
 values=[]
@@ -87,7 +87,7 @@ value('Relief expedition duration','diplomacy',3,'months')
 # Campaign quantities are authored design estimates. The original difficulty tables
 # still supply the workers, soldiers and production mechanics used to earn them.
 campaign_path = 'Assets/Resources/Campaigns/Mycenaean.json'
-campaigns = json.loads((app / campaign_path).read_text())['adventures']
+campaigns = json.loads((app / campaign_path).read_text())['adventures'] if (app / campaign_path).exists() else []
 observed_group = 'Mycenaean campaign observations'
 
 def campaign_value(name, group, number, unit):

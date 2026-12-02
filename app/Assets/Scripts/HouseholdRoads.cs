@@ -10,13 +10,10 @@ internal sealed class HouseholdRoads {
     BoundarySide[] sides;
 
     sealed class BoundarySide {
-        public Vector2Int outward;
-        public int extent = int.MinValue;
         public readonly List<int> boundary = new List<int>();
         public readonly Dictionary<int, int> approaches = new Dictionary<int, int>();
         public int[] parent, distance;
 
-        public int Projection(int x, int z) => x * outward.x + z * outward.y;
 
         public float DistanceSquared(Vector2 home, int size) {
             float best = float.PositiveInfinity;
@@ -34,28 +31,11 @@ internal sealed class HouseholdRoads {
     }
 
     BoundarySide[] FindSides() {
-        var result = new BoundarySide[4];
-        for (int i = 0; i < result.Length; i++) {
-            var normal = CitySimulation.Dirs[i];
-            // Disc maps have four diagonal edges inside a square array of terrain.
-            if (city.data.map >= 0) normal += CitySimulation.Dirs[(i + 1) % 4];
-            result[i] = new BoundarySide { outward = normal };
-        }
-        var border = new List<int>();
-        for (int i = 0; i < land.cells.Length; i++) {
-            if (land.cells[i] == Land.Outside || !AtBoundary(i)) continue;
-            border.Add(i);
-            foreach (var side in result)
-                side.extent = Math.Max(side.extent, side.Projection(i % land.size, i / land.size));
-        }
-        foreach (int tile in border) {
-            int x = tile % land.size, z = tile / land.size;
-            int closest = int.MaxValue;
-            foreach (var side in result) closest = Math.Min(closest, side.extent - side.Projection(x,z));
-            foreach (var side in result)
-                if (side.extent - side.Projection(x,z) == closest) side.boundary.Add(tile);
-        }
-        return result;
+        return land.arrivals.Select(point => {
+            var side = new BoundarySide();
+            side.boundary.Add(land.Index(point.x, point.y));
+            return side;
+        }).ToArray();
     }
 
     void BuildRoutes(BoundarySide side) {
@@ -106,21 +86,13 @@ internal sealed class HouseholdRoads {
     }
 
     int Neighbor(int tile, Vector2Int direction) {
-        int x = tile % land.size + direction.x, z = tile / land.size + direction.y;
-        return x >= 0 && z >= 0 && x < land.size && z < land.size ? land.Index(x,z) : -1;
-    }
-
-    bool AtBoundary(int tile) {
-        foreach (var dir in CitySimulation.Dirs) {
-            int next = Neighbor(tile, dir);
-            if (next < 0 || land.cells[next] == Land.Outside) return true;
-        }
-        return false;
+        int x = tile % land.width + direction.x, z = tile / land.width + direction.y;
+        return x >= 0 && z >= 0 && x < land.width && z < land.depth ? land.Index(x,z) : -1;
     }
 
     bool Passable(int tile) {
         var site = city.grid[tile];
-        return site != null ? site.Road : land.Buildable(tile % land.size,tile / land.size);
+        return site != null ? site.Road : land.Buildable(tile % land.width,tile / land.width);
     }
 
     bool CanStep(int a, int b) => Passable(b) &&
@@ -136,7 +108,7 @@ internal sealed class HouseholdRoads {
         int gate = -1, bestApproach = int.MaxValue, bestTravel = int.MaxValue;
         float bestSide = float.PositiveInfinity;
         var center = home.Center;
-        var ranked = sides.Select(side => (side, proximity: side.DistanceSquared(center,land.size)))
+        var ranked = sides.Select(side => (side, proximity: side.DistanceSquared(center,land.width)))
             .OrderBy(entry => entry.proximity);
         foreach (var (side, proximity) in ranked) {
             if (proximity > bestSide) break;

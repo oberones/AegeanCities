@@ -2,19 +2,20 @@ using System.Linq;
 using UnityEngine;
 
 public partial class AegeanGame {
-    static readonly string[] CharacterGroups={"Citizens","Soldiers","Gods","Heroes","Creatures","Animals"};
+    string[] characterGroups;
     int galleryGroup,galleryIndex,galleryMotion;
     float galleryAngle=153;
     Vector2 galleryScroll;
 
     void CharacterGallery(float x,float y,float w){
-        float tab=(w-25)/6;
-        for(int i=0;i<CharacterGroups.Length;i++){
-            if(B(new Rect(x+i*(tab+5),y,tab,29),CharacterGroups[i],false,galleryGroup==i)&&galleryGroup!=i){
+        if (characterGroups == null) characterGroups = CityCharacters.All.Select(f => f.group).Distinct().ToArray();
+        float tab=(w-5*(characterGroups.Length-1))/characterGroups.Length;
+        for(int i=0;i<characterGroups.Length;i++){
+            if(B(new Rect(x+i*(tab+5),y,tab,29),characterGroups[i],false,galleryGroup==i)&&galleryGroup!=i){
                 galleryGroup=i;galleryIndex=galleryMotion=0;galleryScroll=Vector2.zero;
             }
         }
-        var figures=CityCharacters.All.Where(f=>f.group==CharacterGroups[galleryGroup]).ToArray();
+        var figures=CityCharacters.All.Where(f=>f.group==characterGroups[galleryGroup]).ToArray();
         y+=40;const float left=182;
         var list=new Rect(x,y,left,392);
         galleryScroll=GUI.BeginScrollView(list,galleryScroll,new Rect(0,0,left-19,figures.Length*32));

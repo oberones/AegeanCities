@@ -12,9 +12,11 @@ app = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(app/'Tools/formats-reference/tools'))
 import pakfile, sg3, scenario_reader, tutorial_reader
 
-disc = Path(os.environ.get('AEGEAN_DISC', '/Users/oberon/Downloads/zeus')).resolve()
-cab = app/'Tools/disc/Executable'
-res = app/'Assets/Resources'
+private = app.parent / '.private-edition/import'
+disc = Path(os.environ['AEGEAN_DISC']).resolve()
+cab = private/'disc/Executable'
+res = private/'Assets/Resources'
+res.mkdir(parents=True, exist_ok=True)
 credits = {}
 def used(path, role):
     if path.is_relative_to(cab):
@@ -201,14 +203,6 @@ for p in sorted((cab/'Audio/Wavs').glob('G_*_sanctify.wav')):
 p=cab/'Model/Figure_model_normal.txt';used(p,'Combat and walker ratings')
 p=cab/'Audio/music.txt';used(p,'Music sequence')
 used(disc/'ReadMe.txt','Controls and city rules')
-# Refresh the disc inventory while preserving the hand-written credits around it.
-credits_path = app / 'CREDITS.md'
-inventory_heading = '## Original files and their uses\n'
-artwork_heading = '## Project artwork and import tools\n'
-intro, inventory = credits_path.read_text().split(inventory_heading, 1)
-_, artwork = inventory.split(artwork_heading, 1)
 entries = '\n'.join(f'- `{path}` — {role}.' for path, role in sorted(credits.items()))
-credits_path.write_text(
-    f'{intro}{inventory_heading}\nSource root: {disc}\n\n{entries}\n\n{artwork_heading}{artwork}'
-)
-print(len(maps),'maps',len(rules),'building rules',len(houses),'housing records')
+(private / 'CREDITS.md').write_text('# Private import inventory\n\n' + entries + '\n')
+print(len(maps), 'maps written to', res)

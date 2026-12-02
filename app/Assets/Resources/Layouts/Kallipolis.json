@@ -1,0 +1,103 @@
+{
+  "id": "Kallipolis",
+  "landscapeId": "Kallipolis",
+  "landscapeRevision": 1,
+  "year": 1196,
+  "month": 0,
+  "funds": 2450,
+  "cameraX": 26,
+  "cameraZ": 25,
+  "roads": [
+    {
+      "x": 16,
+      "z": 25,
+      "dx": 1,
+      "dz": 0,
+      "length": 18
+    }
+  ],
+  "sites": [
+    {
+      "key": "house",
+      "x": 16,
+      "z": 23,
+      "people": 12,
+      "level": 1
+    },
+    {
+      "key": "house",
+      "x": 18,
+      "z": 23,
+      "people": 12,
+      "level": 1
+    },
+    {
+      "key": "house",
+      "x": 26,
+      "z": 23,
+      "people": 12,
+      "level": 1
+    },
+    {
+      "key": "house",
+      "x": 28,
+      "z": 23,
+      "people": 12,
+      "level": 1
+    },
+    {
+      "key": "fish",
+      "x": 20,
+      "z": 26
+    },
+    {
+      "key": "granary",
+      "x": 23,
+      "z": 26
+    },
+    {
+      "key": "market",
+      "x": 21,
+      "z": 22,
+      "vendors": 1
+    },
+    {
+      "key": "well",
+      "x": 24,
+      "z": 23
+    },
+    {
+      "key": "maintenance",
+      "x": 26,
+      "z": 26
+    },
+    {
+      "key": "tax",
+      "x": 28,
+      "z": 26
+    },
+    {
+      "key": "wheat",
+      "x": 30,
+      "z": 26
+    }
+  ],
+  "expansion": [
+    {
+      "key": "house",
+      "x": 30,
+      "z": 23
+    },
+    {
+      "key": "house",
+      "x": 32,
+      "z": 23
+    }
+  ],
+  "stock": [
+    {
+      "good": "Wheat",
+      "loads": 8
+    }
+  ]
+}

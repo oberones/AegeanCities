@@ -1,0 +1,19 @@
+{
+  "id": "TutorialTown",
+  "landscapeId": "Argolid",
+  "landscapeRevision": 1,
+  "year": 1198,
+  "month": 0,
+  "funds": 750,
+  "cameraX": 23,
+  "cameraZ": 23,
+  "target": {"x":26,"y":23},
+  "roads": [{"x":18,"z":23,"dx":1,"dz":0,"length":8}],
+  "sites": [
+    {"key":"granary","x":18,"z":20},
+    {"key":"market","x":21,"z":20},
+    {"key":"house","x":27,"z":23}
+  ],
+  "expansion": [{"key":"house","x":19,"z":24}],
+  "stock": [{"good":"Wheat","loads":8}]
+}

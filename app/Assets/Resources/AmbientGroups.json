@@ -1,0 +1,84 @@
+{
+  "cues": [
+    {
+      "key": "score",
+      "clips": [
+        "lines-of-sail",
+        "evening-kilns"
+      ]
+    },
+    {
+      "key": "alarm",
+      "clips": [
+        "clay-standards"
+      ]
+    },
+    {
+      "key": "inspect",
+      "clips": [
+        "reed-tap"
+      ]
+    },
+    {
+      "key": "build",
+      "clips": [
+        "pegs-seated"
+      ]
+    },
+    {
+      "key": "clear",
+      "clips": [
+        "stones-fall"
+      ]
+    },
+    {
+      "key": "briefing",
+      "clips": [
+        "ledger-open"
+      ]
+    },
+    {
+      "key": "chapter",
+      "clips": [
+        "chapter-seal"
+      ]
+    },
+    {
+      "key": "ending",
+      "clips": [
+        "harbor-home"
+      ]
+    },
+    {
+      "key": "blessing",
+      "clips": [
+        "oil-lamp"
+      ]
+    },
+    {
+      "key": "surf",
+      "clips": [
+        "inlet",
+        "outer-water"
+      ]
+    },
+    {
+      "key": "port",
+      "clips": [
+        "boat-timbers"
+      ]
+    },
+    {
+      "key": "town",
+      "clips": [
+        "courtyard"
+      ]
+    },
+    {
+      "key": "field",
+      "clips": [
+        "field-wind"
+      ]
+    }
+  ]
+}

@@ -74,9 +74,9 @@ public partial class CityView {
         foreach (var site in targets.sites) Tint(site.x, site.z, site.W, site.H);
         foreach (var tree in targets.woods) Tint(tree.x, tree.y, 1, 1);
     }
-    Mesh Model(string key,int level,int seed,int width=0,int depth=0){
-        string id=key+level+"."+seed+"."+width+"."+depth; if(models.TryGetValue(id,out var result))return result;
-        var m=new CityMesh();var rule=sim.rules[key];m.Building(key,width>0?width:rule.w,depth>0?depth:rule.h,level,seed);result=m.Finish(key);models[id]=result;own.Add(result);return result;
+    Mesh Model(string key,int level,int seed){
+        string id=key+level+"."+seed; if(models.TryGetValue(id,out var result))return result;
+        var m=new CityMesh();var rule=sim.rules[key];m.Building(key,rule.w,rule.h,level,seed);result=m.Finish(key);models[id]=result;own.Add(result);return result;
     }
     GameObject Shape(string name,Mesh mesh,Material mat,Transform parent){
         var go=new GameObject(name);go.transform.SetParent(parent,false);go.AddComponent<MeshFilter>().sharedMesh=mesh;go.AddComponent<MeshRenderer>().sharedMaterial=mat;return go;
@@ -101,9 +101,9 @@ public partial class CityView {
         preview.targetTexture=null;Object.Destroy(cameraGo);
     }
     void MakeAtlas(){
-        if(minimap==null)minimap=new Texture2D(sim.land.size,sim.land.size,TextureFormat.RGBA32,false){filterMode=FilterMode.Bilinear};
-        int n=sim.land.size;var pixels=new Color32[n*n];
-        for(int z=0;z<n;z++)for(int x=0;x<n;x++){
+        if(minimap==null)minimap=new Texture2D(sim.land.width,sim.land.depth,TextureFormat.RGBA32,false){filterMode=FilterMode.Bilinear};
+        int n=sim.land.width;var pixels=new Color32[sim.land.cells.Length];
+        for(int z=0;z<sim.land.depth;z++)for(int x=0;x<n;x++){
             var land=sim.land.Get(x,z);Color c=LandColor(x,z,land);var s=sim.At(x,z);
             if(s!=null)c=s.awaitingHousehold?CityMesh.Sand:s.Road?CityMesh.Cream:s.key=="temple"?CityMesh.Marble:CityMesh.Roof;
             pixels[z*n+x]=c;
@@ -132,15 +132,15 @@ public partial class CityView {
     }
     void DropChunk(GameObject go){Object.Destroy(go.GetComponent<MeshFilter>().sharedMesh);Object.Destroy(go);}
     GameObject Chunk(int cx,int cz){
-        var m=new CityMesh();int n=sim.land.size;
-        for(int z=cz*12;z<Math.Min(n,(cz+1)*12);z++)for(int x=cx*12;x<Math.Min(n,(cx+1)*12);x++){
+        var m=new CityMesh();int n=sim.land.width;
+        for(int z=cz*12;z<Math.Min(sim.land.depth,(cz+1)*12);z++)for(int x=cx*12;x<Math.Min(n,(cx+1)*12);x++){
             var type=sim.land.Get(x,z);float y=sim.land.Y(x,z),v=CityLand.Hash(x,z);Color c=LandColor(x,z,type);
             if(type==Land.Outside)continue;
             m.origin=new Vector3(x,y,z);float lo=-.5f,hi=.5f;
             var a=new Vector3(lo,0,lo);var b=new Vector3(lo,0,hi);var e=new Vector3(hi,0,hi);var d=new Vector3(hi,0,lo);
             m.Face(a,b,e,c,d);
             if(type==Land.Water){
-                if(sim.data.map<0&&((x==22&&z==38)||(x==19&&z==43)||(x==23&&z==46)))m.Boat(0,0,x*13,1.04f,x!=23);
+                if (sim.land.approaches.Contains(new Vector2Int(x,z))) m.Boat(0,0,x*13,1.04f,true);
                 if(v>.42f){float s=CityLand.Hash(x,z,7);m.Box(s*.42f-.21f,.009f,v*.4f-.2f,.08f+v*.51f,.006f,.018f,Color.Lerp(c,CityMesh.Cream,.14f+v*.16f));}
                 foreach(var dir in CitySimulation.Dirs){var beside=sim.land.Get(x+dir.x,z+dir.y);if(beside!=Land.Water&&beside!=Land.Outside){m.Box(dir.x*.44f,.022f,dir.y*.44f,dir.x==0?.96f:.115f,.018f,dir.y==0?.96f:.115f,Paint("b7d6bb"));}}
             }else{
@@ -158,7 +158,7 @@ public partial class CityView {
         foreach(var s in sites.Keys.Where(k=>!sim.data.sites.Contains(k)).ToArray()){Object.Destroy(sites[s]);sites.Remove(s);}
         foreach(var s in sim.data.sites){
             if(sites.ContainsKey(s)&&!sim.changed.Contains(s))continue;
-            var mesh=Model(s.key,s.awaitingHousehold ? -1 : s.level,(s.x*13+s.z)%5,s.width,s.depth);
+            var mesh=Model(s.key,s.awaitingHousehold ? -1 : s.level,(s.x*13+s.z)%5);
             if(!sites.TryGetValue(s,out var go)){
                 go=Shape(s.rule.label,mesh,stone,root.transform);sites[s]=go;
                 if(!s.Road){go.layer=SiteLayer;go.AddComponent<MeshCollider>();}
@@ -172,14 +172,14 @@ public partial class CityView {
     public void CameraMove(float panelWidth){
         panel=panelWidth;float frac=Mathf.Clamp(panel/Screen.width,.15f,.42f);
         camera.rect=new Rect(0,0,1-frac,1);camera.orthographicSize=zoom;camera.transform.rotation=Quaternion.Euler(34,-45,0);
-        center=new Vector2(Mathf.Clamp(center.x,0,sim.land.size-1),Mathf.Clamp(center.y,0,sim.land.size-1));
+        center=new Vector2(Mathf.Clamp(center.x,0,sim.land.width-1),Mathf.Clamp(center.y,0,sim.land.depth-1));
         Vector3 p=new Vector3(center.x,sim.land.Y(Mathf.RoundToInt(center.x),Mathf.RoundToInt(center.y)),center.y);
         camera.transform.position=p-camera.transform.forward*68;
         int cx=(int)center.x/12,cz=(int)center.y/12,r=Mathf.CeilToInt(zoom*(Mathf.Max(camera.aspect,1)+1)/12)+1;
         if(cx==lastX&&cz==lastZ&&r==lastRadius)return;lastX=cx;lastZ=cz;lastRadius=r;
         foreach(var k in chunks.Keys.Where(k=>Math.Abs(k.x-cx)>r+1||Math.Abs(k.y-cz)>r+1).ToArray()){DropChunk(chunks[k]);chunks.Remove(k);}
-        int end=(sim.land.size-1)/12;
-        for(int z=Mathf.Max(0,cz-r);z<=Mathf.Min(end,cz+r);z++)for(int x=Mathf.Max(0,cx-r);x<=Mathf.Min(end,cx+r);x++){var key=new Vector2Int(x,z);if(!chunks.ContainsKey(key))chunks[key]=Chunk(x,z);}
+        int end=(sim.land.width-1)/12;
+        for(int z=Mathf.Max(0,cz-r);z<=Mathf.Min((sim.land.depth-1)/12,cz+r);z++)for(int x=Mathf.Max(0,cx-r);x<=Mathf.Min(end,cx+r);x++){var key=new Vector2Int(x,z);if(!chunks.ContainsKey(key))chunks[key]=Chunk(x,z);}
     }
     public Vector2Int Pick(Vector2 screen){
         var ray=camera.ScreenPointToRay(screen);var v=ray.origin+ray.direction*(-ray.origin.y/ray.direction.y);

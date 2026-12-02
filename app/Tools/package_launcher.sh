@@ -12,3 +12,19 @@ done
 /usr/bin/clang++ "$@" -std=c++17 -mmacosx-version-min=12.0 "$root/Tools/QuietLaunch.mm" "$frameworks/UnityPlayer.dylib" -framework AppKit -o "$root/Build/CityLauncher"
 /bin/mv "$root/Build/CityLauncher" "$bundle/Contents/MacOS/$exe"
 /usr/bin/codesign --force --sign - "$bundle"
+/usr/bin/codesign --verify --strict "$bundle"
+"${PYTHON:-python3}" - "$root" "$exe" <<'PY'
+import hashlib
+import json
+import sys
+from pathlib import Path
+root = Path(sys.argv[1])
+evidence = root / 'Logs/standalone/packages/macos-checks'
+expected = evidence / 'expected.json'
+members = [f'Contents/MacOS/{sys.argv[2]}', 'Contents/_CodeSignature/CodeResources']
+bundle = root / 'Build/Game.app'
+signed = {name: hashlib.sha256((bundle / name).read_bytes()).hexdigest() for name in members}
+receipt = {'buildId': json.loads(expected.read_text())['buildId'],
+           'expectedSha256': hashlib.sha256(expected.read_bytes()).hexdigest(), 'members': signed}
+(evidence / 'launcher.json').write_text(json.dumps(receipt, indent=2) + '\n')
+PY

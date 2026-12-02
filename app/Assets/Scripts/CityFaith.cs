@@ -15,7 +15,7 @@ public partial class CitySimulation {
             return;
         }
         data.pendingBlessings |= 1 << patron;
-        data.prayerMonths[patron] = 12;
+        data.prayerMonths[patron] = 9;
         if (!Grant(patron)) News = Gods[patron] + " heard your prayer and will help when the city needs it.";
     }
 
@@ -28,21 +28,19 @@ public partial class CitySimulation {
                 data.invaderPlaced = false;
                 effect = patron == 0 ? "drove the invaders away." : "sent Talos to drive away the invaders.";
                 break;
-            case 1:
-                if (Adventure?.id=="coastal-watch") return false;
-                if (Deliver(12, 12) == 0) return false;
-                effect = "brought fresh fish to the granaries."; break;
-            case 2:
-                if (Deliver(0, 32) == 0) return false;
-                effect = "filled the granaries with wheat."; break;
-            case 3:
-                if (!data.sites.Any(s => s.people > 0 && s.health < 100)) return false;
-                foreach (var s in data.sites.Where(s => s.people > 0)) s.health = 100;
-                effect = "restored the health of the city."; break;
-            case 4:
-                if (Deliver(16, 12) == 0) return false;
-                effect = "sent meat to the granaries."; break;
-            case 5: return false; // Reserved for the next expedition.
+            case 1: case 10:
+                int seaGood = patron == 1 ? 17 : 9;
+                if (Deliver(seaGood,5) == 0) return false;
+                effect = "brought " + Goods[seaGood].ToLowerInvariant() + " to the port."; break;
+            case 2: case 4:
+                int landGood = patron == 2 ? 0 : 16;
+                if (Deliver(landGood,6) == 0) return false;
+                effect = "brought " + Goods[landGood].ToLowerInvariant() + " to the granaries."; break;
+            case 3: case 5:
+                var weary = data.sites.Where(site => site.people > 0 && site.health < 100).ToArray();
+                if (weary.Length == 0) return false;
+                foreach (var home in weary) home.health = Math.Min(100, home.health + 30);
+                effect = "restored strength to the neighborhood."; break;
             case 6:
                 int arrivals = 0;
                 foreach (var s in data.sites.Where(s => s.net >= 0 && (s.key == "house" || s.key == "elite" && s.level > 0))) {
@@ -52,21 +50,17 @@ public partial class CitySimulation {
                 }
                 if (arrivals == 0) return false;
                 Staff(); effect = "found homes for " + arrivals + " residents."; break;
-            case 7:
-                if (data.requestQty == 0) return false;
-                CompleteRequest(); effect = "fulfilled the city's outstanding request."; break;
-            case 8:
-                if (Deliver(2, 12) + Deliver(3, 12) == 0) return false;
-                effect = "brought olives and oil to storage."; break;
-            case 10:
-                if (Deliver(9, 12) == 0) return false;
-                effect = "filled the wine casks."; break;
-            default: data.coins += 500; effect = "added 500 drachmas to the treasury."; break;
+            case 7: case 8:
+                foreach (var site in data.sites) { site.risk /= 2; site.wear /= 2; }
+                effect = "brought craftspeople to repair the town."; break;
+            default:
+                data.coins += 145;
+                effect = "sent 145 drachmas to the treasury."; break;
         }
         data.pendingBlessings &= ~(1 << patron);
         var sanctuary=data.sites.FirstOrDefault(s=>IsSanctuary(s.key)&&God(s.key)==patron);
         if(sanctuary!=null)blessingShown?.Invoke(patron,sanctuary);
-        sound?.Invoke("g_"+Gods[patron].ToLowerInvariant()+"_sanctify");
+        sound?.Invoke(CityCue.Blessing);
         News = Gods[patron] + " " + effect;
         return true;
     }

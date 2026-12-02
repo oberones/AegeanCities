@@ -1,0 +1,89 @@
+{
+  "stage": "ga",
+  "starts": [
+    {
+      "id": "broken-route",
+      "title": "The Broken Route",
+      "preview": "The palace at Mycenae relies on this Argolid port for oil exports and bronze.",
+      "mode": "campaign",
+      "landscapeId": "Argolid",
+      "landscapeRevision": 1,
+      "layoutId": "ArgolidPort",
+      "ruleset": "aegean-coast-1",
+      "adventureId": "broken-route",
+      "difficulties": [
+        "VeryEasy",
+        "Easy",
+        "Normal",
+        "Hard",
+        "Impossible"
+      ]
+    },
+    {
+      "id": "coastal-watch",
+      "title": "The Coastal Watch",
+      "preview": "A Messenian fishing town must feed displaced families and defend its harbor.",
+      "mode": "campaign",
+      "landscapeId": "Messenia",
+      "landscapeRevision": 1,
+      "layoutId": "CoastalWatch",
+      "ruleset": "aegean-coast-1",
+      "adventureId": "coastal-watch",
+      "difficulties": [
+        "VeryEasy",
+        "Easy",
+        "Normal",
+        "Hard",
+        "Impossible"
+      ]
+    },
+    {
+      "id": "tutorial",
+      "title": "Tutorial",
+      "preview": "Welcome the first household to a small Argolid village. Connect its plot to the street and bring wheat from the village granary to its door.",
+      "mode": "tutorial",
+      "lessonId": "first-household",
+      "landscapeId": "Argolid",
+      "landscapeRevision": 1,
+      "layoutId": "TutorialTown",
+      "ruleset": "aegean-coast-1",
+      "difficulties": [
+        "Normal"
+      ]
+    },
+    {
+      "id": "kallipolis",
+      "title": "Kallipolis",
+      "preview": "Families on the south quay already fish, farm and trade. Extend the waterfront or build on the terraces above it.",
+      "mode": "town",
+      "landscapeId": "Kallipolis",
+      "landscapeRevision": 1,
+      "layoutId": "Kallipolis",
+      "ruleset": "aegean-coast-1",
+      "difficulties": [
+        "VeryEasy",
+        "Easy",
+        "Normal",
+        "Hard",
+        "Impossible"
+      ]
+    },
+    {
+      "id": "open-play",
+      "title": "Open play",
+      "preview": "Choose where the first families settle beside a tidal inlet. A landing, granary and food stall await their crews. Govern at your own pace.",
+      "mode": "open",
+      "landscapeId": "OpenPlay",
+      "landscapeRevision": 1,
+      "layoutId": "OpenPlay",
+      "ruleset": "aegean-coast-1",
+      "difficulties": [
+        "VeryEasy",
+        "Easy",
+        "Normal",
+        "Hard",
+        "Impossible"
+      ]
+    }
+  ]
+}

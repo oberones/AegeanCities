@@ -11,8 +11,8 @@ public partial class CitySimulation {
     public static readonly string[] PriorityNames = { "None", "Very low", "Low", "Moderate", "High", "Very high" };
     public static readonly string[] WageNames = { "Very low", "Low", "Standard", "High", "Very high" };
     public readonly int[] sectorJobs = new int[SectorNames.Length], sectorWorkers = new int[SectorNames.Length];
-    public int Workforce => Population * (45 + 5 * data.wageAdjustment) / 100;
-    public int MonthlyPayroll => Employed * (4 + data.wageAdjustment) / 32;
+    public int Workforce => Population * (balance.workerPercent + 4 * data.wageAdjustment) / 100;
+    public int MonthlyPayroll => Employed * (5 + data.wageAdjustment) / 35;
 
     static Sector SectorOf(string key) {
         switch (key) {

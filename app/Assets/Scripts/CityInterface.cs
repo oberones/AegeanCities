@@ -7,8 +7,12 @@ public partial class AegeanGame {
     static readonly Color Ink=CityMesh.C("203d40"), Navy=CityMesh.C("193638"), DeepInk=CityMesh.C("132e31"), Paper=CityMesh.C("f1e7cd"), LightPaper=CityMesh.C("faf3df"), SandInk=CityMesh.C("b4a78a"), Muted=CityMesh.C("64736b"), Brass=CityMesh.C("caa966"), Bright=CityMesh.C("f4d293"), Bone=CityMesh.C("eee8d4"), TealInk=CityMesh.C("41615a"), Rule=CityMesh.C("cdbf9e");
     string[] groups={"Civic","Food","Industry","Culture","Defense"};
     string[] groupHead={"Civic works","Food & markets","Industry & trade","Culture & faith","City defenses"};
-    Font serif,body;GUIStyle textStyle;Texture2D lettering;int[] widths;
-    [Serializable] class MetricsFile {public int[] widths;}
+    Font serif,body;GUIStyle textStyle;Texture2D lettering; MetricsFile letteringMetrics;
+    [Serializable] class MetricsFile {
+        public string alphabet;
+        public int cellWidth, cellHeight, columns, tracking, space;
+        public int[] widths;
+    }
     void Prepare(){
         if(textStyle!=null)return;
         var installed = Font.GetOSInstalledFontNames();
@@ -19,7 +23,12 @@ public partial class AegeanGame {
         serif = ChooseFont(24,"Georgia","Times New Roman","Times");
         body = ChooseFont(16,"Avenir Next","Helvetica Neue","Segoe UI","Arial");
         textStyle=new GUIStyle(GUI.skin.label){padding=new RectOffset(0,0,0,0),margin=new RectOffset(0,0,0,0)};
-        lettering=Resources.Load<Texture2D>("CityType");widths=JsonUtility.FromJson<MetricsFile>(Resources.Load<TextAsset>("TypeMetrics").text).widths;
+        lettering = Resources.Load<Texture2D>("CityType");
+        letteringMetrics = JsonUtility.FromJson<MetricsFile>(Resources.Load<TextAsset>("TypeMetrics").text);
+        if (lettering == null || letteringMetrics.widths.Length != letteringMetrics.alphabet.Length ||
+            lettering.width != letteringMetrics.cellWidth * letteringMetrics.columns ||
+            lettering.height < letteringMetrics.cellHeight * Mathf.CeilToInt((float)letteringMetrics.alphabet.Length / letteringMetrics.columns))
+            throw new InvalidDataException("Invalid harbor inscription atlas or TypeMetrics.");
     }
     void Fill(Rect r,Color c){var old=GUI.color;GUI.color=c;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;}
     void T(Rect r,string s,int size,Color color,bool title=false,bool bold=false,TextAnchor anchor=TextAnchor.MiddleLeft,bool wrap=false){
@@ -51,12 +60,23 @@ public partial class AegeanGame {
         for(int i=0;i<8;i++)Fill(new Rect(x+sz*(.12f+i*.046f),y+sz*(.31f-i*.022f),sz*(.76f-i*.092f),sz*.045f),color);
     }
     void Glyphs(float x,float y,string s,float factor,float maxW){
-        foreach(char ch in s.ToLowerInvariant()){
-            int i=ch>='a'&&ch<='z'?ch-'a':-1;
-            if(i<0){x+=6*factor;continue;}float w=widths[i];
-            if(x+w*factor>maxW)break;
-            var uv=new Rect((i%16*48f)/768,(220-(i/16+1)*44f)/220,w/768f,44/220f);
-            GUI.DrawTextureWithTexCoords(new Rect(x,y,w*factor,44*factor),lettering,uv,true);x+=(w+2)*factor;
+        var metrics = letteringMetrics;
+        string label = s.ToUpperInvariant();
+        int advance = 0;
+        foreach (char ch in label) {
+            int index = metrics.alphabet.IndexOf(ch);
+            advance += index < 0 ? metrics.space : metrics.widths[index] + metrics.tracking;
+        }
+        factor = Mathf.Min(factor,(maxW-x)/Mathf.Max(1,advance));
+        foreach (char ch in label) {
+            int index = metrics.alphabet.IndexOf(ch);
+            if (index < 0) { x += metrics.space * factor; continue; }
+            int width = metrics.widths[index];
+            float u = index % metrics.columns * metrics.cellWidth / (float)lettering.width;
+            float v = 1f - (index / metrics.columns + 1) * metrics.cellHeight / (float)lettering.height;
+            var uv = new Rect(u, v, width / (float)lettering.width, metrics.cellHeight / (float)lettering.height);
+            GUI.DrawTextureWithTexCoords(new Rect(x,y,width*factor,metrics.cellHeight*factor),lettering,uv,true);
+            x += (width + metrics.tracking) * factor;
         }
     }
     void OnGUI(){
@@ -88,12 +108,10 @@ public partial class AegeanGame {
         float side=screenW-rail;
         GUI.enabled=page==""||page=="inspect";
         Top(side);
-        Sidebar(side);DrawTutorialOverlay(side);MapHud(side);
+        Sidebar(side);MapHud(side);
         GUI.enabled=true;
         if(page!=""&&page!="inspect")Modal();
-#if AEGEAN_BUILD_CHECK
-        if(Event.current.type==EventType.Repaint)hudFrames++;
-#endif
+
     }
     void Top(float side){
         Fill(new Rect(0,0,screenW,52),DeepInk);Line(0,50,screenW,Brass);Emblem(14,6,36);
@@ -106,7 +124,7 @@ public partial class AegeanGame {
         if(B(new Rect(side+12,10,rail*.48f-12,31),"City ledger",true))Open("ledger");
         if(B(new Rect(side+rail*.48f+8,10,rail*.52f-20,31),"Menu",true))Open("menu");
     }
-    void Open(string which){page=page==which?"":which;Play("button");startNewConfirm=false;if(page=="menu")RefreshSaveAvailability();}
+    void Open(string which){page=page==which?"":which;Play(CityCue.Inspect);startNewConfirm=false;if(page=="menu")RefreshSaveAvailability();}
     void Sidebar(float x){
         float w=rail;Fill(new Rect(x,52,w,screenH-52),Paper);Fill(new Rect(x,52,3,screenH-52),Brass);
         float left=x+15,inner=w-30;
@@ -118,7 +136,7 @@ public partial class AegeanGame {
         for(int i=0;i<5;i++){
             var r=new Rect(x+3+i*tabW,126,tabW,35);Fill(r,i==category?TealInk:DeepInk);T(r,groups[i],11,i==category?Bright:Bone,false,i==category,TextAnchor.MiddleCenter);
             if(i==category)Fill(new Rect(r.x+7,r.yMax-3,r.width-14,2),Brass);
-            if(Hit(r)){category=i;palettePage=0;tool="";selected=null;page="";Play("button");}
+            if(Hit(r)){category=i;palettePage=0;tool="";selected=null;page="";Play(CityCue.Inspect);}
         }
         var all=sim.rules.Values.Where(b=>b.key!="clear"&&b.group==category&&sim.Available(b.key)).ToList();
         int pages=Mathf.Max(1,Mathf.CeilToInt(all.Count/8f));palettePage=Mathf.Clamp(palettePage,0,pages-1);
@@ -156,31 +174,28 @@ public partial class AegeanGame {
         if(B(new Rect(x+w-107,y-2,107,26),"Clear Land",false,tool=="clear"))Choose("clear");
         var r=new Rect(x,y+27,w,108);Fill(r,Navy);
         GUI.DrawTexture(r,view.minimap,ScaleMode.StretchToFill);Edge(r,Brass);
-        float nx=view.center.x/sim.land.size,nz=view.center.y/sim.land.size;float vw=Mathf.Clamp(view.zoom/sim.land.size,.035f,.27f);
+        float nx=view.center.x/sim.land.width,nz=view.center.y/sim.land.depth;float vw=Mathf.Clamp(view.zoom/sim.land.width,.035f,.27f);
         Edge(new Rect(r.x+nx*r.width-r.width*vw/2,r.y+(1-nz)*r.height-r.height*vw/2,r.width*vw,r.height*vw),Color.white);
-        if(Hit(r)){Vector2 p=Event.current.mousePosition;view.center=new Vector2((p.x-r.x)/r.width*sim.land.size,(1-(p.y-r.y)/r.height)*sim.land.size);}
+        if(Hit(r)){Vector2 p=Event.current.mousePosition;view.center=new Vector2((p.x-r.x)/r.width*sim.land.width,(1-(p.y-r.y)/r.height)*sim.land.depth);}
         if(B(new Rect(x,y+142,w*.5f-3,29),"−  Zoom out"))view.zoom=Mathf.Min(28,view.zoom+1.5f);
         if(B(new Rect(x+w*.5f+3,y+142,w*.5f-3,29),"+  Zoom in"))view.zoom=Mathf.Max(5,view.zoom-1.5f);
     }
     void MapHud(float side){
         var r=new Rect(16,70,235,69);Fill(r,new Color(.96f,.93f,.81f,.96f));Edge(r,Rule);Fill(new Rect(r.x,r.y,4,r.height),Brass);
-        T(new Rect(31,76,204,17),sim.Adventure!=null?"MYCENAEAN SETTLEMENT":sim.data.map<0?"AEGEAN COAST":sim.data.map>=0&&maps[sim.data.map].colony>0?"COLONY":"MOTHER CITY",10,Muted,false,true);
+        T(new Rect(31,76,204,17),sim.Adventure!=null?"MYCENAEAN SETTLEMENT":"AEGEAN COAST",10,Muted,false,true);
         CoastalStandards(side);
         if(PlaceName.Length<14)Glyphs(31,99,PlaceName,.73f,244);else T(new Rect(31,92,207,41),PlaceName,20,Ink,true);
-        int tutorial=ActiveLesson;
-        var goal=new Rect(16,screenH-111,265,67);Fill(goal,new Color(.073f,.17f,.18f,.93f));Edge(goal,Brass);
-        T(new Rect(28,goal.y+5,210,17),tutorial>=0?"TUTORIAL GUIDE":sim.data.won?"CITY MILESTONE":"CURRENT OBJECTIVE",9,Brass,false,true);
-        if(tutorial>=0){
-            var lesson=lessons[tutorial];var steps=lesson.Pages(sim);
-            int part=Mathf.Clamp(sim.data.tutorialStep,0,steps.Length-1);
-            T(new Rect(28,goal.y+21,240,24),lesson.title,17,Bone,true);
-            T(new Rect(28,goal.y+44,245,18),"Step "+(part+1)+"  ·  "+steps[part].title,12,Bright);
-        }else{
-        T(new Rect(28,goal.y+22,240,25),sim.GoalName,17,Bone,true);
-        Fill(new Rect(28,goal.y+52,184,4),TealInk);Fill(new Rect(28,goal.y+52,184*Mathf.Clamp01((float)sim.GoalValue/sim.GoalTarget),4),Brass);
-        T(new Rect(213,goal.y+44,56,19),Mathf.RoundToInt(100*Mathf.Clamp01((float)sim.GoalValue/sim.GoalTarget))+"%",11,Bright,false,true,TextAnchor.MiddleRight);
+        if (sim.Adventure != null || sim.Start.mode == "tutorial") {
+            var goal = new Rect(16,screenH-111,265,67);
+            Fill(goal,DeepInk);
+            Edge(goal,Brass);
+            if (sim.Start.mode == "tutorial") DrawLessonStatus(goal);
+            else {
+                T(new Rect(28,goal.y+4,238,18),sim.data.won ? "ADVENTURE COMPLETE" : "CURRENT OBJECTIVE",10,Brass,false,true);
+                T(new Rect(28,goal.y+24,240,38),sim.GoalName,16,Bone,true,false,TextAnchor.MiddleLeft,true);
+            }
+            if (Hit(goal)) Open("adventure");
         }
-        if(Hit(goal))Open(sim.data.campaign?"adventure":"ledger");
         float by=screenH-31;Fill(new Rect(0,by,side,31),DeepInk);
         if(B(new Rect(5,by+3,69,25),paused?"Resume":"Pause",true))paused=!paused;
         if(B(new Rect(80,by+3,23,25),"−",true))ChangeSpeed(-10);T(new Rect(105,by,45,31),sim.data.speed+"%",12,Bone,false,true,TextAnchor.MiddleCenter);
@@ -277,28 +292,26 @@ public partial class AegeanGame {
         if(s.key=="market"){foreach(var pair in new[]{("Food",1),("Fleece",2),("Olive oil",4)}){bool exists=(s.vendors&pair.Item2)!=0;if(B(new Rect(x,y,w,29),pair.Item1+(exists?" vendor open":" vendor  ·  "+sim.VendorCost+" dr"))&&!exists){if(!sim.InstallVendor(s,pair.Item2))Say("Insufficient drachmas.");}y+=34;}}
         if(s.key=="trade"&&B(new Rect(x,y,w,30),"Open trade ledger"))page="trade";
         if(CitySimulation.IsSanctuary(s.key)&&B(new Rect(x,y,w,30),sim.PrayerLabel(s))){sim.Pray(s);Say(sim.News);}
-        if(s.key=="hall"&&B(new Rect(x,y,w,30),"Petition a hero")){sim.Petition();Say(sim.News);}
         if(s.key=="palace"&&B(new Rect(x,y,w,30),"Muster defenders")){sim.Muster();Say(sim.News);companyMask=sim.data.companies.Count>0?1:0;page="";tool="";}
         if(s.key=="palace"&&sim.data.companies.Count>0&&B(new Rect(x,y+35,w,30),"Send companies home")){sim.Order(-1,new Vector2Int(s.x,s.z),true);Say(sim.News);}
     }
     void Modal(){
-        Fill(new Rect(0,52,screenW,screenH-52),new Color(.04f,.10f,.11f,.5f));float w=page=="characters"?740:page=="tutorials"||page=="new"||page=="world"||page=="diplomacy"||page=="adventure"?725:page=="ledger"||page=="trade"||page=="workforce"?596:420;
-        float h=page=="characters"?552:page=="menu"?443:page=="tutorials"||page=="new"||page=="world"||page=="diplomacy"||page=="adventure"||page=="workforce"?578:page=="ledger"||page=="trade"?510:page=="settings"?410:378;
+        Fill(new Rect(0,52,screenW,screenH-52),new Color(.04f,.10f,.11f,.5f));float w=page=="characters"?740:page=="new"||page=="world"||page=="diplomacy"||page=="adventure"?725:page=="ledger"||page=="trade"||page=="workforce"?596:420;
+        float h=page=="characters"?552:page=="menu"?443:page=="new"||page=="world"||page=="diplomacy"||page=="adventure"||page=="workforce"?578:page=="ledger"||page=="trade"?510:page=="settings"?410:378;
         Rect box=new Rect((screenW-w)/2,(screenH-h)/2,w,h);Fill(box,Paper);Edge(box,Brass);float x=box.x+23,y=box.y+16,inside=w-46;
-        string title=page=="characters"?"Characters":page=="tutorials"?"Tutorials":page=="new"?"Found a city":page=="menu"?"City menu":page=="ledger"?"City ledger":page=="trade"?"Trade ledger":page=="adventure"?(ActiveLesson>=0?"Tutorial guide":"Adventure ledger"):page=="world"?"Other cities":page=="diplomacy"?sim.NameOf(diplomaticCity):page=="help"?"Governor’s guide":page=="workforce"?"Workforce":"Settings";
+        string title=page=="characters"?"Characters":page=="new"?"Found a city":page=="menu"?"City menu":page=="ledger"?"City ledger":page=="trade"?"Trade ledger":page=="adventure"?(sim.Start.mode=="tutorial"?"Tutorial guide":"Adventure ledger"):page=="world"?"Other cities":page=="diplomacy"?sim.NameOf(diplomaticCity):page=="help"?"Governor’s guide":page=="workforce"?"Workforce":"Settings";
         if(page=="quit")title="Leave the city";else if(page=="load")title="Load saved city";else if(page=="saveError")title="Couldn’t save city";
         T(new Rect(x,y,inside-68,42),title,29,Ink,true);if(B(new Rect(box.xMax-85,y+6,62,27),"Close")){ClosePanel();return;}
         y+=51;Line(x,y,inside,Rule);y+=13;
         if(page=="quit"||page=="load"||page=="saveError"){FilePanel(x,y,inside);
         }else if(page=="menu"){
-            foreach(var entry in new[]{("Resume city",""),("Save city","save"),("Load saved city","load"),("Tutorials","tutorials"),("Found a city","new"),("Characters","characters"),("Settings","settings"),("Governor’s guide","help"),("Quit game","quit")}){
+            foreach(var entry in new[]{("Resume city",""),("Save city","save"),("Load saved city","load"),("Found a city","new"),("Characters","characters"),("Settings","settings"),("Governor’s guide","help"),("Quit game","quit")}){
                 GUI.enabled=entry.Item2!="load"||hasSave;
                 if(B(new Rect(x,y,inside,31),entry.Item1)){
-                    switch(entry.Item2){case "new":OpenFounding();break;case "tutorials":OpenTutorials("menu");break;case "save":SaveGame();break;case "load":RequestLoad();break;default:page=entry.Item2;fileMessage="";break;}
+                    switch(entry.Item2){case "new":OpenFounding();break;case "save":SaveGame();break;case "load":RequestLoad();break;default:page=entry.Item2;fileMessage="";break;}
                 }
                 GUI.enabled=true;y+=38;
             }
-        }else if(page=="tutorials"){TutorialList(x,y,inside);
         }else if(page=="characters"){CharacterGallery(x,y,inside);
         }else if(page=="settings"){
             T(new Rect(x,y,inside,28),"Display",18,Ink,true);y+=33;
@@ -324,7 +337,11 @@ public partial class AegeanGame {
             if(B(new Rect(x,y+2,inside*.48f,29),"Lower taxes"))sim.data.tax=Mathf.Max(0,sim.data.tax-1);if(B(new Rect(x+inside*.52f,y+2,inside*.48f,29),"Raise taxes"))sim.data.tax=Mathf.Min(6,sim.data.tax+1);y+=40;
             if(B(new Rect(x,y,inside*.48f,30),"Open trade ledger"))page="trade";
             if(B(new Rect(x+inside*.52f,y,inside*.48f,30),"Manage workforce"))page="workforce";y+=36;
-            if(sim.data.campaign){if(B(new Rect(x,y,inside*.48f,29),ActiveLesson>=0?"Tutorial guide":"Adventure objectives"))page="adventure";if(B(new Rect(x+inside*.52f,y,inside*.48f,29),"Other cities"))page="world";y+=34;}
+            if (sim.Adventure!=null || sim.Start.mode=="tutorial") {
+                if(B(new Rect(x,y,inside*.48f,29),sim.Start.mode=="tutorial"?"Tutorial guide":"Adventure objectives"))page="adventure";
+                if(sim.Adventure!=null && B(new Rect(x+inside*.52f,y,inside*.48f,29),"Other cities"))page="world";
+                y+=34;
+            }
             T(new Rect(x,y,inside,49),sim.News,13,Muted,false,false,TextAnchor.MiddleLeft,true);
         }
     }
@@ -364,95 +381,40 @@ public partial class AegeanGame {
         return value;
     }
     void OpenFounding() {
-        page="new";
-        startNewConfirm=false;
-        mycenaeanFounding=sim.Adventure!=null;
-        SelectCampaign(sim.Adventure?.id);
-        firstFoundingRow=0;
+        page = "new";
+        SelectCampaign(sim.Start.id);
     }
-    bool mycenaeanFounding;
     void SelectCampaign(string id) {
-        foundingCampaign=id;
-        newMap=id==null ? -1 : CampaignCatalogue.Current.adventures.Single(a=>a.id==id).map;
-        newMode=0;
-        startNewConfirm=false;
+        var start = CampaignCatalogue.Current.Start(id);
+        foundingCampaign = start.id;
+        if (!start.difficulties.Contains(difficulty)) difficulty = "Normal";
+        startNewConfirm = false;
     }
     void CommitFounding() {
-        if(!atTitle && !startNewConfirm){startNewConfirm=true;return;}
-        if(foundingCampaign!=null && newMode==0) {
-            var a=CampaignCatalogue.Current.adventures.Single(d=>d.id==foundingCampaign);
-            StartCity(a.NewCity(difficulty),true);
-            return;
-        }
-        bool story=newMap>=0 && newMode==0;
-        if(story && LessonIndex(newMap)>=0){StartLesson(LessonIndex(newMap),difficulty,newMap);return;}
-        var state=new CitySave{map=newMap,difficulty=difficulty,military=newMode==1,campaign=story,freePlay=newMode==2};
-        StartCity(state,true);
-        if(newMode==2)sim.data.coins=100000;
+        if (!atTitle && !startNewConfirm) { startNewConfirm = true; return; }
+        StartCity(CampaignCatalogue.Current.Start(foundingCampaign).NewCity(difficulty), true);
     }
-    void NewPanel(float x,float y,float w){
-        float half=(w-10)/2;
-        var adventures=CampaignCatalogue.Current.adventures;
-        bool greekTab=B(new Rect(x,y,half,30),"Greek",false,!mycenaeanFounding);
-        bool mycenaeanTab=B(new Rect(x+half+10,y,half,30),"Mycenaean",false,mycenaeanFounding);
-        if((greekTab && mycenaeanFounding) || (mycenaeanTab && !mycenaeanFounding)){
-            mycenaeanFounding=mycenaeanTab;
-            SelectCampaign(mycenaeanFounding ? adventures[0].id : null);
-            firstFoundingRow=0;
+    void NewPanel(float x,float y,float w) {
+        var selected = CampaignCatalogue.Current.Start(foundingCampaign);
+        float left = w*.48f, row = y;
+        foreach (var entry in CampaignCatalogue.Current.starts) {
+            if (B(new Rect(x,row,left,32),entry.title,false,entry.id==selected.id)) SelectCampaign(entry.id);
+            row+=39;
         }
-        y+=38;
-        float left=w*.52f;
-        T(new Rect(x,y,left,24),"Landscape",17,Ink,true);T(new Rect(x+left+20,y,w-left-20,24),"City setup",17,Ink,true);y+=31;
-        var listRect=new Rect(x,y,left,360);
-        var rows=maps.Where(m=>m.colony==0 && (!mycenaeanFounding || m.kind==2 || m.adventure.StartsWith("Open Play ")))
-            .OrderBy(m=>m.kind==2)
-            .ThenBy(m=>m.kind==2 ? LessonIndex(m.id) : 0).ToArray();
-        int count=1+rows.Length+(mycenaeanFounding ? adventures.Length : 0);
-        int visibleRows=Mathf.FloorToInt(listRect.height/31);
-        int lastStart=Mathf.Max(0,count-visibleRows);
-        if(Event.current.type==EventType.ScrollWheel && listRect.Contains(Event.current.mousePosition)){
-            firstFoundingRow=Mathf.Clamp(firstFoundingRow+Mathf.CeilToInt(Mathf.Abs(Event.current.delta.y))*(int)Mathf.Sign(Event.current.delta.y),0,lastStart);
-            Event.current.Use();
-        }
-        var scrollbar=new Rect(listRect.xMax-16,y,16,31*visibleRows);
-        firstFoundingRow=Mathf.RoundToInt(GUI.VerticalScrollbar(scrollbar,firstFoundingRow,visibleRows,0,count));
-        int index=0;
-        bool Row(string label,bool active){
-            int row=index++-firstFoundingRow;
-            return row>=0 && row<visibleRows && B(new Rect(x,y+row*31,left-21,28),label,false,active);
-        }
-        if(Row("Kallipolis  ·  established port",newMap==-1))SelectCampaign(null);
-        if(mycenaeanFounding){
-            foreach(var a in adventures)
-                if(Row(a.title,foundingCampaign==a.id))SelectCampaign(a.id);
-        }
-        foreach(var m in rows){
-            string name=m.kind==2 ? "Lesson · "+lessons[LessonIndex(m.id)].title : m.adventure;
-            if(Row(name,foundingCampaign==null && newMap==m.id)){
-                SelectCampaign(null);
-                newMap=m.id;
-                newMode=name.Contains("Military")?1:name.Contains("Sandbox")?2:0;
+        x+=left+20;
+        w-=left+20;
+        selected=CampaignCatalogue.Current.Start(foundingCampaign);
+        T(new Rect(x,y,w,55),selected.preview,15,Ink,false,false,TextAnchor.UpperLeft,true);
+        y+=65;
+        T(new Rect(x,y,w,22),"Difficulty",13,Muted);
+        y+=25;
+        foreach(string level in selected.difficulties) {
+            if (B(new Rect(x,y,w,26),level=="VeryEasy"?"Very easy":level,false,difficulty==level)) {
+                difficulty=level;
+                startNewConfirm=false;
             }
+            y+=31;
         }
-        var selected=adventures.FirstOrDefault(a=>a.id==foundingCampaign);
-        if(selected!=null && newMode==0)
-            T(new Rect(x,listRect.yMax+6,left,54),selected.premise,13,Muted,false,false,TextAnchor.UpperLeft,true);
-        x+=left+20;w-=left+20;
-        T(new Rect(x,y,w,22),"Difficulty",13,Muted);y+=24;
-        foreach(string diff in new[]{"VeryEasy","Easy","Normal","Hard","Impossible"}){if(B(new Rect(x,y,w,26),diff=="VeryEasy"?"Very easy":diff,false,difficulty==diff)){difficulty=diff;startNewConfirm=false;}y+=30;}
-        y+=9;T(new Rect(x,y,w,22),"Rules",13,Muted);y+=24;
-        for(int i=0;i<3;i++){if(B(new Rect(x,y,w,27),modeNames[i],false,newMode==i)){newMode=i;startNewConfirm=false;}y+=31;}
-        string preview="Extend a working port · Welcome 320 residents.";
-        if(selected!=null && newMode==0)preview=selected.settlement+" · "+selected.preview;
-        else if(newMap>=0){
-            var m=maps[newMap];var sc=CampaignCatalogue.Current.greek[newMap];
-            string settlement=sc.neighbors.Where(n=>n.kind==(m.colony>0?1:0)).Skip(Math.Max(0,m.colony-1)).FirstOrDefault()?.name ?? m.adventure;
-            var first=sc.episodes.FirstOrDefault();
-            string objective=first?.goals.FirstOrDefault() is EpisodeGoal goal ? sim.GoalDescription(goal,sc) : "Develop the settlement.";
-            preview=settlement+" · "+(newMode==1?"Prepare for recurring invasions.":newMode==2?"Sandbox · build with 100,000 drachmas.":
-                LessonIndex(newMap)>=0?lessons[LessonIndex(newMap)].title:first?.title+" · "+objective);
-        } else if(newMode!=0)preview=newMode==1?"Kallipolis · Muster defenders against recurring invasions.":"Kallipolis · Build freely with 100,000 drachmas.";
-        T(new Rect(x,y+3,w,60),preview,13,Muted,false,false,TextAnchor.UpperLeft,true);
-        if(B(new Rect(x,y+69,w,36),startNewConfirm?"Replace current city":"Start city",true))CommitFounding();
+        if(B(new Rect(x,y+16,w,36),startNewConfirm?"Replace current city":"Start city",true)) CommitFounding();
     }
 }

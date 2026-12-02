@@ -22,7 +22,7 @@ public partial class CitySimulation {
     HouseholdRoads arrivalRoads;
     bool arrivalMapDirty = true;
     HouseholdRoads ArrivalRoads => arrivalRoads ?? (arrivalRoads = new HouseholdRoads(this));
-    int ImmigrationRate => Math.Max(1, 4 + TaxSentiment());
+    int ImmigrationRate => Math.Max(1, balance.immigration + TaxSentiment());
 
     bool ForHome(HouseholdJourney trip, Site home) => trip.homeX == home.x && trip.homeZ == home.z;
     internal int ReservedPlaces(Site home) => data.households.Where(t => ForHome(t,home)).Sum(t => t.members);
@@ -65,6 +65,7 @@ public partial class CitySimulation {
     int DispatchHousehold(Site home, int capacity, int rate) {
         int available = capacity - home.people - ReservedPlaces(home);
         if (available <= 0 || home.net < 0) return 0;
+        if (Lesson!=null && home==LessonHome && !ConnectedToLessonStreet(home)) return 0;
         var route = ArrivalRoads.FromBoundary(home);
         if (route == null) return 0;
         int displaced = Math.Min(available,UnreservedDisplaced);
@@ -80,12 +81,12 @@ public partial class CitySimulation {
         int tile = trip.Cell, next = trip.Next;
         if (trip.AtDestination) {
             var home = At(trip.homeX,trip.homeZ);
-            var heading = home.Center - new Vector2(tile % land.size,tile / land.size);
-            trip.facingX = Mathf.RoundToInt(heading.x);
-            trip.facingZ = Mathf.RoundToInt(heading.y);
+            var heading = home.Center - new Vector2(tile % land.width,tile / land.width);
+            trip.facingX = Mathf.Clamp(Mathf.RoundToInt(heading.x),-1,1);
+            trip.facingZ = Mathf.Clamp(Mathf.RoundToInt(heading.y),-1,1);
         } else {
-            trip.facingX = next % land.size - tile % land.size;
-            trip.facingZ = next / land.size - tile / land.size;
+            trip.facingX = next % land.width - tile % land.width;
+            trip.facingZ = next / land.width - tile / land.width;
         }
     }
 
@@ -93,15 +94,21 @@ public partial class CitySimulation {
         if (data.households == null) data.households = new List<HouseholdJourney>();
         foreach (var t in data.households) {
             if (t == null || At(t.homeX,t.homeZ)?.key != "house" || t.members <= 0 || t.displaced < 0 ||
-                t.displaced > t.members || t.tiles == null || t.index < 0 || t.index >= t.tiles.Count ||
+                t.displaced > t.members || Math.Abs((long)t.facingX) > 1 || Math.Abs((long)t.facingZ) > 1 ||
+                t.tiles == null || t.index < 0 || t.index >= t.tiles.Count ||
                 !(t.phase >= 0 && t.phase < 1) || !(t.distance >= 0 && !float.IsInfinity(t.distance)) ||
                 !(t.unloading >= 0 && t.unloading < UnloadSeconds) || t.tiles.Any(i => i < 0 || i >= grid.Length))
                 throw new InvalidDataException("Invalid saved household journey.");
             for (int i = t.index + 1; i < t.tiles.Count; i++) {
                 int a = t.tiles[i-1], b = t.tiles[i];
-                if (Math.Abs(a % land.size - b % land.size) + Math.Abs(a / land.size - b / land.size) != 1)
+                if (Math.Abs(a % land.width - b % land.width) + Math.Abs(a / land.width - b / land.width) != 1)
                     throw new InvalidDataException("Invalid saved household route.");
             }
+        }
+        foreach (var group in data.households.GroupBy(t => (t.homeX,t.homeZ))) {
+            var home = At(group.Key.homeX, group.Key.homeZ);
+            if (group.Sum(t=>(long)t.members) > Math.Max(0,housing[home.level].capacity-home.people))
+                throw new InvalidDataException("Invalid beds reserved for incoming households.");
         }
         if (data.households.Sum(t => (long)t.displaced) > (BargainDue ? ProgressRecord.waiting : 0))
             throw new InvalidDataException("Invalid displaced household reservations.");
@@ -171,6 +178,7 @@ public partial class CitySimulation {
                 home.displaced += displaced;
             }
             home.people += displaced + others;
+            ObserveTutorialArrival(home);
             if (home.awaitingHousehold) { home.awaitingHousehold = false; changed.Add(home); }
             settled = true;
         }

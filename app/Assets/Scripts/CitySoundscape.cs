@@ -1,69 +1,100 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using UnityEngine;
 
-[Serializable] public class AmbientGroup { public string category; public string[] clips; public int weight; }
-[Serializable] public class AmbientCatalog { public AmbientGroup[] items; }
+[Serializable] public class HarborCue { public string key; public string[] clips; }
+[Serializable] public class HarborScore { public HarborCue[] cues; }
+
+public static class CityCue {
+    public const string Inspect = "inspect", Build = "build", Clear = "clear", Blessing = "blessing";
+    public const string Briefing = "briefing", Chapter = "chapter", Ending = "ending";
+    public const string Score = "score", Alarm = "alarm", Surf = "surf", Port = "port", Town = "town", Field = "field";
+    public static readonly string[] All = {
+        Inspect, Build, Clear, Blessing, Briefing, Chapter, Ending, Score, Alarm, Surf, Port, Town, Field
+    };
+}
 
 public partial class AegeanGame {
-    AudioSource narrator,ambience;
-    Dictionary<string,AmbientGroup> settings;
+    AudioSource chapterSource, ambience;
+    Dictionary<string,AudioClip[]> cityAudio;
     float nextAmbient;
     int battleTrack;
-    static readonly string[] BattleTracks={"Battle1","Battle2","Battle3","Battle4","Battle_long"};
-    void SetupAudio(){
-        narrator=gameObject.AddComponent<AudioSource>();ambience=gameObject.AddComponent<AudioSource>();
-        narrator.playOnAwake=ambience.playOnAwake=false;
-        settings=JsonUtility.FromJson<AmbientCatalog>(Resources.Load<TextAsset>("AmbientGroups").text).items
-            .Where(a=>a.clips.Length>0).ToDictionary(a=>a.category);
-    }
-    void Narrate(string name){
-        if(automated||muted||string.IsNullOrEmpty(name))return;
-        var clip=Resources.Load<AudioClip>("Narration/"+name);
-        if(clip==null)return;
-        narrator.Stop();narrator.clip=clip;narrator.volume=Mathf.Clamp01(volume*2);narrator.Play();
-    }
-    void Briefing(){
-        if(sim.Adventure!=null){Narrate(sim.Chapter.narration);return;}
-        if(sim.data.campaign&&!string.IsNullOrEmpty(sim.Episode?.voice))Narrate(sim.Episode.voice+"_i");
-    }
-    string SoundGroup(Site site, Land land){
-        if(site==null||site.Road){
-            switch(land){case Land.Water:return "WATER";case Land.Coast:return "BEACH";case Land.Wood:return "VEGETATION";case Land.Rock:case Land.Cliff:return "ROCKY";default:return "MEADOW";}
+
+    internal static Dictionary<string,AudioClip[]> LoadSoundscape() {
+        var table = Resources.Load<TextAsset>("AmbientGroups");
+        if (table == null) throw new InvalidDataException("Missing AmbientGroups.");
+        var groups = JsonUtility.FromJson<HarborScore>(table.text)?.cues;
+        if (groups == null) throw new InvalidDataException("Missing harbor cues.");
+        var result = new Dictionary<string,AudioClip[]>();
+        foreach (var cue in groups) {
+            if (cue == null || !CityCue.All.Contains(cue.key) || result.ContainsKey(cue.key) ||
+                cue.clips == null || cue.clips.Length == 0 || cue.clips.Distinct().Count() != cue.clips.Length)
+                throw new InvalidDataException("Invalid harbor cue: " + cue?.key);
+            var clips = new AudioClip[cue.clips.Length];
+            for (int i = 0; i < clips.Length; i++) {
+                string key = cue.clips[i];
+                if (string.IsNullOrWhiteSpace(key) || key.Contains("/"))
+                    throw new InvalidDataException("Invalid clip name in " + cue.key);
+                clips[i] = Resources.Load<AudioClip>("HarborAudio/" + key);
+                if (clips[i] == null) throw new InvalidDataException("Missing HarborAudio/" + key);
+            }
+            result.Add(cue.key, clips);
         }
-        switch(site.key){
-            case "well":return "FOUNTAIN";case "house":return "COMMON_HOUSING";case "elite":return "ELITE_HOUSING";
-            case "market":return "AGORA_FOOD";case "wheat":case "onion":case "carrot":return "FARMING";
-            case "fish":case "urchin":return "SEA";case "store":case "granary":return "STORAGE";
-            case "grower":case "grape":case "olive":return "ORCHARD";case "timber":return "TIMBER_MILL";
-            case "maintenance":return "MAINTENANCE_OFFICE";case "quarry":return "MARBLE_QUARRY";
-            case "healer":return "INFIRMARY";case "trade":return "TRADE";case "college":case "podium":return "PHILOSOPHY";
-            case "army":case "armor":return "ARMORY";case "tower":case "wall":case "guard":return "DEFENSIVE";
-            case "gym":return "GYMNASIUM";case "drama":return "DRAMA";case "theatre":return "THEATRE";
-            case "sheep":case "pasture":return "SHEEP_FARM";case "goat":case "dairy":return "GOAT_FARM";
-            case "bronze":return "FOUNDRY";case "wharf":return "TRIREME_WHARF";case "ranch":return "HORSE_RANCH";
-            case "mint":return "MINT";case "garden":return "BEAUTIFICATION";case "hunt":return "HUNTING";
-            case "palace":return "PALACE";case "stadium":return "STADIUM";
-            default:return CitySimulation.IsSanctuary(site.key)?"SANCTUARY":"WORKSHOPS";
-        }
+        foreach (string key in CityCue.All)
+            if (!result.ContainsKey(key)) throw new InvalidDataException("Missing harbor cue: " + key);
+        return result;
     }
-    void SoundAt(Vector2Int p,bool inspect){
-        if(muted||automated)return;
-        if(!settings.TryGetValue(SoundGroup(sim.At(p.x,p.y),sim.land.Get(p.x,p.y)),out var group))return;
-        if(!inspect&&UnityEngine.Random.Range(0,100)>=group.weight)return;
-        var name=group.clips[UnityEngine.Random.Range(0,group.clips.Length)];
-        var clip=Resources.Load<AudioClip>("Ambient/"+name);
-        if(clip!=null)ambience.PlayOneShot(clip,inspect?.42f:.20f);
+
+    void SetupAudio() {
+        chapterSource = gameObject.AddComponent<AudioSource>();
+        ambience = gameObject.AddComponent<AudioSource>();
+        chapterSource.playOnAwake = ambience.playOnAwake = false;
+        cityAudio = LoadSoundscape();
     }
-    void MixSound(){
-        if(automated)return;
-        narrator.mute=ambience.mute=fx.mute=music.mute=muted;
-        ambience.volume=fx.volume=narrator.volume=Mathf.Clamp01(volume*2f);
-        music.volume=volume*(narrator.isPlaying?.35f:1f);
-        if(muted||paused||page!=""||Time.unscaledTime<nextAmbient)return;
-        nextAmbient=Time.unscaledTime+3f;
-        Vector2 center=view.center+UnityEngine.Random.insideUnitCircle*view.zoom*.62f;
+
+    void Briefing() {
+        if (automated || muted) return;
+        chapterSource.Stop();
+        chapterSource.clip = cityAudio[CityCue.Briefing][0];
+        chapterSource.Play();
+    }
+
+    void Play(string cue) {
+        if (automated || muted) return;
+        var clips = cityAudio[cue];
+        fx.PlayOneShot(clips[UnityEngine.Random.Range(0, clips.Length)], .38f);
+    }
+
+    void PlayMusic(bool battle) {
+        if (music.isPlaying && battle == musicWasBattle) return;
+        musicWasBattle = battle;
+        var choices = cityAudio[battle ? CityCue.Alarm : CityCue.Score];
+        music.clip = choices[(battle ? battleTrack++ : playlist++) % choices.Length];
+        music.Play();
+    }
+
+    static string SoundGroup(Site site, Land land) {
+        if (site != null && !site.Road)
+            return site.key == "fish" || site.key == "trade" || site.key == "wharf" ? CityCue.Port : CityCue.Town;
+        return land == Land.Water || land == Land.Coast ? CityCue.Surf : CityCue.Field;
+    }
+
+    void SoundAt(Vector2Int point, bool inspect) {
+        if (muted || automated) return;
+        var clips = cityAudio[SoundGroup(sim.At(point.x,point.y), sim.land.Get(point.x,point.y))];
+        ambience.PlayOneShot(clips[UnityEngine.Random.Range(0,clips.Length)], inspect ? .54f : .31f);
+    }
+
+    void MixSound() {
+        if (automated) return;
+        chapterSource.mute = ambience.mute = fx.mute = music.mute = muted;
+        ambience.volume = fx.volume = chapterSource.volume = Mathf.Clamp01(volume*2f);
+        music.volume = volume * (chapterSource.isPlaying ? .32f : 1f);
+        if (muted || paused || page != "" || Time.unscaledTime < nextAmbient) return;
+        nextAmbient = Time.unscaledTime + UnityEngine.Random.Range(5f,10f);
+        Vector2 center = view.center + UnityEngine.Random.insideUnitCircle * view.zoom * .62f;
         SoundAt(Vector2Int.RoundToInt(center),false);
     }
 }

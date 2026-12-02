@@ -28,17 +28,6 @@ public static class CityCharacters {
         }
     }
     public static CharacterDesign Get(string id)=>designs[id];
-    public static string Slayer(string id){
-        switch(id){
-            case "cyclops":case "scylla":return "odysseus";
-            case "kraken":case "medusa":return "perseus";
-            case "calydonian-boar":case "minotaur":return "theseus";
-            case "talos":case "dragon":return "jason";
-            case "hector":case "maenad":return "achilles";
-            case "hydra":case "cerberus":return "heracles";
-            default:return null;
-        }
-    }
     public static CharacterDesign Worker(Site site){
         if(CitySimulation.IsSanctuary(site.key))return Get("priest");
         if(workplaces.TryGetValue(site.key,out var figure))return figure;

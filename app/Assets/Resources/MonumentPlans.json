@@ -1,0 +1,121 @@
+{
+  "items": [
+    {
+      "key": "palace",
+      "rows": [
+        "wc..t",
+        "w..hh",
+        "w..hh",
+        "ca.ac"
+      ]
+    },
+    {
+      "key": "temple",
+      "rows": [
+        "t.tt",
+        "..hh",
+        "a.hh",
+        "c..c"
+      ]
+    },
+    {
+      "key": "god0",
+      "rows": [
+        "c..c",
+        "hh.a",
+        "hh..",
+        "c..c"
+      ]
+    },
+    {
+      "key": "god1",
+      "rows": [
+        "a..t",
+        "..hh",
+        "..hh",
+        "a..."
+      ]
+    },
+    {
+      "key": "god3",
+      "rows": [
+        "t.t.",
+        ".a..",
+        "hh.c",
+        "hh.c"
+      ]
+    },
+    {
+      "key": "god4",
+      "rows": [
+        "tt.t",
+        "..a.",
+        "c.hh",
+        "..hh"
+      ]
+    },
+    {
+      "key": "god5",
+      "rows": [
+        "c.ca",
+        "hh..",
+        "hh..",
+        "c.ac"
+      ]
+    },
+    {
+      "key": "god6",
+      "rows": [
+        "t..t",
+        "a.hh",
+        "..hh",
+        "tt.."
+      ]
+    },
+    {
+      "key": "god7",
+      "rows": [
+        "t.c.",
+        ".ahh",
+        "..hh",
+        "c..a"
+      ]
+    },
+    {
+      "key": "god8",
+      "rows": [
+        "ttta",
+        "hh..",
+        "hh..",
+        "t..c"
+      ]
+    },
+    {
+      "key": "god9",
+      "rows": [
+        "w..a",
+        "..hh",
+        "a.hh",
+        "c..w"
+      ]
+    },
+    {
+      "key": "god10",
+      "rows": [
+        "at.t",
+        "..hh",
+        "c.hh",
+        "t..t"
+      ]
+    },
+    {
+      "key": "god11",
+      "rows": [
+        "w..w",
+        "hh..",
+        "hh.a",
+        "a..c"
+      ]
+    }
+  ]
+}

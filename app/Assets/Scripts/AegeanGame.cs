@@ -17,12 +17,11 @@ public partial class AegeanGame:MonoBehaviour {
     const float RightPanThreshold=5f;
     Vector2 rightPressPosition;
     bool rightPressedOnMap, rightPanStarted;
-    string difficulty="Normal";MapInfo[] maps;int newMap=-1;int firstFoundingRow;
-    int newMode,palettePage;string[] modeNames={"Adventure","Military open play","Sandbox"};
+    string difficulty="Normal";
+    int palettePage;
     static readonly string[] Months={"January","February","March","April","May","June","July","August","September","October","November","December"};
-    static readonly string[] Tracks={"Amolfi","Perifanos","Proi","Eplitha","Eilavia","Mnimio","Oyonos","Zoi","Iremos","Afigisi","Naoss","Fengari"};
     string savePath;
-    bool atTitle, allowQuit, hasSave, recoveredBackup;
+    bool atTitle, allowQuit, hasSave;
     string fileMessage="";
 #if AEGEAN_BUILD_CHECK
     bool automated => screenshot != null || testPath != null || replayAction != null;
@@ -37,10 +36,18 @@ public partial class AegeanGame:MonoBehaviour {
         QualitySettings.vSyncCount=0;Application.targetFrameRate=120;
         cam=GetComponent<Camera>();if(cam==null)cam=gameObject.AddComponent<Camera>();if(GetComponent<AudioListener>()==null)gameObject.AddComponent<AudioListener>();
         music=gameObject.AddComponent<AudioSource>();fx=gameObject.AddComponent<AudioSource>();music.playOnAwake=fx.playOnAwake=false;
-        SetupAudio();maps=JsonUtility.FromJson<MapList>(Resources.Load<TextAsset>("Maps/index").text).maps;
-        lessons=JsonUtility.FromJson<TutorialCatalog>(Resources.Load<TextAsset>("Tutorials").text).lessons;
-        Metrics();StartCity(new CitySave(),true);
-        savePath=Path.Combine(Application.persistentDataPath,"city-v1.json");
+        SetupAudio();
+        Metrics();
+        StartCity(CampaignCatalogue.Current.Start("broken-route").NewCity("Normal"),true);
+        string profile = Application.persistentDataPath;
+        var arguments = Environment.GetCommandLineArgs();
+        int index = Array.IndexOf(arguments,"--city-profile");
+        if (index >= 0) {
+            if (index + 1 >= arguments.Length || !Path.IsPathRooted(arguments[index+1]))
+                throw new ArgumentException("--city-profile requires an absolute directory");
+            profile = arguments[index+1];
+        }
+        savePath = Path.Combine(profile,"standalone","city.json");
         atTitle=true;page="welcome";
         StartVerification();
         RefreshSaveAvailability();
@@ -58,15 +65,17 @@ public partial class AegeanGame:MonoBehaviour {
         var state = city.data;
         if(!found && city.Adventure!=null)city.ValidateCampaign();
         var cityView=new CityView(city,cam,rail*scale);
-        if(view!=null)view.Dispose();narrator.Stop();sim=city;sim.sound=Play;view=cityView;
+        if(view!=null)view.Dispose();chapterSource.Stop();sim=city;sim.sound=Play;view=cityView;
         atTitle=false;fileMessage="";noticeUntil=0;displayedQuotes.Clear();
-        sim.heroShown=(id,site,action)=>view.Visit(id,site,action,anim);
         sim.blessingShown=(patron,site)=>view.Visit(CitySimulation.Gods[patron].ToLowerInvariant(),site,"Bless",anim);
         page="";selected=null;selectedCharacter=pressedCharacter=null;tool="road";category=0;companyMask=0;palettePage=0;tick=state.monthSeconds;walkDebt=state.stepSeconds;anim=0;rotated=paused=drag=false;rightPressedOnMap=false;startNewConfirm=false;
-        pendingLesson=-1;tutorialOverlay=null;
+        startNewConfirm=false;
         if(sim.Defeated){page="defeat";RefreshSaveAvailability();}
         else if(found && sim.Adventure!=null){page="adventure";Say(sim.Chapter.title);Briefing();}
-        else if(found&&state.campaign&&sim.Episode!=null){Say(ActiveLesson>=0?lessons[ActiveLesson].title:sim.Episode.title);page="adventure";Briefing();}else if(found&&state.map!=-1)Say("Lay roads and connect housing to welcome your first residents.");
+        else if (sim.Lesson!=null) {
+            tool="";
+            if (found) page="adventure";
+        }
     }
     void Metrics(){scale=Mathf.Clamp(Mathf.Min(Screen.width/1230f,Screen.height/785f),.55f,2.6f);screenW=Screen.width/scale;screenH=Screen.height/scale;rail=Mathf.Clamp(screenW*.205f,260,305);}
     void Update(){
@@ -75,12 +84,12 @@ public partial class AegeanGame:MonoBehaviour {
 #if AEGEAN_BUILD_CHECK
         if(replayAction==null)
 #endif
-            AdvanceCityTime(dt*sim.data.speed*.01f);
+            AdvanceCityTime(Time.unscaledDeltaTime*sim.data.speed*.01f);
         view.CameraMove(rail*scale);view.MovePeople(anim);view.DrawCompanies(anim);
         RefreshCharacterInspection();
         if(!automated&&!muted){
             bool battle=sim.data.raiders>0;
-            if(!music.isPlaying||battle!=musicWasBattle){musicWasBattle=battle;music.clip=Resources.Load<AudioClip>("Music/"+(battle?BattleTracks[battleTrack++%BattleTracks.Length]:Tracks[playlist++%Tracks.Length]));music.volume=volume;music.Play();}
+            PlayMusic(battle);
         }
         MixSound();
     }
@@ -115,7 +124,7 @@ public partial class AegeanGame:MonoBehaviour {
     void HandleInput(float dt){
         if(sim.Defeated)return;
         pointer=new Vector2(Input.mousePosition.x/scale,(Screen.height-Input.mousePosition.y)/scale);cell=view.Pick(Input.mousePosition);
-        if(page=="adventure" && ActiveLesson>=0 && Input.GetMouseButtonDown(1)){page="";drag=rightPressedOnMap=false;return;}
+        if(page=="adventure" && sim.Start.mode=="tutorial" && Input.GetMouseButtonDown(1)){page="";drag=rightPressedOnMap=false;return;}
         if(Input.GetKeyDown(KeyCode.Escape)){if(page!="")ClosePanel();else if(tool!=""){tool="";selected=null;}else Open("menu");drag=rightPressedOnMap=false;return;}
         if(page!=""&&page!="inspect"){drag=rightPressedOnMap=false;view.Highlight(0,0,1,1,true,false);return;}
         for(int i=0;i<5;i++){if(!Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i)))continue;
@@ -220,7 +229,7 @@ public partial class AegeanGame:MonoBehaviour {
             else p.y+=Math.Sign(end.y-p.y);
         }
     }
-    bool MapOverlayHit(Vector2 p)=>tutorialOverlay!=null&&OverlayKey.Contains(p)||p.x<289&&p.y>screenH-120||p.x<280&&p.y<155;
+    bool MapOverlayHit(Vector2 p)=>p.x<289&&p.y>screenH-120||p.x<280&&p.y<155;
     void OnApplicationFocus(bool focused){if(!focused)drag=rightPressedOnMap=false;}
     bool HandleRightMouse(Vector2 at,bool pressed,bool released,float dt){
         if(pressed){
@@ -252,7 +261,7 @@ public partial class AegeanGame:MonoBehaviour {
     }
     void Pan(float h,float v,float dt){var east=cam.transform.right;var north=new Vector3(-east.z,0,east.x);var d=(east*h+north*v)*view.zoom*dt*1.2f;view.center+=new Vector2(d.x,d.z);}
     void Act(Vector2Int p){if(tool=="")return;if(sim.Place(tool,p.x,p.y,rotated,out var why)){view.SyncSites();Say(sim.rules[tool].label+"  ·  "+sim.rules[tool].cost+" dr");}else Say(why);}
-    void Choose(string key){drag=false;companyMask=0;tool=key;selected=null;selectedCharacter=pressedCharacter=null;page="";if(key!="clear")category=sim.rules[key].group;clearHint=null;noticeUntil=0;rotated=false;Play("button");}
+    void Choose(string key){drag=false;companyMask=0;tool=key;selected=null;selectedCharacter=pressedCharacter=null;page="";if(key!="clear")category=sim.rules[key].group;clearHint=null;noticeUntil=0;rotated=false;Play(CityCue.Inspect);}
     void SelectCompany(Company company){
         if(company.id>=30)return;
         int bit=1<<company.id;
@@ -264,8 +273,7 @@ public partial class AegeanGame:MonoBehaviour {
     }
     void InspectCharacter(CharacterFigure figure){
         selectedCharacter=figure;selected=null;tool="";page="inspect";
-        var key=figure.site?.key;
-        Play(figure.design.group!="Citizens"?"button":key=="well"?"wtb_i_1":key=="college"?"art_i_1":"pdl_i_1");
+        Play(CityCue.Inspect);
     }
     void RefreshCharacterInspection(){
         if(page!="inspect")selectedCharacter=null;
@@ -285,39 +293,11 @@ public partial class AegeanGame:MonoBehaviour {
     }
     void ChangeSpeed(int delta){sim.data.speed=Mathf.Clamp(sim.data.speed+delta,10,100);Say("Game speed "+sim.data.speed+"%");}
     void Say(string s){notice=s;noticeUntil=Time.realtimeSinceStartup+3.6f;}
-    void Play(string name){if(automated||muted)return;var clip=Resources.Load<AudioClip>("Sound/"+name);if(clip!=null)fx.PlayOneShot(clip,.38f);}
-    string PlaceName=>sim.Adventure!=null?sim.Adventure.settlement:sim.Scenario==null?"Kallipolis":sim.Scenario.neighbors.Where(n=>n.kind==(maps[sim.data.map].colony>0?1:0)).Skip(Mathf.Max(0,maps[sim.data.map].colony-1)).FirstOrDefault()?.name??maps[sim.data.map].adventure;
-    void FinishEpisode(){
-        if(!sim.EpisodeReady)return;
-        if(sim.Adventure!=null){sim.AdvanceCampaign();page="adventure";return;}
-        var old=sim.data;var voice=sim.Episode.voice;bool colonyNext=sim.Episode.nextColony;bool colony=sim.Scenario.parent!=sim.Scenario.map;
-        var cargo=new int[CitySimulation.Goods.Length];
-        if(ActiveLesson>=0 && (colony||colonyNext)){
-            for(int i=0;i<sim.Episode.goals.Length;i++){
-                var goal=sim.Episode.goals[i];int good=CitySimulation.Good(goal.a);
-                if(goal.type==14&&good>=0)cargo[good]+=old.reserved[i];
-            }
-        }
-        bool returning=colony && !string.IsNullOrEmpty(old.motherSave);
-        var parent=returning ? PrepareReturn(old.motherSave) : null;
-        if(returning && parent==null)return;
-        sim.EndEpisode();old.tutorialStep=0;
-        if(returning){
-            var mother=parent.data;
-            mother.coins=old.coins;mother.year=old.year;mother.month=old.month;
-            mother.monthSeconds=sim.data.monthSeconds;mother.stepSeconds=sim.data.stepSeconds;mother.favorChange=old.favorChange;
-            for(int i=0;i<mother.goods.Length;i++)mother.goods[i]+=old.goods[i]+cargo[i];
-            parent.Refresh();InstallCity(parent,false);page="adventure";Briefing();return;
-        }
-        var next=CitySimulation.scenarios.Where(s=>s.parent==old.map&&s.map!=old.map).Skip(old.lastColony).FirstOrDefault();
-        if(colonyNext&&next!=null){
-            old.lastColony++;var child=new CitySave{map=next.map,difficulty=old.difficulty,campaign=true,motherSave=CaptureCity(),tutorialReturn=old.tutorialReturn,favorChange=old.favorChange};
-            child.goods=cargo;
-            child.monthSeconds=sim.data.monthSeconds;child.stepSeconds=sim.data.stepSeconds;StartCity(child,true);child.coins=old.coins;child.year=old.year;child.month=old.month;page="adventure";
-        }else {
-            page="adventure";
-            if(old.won&&!string.IsNullOrEmpty(voice))Narrate(voice.Split('_')[0]+"_v");
-            else Briefing();
+    string PlaceName => sim.Adventure?.settlement ?? sim.Start.title;
+    void FinishEpisode() {
+        if (sim.Adventure != null && sim.AdvanceCampaign()) {
+            page = "adventure";
+            Briefing();
         }
     }
 }

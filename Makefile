@@ -14,22 +14,32 @@ export UNITY PYTHON DISC REPORT SCREENSHOT
 PLAYER := app/Build/Game.app/Contents/MacOS/Aegean Cities
 RELEASE := app/Release/Aegean Cities.app
 
-.PHONY: help doctor import editor compile build build-windows run self-test mechanics test validate screenshot characters mechanics-data clean
+.PHONY: help doctor content-review reconcile private-import editor compile build build-windows run self-test mechanics test validate screenshot characters private-mechanics clean
 help: ## Show commands and configurable paths
 	@awk 'BEGIN {FS=":.*## "} /^[a-z][a-z-]*:.*## / {printf "  %-16s %s\n", $$1, $$2}' Makefile
 	@printf '\n%s\n' 'Overrides: UNITY, PYTHON, DISC, REPORT, SCREENSHOT. Relative paths start at the repository root.'
 
-doctor: ## Check the editor, Mac build support, build tools and imported resources
+doctor: ## Check the pinned editor, macOS toolchain and standalone inputs
 	@test -x "$$UNITY" || { echo "Unity $(UNITY_VERSION) executable missing: $$UNITY" >&2; exit 1; }
 	@test -d "$$(dirname "$$UNITY")/../../../PlaybackEngines/MacStandaloneSupport" || { echo "Install Unity macOS build support." >&2; exit 1; }
+	@test "$$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$$(dirname "$$UNITY")/../Info.plist")" = "Unity version $(UNITY_VERSION)" || { echo "Expected Unity $(UNITY_VERSION)." >&2; exit 1; }
 	@command -v "$$PYTHON" >/dev/null && "$$PYTHON" --version
 	@xcrun --find clang++
-	@for asset in Maps/index.json Maps/map0.bytes Scenarios.json CityRules.json; do \
-		test -s "app/Assets/Resources/$$asset" || { echo "Missing $$asset. Run make import DISC='/path/to/Zeus'." >&2; exit 1; }; \
+	@for tool in /usr/bin/lipo /usr/bin/codesign /usr/libexec/PlistBuddy /usr/bin/zip; do test -x "$$tool" || { echo "Missing $$tool" >&2; exit 1; }; done
+	@for asset in Starts.json Landscapes/Argolid.json Layouts/ArgolidPort.json Landscapes/Messenia.json Layouts/CoastalWatch.json Tutorials.json Layouts/TutorialTown.json Landscapes/Kallipolis.json Layouts/Kallipolis.json Landscapes/OpenPlay.json Layouts/OpenPlay.json Campaigns/Mycenaean.json CityRules.json CityType.png TypeMetrics.json AmbientGroups.json MonumentPlans.json; do \
+		test -s "app/Assets/Resources/$$asset" || { echo "Missing standalone resource $$asset." >&2; exit 1; }; \
 	done
+	@for file in Assets/Generated/AegeanIcon.png content-manifest.json CREDITS.md mechanics.json; do test -s "app/$$file" || { echo "Missing standalone input $$file." >&2; exit 1; }; done
 	@echo "Build prerequisites found for Unity $(UNITY_VERSION)."
 
-import: ## Import original media and regenerate mechanics (requires DISC, CMake and python3)
+content-review: ## Validate build inputs against their provenance records
+	@"$$PYTHON" app/Tools/check_content.py
+
+reconcile: ## Verify a final ARTIFACT using the matching RECEIPT path (expected.json)
+	@test -n "$(RECEIPT)" && test -n "$(ARTIFACT)" || { echo "Set RECEIPT and ARTIFACT to the matching build evidence and package." >&2; exit 1; }
+	@"$$PYTHON" app/Tools/check_content.py --reconcile "$(RECEIPT)" --artifact "$(ARTIFACT)"
+
+private-import: ## Extract owner media into .private-edition/import (requires DISC and CMake)
 	@test -n "$$DISC" && test -f "$$DISC/data1.cab" || { echo "Set DISC to the installation folder containing data1.cab." >&2; exit 1; }
 	@app/Tools/import_disc.sh "$$DISC"
 
@@ -40,11 +50,12 @@ compile: ## Import the project and compile scripts in Unity batch mode
 	@mkdir -p app/Logs
 	@"$$UNITY" -batchmode -quit -projectPath "$$PWD/app" -logFile "$$PWD/app/Logs/compile.log"
 
-build: ## Build both Mac players, verify release startup and capture the opening view
+build: doctor content-review ## Build both Mac players, verify release startup and capture the opening view
 	@mkdir -p app/Logs
 	@"$$UNITY" -batchmode -quit -projectPath "$$PWD/app" -buildTarget OSXUniversal -executeMethod CraftBuild.Build -logFile "$$PWD/app/Logs/build.log"
 
-build-windows: ## Cross-build and zip the Windows x64 Mono release and verification player
+build-windows: doctor content-review ## Cross-build and zip the Windows x64 Mono release and verification player
+	@test -d "$$(dirname "$$UNITY")/../../../PlaybackEngines/WindowsStandaloneSupport/Variations/win64_player_nondevelopment_mono" || { echo "Install Unity Windows Build Support (Mono) for x64." >&2; exit 1; }
 	@cd app && /bin/sh Tools/build_windows.sh
 
 run: ## Launch the existing macOS release
@@ -54,7 +65,9 @@ self-test: ## Run the existing verification player and write REPORT
 	@test -x "$(PLAYER)" || { echo "Verification player missing. Run make build." >&2; exit 1; }
 	@mkdir -p "$$(dirname "$$REPORT")" app/Logs
 	@report="$$REPORT"; case "$$report" in /*) ;; *) report="$$PWD/$$report";; esac; \
-		"$(PLAYER)" --self-test "$$report" -logFile "$$PWD/app/Logs/self-test.log"
+		fresh=$$(mktemp "$$report.XXXXXX") || exit 1; \
+		"$(PLAYER)" --self-test "$$fresh" -logFile "$$PWD/app/Logs/self-test.log"; result=$$?; \
+		if test -s "$$fresh"; then mv -f "$$fresh" "$$report" || exit 1; else rm -f "$$fresh"; exit 1; fi; exit $$result
 
 mechanics: ## Compare an existing REPORT against the mechanics sheet
 	@"$$PYTHON" app/Tools/check_mechanics.py "$$REPORT"
@@ -74,10 +87,11 @@ screenshot: ## Capture the opening view with the existing verification player
 characters: ## Regenerate the character models, animations and cast catalogue
 	@"$$PYTHON" app/Tools/characters/generate.py
 
-mechanics-data: ## Regenerate mechanics.json and MECHANICS.md from the project data
+private-mechanics: ## Regenerate the historical parity sheet inside .private-edition/import
 	@"$$PYTHON" app/Tools/write_mechanics.py
 
 clean: ## Remove generated player bundles, packaged guide, launcher and default screenshot
 	@rm -rf "app/Release/Aegean Cities.app" app/Build/Game.app
 	@rm -f "app/Release/Player Guide.md" app/Build/CityLauncher app/shots/now.png
+	@rm -f "app/Build/Player Guide.md" app/Build/Credits.md app/Release/Credits.md app/Build/Player-macOS-Mono-$(UNITY_VERSION).pdf app/Release/Player-macOS-Mono-$(UNITY_VERSION).pdf
 	@rm -f app/Release/Aegean-Cities-Windows-x64.zip app/Build/Aegean-Cities-Windows-x64-checks.zip

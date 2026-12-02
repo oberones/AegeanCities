@@ -14,11 +14,13 @@ public partial class AegeanGame {
     string CampaignSignature() {
         var s=sim.data;
         var fields=new List<string> {
-            s.civilizationId,s.adventureId,s.episode.ToString(),s.won.ToString(),s.year.ToString(),s.month.ToString(),
+            s.edition,s.startId,s.landscapeId,s.landscapeRevision.ToString(),s.lessonId,s.civilizationId,s.adventureId,s.episode.ToString(),s.won.ToString(),s.year.ToString(),s.month.ToString(),
+            view.center.x.ToString("R"),view.center.y.ToString("R"),view.zoom.ToString("R"),
             s.monthSeconds.ToString("R"),s.stepSeconds.ToString("R"),s.coins.ToString(),string.Join(",",s.goods),
             sim.Adventure==null?"":JsonUtility.ToJson(s.progress),s.raiders.ToString(),s.enemyHp.ToString(),s.armyHp.ToString(),
             s.invaderPlaced.ToString(),s.invaderX.ToString("R"),s.invaderZ.ToString("R"),s.combatTime.ToString("R"),
-            string.Join(",",s.bindings),s.tutorialStep.ToString(),s.tutorialReturn,s.motherSave,
+            string.Join(",",s.bindings),s.tutorialStep.ToString(),s.tutorialRoadConnected.ToString(),
+            s.tutorialHouseholdArrived.ToString(),s.tutorialFoodDelivered.ToString(),s.tutorialCompleted.ToString(),
             s.pendingBlessings.ToString(),string.Join(",",s.prayerMonths)
         };
         fields.AddRange(s.sites.Select(h=>JsonUtility.ToJson(h)));
@@ -29,30 +31,6 @@ public partial class AegeanGame {
             fields.AddRange(partner.offers.Select(o=>sim.Quote(partner.id,o.Good,o.buy).ToString()));
         }
         return string.Join("\n",fields);
-    }
-
-    void TestCampaignResume(Report report) {
-        CampaignCheck(report,"campaign checkpoint round trips",()=>{
-            foreach(string key in new[]{"closure","dispatch","partial-resettlement","bargain-sent","bargain-kept","warning",
-                "combat","recovery","argolid-ending","coastal-ending-sent","coastal-ending-kept"}) {
-                StartCity(ReadCandidate(campaignSaves[key]),false);
-                string expected=CampaignSignature();
-                ExpectCampaign(SaveGame() && LoadGame() && expected==CampaignSignature(),key+" changed on disk round trip");
-                if(key=="combat"){
-                    StartLesson(0,sim.data.difficulty);
-                    sim.data.tutorialStep=2;
-                    ExpectCampaign(SaveGame() && LoadGame() && sim.data.tutorialStep==2,"Tutorial step");
-                    ExitTutorial();
-                    ExpectCampaign(expected==CampaignSignature(),"Tutorial return to the active raid");
-                }
-            }
-            var invalid=ReadCandidate(campaignSaves["combat"]);
-            invalid.progress.reliefDelivered=false;
-            bool rejected=false;
-            try{new CitySimulation(invalid,false).ValidateCampaign();}catch(InvalidDataException){rejected=true;}
-            ExpectCampaign(rejected,"Accepted inconsistent relief record");
-            return "Eleven campaign checkpoints preserved the city, companies, offers, commitments and original endings, including a tutorial excursion.";
-        });
     }
 
     IEnumerator ReplaySave() {
@@ -66,6 +44,10 @@ public partial class AegeanGame {
             if(!allowQuit)QuitGame(3);
         }else{
             File.WriteAllText(savePath+".observed",CampaignSignature());
+            if (sim.Start.id == "open-play" && sim.Population > 0 && sim.data.goods[12] > 0 && !ResumedOpenPlayProducesFood()) {
+                QuitGame(4);
+                yield break;
+            }
             QuitGame();
         }
     }
@@ -83,9 +65,16 @@ public partial class AegeanGame {
         string binary = Path.Combine(data.FullName, "Contents", "MacOS", Application.productName);
 #endif
         var saves=new Dictionary<string,string>(campaignSaves);
-        foreach(string name in new[]{"greek-v1","greek-v1-won"})
-            saves[name]=File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"Fixtures",name+".json"));
         var failures=new List<string>();
+        var requiredSaves = CampaignCatalogue.Current.starts.Select(start => start.id + "-town")
+            .Concat(new[]{"closure","dispatch","argolid-ending"});
+        if (CampaignCatalogue.Current.Stage == "ga") {
+            requiredSaves = requiredSaves.Concat(new[]{"tutorial-incoming","tutorial-fed","kallipolis-grown","open-play-fed",
+                "coastal-bargain","coastal-sent","coastal-kept","coastal-warning-sent","coastal-warning-kept",
+                "coastal-raid-sent","coastal-raid-kept","coastal-ending-sent","coastal-ending-kept"});
+        }
+        foreach (string required in requiredSaves)
+            if (!saves.ContainsKey(required)) failures.Add("Missing "+required);
         foreach(var entry in saves){
             File.WriteAllText(slot,entry.Value);
             if(File.Exists(slot+".observed"))File.Delete(slot+".observed");
@@ -106,13 +95,18 @@ public partial class AegeanGame {
                 }
             }
             string observed=File.Exists(slot+".observed")?File.ReadAllText(slot+".observed"):"";
-            if(expected!=observed || ReadCandidate(File.ReadAllText(slot)).version!=2){
+            if(expected!=observed || ReadCandidate(File.ReadAllText(slot)).version!=CitySave.Schema){
                 var a=expected.Split('\n');var b=observed.Split('\n');
                 int line=0;
                 while(line<a.Length && line<b.Length && a[line]==b[line])line++;
                 failures.Add(entry.Key+" differed at saved field "+line);
             }
             if(failures.Any())break;
+            if (CampaignCatalogue.Current.Stage == "ga") {
+                var archive = Path.Combine(CheckEvidenceDirectory,"saves");
+                Directory.CreateDirectory(archive);
+                File.Copy(slot,Path.Combine(archive,entry.Key+".json"),true);
+            }
         }
         report.steps.Add(new TestStep("save and quit, relaunch and continue",failures.Count==0,
             failures.Count==0?saves.Count+" checkpoints opened in separate verification players through the title and quit menus.":string.Join(", ",failures)));

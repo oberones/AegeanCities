@@ -1,105 +1,93 @@
 #if AEGEAN_BUILD_CHECK
-using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 public partial class AegeanGame {
-    static void FinishIncoming(CitySimulation city) {
-        for (int i=0; i<30000 && city.data.households.Count>0; i++) city.StepHouseholds(1f/30);
+    void CheckUnguidedTown(string id) {
+        ExpectCampaign(sim.Start.id == id && sim.Adventure == null && sim.Lesson == null && sim.GoalTarget == 0 &&
+            string.IsNullOrEmpty(sim.data.lessonId) && string.IsNullOrEmpty(sim.data.adventureId) &&
+            sim.data.tutorialStep == 0 && !sim.data.won && !sim.Defeated && page != "adventure", id + " showed an objective or ended");
     }
 
-    void TestArrivalSides(Report report) {
-        CampaignCheck(report,"nearest household arrival side",() => {
-            CitySimulation FlatMap() {
-                var city = new CitySimulation(new CitySave(),false);
-                Array.Fill(city.land.cells,Land.Outside);
-                Array.Clear(city.land.height,0,city.land.height.Length);
-                for (int z=8; z<=40; z++) for (int x=4; x<=36; x++)
-                    city.land.cells[city.land.Index(x,z)] = Land.Plain;
-                return city;
-            }
-            HouseholdJourney PlaceAndCheck(CitySimulation city, int x, int z, int entryX, int entryZ) {
-                ExpectCampaign(city.Place("house",x,z,false,out var reason),reason);
-                var cart = city.data.households.Single(t => t.homeX == x && t.homeZ == z);
-                ExpectCampaign(cart.Cell == city.land.Index(entryX,entryZ),
-                    $"House ({x},{z}) expected entry ({entryX},{entryZ}), got ({cart.Cell % city.land.size},{cart.Cell / city.land.size})");
-                return cart;
-            }
+    void TestKallipolisGrowth(Report report) {
+        CampaignCheck(report,"Kallipolis service and occupied expansion",()=>{
+            StartCity(CampaignCatalogue.Current.Start("kallipolis").NewCity("Normal"),true);
+            CheckUnguidedTown("kallipolis");
+            var town = sim.data.sites;
+            var originalHomes = town.Where(s => s.key == "house" && s.people > 0).ToArray();
+            var market = town.Single(s => s.key == "market");
+            var well = town.Single(s => s.key == "well");
+            var fishery = town.Single(s => s.key == "fish");
+            var granary = town.Single(s => s.key == "granary");
+            ExpectCampaign(originalHomes.Length > 0 && sim.Food > 0 && (market.vendors & 1) != 0 &&
+                new[]{well,market,fishery,granary}.All(s => s.workers > 0 && s.net == originalHomes[0].net),
+                "The founding homes, services and food chain need a staffed common road network");
+            for (int month = 0; month < 6 && !originalHomes.Any(s => s.food > 0); month++) RunCityMonth();
+            ExpectCampaign(originalHomes.Any(s => s.food > 0),"Founding food vendor did not serve an occupied household");
 
-            var crossroads = FlatMap();
-            for (int x=4; x<=36; x++) crossroads.Add("road",x,24);
-            for (int z=8; z<=40; z++) if (z != 24) crossroads.Add("road",20,z);
-            PlaceAndCheck(crossroads,7,25,4,24);
-            PlaceAndCheck(crossroads,32,25,36,24);
-            PlaceAndCheck(crossroads,21,11,20,8);
-            PlaceAndCheck(crossroads,21,36,20,40);
-
-            var coast = FlatMap();
-            for (int x=7; x<=36; x++) coast.Add("road",x,20);
-            for (int z=8; z<20; z++) coast.Add("road",26,z);
-            for (int z=8; z<=40; z++) coast.land.cells[coast.land.Index(4,z)] = Land.Water;
-            coast.land.cells[coast.land.Index(4,12)] = Land.Plain;
-            var first = PlaceAndCheck(coast,7,21,4,12);
-            ExpectCampaign(!first.onRoad,"Enter over land on the closest side even with roads on other edges");
-            FinishIncoming(coast);
-            for (int z=8; z<=40; z++) coast.land.cells[coast.land.Index(5,z)] = Land.Water;
-            var fallback = PlaceAndCheck(coast,9,21,26,8);
-            ExpectCampaign(fallback.onRoad,"Use the next closest reachable edge when the western approach is cut off");
-
-            // Exercise the diagonal perimeter of an imported map with an isolated, flat road fixture.
-            var adventure = new CitySimulation(new CitySave { map=0 },false);
-            for (int i=0; i<adventure.land.cells.Length; i++)
-                if (adventure.land.cells[i] != Land.Outside) adventure.land.cells[i] = Land.Plain;
-            Array.Clear(adventure.land.height,0,adventure.land.height.Length);
-            int roadX = 54;
-            var column = Enumerable.Range(0,adventure.land.size)
-                .Where(z => adventure.land.Get(roadX,z) != Land.Outside).ToArray();
-            foreach (int z in column) adventure.Add("road",roadX,z);
-            PlaceAndCheck(adventure,roadX+1,column.First()+4,roadX,column.First());
-            PlaceAndCheck(adventure,roadX+1,column.Last()-5,roadX,column.Last());
-            return "Four homes on one road network used four different sides. A coastal lot used its nearest land opening, an isolated edge fell back to the next side, and two lots used opposite ends of a road on a diamond map.";
+            const int x = 34, roadZ = 25;
+            ExpectCampaign(sim.At(x - 1,roadZ)?.Road == true && sim.At(x,roadZ) == null,"East end of quay road");
+            ExpectCampaign(sim.Place("road",x,roadZ,false,out var reason),"Road extension: " + reason);
+            ExpectCampaign(sim.Place("house",x,roadZ - 2,false,out reason),"Housing beside extension: " + reason);
+            var house = sim.At(x,roadZ - 2);
+            ExpectCampaign(house.awaitingHousehold && sim.data.households.Any(t => t.homeX == x && t.homeZ == roadZ - 2),
+                "No household took the extended road");
+            for (int month = 0; month < 10 && house.people == 0; month++) RunCityMonth();
+            Inspect(new Vector2Int(house.x,house.z));
+            ExpectCampaign(selected == house && page == "inspect" && house.people > 0 && !house.awaitingHousehold &&
+                town.Count(s => s.key == "house" && s.people > 0) > originalHomes.Length,"The new occupied home could not be inspected");
+            CheckUnguidedTown("kallipolis");
+            RememberCampaign("kallipolis-grown");
+            return $"{originalHomes.Length} founding households. Food vendor served an occupied home. Quay road extended to ({x},{roadZ}), new home at ({house.x},{house.z}) inspected with {house.people} residents.";
         });
     }
 
-    void TestArrivalRoads(Report report) {
-        CampaignCheck(report,"arrival roads and reservations",() => {
-            // The western road reaches the closest side and has a parallel lane for detours.
-            var city = new CitySimulation(new CitySave(),false);
-            Array.Fill(city.land.cells,Land.Outside);
-            Array.Clear(city.land.height,0,city.land.height.Length);
-            for (int x=0;x<=36;x++) for (int z=0;z<=38;z++) city.land.cells[city.land.Index(x,z)]=Land.Plain;
-            ExpectCampaign(city.Place("house",14,17,false,out _),"Place disconnected plot");
-            var lot = city.At(14,17);
-            ExpectCampaign(lot.awaitingHousehold && lot.people==0 && city.PlotStatus(lot)=="Needs road access","Disconnected waiting plot");
-            for (int x=0;x<=14;x++) city.Add("road",x,16);
-            for (int x=4;x<=10;x++) city.Add("road",x,15);
-            city.Refresh();
-            var first = city.data.households.Single();
-            ExpectCampaign(first.onRoad && first.Cell == city.land.Index(0,16) && first.members==4,"Boundary road dispatch");
-            city.MoveResidents(lot,8,4);
-            city.MoveResidents(lot,8,4);
-            ExpectCampaign(city.data.households.Count==2 && city.ReservedPlaces(lot)==8,"Concurrent reservations");
-            for (int i=0;i<150;i++) city.StepHouseholds(1f/30);
-            Vector2 before = first.Position(city.land.size);
-            int missing = city.land.Index(7,16);
-            ExpectCampaign(city.Place("clear",7,16,false,out _) && city.data.households.Contains(first) &&
-                Vector2.Distance(first.Position(city.land.size),before)<.001f && !first.tiles.Skip(first.index).Contains(missing),
-                "Reroute around a missing road from the current position");
-            city.MoveResidents(lot,5,4);
-            ExpectCampaign(city.ReservedPlaces(lot)==5,"Release excess reserved beds");
-            FinishIncoming(city);
-            ExpectCampaign(lot.people==5 && city.Population==5 && !lot.awaitingHousehold,"Settle within the reduced reservation");
-            city.MoveResidents(lot,0,8);
-            ExpectCampaign(lot.people==0 && !lot.awaitingHousehold,"Empty completed home");
-            city.MoveResidents(lot,8,4);
-            city.Place("clear",14,17,false,out _);
-            ExpectCampaign(city.data.households.Count==0,"Demolition cancels the journey");
-            city.Place("house",14,17,false,out _);
-            city.Place("clear",14,16,false,out _);
-            ExpectCampaign(city.data.households.Count==0 && city.At(14,17).awaitingHousehold,"Broken last connection");
-            city.Place("road",14,16,false,out _);
-            ExpectCampaign(city.data.households.Count==1,"Reconnect waiting lot");
-            return "Reached a new plot by boundary road, rerouted without jumping, released reservations on capacity loss and demolition, and dispatched again on reconnection.";
+    int ObserveFishHarvests(int months) {
+        var granary = sim.data.sites.Single(s => s.key == "granary");
+        int harvests = 0;
+        for (int month = 0; month < months; month++) {
+            for (int step = 0; step < 240; step++) sim.Walk(1f / 30);
+            int before = granary.stored[12];
+            sim.TickMonth();
+            if (granary.stored[12] > before) harvests++;
+        }
+        return harvests;
+    }
+
+    bool ResumedOpenPlayProducesFood() {
+        return ObserveFishHarvests(4) > 0 && sim.Population > 0 && !sim.data.won && sim.GoalTarget == 0;
+    }
+
+    void TestOpenPlayFood(Report report) {
+        CampaignCheck(report,"Open play neighborhoods and food",()=>{
+            var start = CampaignCatalogue.Current.Start("open-play");
+            var choices = start.layout.expansion.Where(p => p.key == "house").ToArray();
+            ExpectCampaign(choices.Length >= 2 && Mathf.Abs(choices[0].x - choices[1].x) +
+                Mathf.Abs(choices[0].z - choices[1].z) >= 8,"Two distinct neighborhoods required");
+            var neighborhoods = new List<string>();
+            foreach (var choice in choices.Take(2)) {
+                StartCity(start.NewCity("Normal"),true);
+                CheckUnguidedTown("open-play");
+                ExpectCampaign(sim.Population == 0 && sim.Food == 0 && sim.data.sites.All(s => s.key != "house"),
+                    "First-neighborhood decision or food supply already assigned at founding");
+                ExpectCampaign(sim.Place("house",choice.x,choice.z,false,out var reason),"Housing: " + reason);
+                var house = sim.At(choice.x,choice.z);
+                ExpectCampaign(sim.data.households.Any(t => t.homeX == choice.x && t.homeZ == choice.z),"Unreachable neighborhood");
+                for (int month = 0; month < 10 && house.people == 0; month++) RunCityMonth();
+                ExpectCampaign(house.people > 0 && !house.awaitingHousehold,"Household did not arrive");
+                neighborhoods.Add($"({choice.x},{choice.z})");
+            }
+            // Continue the second independently founded city, then staff the rest of the waterfront.
+            ExpectCampaign(sim.Place("house",choices[0].x,choices[0].z,false,out var why),"Second occupied neighborhood: " + why);
+            int harvests = ObserveFishHarvests(9);
+            var shelf = sim.data.sites.Single(s => s.key == "granary");
+            var homes = sim.data.sites.Where(s => s.key == "house").ToArray();
+            ExpectCampaign(harvests >= 3 && shelf.stored[12] > 0 && homes.All(s => s.people > 0) && homes.Any(s => s.food > 0),
+                "Fish must be landed in several months, stored, and served to the new households");
+            CheckUnguidedTown("open-play");
+            RememberCampaign("open-play-fed");
+            return $"Independent first neighborhoods at {string.Join(" and ",neighborhoods)} both attracted residents. {harvests} catches in nine months, {shelf.stored[12]} fish loads in the granary and {sim.Population} residents.";
         });
     }
 }

@@ -1,0 +1,160 @@
+{
+  "id": "ArgolidPort",
+  "landscapeId": "Argolid",
+  "landscapeRevision": 1,
+  "year": 1198,
+  "month": 0,
+  "funds": 3900,
+  "cameraX": 28,
+  "cameraZ": 23,
+  "roads": [
+    {
+      "x": 13,
+      "z": 23,
+      "dx": 1,
+      "dz": 0,
+      "length": 37
+    }
+  ],
+  "sites": [
+    {
+      "key": "house",
+      "x": 19,
+      "z": 21,
+      "people": 13,
+      "level": 1
+    },
+    {
+      "key": "house",
+      "x": 21,
+      "z": 21,
+      "people": 13,
+      "level": 1
+    },
+    {
+      "key": "house",
+      "x": 23,
+      "z": 21,
+      "people": 13,
+      "level": 1
+    },
+    {
+      "key": "house",
+      "x": 25,
+      "z": 21,
+      "people": 13,
+      "level": 1
+    },
+    {
+      "key": "house",
+      "x": 27,
+      "z": 21,
+      "people": 13,
+      "level": 1
+    },
+    {
+      "key": "house",
+      "x": 29,
+      "z": 21,
+      "people": 13,
+      "level": 1
+    },
+    {
+      "key": "well",
+      "x": 31,
+      "z": 21
+    },
+    {
+      "key": "tax",
+      "x": 33,
+      "z": 21
+    },
+    {
+      "key": "maintenance",
+      "x": 35,
+      "z": 21
+    },
+    {
+      "key": "market",
+      "x": 37,
+      "z": 20,
+      "vendors": 1
+    },
+    {
+      "key": "granary",
+      "x": 40,
+      "z": 20
+    },
+    {
+      "key": "trade",
+      "x": 16,
+      "z": 24
+    },
+    {
+      "key": "store",
+      "x": 19,
+      "z": 24
+    },
+    {
+      "key": "armor",
+      "x": 22,
+      "z": 24
+    },
+    {
+      "key": "grower",
+      "x": 24,
+      "z": 24
+    },
+    {
+      "key": "olive",
+      "x": 26,
+      "z": 24
+    },
+    {
+      "key": "olive",
+      "x": 27,
+      "z": 24
+    },
+    {
+      "key": "press",
+      "x": 28,
+      "z": 24
+    },
+    {
+      "key": "wheat",
+      "x": 30,
+      "z": 24
+    },
+    {
+      "key": "wheat",
+      "x": 33,
+      "z": 24
+    }
+  ],
+  "expansion": [
+    {
+      "key": "house",
+      "x": 43,
+      "z": 21
+    },
+    {
+      "key": "house",
+      "x": 45,
+      "z": 21
+    }
+  ],
+  "stock": [
+    {
+      "good": "Olive oil",
+      "loads": 6
+    },
+    {
+      "good": "Wheat",
+      "loads": 16
+    },
+    {
+      "good": "Olives",
+      "loads": 4
+    }
+  ]
+}

@@ -8,20 +8,12 @@ public partial class AegeanGame {
         hasSave = File.Exists(savePath) || File.Exists(savePath + ".bak");
     }
 
-    void EnterPort() {
-        atTitle = false;
-        page = "";
-        fileMessage = "";
-        Say("Drag from the end of a road to extend it. Choose housing to welcome new families.");
-    }
-
     void ClosePanel() {
         if (sim.Defeated) { page="defeat"; return; }
         if(page=="inspect"){selectedCharacter=null;selected=null;}
         fileMessage = "";
         if (page == "new") { startNewConfirm=false; page=atTitle ? "welcome" : "menu"; }
         else if (page == "quit" || page == "load") page = atTitle ? "welcome" : "menu";
-        else if (page == "tutorials") page = catalogOrigin;
         else page = atTitle ? "welcome" : "";
         drag = rightPressedOnMap = false;
     }
@@ -36,18 +28,17 @@ public partial class AegeanGame {
         Emblem(left, y, 49);
         T(new Rect(left, y + 52, width, 47), "Aegean Cities", 32, Bone, true);
         y += 138;
-        T(new Rect(left, y, width, 45), "Extend the roads of Kallipolis, or found a city of your own.", 15, Ink, false, false, TextAnchor.UpperLeft, true);
-        y += 61;
         if (hasSave) {
             if (B(new Rect(left, y, width, 39), "Continue saved city", true)) LoadGame();
             y += 46;
         }
-        if (B(new Rect(left, y, width, 39), "Enter Kallipolis", !hasSave)) EnterPort();
-        y += 46;
-        if (B(new Rect(left, y, width, 35), "Tutorials")) OpenTutorials("welcome");
-        y += 42;
-        if (B(new Rect(left, y, width, 35), "Found a city")) OpenFounding();
-        y += 42;
+        foreach (var start in CampaignCatalogue.Current.starts) {
+            if (B(new Rect(left, y, width, 35), start.title)) {
+                OpenFounding();
+                SelectCampaign(start.id);
+            }
+            y += 41;
+        }
         if (fileMessage.Length > 0)
             T(new Rect(left, y, width, 65), fileMessage, 13, Ink, false, false, TextAnchor.UpperLeft, true);
         if (B(new Rect(left, screenH - 58, width, 31), "Quit game")) QuitGame();
@@ -61,7 +52,7 @@ public partial class AegeanGame {
     }
 
     string CaptureCity() {
-        sim.data.version = 2;
+        sim.data.version = CitySave.Schema;
         sim.data.cx = view.center.x;
         sim.data.cz = view.center.y;
         sim.data.zoom = view.zoom;
@@ -73,11 +64,17 @@ public partial class AegeanGame {
     bool SaveGame() {
         try {
             Directory.CreateDirectory(Path.GetDirectoryName(savePath));
-            string temp = savePath + ".tmp";
-            File.WriteAllText(temp, CaptureCity());
-            if (File.Exists(savePath)) File.Replace(temp, savePath, recoveredBackup ? null : savePath + ".bak");
-            else File.Move(temp, savePath);
-            recoveredBackup = false;
+            using (var slotLock = new FileStream(savePath + ".lock",FileMode.OpenOrCreate,FileAccess.Write,FileShare.None)) {
+                string temp = savePath + ".tmp";
+                try {
+                    File.WriteAllText(temp,CaptureCity());
+                    ReadValidatedCity(temp);
+                    if (File.Exists(savePath)) File.Replace(temp,savePath,ValidPrimary() ? savePath + ".bak" : null);
+                    else File.Move(temp,savePath);
+                } finally {
+                    if (File.Exists(temp)) File.Delete(temp);
+                }
+            }
             hasSave = true;
             fileMessage = "";
             page = "";
@@ -85,57 +82,45 @@ public partial class AegeanGame {
             return true;
         } catch (Exception e) {
             Debug.LogWarning("Saving a city failed. " + e.Message);
-            fileMessage = "Your city is still open. Check the available space on your Mac and try saving again.";
+            fileMessage = "Your city is still open. Check the available space on your device and try saving again.";
             if (page != "quit") page = "saveError";
             return false;
         }
     }
 
-    [Serializable] class SaveHeader { public int version; }
+    [Serializable] class SaveHeader { public string edition; public int version; }
     CitySave ReadCandidate(string json) {
-        int version = JsonUtility.FromJson<SaveHeader>(json)?.version ?? 0;
-        if (version != 1 && version != 2) throw new InvalidDataException("Unrecognized city format.");
+        var header = JsonUtility.FromJson<SaveHeader>(json);
+        if (header == null || header.edition != CitySave.Edition || header.version != CitySave.Schema)
+            throw new UnavailableCityContent("edition or save format");
         var s = JsonUtility.FromJson<CitySave>(json);
-        if (s.sites == null || s.goods == null || s.cleared == null || s.month < 0 || s.month >= Months.Length ||
-            s.tax < 0 || s.tax >= CitySimulation.TaxRates.Length || !new[]{"VeryEasy","Easy","Normal","Hard","Impossible"}.Contains(s.difficulty))
+        var start = CampaignCatalogue.Current.Resolve(s);
+        if (s.sites == null || s.goods?.Length != CitySimulation.Goods.Length || s.cleared == null ||
+            s.households == null || s.companies == null || s.goods.Any(n => n < 0) ||
+            s.month < 0 || s.month >= Months.Length || s.tax < 0 || s.tax >= CitySimulation.TaxLabels.Length ||
+            s.speed < 10 || s.speed > 100 || s.episode < 0 || s.episode >= (start.adventure?.episodes.Length ?? 1) ||
+            !(s.monthSeconds >= 0 && s.monthSeconds < 8 && s.stepSeconds >= 0 && s.stepSeconds < 1f/30) ||
+            !(s.zoom >= 5 && s.zoom <= 28) || float.IsNaN(s.cx) || float.IsNaN(s.cz))
             throw new InvalidDataException("Invalid city record.");
-        if (version == 2 && (string.IsNullOrEmpty(s.civilizationId) || string.IsNullOrEmpty(s.adventureId)))
-            throw new InvalidDataException("Missing city identity.");
-        var catalogue = CampaignCatalogue.Current;
-        var adventure = catalogue.Resolve(s, version == 1);
-        int episodes = adventure != null ? adventure.episodes.Length :
-            s.map >= 0 && s.campaign ? catalogue.greek[s.map].episodes.Length : 0;
-        bool victoryIndex = adventure == null && s.won && s.episode == episodes;
-        if (s.episode < 0 || (episodes > 0 && s.episode >= episodes && !victoryIndex))
-            throw new InvalidDataException("Invalid saved episode.");
-        if (version == 1) {
-            if(adventure!=null)throw new InvalidDataException("Unexpected campaign in a legacy city.");
-            s.monthSeconds = s.stepSeconds = 0;
-            s.progress = null;
-        } else if (!(s.monthSeconds >= 0 && s.monthSeconds < 8 && s.stepSeconds >= 0 && s.stepSeconds < 1f/30))
-            throw new InvalidDataException("Invalid saved clock.");
         return s;
     }
 
-    CitySimulation PrepareReturn(string snapshot) {
-        try {
-            var candidate=new CitySimulation(ReadCandidate(snapshot),false);
-            if(candidate.Adventure!=null)candidate.ValidateCampaign();
-            return candidate;
-        } catch (Exception e) {
-            fileMessage=e is UnavailableCityContent ? e.Message : "The saved return city could not be opened.";
-            Say(fileMessage);
-            Debug.LogWarning("Reading the return city failed. "+e.Message);
-            return null;
-        }
+    CitySimulation ReadValidatedCity(string path) {
+        var city = new CitySimulation(ReadCandidate(File.ReadAllText(path)),false);
+        if (city.Adventure != null) city.ValidateCampaign();
+        return city;
+    }
+
+    bool ValidPrimary() {
+        try { ReadValidatedCity(savePath); return true; }
+        catch (Exception) { return false; }
     }
 
     enum LoadOutcome { Opened, Damaged, Unavailable }
     LoadOutcome TryOpenCity(string path) {
         try {
             if (!File.Exists(path)) return LoadOutcome.Damaged;
-            var state = ReadCandidate(File.ReadAllText(path));
-            var candidate = new CitySimulation(state,false);
+            var candidate = ReadValidatedCity(path);
             InstallCity(candidate,false);
             return LoadOutcome.Opened;
         } catch (UnavailableCityContent e) {
@@ -150,19 +135,17 @@ public partial class AegeanGame {
 
     bool LoadGame() {
         var latest = TryOpenCity(savePath);
-        if (latest == LoadOutcome.Unavailable) return false;
         if (latest == LoadOutcome.Opened) {
-            recoveredBackup = false;
             Say("City restored.");
             return true;
         }
         var previous = TryOpenCity(savePath + ".bak");
         if (previous == LoadOutcome.Unavailable) return false;
         if (previous == LoadOutcome.Opened) {
-            recoveredBackup = true;
             Say("Restored the previous save. The latest save could not be read.");
             return true;
         }
+        if (latest == LoadOutcome.Unavailable) return false;
         fileMessage = File.Exists(savePath) || File.Exists(savePath + ".bak")
             ? "The saved city could not be opened." : "There is no saved city to open.";
         Say(fileMessage);

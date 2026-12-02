@@ -263,18 +263,18 @@ public partial class CityMesh {
         if(key=="quarry"){MarbleQuarry();return;}
         if(key=="wine"){Winery();return;}
         if(key=="mint"){Mint();return;}
-        if(CitySimulation.IsSanctuary(key)){Sanctuary(key,w,d);return;}
-        if(key=="palace"||key=="elite"||key=="hall"){
-            bool large=key=="palace";float wall=large?.92f:.80f;
+        if(key=="palace" || CitySimulation.IsSanctuary(key)){Courtyard(key);return;}
+        if(key=="elite"||key=="hall"){
+            const float wall=.80f;
             Box(0,.09f,-d*.42f,w*.84f,.34f,.15f,Marble);
             for(int side=-1;side<=1;side+=2){Box(side*w*.41f,.09f,0,.14f,.32f,d*.87f,Marble);
                 Villa(side*w*.28f,.15f,w*.21f,d*.65f,wall,seed+side+3);}
-            Villa(0,d*.25f,w*.67f,d*.28f,large?1.57f:1.20f,seed);
+            Villa(0,d*.25f,w*.67f,d*.28f,1.20f,seed);
             for(int col=0;col<5;col++)Column((col-2)*w*.137f,.1f,-d*.02f,.085f,1.08f);
             Gable(0,1.19f,-d*.02f,w*.7f,.7f,.25f,Tile);
             Box(0,.10f,-d*.22f,w*.31f,.065f,d*.13f,Cream);Box(0,.17f,-d*.22f,w*.26f,.012f,d*.095f,Teal);
             Tree(w*.32f,.1f,-d*.32f,1.26f,true,seed);Tree(-w*.32f,.1f,-d*.32f,1.30f,true,seed+4);
-            if(large){Ring(w*.33f,.1f,-d*.2f,.032f,.025f,2.23f,Bronze,6);Box(w*.33f+.225f,1.96f,-d*.2f,.44f,.32f,.032f,Wine);Box(w*.33f+.22f,2.17f,-d*.221f,.44f,.045f,.02f,Gold);}return;}
+            return;}
         if(key=="house"){
             float savedAngle=angle;angle+=new[]{0,90f,180f,0,270f}[Mathf.Abs(seed)%5];
             if (level < earlyHomes.Length) {

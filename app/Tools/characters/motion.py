@@ -174,24 +174,12 @@ def poses(f,m,clip,t):
 
 def make_clips(f,m):
     names=['Idle','Walk',f.act]
-    if f.group=='Gods':names+=['Appear','Bless','Smite','Depart']
-    if f.group in {'Heroes','Creatures','Soldiers','Animals'}:names+=['Recoil','Fall']
-    if f.group=='Heroes':names+=['Celebrate']
-    if f.group=='Citizens':names+=['Fall']
-    extra={
-        'superintendent':['Carry','Douse flames'], 'firefighter':['Carry'],
-        'shepherd':['Shear fleece','Carry','Defend'],'goatherd':['Milk herd','Carry','Defend'],
-        'grower':['Tend vines','Tend olive trees','Pick grapes'],
-        'artisan':['Build low'],'urchin-collector':['Swim','Carry','Unload catch'],
-        'hermes':['Run'],'hector':['Counterattack'],
-        'rabble':['Close strike'],'greek-skirmisher':['Close strike'],
-        'tower-sentry':['Patrol'],'wall-sentry':['Patrol','Close strike'],'watchman':['Defend']
-    }
-    if f.prop == 'handcart':names.append('Pull cart')
-    names+=extra.get(f.id,[])
-    if f.id in {'copper-miner','silver-miner','woodcutter','hunter','porter'}:names+=['Carry']
-    if f.id in {'wolf','boar','sheep','shorn-sheep','goat'}:names+=['Lie down','Pounce' if f.id in {'wolf','boar'} else 'Defend']
-    if f.group=='Creatures':names+=['Counterattack']
+    if f.group == 'Gods':
+        names.append('Bless')
+    if f.group == 'Soldiers':
+        names.extend(['Recoil', 'Fall'])
+    if f.prop == 'handcart':
+        names.append('Pull cart')
     for name in names:
         seconds={'Idle':2.5,'Walk':.88,'Recoil':.53,'Fall':1.05}.get(name,1.65)
         seconds*=.87+f.seed[11]/920

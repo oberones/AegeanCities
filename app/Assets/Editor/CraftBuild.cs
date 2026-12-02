@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
+using System.Security.Cryptography;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
@@ -9,8 +11,6 @@ public class PackageMechanicsSheet : UnityEditor.Build.BuildPlayerProcessor {
     public override void PrepareForBuild(UnityEditor.Build.BuildPlayerContext context) {
         if (context.BuildPlayerOptions.extraScriptingDefines?.Contains(CraftBuild.CheckDefine) == true) {
             context.AddAdditionalPathToStreamingAssets(Path.GetFullPath("mechanics.json"), "mechanics.json");
-            foreach (string name in new[] { "greek-v1.json", "greek-v1-won.json" })
-                context.AddAdditionalPathToStreamingAssets(Path.GetFullPath("Assets/BuildChecks/Fixtures/" + name), "Fixtures/" + name);
         }
     }
 }
@@ -31,12 +31,8 @@ public static class CraftBuild {
         int iconSizes=PlayerSettings.GetIconSizes(target,IconKind.Application).Length;
         PlayerSettings.SetIcons(target,Enumerable.Repeat(icon,iconSizes).ToArray(),IconKind.Application);
         QualitySettings.antiAliasing=4;QualitySettings.vSyncCount=0;
-        foreach(var id in AssetDatabase.FindAssets("t:Texture2D",new[]{"Assets/Resources"})){
-            string p=AssetDatabase.GUIDToAssetPath(id);var imp=AssetImporter.GetAtPath(p) as TextureImporter;if(imp==null)continue;
-            if(imp.textureCompression==TextureImporterCompression.Uncompressed&&!imp.mipmapEnabled&&imp.npotScale==TextureImporterNPOTScale.None)continue;
-            imp.textureCompression=TextureImporterCompression.Uncompressed;imp.mipmapEnabled=false;imp.alphaIsTransparency=true;imp.npotScale=TextureImporterNPOTScale.None;imp.wrapMode=TextureWrapMode.Clamp;imp.SaveAndReimport();
-        }
-        AssetDatabase.SaveAssets();
+        Review();
+        CampaignCatalogue.Current.Validate();
     }
 
     public static void Build(){
@@ -50,10 +46,10 @@ public static class CraftBuild {
                 UnityEditor.OSXStandalone.UserBuildSettings.architecture = editorArchitecture;
             }
             VerifyReleaseLaunch();
-            File.Copy("README.md","Release/Player Guide.md",true);
+            FinishMac("release", "Release/Aegean Cities.app");
             BuildPlayer(BuildTarget.StandaloneOSX, "Build/Game.app", new[] { CheckDefine });
-            var launchBuild = new System.Diagnostics.ProcessStartInfo("/bin/sh", "Tools/package_launcher.sh") { UseShellExecute=false };
-            using(var process=System.Diagnostics.Process.Start(launchBuild)){process.WaitForExit();if(process.ExitCode!=0)throw new IOException("Could not package the quiet capture launcher.");}
+            Run("/bin/sh", "Tools/package_launcher.sh");
+            FinishMac("checks", "Build/Game.app");
             CaptureBuiltGame();
         }catch(Exception e){Debug.LogException(e);EditorApplication.Exit(1);}
     }
@@ -89,13 +85,90 @@ public static class CraftBuild {
             scenes = new[] { ScenePath },
             locationPathName = path,
             target = target,
-            options = BuildOptions.None,
+            options = BuildOptions.DetailedBuildReport | BuildOptions.CleanBuildCache,
             extraScriptingDefines = defines
         });
         if (report.summary.result != BuildResult.Succeeded)
             throw new IOException(path + " build ended with " + report.summary.result);
+        string platform = target == BuildTarget.StandaloneOSX ? "macos" : "windows";
+        string flavor = defines.Contains(CheckDefine) ? "checks" : "release";
+        WriteEvidence(report, path, platform, flavor);
         Debug.Log("Built " + path + " (" + report.summary.totalSize + " bytes)");
     }
+    [Serializable] class BuiltFile { public string path, role, sha256; }
+    [Serializable] class Contribution { public string path, guid, objectId, type; public ulong bytes, offset; }
+    [Serializable] class PackedFile { public string name; public Contribution[] objects; }
+    [Serializable] class Evidence {
+        public string buildId, platform, flavor, editor, manifestSha256, sheetSha256;
+        public string[] dependencies;
+        public BuiltFile[] files;
+        public PackedFile[] packed;
+    }
+
+    static string EvidencePath(string platform, string flavor) =>
+        Path.Combine("Logs", "standalone", "packages", platform + "-" + flavor);
+
+    static string HashFile(string path) {
+        using (var sha = SHA256.Create())
+        using (var stream = File.OpenRead(path))
+            return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+    }
+
+    static void Run(string command, params string[] args) {
+        // Unity's Mono supports a single quoted argument string on the Mac build host.
+        string Quote(string value) => "\"" + value.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"";
+        var start = new System.Diagnostics.ProcessStartInfo(command, string.Join(" ", args.Select(Quote))) {
+            UseShellExecute = false, RedirectStandardError = false
+        };
+        using (var process = System.Diagnostics.Process.Start(start)) {
+            process.WaitForExit();
+            if (process.ExitCode != 0) throw new IOException(command + " failed (" + process.ExitCode + "). See the build log.");
+        }
+    }
+
+    static void Review(params string[] args) {
+        Run(Environment.GetEnvironmentVariable("PYTHON") ?? "python3",
+            new[] { "Tools/check_content.py" }.Concat(args).ToArray());
+    }
+
+    static void WriteEvidence(BuildReport report, string player, string platform, string flavor) {
+        string output = Path.GetFullPath(platform == "macos" ? player : Path.GetDirectoryName(player)) + Path.DirectorySeparatorChar;
+        var inputs = AssetDatabase.FindAssets("", new[] { "Assets/Resources" })
+            .Select(AssetDatabase.GUIDToAssetPath).Where(path => !AssetDatabase.IsValidFolder(path))
+            .Concat(new[] { ScenePath, "Assets/Generated/AegeanIcon.png" }).ToArray();
+        var files = new List<BuiltFile>();
+        foreach (var file in report.GetFiles()) {
+            string full = Path.GetFullPath(file.path);
+            if (!full.StartsWith(output, StringComparison.Ordinal) || !File.Exists(full)) continue;
+            files.Add(new BuiltFile { path = full.Substring(output.Length), role = file.role, sha256 = HashFile(full) });
+        }
+        var evidence = new Evidence {
+            buildId = report.summary.guid.ToString(), platform = platform, flavor = flavor,
+            editor = Application.unityVersion, manifestSha256 = HashFile("content-manifest.json"),
+            sheetSha256 = HashFile("mechanics.json"),
+            dependencies = AssetDatabase.GetDependencies(inputs, true).OrderBy(p => p).ToArray(),
+            files = files.OrderBy(f => f.path).ToArray(),
+            packed = report.packedAssets.Select(pack => new PackedFile {
+                name = pack.shortPath,
+                objects = pack.contents.Select(entry => new Contribution {
+                    path = entry.sourceAssetPath, guid = entry.sourceAssetGUID.ToString(), objectId = entry.id.ToString(),
+                    type = entry.type?.FullName, bytes = (ulong)entry.packedSize, offset = (ulong)entry.offset
+                }).ToArray()
+            }).ToArray()
+        };
+        string directory = EvidencePath(platform, flavor);
+        Directory.CreateDirectory(directory);
+        string receipt = Path.Combine(directory, "unity.json");
+        File.WriteAllText(receipt, JsonUtility.ToJson(evidence));
+        Review("--prepare", receipt, "--editor", EditorApplication.applicationPath);
+    }
+
+    static void FinishMac(string flavor, string bundle) {
+        string receipt = Path.Combine(EvidencePath("macos", flavor), "expected.json");
+        Review("--install-docs", receipt, "--destination", Path.GetDirectoryName(bundle));
+        Review("--reconcile", receipt, "--artifact", bundle);
+    }
+
     static void VerifyReleaseLaunch() {
         string log = Path.GetFullPath("Logs/release-launch.log");
         Directory.CreateDirectory(Path.GetDirectoryName(log));

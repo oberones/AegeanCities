@@ -11,9 +11,8 @@ public partial class CityView {
     readonly Dictionary<Site,CharacterFigure> livestock=new Dictionary<Site,CharacterFigure>();
     readonly Dictionary<(Company,int),CharacterFigure> forces=new Dictionary<(Company,int),CharacterFigure>();
     readonly HashSet<(Company,int)> retiredForces=new HashSet<(Company,int)>();
-    CharacterFigure visitor,monster;
+    CharacterFigure visitor;
     LineRenderer selectionRing;
-    float defeatedAt;
     float visitStart;
     string visitAction;
 
@@ -23,10 +22,7 @@ public partial class CityView {
         int x=gate.x>=0?gate.x:site.x,z=gate.x>=0?gate.y:site.z;
         visitor.transform.position=new Vector3(x,sim.land.Y(x,z)+.04f,z);
         visitor.Face(new Vector2(1,-1));visitStart=time;visitAction=string.IsNullOrEmpty(action)?visitor.design.action:action;
-        if(monster!=null&&string.IsNullOrEmpty(action)){
-            visitor.transform.position=monster.transform.position+new Vector3(-.62f,0,.31f);
-            visitor.Face(new Vector2(.62f,-.31f));monster.Face(new Vector2(-.62f,.31f));
-        }
+
     }
     public void MovePeople(float time){
         foreach(var w in people.Keys.Where(w=>!sim.walkers.Contains(w)).ToArray()){
@@ -48,7 +44,6 @@ public partial class CityView {
             var f=pair.Value;f.Pose(f.design.action,time,pair.Key.x*.28f);
         }
         DrawHouseholds();
-        DrawMonster(time);
         if(visitor!=null){
             float elapsed=time-visitStart;
             if(elapsed>=5){visitor.Remove();visitor=null;}
@@ -58,7 +53,7 @@ public partial class CityView {
     void DrawHouseholds() {
         retiredCarts.UnionWith(incoming.Keys);
         foreach (var trip in sim.data.households) {
-            var pos = trip.Position(sim.land.size);
+            var pos = trip.Position(sim.land.width);
             float y = Mathf.Lerp(sim.land.height[trip.Cell],sim.land.height[trip.Next],trip.phase);
             var world = new Vector3(pos.x,y+.05f,pos.y);
             var screen = camera.WorldToViewportPoint(world);
@@ -76,27 +71,7 @@ public partial class CityView {
         retiredCarts.Clear();
     }
 
-    void DrawMonster(float time){
-        if(sim.data.monster<=0){
-            if(monster==null)return;
-            if(defeatedAt<0)defeatedAt=time;
-            monster.Pose("Fall",time,0,false);
-            if(time-defeatedAt>1.5f){monster.Remove();monster=null;}
-            return;
-        }
-        string id=sim.data.monsterFigure;
-        if(string.IsNullOrEmpty(id))id=sim.data.monsterFigure=sim.EpisodeFigure(26);
-        if(string.IsNullOrEmpty(id))return;
-        if(monster==null||monster.design.id!=id){
-            monster?.Remove();monster=new CharacterFigure(CityCharacters.Get(id),root.transform,.86f);
-            var target=sim.data.sites.FirstOrDefault(s=>s.key=="palace")??sim.data.sites.FirstOrDefault(s=>s.key=="house");
-            var at=target==null?Vector2Int.RoundToInt(center):sim.Gate(target);
-            if(at.x<0)at=new Vector2Int(target.x,target.z);
-            monster.transform.position=new Vector3(at.x,sim.land.Y(at.x,at.y)+.07f,at.y);
-            monster.Face(new Vector2(1,-1));
-        }
-        defeatedAt=-1;monster.Pose(time%8<4?"Idle":monster.design.action,time);
-    }
+
     void SyncLivestock(){
         foreach(var site in livestock.Keys.Where(s=>!sites.ContainsKey(s)).ToArray()){
             livestock[site].Remove();livestock.Remove(site);
@@ -130,7 +105,7 @@ public partial class CityView {
             for(int n=0;n<count;n++)Unit(u,u.x,u.z,n,id,u.marching,u.engaged,u.heading);
         }
         if(sim.data.raiders>0&&sim.data.invaderPlaced){
-            int count=Mathf.Min(12,Mathf.CeilToInt((float)sim.data.enemyHp/sim.figures["Non Player Greek Hoplite"].hp));
+            int count=Mathf.Min(12,Mathf.CeilToInt((float)sim.data.enemyHp/sim.figures["Raider"].hp));
             for(int n=0;n<count;n++)Unit(null,sim.data.invaderX,sim.data.invaderZ,n,sim.Adventure?.hostileFigure??"greek-hoplite",sim.invaderMarching,sim.invaderAttacking,sim.invaderHeading);
         }
         foreach(var key in retiredForces){forces[key].Remove();forces.Remove(key);}
@@ -162,7 +137,7 @@ public partial class CityView {
         foreach(var figure in incoming.Values)Consider(figure);
         foreach(var figure in livestock.Values)Consider(figure);
         foreach(var figure in forces.Values)Consider(figure);
-        Consider(visitor);Consider(monster);
+        Consider(visitor);
         if(best!=null){
             Physics.SyncTransforms();
             if(Physics.Raycast(ray,nearest,1<<SiteLayer))return null;

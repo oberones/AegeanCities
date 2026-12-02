@@ -1,0 +1,23 @@
+# Five-start standalone release acceptance
+
+**Accepted on December 2, 2026.** The universal macOS and Windows x64 releases below establish the first public save compatibility baseline for edition `aegean-standalone`, schema 3. Both were built from source revision `fb72031d49c73044c456abb1a7fc4ee41e8ef3d0`. They offer The Broken Route, The Coastal Watch, Tutorial, Kallipolis and Open play. [Archived source](candidate.bundle) · [Package inventories and SHA-256 digests](build-review.md)
+
+| Platform | Accepted release build | Companion verification build |
+| --- | --- | --- |
+| macOS | `9ce65ff1d59a473ab0df1ba65c588160` | `c714f455a6e8489ea2676747acbb432d` |
+| Windows x64 | `baf71a88446d4188a3305e904ce6e8ee` | `23831a71978d4fc2b832878529add28d` |
+
+| Criterion | Result |
+| --- | --- |
+| SC-001, Broken Route milestone | The one-start milestone passed its content review. On macOS the player completed three episodes on Normal, reopened the route closure, won and continued with the original ending intact. Windows restored the same city and adventure progress after quitting. [Milestone decision](../milestone/acceptance.md) |
+| SC-002, independent content and complete packages | The clean build used 180 reviewed source files. All 642 member entries across the four distribution packages reconciled to their inventories, including the signed Mac launcher, actual Windows ZIP contents, notices and packed objects. Separate tests rejected a missing landscape, its omitted provenance record and an extra ZIP member. [Package review](build-review.md) · [Omission tests](negative-checks.json) |
+| SC-003, five starts and resumes | The installed releases saved, quit and resumed each of the five starts with its original landscape and progress. The tutorial household arrived and received wheat. The new Kallipolis home grew from 8 residents to 10 after Continue. The open-play settlement grew from 24 residents and 4 fish to 38 residents and 16 fish across relaunch. The Windows city ledger retained the changed tax rate in each of the five saves. [Mac playthrough](macos.md) · [Windows playthrough](windows.md) |
+| SC-004, campaign outcomes | The installed Mac release completed all six episodes on Normal. The Broken Route ending retained its four armor and 16 food after a later sale. In The Coastal Watch, the player won with paid allies and with local defenders alone. Both endings retained their original population, food and relief decision through continued play and relaunch. Losing the last company and the sack of the harbor each triggered the appropriate defeat and allowed recovery through the game controls. [Mac campaign results](macos.md) |
+| SC-005, save protection | Each native verification player reopened checkpoints in fresh processes, recovered the previous valid generation after corruption and repeated recovery after another save. Invalid records preserved the current city. Both private save sentinels retained their original contents. [Mac native checks](reports/self-test.json) · [Windows native checks](windows/native/self-test.json) |
+| SC-006, presentation and city rules | The Mac verification player passed 27 checks and the Windows player passed 26. Each matched 30 housing, workforce, production, trade, hazard and defense observations across five difficulties. The installed Mac release showed legible title, town, ledger and objective views at all four supported sizes, including the full Pylian Harbor name. Art and audio references resolved, and both platforms advanced 0.12500 city months per wall second at both frame-rate targets. [Visual review](views/visual-review.md) · [Mac results](macos.md) · [Windows results](windows.md) |
+
+## Save compatibility archive
+
+Future releases must load cities saved by these two accepted builds. The index identifies each file by SHA-256, edition, schema, start and landscape revision. It records the expected date, treasury, residents, goods and mode progress. Its 11 installed-release saves cover all five starts on both platforms and include both Coastal Watch endings. A further 21 checkpoints written by the companion Mac verification player cover states such as household arrival, route closure, active defense and victory. Each checkpoint reopened in a separate player process. [Representative saves and expected state](saves/index.json)
+
+The retained distributions include both platform releases, the two verification players and their accompanying documents. The archive also contains the source bundle, per-member inventories, packed-object reports, build logs, mechanics comparisons and screenshots. [Release distributions](distributions-release.tar) · [Verification distributions](distributions-checks.tar) · [Build review](build-review.md)

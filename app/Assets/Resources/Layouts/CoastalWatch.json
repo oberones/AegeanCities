@@ -1,0 +1,194 @@
+{
+  "id": "CoastalWatch",
+  "landscapeId": "Messenia",
+  "landscapeRevision": 1,
+  "year": 1197,
+  "month": 1,
+  "funds": 4250,
+  "cameraX": 27,
+  "cameraZ": 23,
+  "roads": [
+    {
+      "x": 9,
+      "z": 24,
+      "dx": 1,
+      "dz": 0,
+      "length": 40
+    },
+    {
+      "x": 17,
+      "z": 20,
+      "dx": 1,
+      "dz": 0,
+      "length": 27
+    },
+    {
+      "x": 17,
+      "z": 21,
+      "dx": 0,
+      "dz": 1,
+      "length": 3
+    },
+    {
+      "x": 43,
+      "z": 21,
+      "dx": 0,
+      "dz": 1,
+      "length": 3
+    },
+    {
+      "x": 17,
+      "z": 25,
+      "dx": 0,
+      "dz": 1,
+      "length": 10
+    },
+    {
+      "x": 48,
+      "z": 25,
+      "dx": 0,
+      "dz": 1,
+      "length": 8
+    },
+    {
+      "x": 42,
+      "z": 32,
+      "dx": 1,
+      "dz": 0,
+      "length": 6
+    },
+    {
+      "x": 42,
+      "z": 33,
+      "dx": 0,
+      "dz": 1,
+      "length": 14
+    }
+  ],
+  "sites": [
+    {
+      "key": "house",
+      "x": 19,
+      "z": 25,
+      "people": 9
+    },
+    {
+      "key": "house",
+      "x": 21,
+      "z": 25,
+      "people": 9
+    },
+    {
+      "key": "house",
+      "x": 23,
+      "z": 25,
+      "people": 9
+    },
+    {
+      "key": "house",
+      "x": 25,
+      "z": 25,
+      "people": 9
+    },
+    {
+      "key": "fish",
+      "x": 22,
+      "z": 18
+    },
+    {
+      "key": "fish",
+      "x": 24,
+      "z": 18
+    },
+    {
+      "key": "market",
+      "x": 20,
+      "z": 21
+    },
+    {
+      "key": "granary",
+      "x": 25,
+      "z": 21
+    },
+    {
+      "key": "trade",
+      "x": 34,
+      "z": 21
+    },
+    {
+      "key": "store",
+      "x": 38,
+      "z": 21
+    },
+    {
+      "key": "well",
+      "x": 27,
+      "z": 25
+    },
+    {
+      "key": "palace",
+      "x": 29,
+      "z": 25
+    },
+    {
+      "key": "maintenance",
+      "x": 36,
+      "z": 25
+    },
+    {
+      "key": "gym",
+      "x": 39,
+      "z": 25
+    },
+    {
+      "key": "god0",
+      "x": 18,
+      "z": 29
+    },
+    {
+      "key": "god6",
+      "x": 13,
+      "z": 29
+    }
+  ],
+  "expansion": [
+    {
+      "key": "house",
+      "x": 43,
+      "z": 25
+    },
+    {
+      "key": "house",
+      "x": 45,
+      "z": 25
+    },
+    {
+      "key": "house",
+      "x": 13,
+      "z": 25
+    },
+    {
+      "key": "house",
+      "x": 11,
+      "z": 25
+    }
+  ],
+  "stock": [
+    {
+      "good": "Olive oil",
+      "loads": 3
+    }
+  ],
+  "landing": {
+    "x": 12,
+    "y": 18
+  },
+  "inland": {
+    "x": 42,
+    "y": 32
+  },
+  "target": {
+    "x": 33,
+    "y": 20
+  }
+}
