@@ -40,7 +40,10 @@ public partial class AegeanGame {
     bool Hit(Rect r)=>GUI.Button(r,GUIContent.none,GUIStyle.none);
     bool B(Rect r,string s,bool dark=false,bool active=false){
 #if AEGEAN_BUILD_CHECK
-        if(checkButton==s && GUI.enabled && Event.current.type==EventType.Repaint)checkButtonCenter=r.center;
+        if (checkButton == s && Event.current.type == EventType.Repaint) {
+            checkButtonCenter = r.center;
+            checkButtonEnabled = GUI.enabled;
+        }
 #endif
         if(!GUI.enabled){Fill(r,Paper);Edge(r,Rule);T(r,s,14,Muted,false,false,TextAnchor.MiddleCenter);return false;}
         bool hover=r.Contains(Event.current.mousePosition);Fill(r,active?TealInk:dark?(hover?TealInk:Ink):(hover?LightPaper:Paper));Edge(r,dark||active?Brass:Rule);
@@ -99,10 +102,10 @@ public partial class AegeanGame {
             return;
         }
         if(atTitle){
-            GUI.enabled=page=="welcome";
+            GUI.enabled = page == "welcome";
             WelcomePanel();
-            GUI.enabled=true;
-            if(atTitle && page!="welcome")Modal();
+            GUI.enabled = true;
+            if (atTitle && page != "welcome") Modal();
             return;
         }
         float side=screenW-rail;
@@ -296,10 +299,11 @@ public partial class AegeanGame {
         if(s.key=="palace"&&sim.data.companies.Count>0&&B(new Rect(x,y+35,w,30),"Send companies home")){sim.Order(-1,new Vector2Int(s.x,s.z),true);Say(sim.News);}
     }
     void Modal(){
-        Fill(new Rect(0,52,screenW,screenH-52),new Color(.04f,.10f,.11f,.5f));float w=page=="characters"?740:page=="new"||page=="world"||page=="diplomacy"||page=="adventure"?725:page=="ledger"||page=="trade"||page=="workforce"?596:420;
-        float h=page=="characters"?552:page=="menu"?443:page=="new"||page=="world"||page=="diplomacy"||page=="adventure"||page=="workforce"?578:page=="ledger"||page=="trade"?510:page=="settings"?410:378;
+        float top = atTitle ? 0 : 52;
+        Fill(new Rect(0,top,screenW,screenH-top),new Color(.04f,.10f,.11f,.5f));float w=page=="characters"?740:page=="new"||page=="world"||page=="diplomacy"||page=="adventure"?725:page=="ledger"||page=="trade"||page=="workforce"?596:420;
+        float h=page=="characters"?552:page=="menu"?443:page=="new"?490:page=="world"||page=="diplomacy"||page=="adventure"||page=="workforce"?578:page=="ledger"||page=="trade"?510:page=="settings"?410:378;
         Rect box=new Rect((screenW-w)/2,(screenH-h)/2,w,h);Fill(box,Paper);Edge(box,Brass);float x=box.x+23,y=box.y+16,inside=w-46;
-        string title=page=="characters"?"Characters":page=="new"?"Found a city":page=="menu"?"City menu":page=="ledger"?"City ledger":page=="trade"?"Trade ledger":page=="adventure"?(sim.Start.mode=="tutorial"?"Tutorial guide":"Adventure ledger"):page=="world"?"Other cities":page=="diplomacy"?sim.NameOf(diplomaticCity):page=="help"?"Governor’s guide":page=="workforce"?"Workforce":"Settings";
+        string title=page=="characters"?"Characters":page=="new"?"Found a New City":page=="menu"?"City menu":page=="ledger"?"City ledger":page=="trade"?"Trade ledger":page=="adventure"?(sim.Start.mode=="tutorial"?"Tutorial guide":"Adventure ledger"):page=="world"?"Other cities":page=="diplomacy"?sim.NameOf(diplomaticCity):page=="help"?"Governor’s guide":page=="workforce"?"Workforce":"Settings";
         if(page=="quit")title="Leave the city";else if(page=="load")title="Load saved city";else if(page=="saveError")title="Couldn’t save city";
         T(new Rect(x,y,inside-68,42),title,29,Ink,true);if(B(new Rect(box.xMax-85,y+6,62,27),"Close")){ClosePanel();return;}
         y+=51;Line(x,y,inside,Rule);y+=13;
@@ -324,7 +328,7 @@ public partial class AegeanGame {
             if(newVolume!=volume){volume=newVolume;PlayerPrefs.SetFloat("volume",volume);}
         }else if(page=="help"){
             foreach(var entry in new[]{("Build","Choose a card, then click clear ground. Drag roads. Right-click to put down a tool."),("Connect","Roads bring residents to housing and connect producers with markets and storage."),("Supply","Place farms on meadow, add a granary and install a food vendor at the agora."),("Look around","Right-drag, arrow keys or WASD to pan. Scroll to zoom. Space pauses. [ and ] change speed.")}){T(new Rect(x,y,inside,22),entry.Item1,16,Ink,true);T(new Rect(x,y+23,inside,43),entry.Item2,13,Muted,false,false,TextAnchor.UpperLeft,true);y+=68;}
-        }else if(page=="new"){NewPanel(x,y,inside);}
+        }else if(page=="new"){NewPanel(new Rect(x,y,inside,box.yMax-22-y));}
         else if(page=="trade"){
             TradePanel(x,y,inside);
         }else if(page=="workforce"){WorkforcePanel(x,y,inside);}
@@ -380,9 +384,17 @@ public partial class AegeanGame {
         if(value<labels.Length-1&&B(new Rect(r.xMax-button,r.y,button,r.height),"+"))return value+1;
         return value;
     }
+    float foundingFirstRow;
+    StartDefinition[] foundingStories, foundingFreePlay;
+
     void OpenFounding() {
+        var starts = CampaignCatalogue.Current.starts;
+        foundingStories = starts.Where(start => start.mode == "campaign").ToArray();
+        foundingFreePlay = starts.Where(start => start.mode == "town" || start.mode == "open").ToArray();
+        foundingFirstRow = 0;
+        difficulty = atTitle ? "Normal" : sim.data.difficulty;
         page = "new";
-        SelectCampaign(sim.Start.id);
+        SelectCampaign(atTitle || sim.Start.mode == "tutorial" ? foundingStories[0].id : sim.Start.id);
     }
     void SelectCampaign(string id) {
         var start = CampaignCatalogue.Current.Start(id);
@@ -394,27 +406,63 @@ public partial class AegeanGame {
         if (!atTitle && !startNewConfirm) { startNewConfirm = true; return; }
         StartCity(CampaignCatalogue.Current.Start(foundingCampaign).NewCity(difficulty), true);
     }
-    void NewPanel(float x,float y,float w) {
-        var selected = CampaignCatalogue.Current.Start(foundingCampaign);
-        float left = w*.48f, row = y;
-        foreach (var entry in CampaignCatalogue.Current.starts) {
-            if (B(new Rect(x,row,left,32),entry.title,false,entry.id==selected.id)) SelectCampaign(entry.id);
-            row+=39;
-        }
-        x+=left+20;
-        w-=left+20;
-        selected=CampaignCatalogue.Current.Start(foundingCampaign);
-        T(new Rect(x,y,w,55),selected.preview,15,Ink,false,false,TextAnchor.UpperLeft,true);
-        y+=65;
-        T(new Rect(x,y,w,22),"Difficulty",13,Muted);
-        y+=25;
-        foreach(string level in selected.difficulties) {
-            if (B(new Rect(x,y,w,26),level=="VeryEasy"?"Very easy":level,false,difficulty==level)) {
-                difficulty=level;
-                startNewConfirm=false;
+    void FoundingList(Rect pane) {
+        const float rowHeight = 37;
+        int total = 1 + foundingStories.Length;
+        if (foundingFreePlay.Length > 0) total += 1 + foundingFreePlay.Length;
+        int visible = Mathf.Max(1,Mathf.FloorToInt(pane.height / rowHeight));
+        float width = pane.width;
+        if (total > visible) {
+            var input = Event.current;
+            if (input.type == EventType.ScrollWheel && pane.Contains(input.mousePosition)) {
+                foundingFirstRow = Mathf.Clamp(foundingFirstRow + input.delta.y,0,total-visible);
+                input.Use();
             }
-            y+=31;
+            var bar = new Rect(pane.xMax-16,pane.y,16,visible*rowHeight);
+            foundingFirstRow = GUI.VerticalScrollbar(bar,foundingFirstRow,visible,0,total);
+            width -= 22;
+        } else foundingFirstRow = 0;
+
+        int row = -Mathf.RoundToInt(foundingFirstRow);
+        void Group(string label, StartDefinition[] entries) {
+            if (row >= 0 && row < visible)
+                T(new Rect(pane.x,pane.y+row*rowHeight,width,29),label,17,Ink,true);
+            row++;
+            foreach (var entry in entries) {
+                if (row >= 0 && row < visible) {
+                    var button = new Rect(pane.x,pane.y+row*rowHeight,width,rowHeight-5);
+                    if (B(button,entry.title,false,entry.id==foundingCampaign)) SelectCampaign(entry.id);
+                }
+                row++;
+            }
         }
-        if(B(new Rect(x,y+16,w,36),startNewConfirm?"Replace current city":"Start city",true)) CommitFounding();
+        Group("Campaigns",foundingStories);
+        if (foundingFreePlay.Length > 0) Group("Free Play",foundingFreePlay);
+    }
+
+    void NewPanel(Rect area) {
+        var selected = CampaignCatalogue.Current.Start(foundingCampaign);
+        T(new Rect(area.x,area.y,area.width,31),selected.title,23,Ink,true);
+        T(new Rect(area.x,area.y+36,area.width,45),selected.preview,16,Ink,false,false,TextAnchor.UpperLeft,true);
+        Line(area.x,area.y+85,area.width,Rule);
+
+        var footer = new Rect(area.center.x-106,area.yMax-39,212,39);
+        var list = new Rect(area.x,area.y+99,area.width*.55f,footer.y-20-(area.y+99));
+        FoundingList(list);
+
+        float right = list.xMax + 28, width = area.xMax - right;
+        float y = list.y;
+        Fill(new Rect(list.xMax+13,list.y,1,list.height),Rule);
+        T(new Rect(right,y,width,24),"Difficulty",17,Ink,true);
+        y += 30;
+        foreach (string level in selected.difficulties) {
+            if (B(new Rect(right,y,width,30),level=="VeryEasy"?"Very easy":level,false,difficulty==level)) {
+                difficulty = level;
+                startNewConfirm = false;
+            }
+            y += 34;
+        }
+        Line(area.x,footer.y-11,area.width,Rule);
+        if (B(footer,startNewConfirm ? "Replace current city" : "Found City",true)) CommitFounding();
     }
 }

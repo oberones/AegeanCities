@@ -1,6 +1,6 @@
 # Aegean Cities credits
 
-Coastal Workshop created the Aegean Cities scene, city architecture, vertex-painted buildings and coastal landscape shaders. The editable models for the Hut, Shack, Hovel and Trading Post accompany their runtime exports in the project source. The small houses and the Trading Post establish the palette, timber proportions and detailing for visual review.
+Coastal Workshop created the Aegean Cities scene, city architecture, vertex-painted buildings and coastal landscape shaders. Editable Blender models accompany the runtime exports for the Hut, Shack, Hovel, Trading Post, Bronze Sculptor, Armory, Watchpost, Horse Ranch, Oil Press, Naval Wharf and Infirmary. The small houses and the Trading Post establish the palette, timber proportions and detailing for visual review.
 
 The project’s character workshop constructs geometry, garments and skeletal animation from Python artwork. The two Mycenaean stories, their fictional trading partners and their endings were written for Aegean Cities. The Uluburun cargo and palaeoenvironmental research near Pylos informed the settings. [Institute of Nautical Archaeology](https://nauticalarch.org/projects/uluburun-late-bronze-age-shipwreck-excavation/) · [Finné et al.](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0189447)
 

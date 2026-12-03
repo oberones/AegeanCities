@@ -1,6 +1,6 @@
 # Aegean Cities
 
-Choose a start from the title, review its opening and select **Start city**.
+Choose **New Game** to open **Found a New City**. Select a start under **Campaigns** or **Free Play**, read its description, choose a difficulty and select **Found City**. To learn the controls, choose **Tutorial** directly from the title.
 
 | Start | Opening |
 | --- | --- |
@@ -32,4 +32,4 @@ Choose a building card and click a clear site. Drag to extend a road. Use **R** 
 
 On macOS, copy the Aegean Cities application and its accompanying documents to a local folder, then open the application. On Windows, extract the complete ZIP into its own folder and run **Aegean Cities.exe** there. Keep the executable and data folders together.
 
-Choose **Save city** from the city menu or press **F5**. On the next launch select **Continue saved city**. The standalone edition keeps a separate city slot and its previous generation. The accepted five-start public release establishes the compatibility baseline for future standalone saves.
+Choose **Save city** from the city menu or press **F5**. On the next launch select **Load Saved Game**. The button is grayed out until a saved city or its backup is available. The standalone edition keeps a separate city slot and its previous generation. The accepted five-start public release establishes the compatibility baseline for future standalone saves.

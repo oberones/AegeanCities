@@ -5,6 +5,82 @@ using System.Linq;
 using UnityEngine;
 
 public partial class AegeanGame {
+    System.Collections.IEnumerator TestWorkshopModels(Report report) {
+        StartCity(CampaignCatalogue.Current.Start("broken-route").NewCity("Normal"),true);
+        page = tool = "";
+        paused = true;
+        var failures = new List<string>();
+        // Stage a street in front of the starting town with the winery and stone tower for comparison.
+        for (int x = 13; x <= 38; x++) sim.Add("road",x,17);
+        foreach (var (key, asset, x, z) in new[] {
+            ("ranch", "HorseRanch", 14,18), ("press", "OilPress", 18,18),
+            ("sculpture", "BronzeSculptor", 27,18), ("armor", "Armory", 30,18), ("guard", "Watchpost", 33,18),
+            ("wharf", "NavalWharf", 9,15), ("healer", "Infirmary", 12,24)
+        }) {
+            var rule = sim.rules[key];
+            if (!CitySimulation.FitsGround(sim.land,key,x,z,rule.w,rule.h,(i,j) => sim.At(i,j) != null,out var why)) {
+                failures.Add($"{asset} placement: {why}");
+                continue;
+            }
+            var site = sim.Add(key,x,z);
+            var source = Resources.Load<GameObject>("Buildings/" + asset).GetComponentInChildren<MeshFilter>().sharedMesh;
+            var geometry = new CityMesh();
+            geometry.Building(key,site.W,site.H);
+            var placed = geometry.Finish(key);
+            var bounds = placed.bounds;
+            // Verify the imported mesh appears above the common plinth with its painted faces.
+            var vertices = placed.vertices;
+            var offset = vertices.Length - source.vertexCount;
+            if (offset < 0 || !source.vertices.Select((v,i) => vertices[offset+i] == v + Vector3.up * .09f).All(ok => ok) ||
+                source.colors32.Length != source.vertexCount || !placed.colors32.Skip(offset).SequenceEqual(source.colors32) ||
+                Mathf.Max(Mathf.Abs(bounds.min.x),Mathf.Abs(bounds.max.x)) > site.W * .5f ||
+                Mathf.Max(Mathf.Abs(bounds.min.z),Mathf.Abs(bounds.max.z)) > site.H * .5f) {
+                failures.Add(asset);
+            }
+            Destroy(placed);
+        }
+        sim.Add("wine",21,18);
+        sim.Add("tower",36,18);
+        sim.Add("fish",9,19);
+        if (CitySimulation.FitsGround(sim.land,"wharf",8,23,3,3,(i,j) => sim.At(i,j) != null,out var reason))
+            sim.Add("wharf",8,23,true);
+        else failures.Add("Rotated Naval Wharf placement: " + reason);
+        sim.Add("tax",13,27);
+        view.SyncSites();
+        float normalZoom = view.zoom;
+        foreach (var (name, centerX, centerZ, zoom) in new[] {
+            ("town", 32,18, normalZoom), ("detail", 32,18, 5f),
+            ("ranch-press-town", 18,18, normalZoom), ("ranch-press-detail", 18,18, 5f),
+            ("wharf-infirmary-town", 11,22, normalZoom), ("shipyards", 10,19, 5f), ("healers-porch", 12,25, 5f)
+        }) {
+            view.center = new Vector2(centerX,centerZ);
+            view.zoom = zoom;
+            view.CameraMove(rail*scale);
+            yield return null;
+            yield return new WaitForEndOfFrame();
+            var frame = ScreenCapture.CaptureScreenshotAsTexture();
+            Write(System.IO.Path.Combine(CheckEvidenceDirectory,"workshops",name + ".png"),frame.EncodeToPNG());
+            Destroy(frame);
+        }
+        foreach (string key in new[] { "ranch", "press", "wharf", "healer" }) {
+            var icon = view.Icon(key);
+            var image = new Texture2D(icon.width,icon.height,TextureFormat.RGBA32,false);
+            var previous = RenderTexture.active;
+            try {
+                RenderTexture.active = icon;
+                image.ReadPixels(new Rect(0,0,icon.width,icon.height),0,0);
+                image.Apply();
+                if (!image.GetPixels32().Any(p => p.a > 0)) failures.Add(key + " icon is empty");
+                Write(System.IO.Path.Combine(CheckEvidenceDirectory,"workshops",key + "-icon.png"),image.EncodeToPNG());
+            } finally {
+                RenderTexture.active = previous;
+                Destroy(image);
+            }
+        }
+        report.steps.Add(new TestStep("Workshop models and footprints",failures.Count == 0,
+            failures.Count == 0 ? "The painted building meshes fit their plots. Captured the shoreline, both wharf rotations, treatment porch and construction icons." : string.Join(", ",failures)));
+    }
+
     void TestPresentationAssets(Report report) {
         var failures = new List<string>();
         int motions = 0, variants = 0;

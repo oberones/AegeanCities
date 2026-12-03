@@ -290,6 +290,13 @@ public partial class CityMesh {
         }
         if(key=="well"){Box(0,.1f,0,1.4f,.14f,1.2f,Marble);Ring(0,.22f,0,.55f,.55f,.2f,Cream,12);Ring(0,.425f,0,.47f,.47f,.012f,Teal,12);Ring(0,.43f,0,.11f,.085f,.58f,Marble);Ring(0,1,0,.13f,.25f,.09f,Bronze);return;}
         if(key=="trade"){ImportedBuilding("TradingPost", Mathf.Min(w,d) / 3f);return;}
+        if (key == "sculpture") { ImportedBuilding("BronzeSculptor", Mathf.Min(w, d) / 2f); return; }
+        if (key == "armor") { ImportedBuilding("Armory", Mathf.Min(w, d) / 2f); return; }
+        if (key == "guard") { ImportedBuilding("Watchpost", Mathf.Min(w, d) / 2f); return; }
+        if (key == "ranch") { ImportedBuilding("HorseRanch", Mathf.Min(w, d) / 3f); return; }
+        if (key == "wharf") { ImportedBuilding("NavalWharf", Mathf.Min(w, d) / 3f); return; }
+        if (key == "healer") { ImportedBuilding("Infirmary", Mathf.Min(w, d) / 2f); return; }
+        if (key == "press") { ImportedBuilding("OilPress", Mathf.Min(w, d) / 2f); return; }
         if(key=="market"){Villa(0,d*.31f,w*.77f,.7f,.71f,seed);Stall(-.6f,-.41f,1.04f,Wine);Stall(.62f,-.41f,1.04f,Blue);Ring(.94f,.1f,.3f,.14f,.16f,.32f,Tile);return;}
         if(key=="wheat"||key=="onion"||key=="carrot"){
             Box(0,.085f,0,w-.23f,.05f,d-.26f,C("917444"));
@@ -315,11 +322,11 @@ public partial class CityMesh {
         if(key=="college"||key=="gym"||key=="drama"||key=="podium"){float z=key=="podium"?0:.36f;Box(0,.09f,z,w*.8f,.2f,d*.65f,Marble);for(int i=0;i<4;i++)Column(Mathf.Lerp(-w*.31f,w*.31f,i/3f),.29f,z-d*.25f,.09f,.83f);
             if(key!="podium")Front(0,.29f,z+.28f,w*.69f,.85f,d*.35f,Marble,4);
             Gable(0,1.15f,z,w*.86f,d*.68f,.32f,Tile);return;}
-        if(key=="wall"||key=="tower"||key=="guard"){float h=key=="wall"?.9f:1.6f;Box(0,.085f,0,w*.78f,h,d*.78f,Rock);for(int i=-1;i<=1;i++)for(int k=-1;k<=1;k++)if(i!=0||k!=0)Box(i*w*.29f,h+.08f,k*d*.29f,.19f,.21f,.19f,Marble);Box(0,.085f,-d*.398f,.29f,.61f,.04f,Dark);return;}
+        if(key=="wall"||key=="tower"){float h=key=="wall"?.9f:1.6f;Box(0,.085f,0,w*.78f,h,d*.78f,Rock);for(int i=-1;i<=1;i++)for(int k=-1;k<=1;k++)if(i!=0||k!=0)Box(i*w*.29f,h+.08f,k*d*.29f,.19f,.21f,.19f,Marble);Box(0,.085f,-d*.398f,.29f,.61f,.04f,Dark);return;}
         if(key=="clear"){Stone(0,.1f,0,.35f,.35f,Rock,seed);return;}
         Villa(-.12f,.13f,w*.69f,d*.63f,.89f,seed);
-        if(key=="healer"||key=="tax"){Column(-.53f,.1f,-.62f,.084f,.65f);Column(.53f,.1f,-.62f,.084f,.65f);Box(0,.77f,-.60f,1.22f,.11f,.53f,Cream);}
-        else if(key=="press"||key=="armor"||key=="bronze"){Ring(.58f,.1f,-.52f,.29f,.20f,.48f,Rock);Ring(.58f,.58f,-.52f,.15f,.11f,.64f,Tile);}
+        if(key=="tax"){Column(-.53f,.1f,-.62f,.084f,.65f);Column(.53f,.1f,-.62f,.084f,.65f);Box(0,.77f,-.60f,1.22f,.11f,.53f,Cream);}
+        else if(key=="bronze"){Ring(.58f,.1f,-.52f,.29f,.20f,.48f,Rock);Ring(.58f,.58f,-.52f,.15f,.11f,.64f,Tile);}
         else{for(int j=0;j<3;j++)Ring(-.44f+j*.29f,.09f,-.65f,.12f,.15f,.31f,Tile,9);}
     }
     public void Boat(float x,float z,float direction,float size,bool sail) {

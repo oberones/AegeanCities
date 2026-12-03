@@ -28,17 +28,17 @@ public partial class AegeanGame {
         Emblem(left, y, 49);
         T(new Rect(left, y + 52, width, 47), "Aegean Cities", 32, Bone, true);
         y += 138;
-        if (hasSave) {
-            if (B(new Rect(left, y, width, 39), "Continue saved city", true)) LoadGame();
-            y += 46;
-        }
-        foreach (var start in CampaignCatalogue.Current.starts) {
-            if (B(new Rect(left, y, width, 35), start.title)) {
-                OpenFounding();
-                SelectCampaign(start.id);
-            }
-            y += 41;
-        }
+        if (B(new Rect(left, y, width, 39), "New Game", true)) OpenFounding();
+        y += 46;
+        bool titleEnabled = GUI.enabled;
+        GUI.enabled = titleEnabled && hasSave;
+        if (B(new Rect(left, y, width, 39), "Load Saved Game")) LoadGame();
+        GUI.enabled = titleEnabled;
+        y += 46;
+        var tutorial = CampaignCatalogue.Current.starts.FirstOrDefault(start => start.mode == "tutorial");
+        if (tutorial != null && B(new Rect(left, y, width, 39), "Tutorial"))
+            StartCity(tutorial.NewCity("Normal"), true);
+        y += 46;
         if (fileMessage.Length > 0)
             T(new Rect(left, y, width, 65), fileMessage, 13, Ink, false, false, TextAnchor.UpperLeft, true);
         if (B(new Rect(left, screenH - 58, width, 31), "Quit game")) QuitGame();

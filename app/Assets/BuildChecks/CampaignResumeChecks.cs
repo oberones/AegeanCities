@@ -35,7 +35,7 @@ public partial class AegeanGame {
 
     IEnumerator ReplaySave() {
         yield return null;
-        yield return ClickCampaignButton("Continue saved city");
+        yield return ClickCampaignButton("Load Saved Game");
         if(atTitle){QuitGame(2);yield break;}
         if(replayAction=="save"){
             yield return ClickCampaignButton("Menu");

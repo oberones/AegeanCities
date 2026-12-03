@@ -28,8 +28,8 @@
     {
       "id": "building-workshop",
       "creator": "Coastal Workshop",
-      "source": "Art/Buildings/*.blend; repository commits 816e77d and 2536988",
-      "permission": "Project artwork credit and editable source for each of the four models.",
+      "source": "Art/Buildings/*.blend; the original four models come from repository commits 816e77d and 2536988.",
+      "permission": "Project artwork credit and editable source for each building model.",
       "revision": "standalone-1",
       "credit": "Aegean Cities credits",
       "transformation": "Vertex-colored FBX exported from the corresponding Blender scene.",
@@ -38,9 +38,28 @@
         "Assets/Resources/Buildings/Hut.fbx",
         "Assets/Resources/Buildings/Hovel.fbx",
         "Assets/Resources/Buildings/TradingPost.fbx",
-        "Assets/Resources/Buildings/Shack.fbx"
+        "Assets/Resources/Buildings/Shack.fbx",
+        "Assets/Resources/Buildings/Armory.fbx",
+        "Assets/Resources/Buildings/BronzeSculptor.fbx",
+        "Assets/Resources/Buildings/Watchpost.fbx",
+        "Assets/Resources/Buildings/HorseRanch.fbx",
+        "Assets/Resources/Buildings/OilPress.fbx",
+        "Assets/Resources/Buildings/NavalWharf.fbx",
+        "Assets/Resources/Buildings/Infirmary.fbx"
       ],
       "members": [
+        {
+          "path": "Art/Buildings/Armory.blend",
+          "sha256": "e986a07231912fa9f3be5dc0ea04fb4cc6b64dfa6e393e56a7877a49fefd4b7c"
+        },
+        {
+          "path": "Art/Buildings/BronzeSculptor.blend",
+          "sha256": "950d81e2754ee5548c73f42d92b82d66bb3727fc72542b309d66ee213f235377"
+        },
+        {
+          "path": "Art/Buildings/HorseRanch.blend",
+          "sha256": "e4314532d079dc5688b4bd67e7637d7a227f7f79795127d710d6a4264da2f780"
+        },
         {
           "path": "Art/Buildings/Hovel.blend",
           "sha256": "bedaf826f18e5e7f491d4a29b343db860ecdc8a2e244c86263bb8e898d74d66b"
@@ -50,12 +69,46 @@
           "sha256": "03f7c33ede9e5815e89ed83bdd33f3d7fb2e05d3e0d84c0fa778c3b21d59fd9e"
         },
         {
+          "path": "Art/Buildings/Infirmary.blend",
+          "sha256": "e378df2404962097358314266fababeb60594998b8771f187fd3ea440a045025"
+        },
+        {
+          "path": "Art/Buildings/NavalWharf.blend",
+          "sha256": "7cae646d44a28e0106190515323fa3873cb5da355f378ca7701b6ef71e6fd7cd"
+        },
+        {
+          "path": "Art/Buildings/OilPress.blend",
+          "sha256": "ce1c5bb45911b75ee659a40830a2bd56cb81fd9829c1243b057882818b5c3497"
+        },
+        {
           "path": "Art/Buildings/Shack.blend",
           "sha256": "e6af6a216c4d89daeb60e6b1448b774f95b60232e67baf1381dbf8d710db185d"
         },
         {
           "path": "Art/Buildings/TradingPost.blend",
           "sha256": "b52c9cd67d9abed51586d96875559e11d64bef15121a03a45c18f7fb2c6e8b7d"
+        },
+        {
+          "path": "Art/Buildings/Watchpost.blend",
+          "sha256": "df7eb1fd6234fdb349368339a382ebfd5b7e7b4db105181ed83daaef6d6a2f6a"
+        },
+        {
+          "path": "Assets/Resources/Buildings/Armory.fbx",
+          "sha256": "10e2e9ef3d648c25f54828ff4040a0f3e59e709ba115063877c362d237de1185",
+          "guid": "dc330937b2844beca4eceb40c47e618a",
+          "metaSha256": "e52a022cd5bce9938a5594756606ef06e7e1446ff8552aa8e25e88836944785d"
+        },
+        {
+          "path": "Assets/Resources/Buildings/BronzeSculptor.fbx",
+          "sha256": "5fb805b960a21484d5acda399887ad878aafe980d6546eb7de809365b41e5cab",
+          "guid": "3d994a4d5945414686b7231e80385be8",
+          "metaSha256": "a05650d502406b721794659cbb7aa2c94eb1c9b36a434ee7a0147d4bb1626984"
+        },
+        {
+          "path": "Assets/Resources/Buildings/HorseRanch.fbx",
+          "sha256": "a029b40d000571aa7cfd53437e425207607dae16000f135622ad68256bffb37e",
+          "guid": "64aa0014d9ac41e2a7e7ab292c7a5e1d",
+          "metaSha256": "e758d28dff09a887c7c5cf6e909aace891b29249ca06c8c04870ee48e19db4cf"
         },
         {
           "path": "Assets/Resources/Buildings/Hovel.fbx",
@@ -70,6 +123,24 @@
           "metaSha256": "c7321027de7f8b10b5d76e723b4ce5ee438678b8d50b1f934cc9cec015b16b0f"
         },
         {
+          "path": "Assets/Resources/Buildings/Infirmary.fbx",
+          "sha256": "0292926524e2397681983958c9e0b15eaef2e1013f846c7e3c6988c3bceafa60",
+          "guid": "d4a641baf46b4bdd9617186830bd0a38",
+          "metaSha256": "8fd6925201ee8292af978d7049c392938ed4b386eea9c1fea22c8ad0d6955dc0"
+        },
+        {
+          "path": "Assets/Resources/Buildings/NavalWharf.fbx",
+          "sha256": "afe765efc4563ca674003ae188a2f325b19f80d7f0a72143b04ff7b8ca91539e",
+          "guid": "6ff4c50962e74468968bfac9ac2a4fda",
+          "metaSha256": "e89b8d9f9cb31b9331a3e34a6393ce28c464bde28dcd2f5120e68a3f1882d7b9"
+        },
+        {
+          "path": "Assets/Resources/Buildings/OilPress.fbx",
+          "sha256": "7611c50a9a51ec2e65d8a6bcf4d4c862c0e2c0ec952e989b824b78eb050154f9",
+          "guid": "3e817c5494044faa954f1e298bc3f58f",
+          "metaSha256": "5ca3239bcbd527158359dedea6fe085e4b87b2f1078c00bfda2769e505a125f8"
+        },
+        {
           "path": "Assets/Resources/Buildings/Shack.fbx",
           "sha256": "f94fec7f1c36e78d964d8f5c6219debe9770f91f2275f18be96f2e9c4935e704",
           "guid": "c2da587042dd4497a26912efb26cbd0e",
@@ -80,6 +151,12 @@
           "sha256": "53522317471fc783535eb1940f0b7bb9e971efce7f94fa19c7c8427cc84fb73c",
           "guid": "96762f40c5d364e779186bcf16d9d301",
           "metaSha256": "7f7c015a7cdfa25860d0447a30ad612be3679cdfea158a5f2359014518d39420"
+        },
+        {
+          "path": "Assets/Resources/Buildings/Watchpost.fbx",
+          "sha256": "4f6bdab45eb302808157123c6a23ed77e88c7aa0de5d55d12e1ef7f183842ae3",
+          "guid": "c58164c092ac4646ab41f9869f9a7f8d",
+          "metaSha256": "7938a1229d6e055e9ecdad752c3b4f1c4e0eff65b5c966e1e5aac423c35e4081"
         }
       ]
     },
@@ -915,12 +992,12 @@
       "members": [
         {
           "path": "Assets/Scripts/CityMesh.cs",
-          "sha256": "580d473f920356bf7eb30b4c862af01f321ee5ac2a53e68fc149a4420edac39f",
+          "sha256": "7e2b64e76e85f330214b6b6df8107dc4c9b135e4fe43209d1cf2722a82d2094e",
           "guid": "9182d9d8e3ef04f69b5b9882811580e1",
           "metaSha256": "65e7fd5d7f2370059f5abb357100153685e7ddee97bd83066a54432e8336c3cb",
           "lines": [
             1,
-            340
+            347
           ]
         },
         {
@@ -996,12 +1073,12 @@
         },
         {
           "path": "Assets/Scripts/CityInterface.cs",
-          "sha256": "6f05cb495ebb4886192176999f4a80ac22c5e9e1a1167d00a7716f096f5594fe",
+          "sha256": "70bbec167ce84b025aa0b9ed02ea3ab2c64ead5e060285c7b620ce57ff57a61f",
           "guid": "76ea26ae9ba884983a388b5a21d4eff7",
           "metaSha256": "2194eb95cb3cc0de8186dc2052e87f77ea8413337e0ffe1d1dfedbf186018ba0",
           "lines": [
             1,
-            420
+            468
           ]
         },
         {
@@ -1107,7 +1184,7 @@
         },
         {
           "path": "Assets/Scripts/PlayerMenu.cs",
-          "sha256": "d21decca40520d8cd562d2c988e751234b54aa5d455138897632462122a86719",
+          "sha256": "6e2d1bdbef082af14d82f3f282564a8c2ecc086d59d28b9716e1d2188c32847e",
           "guid": "6a4771acb32e473cab532d73d4bf021f",
           "metaSha256": "02f45b11d4ea3ab1470bc766a2a4c341334b49152ce5a32e7760220c82c6f048",
           "lines": [
@@ -1272,7 +1349,7 @@
         },
         {
           "path": "Tools/check_mechanics.py",
-          "sha256": "22eb65185ef1bccf57d6c67b9ef41afd57c06f484079eb0af073163f5761df94"
+          "sha256": "9cafde4af8c74c5a0965b4cab5adea808dae4285c585d4f1f000eed3daaf9e49"
         },
         {
           "path": "Tools/package_launcher.sh",
@@ -1460,11 +1537,11 @@
       "members": [
         {
           "path": "CREDITS.md",
-          "sha256": "e63c5c8a8d66e143179772306a2ba692981b85fa018f7c7b319e0cf1f1ed7fa0"
+          "sha256": "eb8687d477efa08c910d3c4079213fd66fdd0f6378ff8930d75a349564244b20"
         },
         {
           "path": "README.md",
-          "sha256": "12df0782f0d20e9da041acb3134dc6cdfcf4433cbb2580cd18361dcd4dd86816"
+          "sha256": "df1ebfaea5cb741d712de796100981c6a8aa6cba8d8f8da2651ee4baf01a1221"
         }
       ]
     },
@@ -1494,17 +1571,17 @@
         },
         {
           "path": "Assets/BuildChecks/CampaignFoundingChecks.cs",
-          "sha256": "abd648c9ca8c58d05dda41bbcf1fcd42ac6cb564c0bd359efcf49336dd0c99a7",
+          "sha256": "57c760f59e4e296a669c8d55fe617db1d3a55efa5f8d1726c986a0a041b0bc17",
           "guid": "3cd3302c18e1b4849ac3a68893bb2dd9",
           "metaSha256": "2622babecfd78edb0b230ffafb9724e99497a34cfa69ec32163384bed6c50cb6",
           "lines": [
             1,
-            152
+            233
           ]
         },
         {
           "path": "Assets/BuildChecks/CampaignResumeChecks.cs",
-          "sha256": "05dffb194aa1d3199d3f6aeafeab00140fe6c9a6d7eff7495857d8c162c344e1",
+          "sha256": "f4aa9e7ff14645e3b42ee24e4d0b6adb77c0c3cd957951e3106c7b1b4871bf78",
           "guid": "01f9c1ec4d54f485cb5158332674fd2c",
           "metaSha256": "5172247f2b47244e5b2663b4d78c1c6c6781554ddaa64987002d205feb1c9b57",
           "lines": [
@@ -1584,32 +1661,32 @@
         },
         {
           "path": "Assets/BuildChecks/PlayerChecks.cs",
-          "sha256": "b888e1b32663b7d767e8894028c5ea4ad14efdc9dc8796870dd5b2536567ecda",
+          "sha256": "b9329db7f1369ffd266e98e213b2500fc59d29568438c54c672cef07497c40d9",
           "guid": "15c774b8d7c94f10b74a0e1072cc9021",
           "metaSha256": "f4d7a63fa5eb6825a13cd75dec84c40d9310d2e238c1409670085f45a1890206",
           "lines": [
             1,
-            89
+            90
           ]
         },
         {
           "path": "Assets/BuildChecks/PresentationChecks.cs",
-          "sha256": "7b91cb23c2b5f4aca5b0bb09e4b387703600b1eb2d6bc713a5407b668e69af8a",
+          "sha256": "5a3f392ab16a45f35d41ad5afd9364a56c87f2502c2421216d5170f63b4093d9",
           "guid": "6d1995b8e20d5335943d7a61231444dd",
           "metaSha256": "c8241bdc61ce6884579e6832223a40c1d7fb1241936a1e209c267bcd9db8d51e",
           "lines": [
             1,
-            63
+            139
           ]
         },
         {
           "path": "Assets/BuildChecks/TutorialChecks.cs",
-          "sha256": "b0cbe577afcd102ec1ef4cb7e966745d0cf907f6983611c96145619552774cce",
+          "sha256": "1236c585b6ab22ea7973cbc287bddae76afa5d873c0848ee55463daa19f05500",
           "guid": "004cc63ee37341ed800adfcad8a08788",
           "metaSha256": "3f21607edb94e7744850b92abdefc4dc0cf3c41f470239a83e6ee0e62c4c34a2",
           "lines": [
             1,
-            79
+            77
           ]
         }
       ]

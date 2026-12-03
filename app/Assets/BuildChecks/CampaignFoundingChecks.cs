@@ -8,12 +8,17 @@ using UnityEngine;
 public partial class AegeanGame {
     string checkButton;
     Vector2? checkButtonCenter;
-    IEnumerator ClickCampaignButton(string label) {
+    bool checkButtonEnabled;
+    IEnumerator FindCampaignButton(string label) {
         checkButton=label;
         checkButtonCenter=null;
+        checkButtonEnabled=false;
         yield return null;
         yield return new WaitForEndOfFrame();
         checkButton=null;
+    }
+    IEnumerator ClickCampaignButton(string label) {
+        yield return FindCampaignButton(label);
         if(!checkButtonCenter.HasValue){Debug.LogWarning("Missing test button "+label);yield break;}
         foreach(var type in new[]{EventType.MouseDown,EventType.MouseUp}){
             testPointerEvent=new Event {type=type, mousePosition=checkButtonCenter.Value, button=0, clickCount=1};
@@ -30,24 +35,72 @@ public partial class AegeanGame {
     }
 
     IEnumerator TestFoundingInterface(Report report) {
+        yield return ClickCampaignButton("Load Saved Game");
+        bool emptySlot = checkButtonCenter.HasValue && !checkButtonEnabled && atTitle && page == "welcome";
+        yield return ClickCampaignButton("New Game");
+        bool defaults = page == "new" && foundingCampaign == "broken-route" && difficulty == "Normal";
+        // A longer catalogue exercises scrolling even when all four public starts fit.
+        foundingFreePlay = Enumerable.Repeat(new StartDefinition {title="Scroll test city"},12).ToArray();
+        yield return FindCampaignButton("Found City");
+        Vector2? footerPosition = checkButtonCenter;
+        yield return FindCampaignButton("Normal");
+        Vector2? difficultyPosition = checkButtonCenter;
+        yield return ClickCampaignButton(foundingStories[0].title);
+        if (checkButtonCenter.HasValue) {
+            testPointerEvent = new Event {type=EventType.ScrollWheel, mousePosition=checkButtonCenter.Value, delta=new Vector2(0,5)};
+            yield return new WaitForEndOfFrame();
+            yield return null;
+        }
+        bool scrolled = foundingFirstRow > 0;
+        yield return ClickCampaignButton("Hard");
+        yield return ClickCampaignButton("Normal");
+        bool fixedDifficulty = difficultyPosition.HasValue && checkButtonCenter == difficultyPosition && difficulty == "Normal";
+        yield return FindCampaignButton("Found City");
+        bool fixedFooter = footerPosition.HasValue && checkButtonCenter == footerPosition;
+        yield return ClickCampaignButton("Close");
+        report.steps.Add(new TestStep("title with an empty save slot",emptySlot && defaults && page == "welcome",
+            $"Empty slot disabled {emptySlot}, default campaign and difficulty {defaults}, returned to title {page == "welcome"}."));
+        report.steps.Add(new TestStep("independent founding list scroll",scrolled && fixedDifficulty && fixedFooter,
+            $"Overflowing list scrolled {scrolled}, fixed difficulty {fixedDifficulty}, fixed footer {fixedFooter}."));
+
         foreach (var entry in CampaignCatalogue.Current.starts) {
             atTitle = true;
             page = "welcome";
-            yield return ClickCampaignButton(entry.title);
-            bool preview = page == "new" && foundingCampaign == entry.id;
-            yield return ClickCampaignButton("Start city");
+            string previousSave = File.Exists(savePath) ? File.ReadAllText(savePath) : null;
+            bool tutorial = entry.mode == "tutorial";
+            string level = tutorial ? "Normal" : "Hard";
+            bool preview = true;
+            if (tutorial) {
+                yield return ClickCampaignButton("Tutorial");
+            } else {
+                yield return ClickCampaignButton("New Game");
+                yield return ClickCampaignButton(level);
+                yield return ClickCampaignButton(entry.title);
+                preview = page == "new" && foundingCampaign == entry.id && difficulty == level;
+                yield return ClickCampaignButton("Found City");
+            }
             var original = sim;
+            bool founded = !atTitle && sim.Start == entry && sim.data.difficulty == level &&
+                (!tutorial || page == "adventure");
+            bool untouched = previousSave == (File.Exists(savePath) ? File.ReadAllText(savePath) : null);
             bool saved = SaveGame();
             string disk = saved ? File.ReadAllText(savePath) : "";
-            OpenFounding();
-            yield return ClickCampaignButton("Start city");
-            bool confirm = startNewConfirm && sim == original;
-            yield return ClickCampaignButton("Close");
-            bool cancel = sim == original && !startNewConfirm;
-            yield return ClickCampaignButton("Found a city");
-            yield return ClickCampaignButton("Start city");
-            yield return ClickCampaignButton("Replace current city");
-            bool replaced = sim != original && sim.Start.id == entry.id && saved && disk == File.ReadAllText(savePath);
+            bool confirm = true, cancel = true, replaced = true;
+            if (!tutorial) {
+                sim.data.coins += 11;
+                int liveCoins = sim.data.coins;
+                yield return ClickCampaignButton("Menu");
+                yield return ClickCampaignButton("Found a city");
+                yield return ClickCampaignButton("Found City");
+                confirm = startNewConfirm && sim == original;
+                yield return ClickCampaignButton("Close");
+                cancel = page == "menu" && sim == original && sim.data.coins == liveCoins && !startNewConfirm;
+                yield return ClickCampaignButton("Found a city");
+                yield return ClickCampaignButton("Found City");
+                yield return ClickCampaignButton("Replace current city");
+                replaced = sim != original && sim.Start == entry && sim.data.difficulty == level;
+            }
+            bool preserved = saved && disk == File.ReadAllText(savePath);
             var expansion = entry.layout.expansion.First(p => p.key == "house");
             bool housing = sim.Place("house",expansion.x,expansion.z,expansion.rotated,out _);
             var home = sim.At(expansion.x,expansion.z);
@@ -60,9 +113,34 @@ public partial class AegeanGame {
             var cart = sim.data.households.FirstOrDefault(t => t.homeX == expansion.x && t.homeZ == expansion.z);
             housing &= selected?.key == "house" && cart != null && cart.tiles.Count > 0 &&
                 sim.land.arrivals.Any(a => sim.land.Index(a.x,a.y)==cart.tiles[0]);
-            report.steps.Add(new TestStep("found " + entry.id,preview && confirm && cancel && replaced && housing,
-                $"Preview {preview}, confirmation {confirm}, cancel {cancel}, replace with disk slot preserved {replaced}, placed and inspected plot with arriving household {housing}."));
+            string outcome = tutorial ? $"Opened first lesson directly {founded}" :
+                $"Selection {preview}, founded {founded}, confirmation {confirm}, cancel {cancel}, replacement {replaced}";
+            report.steps.Add(new TestStep("found " + entry.id,preview && founded && untouched && confirm && cancel && replaced && preserved && housing,
+                $"{outcome}, disk slot preserved {untouched && preserved}, arriving household {housing}."));
             RememberCampaign(entry.id + "-town");
+        }
+
+        // Exercise backup-only availability and recovery through the title button.
+        string previousSlot = savePath;
+        try {
+            savePath = Path.Combine(Path.GetDirectoryName(previousSlot),"menu-recovery.json");
+            File.WriteAllText(savePath + ".bak",CaptureCity());
+            int expectedCoins = sim.data.coins;
+            atTitle = true;
+            page = "welcome";
+            RefreshSaveAvailability();
+            yield return ClickCampaignButton("Load Saved Game");
+            bool backupOnly = checkButtonEnabled && !atTitle && sim.data.coins == expectedCoins;
+            File.WriteAllText(savePath,"damaged");
+            atTitle = true;
+            page = "welcome";
+            RefreshSaveAvailability();
+            yield return ClickCampaignButton("Load Saved Game");
+            report.steps.Add(new TestStep("load backup from the title",backupOnly && !atTitle && sim.data.coins == expectedCoins,
+                "The title reopened the backup both on its own and alongside a damaged primary."));
+        } finally {
+            savePath = previousSlot;
+            RefreshSaveAvailability();
         }
     }
 
@@ -87,9 +165,12 @@ public partial class AegeanGame {
                 failures.Add($"Requested {size.x}x{size.y}, got {Screen.width}x{Screen.height}");
                 continue;
             }
-            foreach (string panel in new[]{"welcome","town","adventure","ledger"}) {
-                atTitle=panel=="welcome";
-                page=panel=="town" ? "" : panel;
+            foreach (string panel in new[]{"welcome","new","town","adventure","ledger"}) {
+                atTitle=panel=="welcome" || panel=="new";
+                if (panel == "new") {
+                    OpenFounding();
+                    SelectCampaign("open-play");
+                } else page=panel=="town" ? "" : panel;
                 paused=true;
                 yield return null;
                 yield return new WaitForEndOfFrame();
@@ -118,7 +199,7 @@ public partial class AegeanGame {
         paused=false;
         Screen.SetResolution(original.x,original.y,originalMode);
         report.steps.Add(new TestStep("Standalone views and inspection",failures.Count==0,
-            failures.Count==0 ? "Captured the title, town, objectives and ledger at all four supported sizes; picked the trading post at each size." : string.Join(", ",failures)));
+            failures.Count==0 ? "Captured the title, founding menu, town, objectives and ledger at all four supported sizes; picked the trading post at each size." : string.Join(", ",failures)));
     }
 
     IEnumerator TestSimulationRateAcrossRenderTargets(Report report) {

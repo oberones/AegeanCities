@@ -82,6 +82,7 @@ public partial class AegeanGame {
         }
         yield return TestProcessResume(report);
         yield return TestStandaloneViews(report);
+        yield return TestWorkshopModels(report);
         yield return TestSimulationRateAcrossRenderTargets(report);
         CompareMechanics(report);
     }

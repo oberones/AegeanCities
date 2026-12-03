@@ -18,7 +18,8 @@ def check(report, sheet, sheet_hash, inventory, catalogue):
     steps = report['steps']
     require(steps and all(s.get('passed') is True and s.get('step') for s in steps),
             'failed or incomplete player steps: ' + ', '.join(s.get('step','unnamed') for s in steps if s.get('passed') is not True))
-    required_steps = {'found broken-route', 'TestPresentationAssets', 'opening trade and refused shipments',
+    required_steps = {'title with an empty save slot', 'independent founding list scroll', 'load backup from the title',
+                      'found broken-route', 'TestPresentationAssets', 'opening trade and refused shipments',
                       'bronze route closure', 'Argolid shipment and governance', 'standalone save protection',
                       'save and quit, relaunch and continue', 'TestSimulationRateAcrossRenderTargets', 'Standalone balance comparison'}
     scopes = ('VeryEasy','Easy','Normal','Hard','Impossible')

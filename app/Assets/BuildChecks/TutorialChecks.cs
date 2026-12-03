@@ -16,9 +16,7 @@ public partial class AegeanGame {
         var entry = CampaignCatalogue.Current.Start("tutorial");
         atTitle=true; page="welcome";
         yield return ClickCampaignButton(entry.title);
-        bool preview = page=="new" && foundingCampaign==entry.id;
-        yield return ClickCampaignButton("Start city");
-        bool guide = page=="adventure" && sim.Start==entry;
+        bool guide = !atTitle && page=="adventure" && sim.Start==entry && sim.data.difficulty=="Normal";
         yield return ClickCampaignButton("Return to city");
         paused=true;
         var plot = new Vector2Int(27,23);
@@ -27,7 +25,7 @@ public partial class AegeanGame {
         var granary = sim.data.sites.Single(s=>s.key=="granary");
         var market = sim.data.sites.Single(s=>s.key=="market");
         CampaignCheck(report,"tutorial disconnected plot and inspected road repair",()=>{
-            ExpectCampaign(preview && guide && page=="" && sim.data.tutorialStep==0 && home.awaitingHousehold &&
+            ExpectCampaign(guide && page=="" && sim.data.tutorialStep==0 && home.awaitingHousehold &&
                 sim.PlotStatus(home)=="Needs road access" && granary.stored[0]>0 && home.food==0,"Initial diagnosis and stocked granary");
             ClickTutorialTile(plot);
             ExpectCampaign(selected==home && page=="inspect" && sim.data.tutorialStep==0,"Inspect disconnected plot");

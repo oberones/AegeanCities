@@ -20,7 +20,7 @@ Use this guide on the implemented candidate. Milestone acceptance ends after the
 ## Install and exercise The Broken Route
 
 - **macOS release.** Copy the packaged release and accompanying material onto a Mac with no private inputs. Open Aegean Cities, found The Broken Route on Normal and use ordinary city controls. Sell one oil and receive one bronze at Alashiya, then buy at the increased price and make one armor locally. At closure, save, quit completely and continue. Confirm the same port, stocks, episode and closed route. Inspect an out-of-bronze workshop, open the named replacement route, receive bronze, dispatch four locally produced armor and retain four food. Check a dispatch while below the food goal counts once. At victory record the shipment and reserve, then change the reserve, save, relaunch and compare the ledger with the live stock.
-- **Windows release.** Transfer app/Release/Aegean-Cities-Windows-x64.zip to a Windows x64 machine without private media. Extract into a fresh directory, run Aegean Cities.exe, start The Broken Route, make an identifiable city change, record the landscape, episode and stocks, save and quit. Relaunch the installed player and use Continue. Compare the restored city with the record.
+- **Windows release.** Transfer app/Release/Aegean-Cities-Windows-x64.zip to a Windows x64 machine without private media. Extract into a fresh directory, run Aegean Cities.exe, start The Broken Route, make an identifiable city change, record the landscape, episode and stocks, save and quit. Relaunch the installed player and select **Load Saved Game**. Compare the restored city with the record.
 - **Windows verification.** Extract app/Build/Aegean-Cities-Windows-x64-checks.zip to its own directory. Run the verification player there in PowerShell.
 
   ```powershell
@@ -32,14 +32,14 @@ Use this guide on the implemented candidate. Milestone acceptance ends after the
 
 ## Check save protection and presentation
 
-- In an isolated user profile put a synthetic sentinel at the private edition’s slot and backup paths. Record hashes. Create two distinct standalone generations with this build, quit, damage the latest in the test profile, then Continue. Expect the predecessor’s distinctive state. Save again and confirm recovery remains possible. Compare both private hashes after the standalone save/load cycle.
+- In an isolated user profile put a synthetic sentinel at the private edition’s slot and backup paths. Record hashes. Create two distinct standalone generations with this build, quit, damage the latest in the test profile, then select **Load Saved Game**. Expect the predecessor’s distinctive state. Save again and confirm recovery remains possible. Compare both private hashes after the standalone save/load cycle.
 - Through the separate verification player, attempt to load a city with an unknown landscape and then a slot with both generations invalid. Confirm a reported failure when no valid candidate can load. Compare the active city before and after. Use temporary save paths for automated checks.
 - Inspect the menu, town, objectives and ledger at the supported 1280×720, 1920×1080 and 2560×1440 presets and default 1600×960 window. Check lettering, placement, inspection and palette/proportions against a comparable cleared building at normal zoom. Exercise audio selections and confirm every configured reference resolves. Retain screenshots.
 - In the verification player, run `TestSimulationRateAcrossRenderTargets` from the same Broken Route save at the same simulation speed for each render target. Measure 10 wall-clock seconds per run. Record the requested target, observed frame rate and fractional city-time advance per wall-clock second. Require two distinct observed frame rates and city-time rates within 2% of one another. Verify the named check passed in the fresh report. If the result is missing or the two observed frame rates are identical, record timing as unverified.
 
 ## Qualify the five-start public release
 
-Launch each start directly, save an identifiable state, quit and resume on **both** operating systems. Compare start, landscape, stocks and mode progress for each row. Complete the full campaign outcomes on **macOS at Normal**.
+Use **New Game** to select each campaign and free-play start, choose a difficulty and select **Found City**. Launch **Tutorial** directly from the title. For each start, save an identifiable state, quit and resume with **Load Saved Game** on **both** operating systems. Compare start, landscape, stocks and mode progress for each row. Complete the full campaign outcomes on **macOS at Normal**.
 
 | Start | Evidence beyond title and resume |
 | --- | --- |
