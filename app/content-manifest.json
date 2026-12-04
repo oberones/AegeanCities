@@ -45,7 +45,10 @@
         "Assets/Resources/Buildings/HorseRanch.fbx",
         "Assets/Resources/Buildings/OilPress.fbx",
         "Assets/Resources/Buildings/NavalWharf.fbx",
-        "Assets/Resources/Buildings/Infirmary.fbx"
+        "Assets/Resources/Buildings/Infirmary.fbx",
+        "Assets/Resources/Buildings/College.fbx",
+        "Assets/Resources/Buildings/Gymnasium.fbx",
+        "Assets/Resources/Buildings/Podium.fbx"
       ],
       "members": [
         {
@@ -55,6 +58,14 @@
         {
           "path": "Art/Buildings/BronzeSculptor.blend",
           "sha256": "950d81e2754ee5548c73f42d92b82d66bb3727fc72542b309d66ee213f235377"
+        },
+        {
+          "path": "Art/Buildings/College.blend",
+          "sha256": "7f33a9a09f5eb4404fc404d0ffa73a4f30ac7aa8d5cf5fed822415b90d0625c9"
+        },
+        {
+          "path": "Art/Buildings/Gymnasium.blend",
+          "sha256": "88045c37782687508a2154017becea7d2b86c112d284f55f82a2ee76493daacc"
         },
         {
           "path": "Art/Buildings/HorseRanch.blend",
@@ -81,6 +92,10 @@
           "sha256": "ce1c5bb45911b75ee659a40830a2bd56cb81fd9829c1243b057882818b5c3497"
         },
         {
+          "path": "Art/Buildings/Podium.blend",
+          "sha256": "afef0068edfa0ed9f2bd34dfd81e304a53452b82af5694c6d172565b22437332"
+        },
+        {
           "path": "Art/Buildings/Shack.blend",
           "sha256": "e6af6a216c4d89daeb60e6b1448b774f95b60232e67baf1381dbf8d710db185d"
         },
@@ -103,6 +118,18 @@
           "sha256": "5fb805b960a21484d5acda399887ad878aafe980d6546eb7de809365b41e5cab",
           "guid": "3d994a4d5945414686b7231e80385be8",
           "metaSha256": "a05650d502406b721794659cbb7aa2c94eb1c9b36a434ee7a0147d4bb1626984"
+        },
+        {
+          "path": "Assets/Resources/Buildings/College.fbx",
+          "sha256": "4e8cbb83aa9f60b39e955ef037ac181b96e049ed2dd5a5ad046932df3c815019",
+          "guid": "4fc589ff7ebe4cbe8d471c378ec5863a",
+          "metaSha256": "14b74a9f746345f0c7d94b19fa8205c17643644b22a32d3bc0d4981159c28d50"
+        },
+        {
+          "path": "Assets/Resources/Buildings/Gymnasium.fbx",
+          "sha256": "755198adbda41ed2693d639d028c9885e0c57e7c2be97ad11f4d5cad6f41db4c",
+          "guid": "15402272af334f8b8fe9976d3d80181d",
+          "metaSha256": "f45c4a78c6c15b84e963b297b8b22e0393dda66b2e0470bdb7d2db9d9053bc4e"
         },
         {
           "path": "Assets/Resources/Buildings/HorseRanch.fbx",
@@ -139,6 +166,12 @@
           "sha256": "7611c50a9a51ec2e65d8a6bcf4d4c862c0e2c0ec952e989b824b78eb050154f9",
           "guid": "3e817c5494044faa954f1e298bc3f58f",
           "metaSha256": "5ca3239bcbd527158359dedea6fe085e4b87b2f1078c00bfda2769e505a125f8"
+        },
+        {
+          "path": "Assets/Resources/Buildings/Podium.fbx",
+          "sha256": "ecc48726f4cf80510ba2e1b038f39fdb2202cfa91cb964c787088942430f78d8",
+          "guid": "eddfd14c8dd543dbb730cba9565d31d6",
+          "metaSha256": "563f348a44c765e43ef6c6852ed6430f733bca2522f520dcb2dd25fbbefa9b4d"
         },
         {
           "path": "Assets/Resources/Buildings/Shack.fbx",
@@ -593,12 +626,12 @@
       "members": [
         {
           "path": "Assets/Editor/CityCharacterImporter.cs",
-          "sha256": "df9ed6ae240e66dc1953a84d3bd92d73b75d9d54b3f6681df09c52a7383e5493",
+          "sha256": "bdf96cb55d6f915626809adfefe2d1ae210067c75a4730ad93e98daf9f3241a6",
           "guid": "eff688ea0a53949fe9498b2847f08008",
           "metaSha256": "52df6278c4c4256296a9ee9de2378d8d2e5c5c4748bb4000bf9b0dbbe571cafc",
           "lines": [
             1,
-            113
+            121
           ]
         },
         {
@@ -609,79 +642,79 @@
         },
         {
           "path": "Assets/Resources/Characters/actor.glb",
-          "sha256": "c7164ec6d324ac31d808c076fad19d8f78d4abfc9f215fc4d8d6b522bcd19d63",
+          "sha256": "36612cfc841fe661b3a6335e99d973290ddaf78b9fe73316f32f972c2c8ea9e4",
           "guid": "05777575a87314053b588494df70fa1e",
           "metaSha256": "e9581751edd25dfb6bf3531e2effd805fc6596b1a350a68c3c5618d3ae5fcc6a"
         },
         {
           "path": "Assets/Resources/Characters/aphrodite.glb",
-          "sha256": "6623271bcfbe8787a5fd5b2c8f6dfad9261fcb390cb69c4a9df59271a771a3c2",
+          "sha256": "7df37b0336ec6c3f7cf912cd6c36aab2a0eb82ef49165385b6b923ee75964dad",
           "guid": "98921746881914630975a916f5304ff2",
           "metaSha256": "ba76c27d03c1083ed3014d04655b6dc5ae0c20e13128760bf1f8acc9a1021888"
         },
         {
           "path": "Assets/Resources/Characters/apollo.glb",
-          "sha256": "c267f7cfc54bae9bf8dd6ae2e789d467c0385a28309e02a401c335dc65be9219",
+          "sha256": "877b9c5c5e26508a1cc2b7d6b8a9bebecbb5f83171ebea8f9d2cb2cf86cd74fa",
           "guid": "b9dd98f0faa324dc29c8bf8b06a2a386",
           "metaSha256": "aac2393dbb3423f980e0f4273cd3c9b5897d1be0abf99a6c69f999b14f1ab150"
         },
         {
           "path": "Assets/Resources/Characters/ares.glb",
-          "sha256": "05639961a664df843772cdf817eaf99f69b9330038590d91b412325463f2c803",
+          "sha256": "09fa4199a97d4aa8d4b3e22ec109b5dc1f63824cab0bcf7432c25867fc0c29c2",
           "guid": "25a96bb58d08b4e1a95917852f7f0cdc",
           "metaSha256": "67237ea27c45c146631bb0cd702c352a3b9e56f54961258c64a7ddae360affa0"
         },
         {
           "path": "Assets/Resources/Characters/artemis.glb",
-          "sha256": "e5ccda771001821a5f29f309e269a74aae44869aa08cabf58b10585bf11dc6be",
+          "sha256": "7ca200f3ffd9c326fac1c69cd74e421854e1060eb406f6058e01da36eaacf213",
           "guid": "5b93a22a534774537bc2af5b44e428fc",
           "metaSha256": "b015276c47e02c61e97af12fc42919b7e6e5eeba928ce7e8dcb9cd4cba7eb558"
         },
         {
           "path": "Assets/Resources/Characters/athena.glb",
-          "sha256": "5d650673aeb21291e810129a442d253e1efffe037d95790a430d433cbcf00e42",
+          "sha256": "260202441b88d2d8bea07a236d75a17d1d9b203f3c7bdb58980d28d2ce32bbbd",
           "guid": "865eab6c5df75406396196cf1e32621d",
           "metaSha256": "6200d963182575217dd820aaab2a9bd8a59ff5149b5eed878aea2d8936ff1a6c"
         },
         {
           "path": "Assets/Resources/Characters/athlete.glb",
-          "sha256": "e29c66f5bc0dd5b1b040f54d7e4d6dcbe826b470e92caaf20f9d631c266da040",
+          "sha256": "febfbc5bcabf835bf71a7e2056016a587ee2464575dc487725207b18228903c0",
           "guid": "3b2d388d87ff7478e9aa0883332be9f2",
           "metaSha256": "aabfbdf1e7f1b4f58fe2a1607c5a3f75cb4abf0b17fc7b48a46e773253f260e6"
         },
         {
           "path": "Assets/Resources/Characters/bronzesmith.glb",
-          "sha256": "f6a73e4c8d12d5ed155a5cab78c1bed0a7e363ba2929756f76d4fe26d1914df9",
+          "sha256": "456b042ec6bdf3138154ef19237b49e5a69adcadbff919bccdaa82dd903eb576",
           "guid": "df5bf66ff2e39490a8fab926e4be589f",
           "metaSha256": "61162edacedcfe970ef43ea95e5ea96be46a524bc2205c09f8d21d8ce9d18fb6"
         },
         {
           "path": "Assets/Resources/Characters/caravan-merchant.glb",
-          "sha256": "07df7f1b52781794303230dba02017986c7181534288871fb80eac7f0cd516e9",
+          "sha256": "5248c4dc2ce0d99113d370971d4d1727738cc8627bc29bfa3460ca1ca79a14a2",
           "guid": "cdd90225231554704aab91505b2c0bfa",
           "metaSha256": "3e11f7c2e58020ada24cbb7d4c2adde58d06fea3d23c8bb4b2a253bb140ca983"
         },
         {
           "path": "Assets/Resources/Characters/clerk.glb",
-          "sha256": "6de14fa0249eefabec9351a462e7cb9403a3077a33c63a5d0bb8b991b70d81a1",
+          "sha256": "1eae15118bd01e8aaeb5ceaac09fceb66a91d79b40a3e74da22567e67e650bd2",
           "guid": "08f7b5f6946ea4ca4bba00126cfa85f8",
           "metaSha256": "e2a4680a6bc6600425cbb3ccea61e4d5f27daf5c8c91142e6efcc0c619dc125c"
         },
         {
           "path": "Assets/Resources/Characters/demeter.glb",
-          "sha256": "74facad59df384f17edc0f12dcc9f3aa6f078f0b8b1c7794b8ff595565966a5b",
+          "sha256": "ef29951258991ccd50add92353c2b2fbd1f3340f3e1c38f84b92b5a2a2e6fab4",
           "guid": "28af573b9a5fb4309a9f94b9a3810708",
           "metaSha256": "161accd2183914cbd1a1e7985c2d1efadabca0e8df4c19ec94197e98f34e272e"
         },
         {
           "path": "Assets/Resources/Characters/dionysus.glb",
-          "sha256": "d4bfbd196927321269a34820475da01f0b099bc25dcf3ba7e4cceecf2d3d67f5",
+          "sha256": "2599e4c3af6d1a4dfbc9bc53fed6dcc8d1dd608d55b1238eaa833624e76062d3",
           "guid": "b25fb2df303a24fe487b8c0891439f45",
           "metaSha256": "bfd244a0ef4775dda412c73ab8b1cbd00e8d3543f152105192d4ec89e52fcb44"
         },
         {
           "path": "Assets/Resources/Characters/fisher.glb",
-          "sha256": "3f58f5196e40fa7948663f655b9d06ffb1a51ac96b8512158172287baadb3972",
+          "sha256": "b41dc070bcb204b5e66b4cf4737b6124d126fcad168599a64a5c332d42bb9b7a",
           "guid": "f392ae8a46a9e4124a197080a66d182a",
           "metaSha256": "88bdaa6f31d6a27aa968eb14c991c326802310d2a79f0072d87b0963a614256f"
         },
@@ -693,121 +726,121 @@
         },
         {
           "path": "Assets/Resources/Characters/greek-hoplite.glb",
-          "sha256": "5a401a829a25c5a38d2e078fb3b84240397479f873f96cc26922c672bf203139",
+          "sha256": "4054384adce390dbffe56112e6a36c9541d8975a6789b1c95a338e3e773ddf1b",
           "guid": "0f7167a01c6d34b31b3c1bb8dc2f2ef8",
           "metaSha256": "2fd7e17a9d38c17a39c014590f3e4404f5309ed5ddef0b7482cf3901aac5db87"
         },
         {
           "path": "Assets/Resources/Characters/grower.glb",
-          "sha256": "a5f0d636b37b4998e26dd75adaf8326b3b790aecd42290671049c57de93af61a",
+          "sha256": "0323acb901796662eec7d8d06b224572da329c4dab69a706d6450aec773168c0",
           "guid": "280dda36ce68a46e2805f41ef26ef889",
           "metaSha256": "f36d49818a0e36d9dc6b97e6b37fe1390e6396ce7eef94ddbb27175ced679050"
         },
         {
           "path": "Assets/Resources/Characters/hades.glb",
-          "sha256": "f2d2906ca9804e170e719878c11a1f6ee8c7a2545db27df5e52100d651cd8fc8",
+          "sha256": "9a09a4e7a27fff7a10764c5841d668dce9720120e4f71ad675f23e31a811f27e",
           "guid": "d2c676ae636854e229c4ba3a7b4f3858",
           "metaSha256": "4f1c9e4c064bd1ba1ea0cf97fe2e406fc9a8ec5e05dd107aabfc926b5ccf68b5"
         },
         {
           "path": "Assets/Resources/Characters/hall-attendant.glb",
-          "sha256": "7dbe9acb5847612ebe5ca4ce8f0bfb8c42e19bd4646c8c9c22be4012dcb3f40f",
+          "sha256": "7bff9a8940fa984fef6900b44f214b39b118f70a7e3920e788376982293406a7",
           "guid": "5ec77a35913ab41c2b8e1d9583a04210",
           "metaSha256": "668cea0fafe16cc4b0430b7e138831bfc136ed60181c0d8cdd216c23cdd4dd4b"
         },
         {
           "path": "Assets/Resources/Characters/healer.glb",
-          "sha256": "d020d5c67e462e9d7ece60c1b87c924f829fc39e733518e7d605eaf1dec146d3",
+          "sha256": "25e40a85cce1a14e26c739a518d8b7334e401930d2db2786714151c3431bdd69",
           "guid": "f9da44deec1e14377930e8384069320b",
           "metaSha256": "bc05f2971b7fc3e39d5cde7c14785b17d68ae68143fe883daf6dc3ed57c26904"
         },
         {
           "path": "Assets/Resources/Characters/hephaestus.glb",
-          "sha256": "1e860b0a7ed84ac7ab073910e8718f5bce685cae34b8e7ab97a9bbffae19653a",
+          "sha256": "fc786912a6ce5d73c3ba899814e3f50ef0fd8f9eba1645b01097e9dc8a048a8f",
           "guid": "9f969dae2f073405481a9c9e6e96ee72",
           "metaSha256": "346e2d56ad7f1ccce76ae88fc18a444fea60777758c7d4262416d636087befae"
         },
         {
           "path": "Assets/Resources/Characters/hermes.glb",
-          "sha256": "f24b791dd904d6316323076140ee0785d99177557dd500de579751341cae4a93",
+          "sha256": "ed6c259db63a33c06708927545d8bd0aeaaaef14b7954166e9c412c10691d361",
           "guid": "102296180331c44e594093d3285bb510",
           "metaSha256": "681bb599c575f317ecdf278953a5c991be9839dfc422bc1bea5ed935c6d5f64a"
         },
         {
           "path": "Assets/Resources/Characters/hoplite.glb",
-          "sha256": "da54f7c728d50240d57624dc1462fb096b39ca609c3126e181c19d8638bb3799",
+          "sha256": "17aab8e418581b7c60d0b70dcee91b1632dec8885bf12ca80ad9f514cfdf936e",
           "guid": "16b278688d66a480bb1c85299b8bd10f",
           "metaSha256": "4c1f14e197bcf956fed333e7b82484d3c3096ca33242de14daf9bc1339c819b2"
         },
         {
           "path": "Assets/Resources/Characters/horse-trainer.glb",
-          "sha256": "4a79cfe75b259d79785ffc568a9fe0827f8832c34c89ce5a1dbb65b2a90ca69c",
+          "sha256": "d112b8db9060a1a9652cf1c9a18524a83c28a5cbd94610623b55aed68eaa4860",
           "guid": "7022257c9ad27432b940f7c0017cb628",
           "metaSha256": "bdc7e04d3c346803b40ba9e4f52a728a2d46286926c7b5885f8f8e8ceaabce98"
         },
         {
           "path": "Assets/Resources/Characters/horseman.glb",
-          "sha256": "7f2543acdbbde0de157a78435908da3282b4ce970c3f4e0c07522ff996dfe5b8",
+          "sha256": "0187ed8fca7571bb5b68bd4e8671998d150a6a8ec7d8cd1e0ad292a8c90ac01c",
           "guid": "07cd2ce94ba73450f866f786e25f4561",
           "metaSha256": "1b69d967f2bc1454fa97b45699377be3a679eadbb10500f1d4b133719a40e65d"
         },
         {
           "path": "Assets/Resources/Characters/hunter.glb",
-          "sha256": "8c41cd6bdf7bb24385146b2bdddad570c92076de3972d877af7d6627cafb4085",
+          "sha256": "16783d13df05a38c636b7324b4648548e7da711067e433ecd8a7262639adf659",
           "guid": "7afa43f4b2b2442ec9b2fb20214bef9d",
           "metaSha256": "bdc506bc872394975409dc1ff59d14a4f714c1911f72850e76f6a3f5f9ad036d"
         },
         {
           "path": "Assets/Resources/Characters/immigrant.glb",
-          "sha256": "93eb7b32dd8e3623d3f7c189a5effb1a481eb7ad23bfc93c2a1193e8baea98dd",
+          "sha256": "85f2a4c202a709c1ea31c1d021053504eb80f34a26955aea791636d738703a68",
           "guid": "0b95421ce6db64d5e8cf41eaf6a61c2d",
           "metaSha256": "c4afb4da0fdb7e31a54bf6786c4b22e00598ca78f738b0e1ee0df280b20d7b37"
         },
         {
           "path": "Assets/Resources/Characters/moving-household.glb",
-          "sha256": "9aed2c2ee0a59859c165a9eaf26a5d4431407b2427fe2d83e8daaf682235e379",
+          "sha256": "cae7b400fd6b2dc4f4cafb0eac6dcaf2dbf0345cd3faf607c5fc319eeba51549",
           "guid": "cd7b7398ba0a47a6904f3e8a8c67ce03",
           "metaSha256": "cfc58ca163b4ed4fef786f954652eb04ec771044fa68002e1a0ba0a690c8997b"
         },
         {
           "path": "Assets/Resources/Characters/nobleman.glb",
-          "sha256": "42c28a0c8e2ea1fe3c8482b9c2e1492e1d529a0c617601994c6a72d37c1a6413",
+          "sha256": "e98ee54efae318fbddf2e276ecf56132e49c37189b0a2cf25a5936daad3b1d53",
           "guid": "298c8ca0ab2f8480eb384e4554c4e0d4",
           "metaSha256": "146aba2cc12b151f6d110f3f111e819aabf5401c871f3d48417ab09463965b17"
         },
         {
           "path": "Assets/Resources/Characters/oil-vendor.glb",
-          "sha256": "14fb316c115c9380ff533436909e30c63a9240c3112348887cbb5b262a822ecd",
+          "sha256": "9712f3849158ebb2ac98fcbcbb4a6c4c64c172e5cda4a1aef1fc1b9ab8156723",
           "guid": "869fba3766c3b496ebdfff0183997661",
           "metaSha256": "a3e628e7759e2db341b17d32c9b786dfc8a3e513844089e8aac35b4fd6aeb4a9"
         },
         {
           "path": "Assets/Resources/Characters/peddler.glb",
-          "sha256": "dabc467f61389fffeb4e48c2eae7a2bd7db535341149bff9c1d6a55bae04360d",
+          "sha256": "150a9adcd926546515954eebaedb45346316ff2b71e47d2885429a63588f6e9e",
           "guid": "6a3d3737fa3304ab3a8a323f9d22856e",
           "metaSha256": "5373f0c499451b6e91bd7e8fe8bb7dac30ee3325876d13de2cfeb84cd737633f"
         },
         {
           "path": "Assets/Resources/Characters/philosopher.glb",
-          "sha256": "f2c6c4c0e56a34872e7899bb6c9276bafc091f209e19e6a1cb8a88f2b33f8df8",
+          "sha256": "7248dfc03bbcaab8ee5ba5f4733a089486e88618c811cb4e1427c18c65b0c5aa",
           "guid": "226069476dfd24711bbdcc7a30289bd3",
           "metaSha256": "02e2db6f23ee877a368df8663a10b6df533419054a8af329511d4a38337a521e"
         },
         {
           "path": "Assets/Resources/Characters/poseidon.glb",
-          "sha256": "7420f84b24ee9a3ec975f2748cef1b4bcd2cf24fa1c571300c97536e7839f1e3",
+          "sha256": "a84576b8c6ac935f76fb0a293cb58379df50f1d6d106b0d9ac16fdd8fd3f5e7c",
           "guid": "2b7a1116af4b542c7bca5a7551f2e17d",
           "metaSha256": "7ec1dd43235702b050bd1163635d950603598a8b6c15eec386ade4b0a65db851"
         },
         {
           "path": "Assets/Resources/Characters/priest.glb",
-          "sha256": "aa302181de74cd337eab9040c0ae9c0b25dfbca18c6a759d13e629499200ff74",
+          "sha256": "805c1ed152a02152f4dbb086393988ad3001e57cb345e8f070bcfb05ba5bf9e4",
           "guid": "0c3bde2dbf2e8403e9a9b14e367cfe12",
           "metaSha256": "61b4e9b6e591c08239a69037463baaaa27b31e5252002db5a5c04e6b6b41c23c"
         },
         {
           "path": "Assets/Resources/Characters/rabble.glb",
-          "sha256": "f17b19640cbfa00298e9b920e381267c55f90f2d3b1d0de8e337b38d62bfa849",
+          "sha256": "70b0d1dbcd0510226b215b7c08231174f83f8f917c494f95b4423dade951477d",
           "guid": "d2690025b1ac94d4aa6193d24f3da496",
           "metaSha256": "3b70de5dc124042394d770eb0c0f56de370a0143c8500183d5515f0735cf5b6c"
         },
@@ -819,73 +852,73 @@
         },
         {
           "path": "Assets/Resources/Characters/shepherd.glb",
-          "sha256": "16132a174359423458d9b1e831a90d7a46ef46cb13643ccfe270b920e635fa2d",
+          "sha256": "ea5196e2dccb4b3bd07de5d951eb8be644c9af2adff4a4ae5d7f992e0fd228fa",
           "guid": "12ce0885b2ff549d486e648b66ea263f",
           "metaSha256": "a251d03cbcf1e501e996606384a5ad3fc5879999a722893ddc1c98f7360ac98f"
         },
         {
           "path": "Assets/Resources/Characters/shipwright.glb",
-          "sha256": "0b323ba95aac58ac49cf4d2a57b928567443441b4525aaa9691dfff84984aca9",
+          "sha256": "bec39deff19411be7398b763ca7dc610379a593b12298fdc46852112fab4f567",
           "guid": "556934414445348b19c6dd94e442e81a",
           "metaSha256": "40269a8dd9689824b6cb770a92f14f1e173709065dcb1e469497f2cf69af2492"
         },
         {
           "path": "Assets/Resources/Characters/stonecutter.glb",
-          "sha256": "cd2b379061c710a02f8606333da2ce4c31d8d64ac78af512bc48d803fa6efc0e",
+          "sha256": "85af08c94269a6762299d70f8b699b95b73ce8d5a1059b5fa9498d08f79226d8",
           "guid": "4079acc9b911542368c55596666136c3",
           "metaSha256": "a5667b4e832875ebeed9714775e82c32a12af1b28574de6982086aaff23942a5"
         },
         {
           "path": "Assets/Resources/Characters/storehouse-keeper.glb",
-          "sha256": "7f97efb5e0db95b150b64948c55171b83fa421e38812eef67de53428ef124e15",
+          "sha256": "56e6af5e08a72e8e8e518962f615a10385fb7b557a4b950e6a210816d5e978d1",
           "guid": "5ace88dc3e07a4c24b2d44c842534aac",
           "metaSha256": "36744bf15466411872399a1207225495c6cde4b281baa2447e87ad6bd0b39d0a"
         },
         {
           "path": "Assets/Resources/Characters/superintendent.glb",
-          "sha256": "7930669cbaf31cfdf8166a37d5670aa4bac6408fbcdd65e6f28e64d73a531455",
+          "sha256": "49955d0f9453a10bc35f94a9b93b8c2eb4d086695112a726e7d29af14d1d473f",
           "guid": "939e80c1225dd43f6bef955493893bb2",
           "metaSha256": "d0ca0615ad4ae4483f7c91504ca4b6eab924e329ad25ad61d5f5e914d036837a"
         },
         {
           "path": "Assets/Resources/Characters/vintner.glb",
-          "sha256": "4fb5bbc5389ecf59150a6c1a4129d5135b90bd35ad930276e753aa21bd99c217",
+          "sha256": "aca5ff2a1c49239b0e5aa2d2fd2684690a5d32609de73adf40c6739042d5b14c",
           "guid": "d3afe1564d5f341a2926f1ea86ef9594",
           "metaSha256": "6158c55f03dc4c2cffc762437b91872469da5c02f8f61cdaa038be9fece9e8bc"
         },
         {
           "path": "Assets/Resources/Characters/watchman.glb",
-          "sha256": "902f9b933db854a61410ffad5c6767e6c1af56b677f4ee77f63b1cd5c5352296",
+          "sha256": "4b433aff3810061445066d48b63e35fd5725d6e792b7fb3ccf8c7f7cc1abea27",
           "guid": "b3581ea3ac44b4696857f27e10e308e5",
           "metaSha256": "1c54831f7956b5d48ec62a66927f2752e151ba005a80e320c79d6a06fd605492"
         },
         {
           "path": "Assets/Resources/Characters/water-bearer.glb",
-          "sha256": "d061856c596fe1cea7ba4193a3bbb8e12d93de14f679c515b11fa96ae900e22b",
+          "sha256": "d4b7cbb820f48c7320afc17a02afba6c250fa5f494703d3f804656ea5c446313",
           "guid": "15dcd7c3bf6a84e0380585efacd94743",
           "metaSha256": "122ffd2a2397eb32de9c69dbf9ff8bc534495bdc66625143f37dfd54ecaceba7"
         },
         {
           "path": "Assets/Resources/Characters/wheat-reaper.glb",
-          "sha256": "70680b2b4159cecd9944861918c15605dcb588231b493c7d01eea25de3c3e94b",
+          "sha256": "73b82e659f9c28acc42fb30bc7560d88e3bd7187029de8deef004a117476aa8d",
           "guid": "29a32c50a1a8941ac9d897cba64f3a37",
           "metaSha256": "31840fa8e0fca46f6da89b79ecf673cbca924f9f5a9ce083f3654936b097d879"
         },
         {
           "path": "Assets/Resources/Characters/woodcutter.glb",
-          "sha256": "9c56aa0d79cb8560d45caddef8f3ccc73bf81bfb4c4d440ac43486b5ee7f3a42",
+          "sha256": "45012018417dfa9372836ed2c27261e42c709342d76de6eb8c9f3c2a4568f1f0",
           "guid": "7b46f36ef5f25470fb4138003369d143",
           "metaSha256": "a1af70698d0494f3d07a66ff82f357be8873702b895062eb1a11159126609b61"
         },
         {
           "path": "Assets/Resources/Characters/worker.glb",
-          "sha256": "1f7aa3a01951169f9236e3714463d225a305ef7565b79878e361482a53eea1ab",
+          "sha256": "8991a72db4a19aef5e62468fc8941732384b30c91950990addb5b88ff27f680f",
           "guid": "e1411983c46314ec2bea53c663d4346c",
           "metaSha256": "e520eae1e9beff626f3f0f6620bb6fc7d7664c194fc9e2c0865ea7b91dba54b1"
         },
         {
           "path": "Assets/Resources/Characters/zeus.glb",
-          "sha256": "d28c0c0b3b9307c5aaff3d4408f4f3180bb6f427989e35bc98589de05f0df3be",
+          "sha256": "aea058043c045378475f9a6360001b1b575a8ef40eac79513e58219865b0b7c0",
           "guid": "c4e44d4f2b2314368adb9abb279fb21e",
           "metaSha256": "fcdbe72943da49b4ffc34391edc51a3124406673f16ff0fc4efd8400c998e1fa"
         },
@@ -903,7 +936,7 @@
         },
         {
           "path": "Tools/characters/mesh.py",
-          "sha256": "ec588f5ee7ff8c93dac426a83131289fc75d5aead11052db8bcf34d139b0a190"
+          "sha256": "8adac1310b00ac99b1779c8fed19b9279aeeb4e6e675e8c25f7a6e14600fe6d8"
         },
         {
           "path": "Tools/characters/motion.py",
@@ -911,7 +944,7 @@
         },
         {
           "path": "Tools/characters/sculpt.py",
-          "sha256": "b8c8b79e57510a849d3c4ef4fb2fcf02f3abce3c262c3c35fb8e8116b509c577"
+          "sha256": "ecd7952e75eaa3f5db5e3bf437749b694ae0ec80f4be2b9495b30c4c50016c26"
         }
       ]
     },
@@ -992,12 +1025,12 @@
       "members": [
         {
           "path": "Assets/Scripts/CityMesh.cs",
-          "sha256": "7e2b64e76e85f330214b6b6df8107dc4c9b135e4fe43209d1cf2722a82d2094e",
+          "sha256": "4313eea6b3b0fe40cb795b27f93fb0711c969def2b2f44e4319fb7428a354f3d",
           "guid": "9182d9d8e3ef04f69b5b9882811580e1",
           "metaSha256": "65e7fd5d7f2370059f5abb357100153685e7ddee97bd83066a54432e8336c3cb",
           "lines": [
             1,
-            347
+            350
           ]
         },
         {
@@ -1537,7 +1570,7 @@
       "members": [
         {
           "path": "CREDITS.md",
-          "sha256": "eb8687d477efa08c910d3c4079213fd66fdd0f6378ff8930d75a349564244b20"
+          "sha256": "b84ee0f5741c72490a0ba3f7d210579aa0283e9cc89a9dca2632429b04dbaa82"
         },
         {
           "path": "README.md",
@@ -1671,12 +1704,12 @@
         },
         {
           "path": "Assets/BuildChecks/PresentationChecks.cs",
-          "sha256": "5a3f392ab16a45f35d41ad5afd9364a56c87f2502c2421216d5170f63b4093d9",
+          "sha256": "6e9e2e2676aba8957db9ac4f229509e40435e889df9ba9a2ebd3539b7a04916d",
           "guid": "6d1995b8e20d5335943d7a61231444dd",
           "metaSha256": "c8241bdc61ce6884579e6832223a40c1d7fb1241936a1e209c267bcd9db8d51e",
           "lines": [
             1,
-            139
+            168
           ]
         },
         {

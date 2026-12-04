@@ -15,7 +15,8 @@ public partial class AegeanGame {
         foreach (var (key, asset, x, z) in new[] {
             ("ranch", "HorseRanch", 14,18), ("press", "OilPress", 18,18),
             ("sculpture", "BronzeSculptor", 27,18), ("armor", "Armory", 30,18), ("guard", "Watchpost", 33,18),
-            ("wharf", "NavalWharf", 9,15), ("healer", "Infirmary", 12,24)
+            ("wharf", "NavalWharf", 9,15), ("healer", "Infirmary", 12,24),
+            ("college", "College", 23,14), ("podium", "Podium", 27,15), ("gym", "Gymnasium", 30,14)
         }) {
             var rule = sim.rules[key];
             if (!CitySimulation.FitsGround(sim.land,key,x,z,rule.w,rule.h,(i,j) => sim.At(i,j) != null,out var why)) {
@@ -46,13 +47,10 @@ public partial class AegeanGame {
             sim.Add("wharf",8,23,true);
         else failures.Add("Rotated Naval Wharf placement: " + reason);
         sim.Add("tax",13,27);
+        sim.Add("stadium",34,13);
         view.SyncSites();
         float normalZoom = view.zoom;
-        foreach (var (name, centerX, centerZ, zoom) in new[] {
-            ("town", 32,18, normalZoom), ("detail", 32,18, 5f),
-            ("ranch-press-town", 18,18, normalZoom), ("ranch-press-detail", 18,18, 5f),
-            ("wharf-infirmary-town", 11,22, normalZoom), ("shipyards", 10,19, 5f), ("healers-porch", 12,25, 5f)
-        }) {
+        System.Collections.IEnumerator CaptureBuildings(string name, int centerX, int centerZ, float zoom) {
             view.center = new Vector2(centerX,centerZ);
             view.zoom = zoom;
             view.CameraMove(rail*scale);
@@ -62,7 +60,19 @@ public partial class AegeanGame {
             Write(System.IO.Path.Combine(CheckEvidenceDirectory,"workshops",name + ".png"),frame.EncodeToPNG());
             Destroy(frame);
         }
-        foreach (string key in new[] { "ranch", "press", "wharf", "healer" }) {
+        foreach (var (name, centerX, centerZ, zoom) in new[] {
+            ("town", 32,18, normalZoom), ("detail", 32,18, 5f),
+            ("ranch-press-town", 18,18, normalZoom), ("ranch-press-detail", 18,18, 5f),
+            ("wharf-infirmary-town", 11,22, normalZoom), ("shipyards", 10,19, 5f), ("healers-porch", 12,25, 5f)
+        }) {
+            yield return CaptureBuildings(name,centerX,centerZ,zoom);
+        }
+        category = sim.rules["college"].group;
+        palettePage = 0;
+        yield return CaptureBuildings("civic-town",29,15,normalZoom);
+        yield return CaptureBuildings("civic-courts",28,15,5f);
+        yield return CaptureBuildings("gymnasium-stadium",33,15,5f);
+        foreach (string key in new[] { "ranch", "press", "wharf", "healer", "college", "gym", "podium" }) {
             var icon = view.Icon(key);
             var image = new Texture2D(icon.width,icon.height,TextureFormat.RGBA32,false);
             var previous = RenderTexture.active;
@@ -120,6 +130,25 @@ public partial class AegeanGame {
                 var animator = figure.Prefab.GetComponent<Animation>();
                 var skin = figure.Prefab.GetComponent<SkinnedMeshRenderer>();
                 if (skin == null || skin.sharedMesh == null || skin.bones.Length == 0) failures.Add(figure.name);
+                else if (skin.bones.Any(bone => bone.name == "ThighL")) {
+                    int spine = Array.FindIndex(skin.bones, bone => bone.name == "Spine");
+                    var weights = skin.sharedMesh.boneWeights;
+                    foreach (string side in new[] {"L", "R"}) {
+                        int thigh = Array.FindIndex(skin.bones, bone => bone.name == "Thigh" + side);
+                        int knee = Array.FindIndex(skin.bones, bone => bone.name == "Knee" + side);
+                        bool followsHem = weights.Any(w => w.weight1 > 0 &&
+                            ((w.boneIndex0 == spine && (w.boneIndex1 == thigh || w.boneIndex1 == knee)) ||
+                             (w.boneIndex1 == spine && (w.boneIndex0 == thigh || w.boneIndex0 == knee))));
+                        if (!followsHem) failures.Add(figure.name + " leg binding at hem " + side);
+                        if (figure.id == "moving-household") {
+                            bool bendsAtKnee = weights.Any(w => w.weight2 > 0 &&
+                                (w.boneIndex0 == thigh || w.boneIndex1 == thigh || w.boneIndex2 == thigh) &&
+                                (w.boneIndex0 == knee || w.boneIndex1 == knee || w.boneIndex2 == knee));
+                            if (!bendsAtKnee || skin.quality != SkinQuality.Bone4)
+                                failures.Add(figure.name + " knee binding in cart crouch " + side);
+                        }
+                    }
+                }
                 foreach (string motion in figure.clips) {
                     var clip = animator.GetClip(motion);
                     if (clip == null || clip.length <= 0) failures.Add(figure.name + "/" + motion);

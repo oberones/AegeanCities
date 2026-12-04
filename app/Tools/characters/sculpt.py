@@ -124,6 +124,68 @@ def implement(m,p,f):
             for i in range(10):o(.11*math.sin(i*TAU/10),.11*math.cos(i*TAU/10),0,.039,.033,.033,'a5a357')
         else:o(0,.035,0,.13,.048 if prop=='discus' else .10,.12,GOLD if prop in {'helmet','discus','seal'} else '8a8980')
 
+def leg_to_hem(m,sections,skin):
+    rows=[]
+    for (x,y,z),radius in sections:
+        rows.append([(x+radius*math.sin(TAU*i/7),y,z+radius*math.cos(TAU*i/7)) for i in range(7)])
+    m.ring_surface(rows,skin)
+
+def exposed_leg(m,opening,knee,foot,mounted,skin):
+    # A shallow forward facet defines the patella. The side profile tapers
+    # through the joint, with the same ring edges on the thigh and shin.
+    saddle=((1 if knee[0]>0 else -1)*.218,opening[1]-.05,.067)
+    upper=saddle if mounted else opening
+    sections=[(foot,.043)]
+    for height,radius,forward in ((-.085,.059,0),(-.032,.057,.003),
+                                  (.008,.059,.009),(.052,.064,.002)):
+        end=upper if height>0 else foot
+        t=height/(end[1]-knee[1])
+        center=(knee[0]+t*(end[0]-knee[0]),knee[1]+height,
+                knee[2]+t*(end[2]-knee[2])+forward)
+        sections.append((center,radius))
+    if mounted:sections.append((saddle,.070))
+    sections.append((opening,.059 if mounted else .074))
+    leg_to_hem(m,sections,skin)
+
+def human_leg(m,s,side,hip,hem,robe,mounted,skin,trim):
+    thigh=(s*.10,hip,0)
+    knee=(s*(.19 if mounted else .104),hip-.35,.13 if mounted else .018)
+    foot=(s*(.21 if mounted else .106),hip-.67 if mounted else .10,.012)
+    # Start the visible leg just inside the hem. Its upper rim follows the
+    # garment while the knee and ankle still follow their animated bones.
+    opening=(s*(.12 if mounted else .10),hip+hem+.002,.008)
+    first_leg_vertex=len(m.points)
+    m.bone('Thigh'+side,thigh,'Spine')
+    m.bone('Knee'+side,knee,'Thigh'+side)
+    if robe:
+        leg_to_hem(m,[(foot,.043),(opening,.058)],skin)
+    else:
+        exposed_leg(m,opening,knee,foot,mounted,skin)
+    end_of_leg=len(m.points)
+    m.oval(plus(foot,(0,-.042,.052)),(.064,.048,.11),WOOD)
+    for h in (.03,.09):m.rod(plus(foot,(0,h,0)),plus(foot,(0,h+.018,0)),.052,.053,trim)
+    spine=m.bones.index('Spine')
+    lower=m.bones.index('Knee'+side)
+    upper=m.bones.index('Thigh'+side)
+    # Skin at the hem stays with the tunic. Across the exposed knee, distribute
+    # the remaining influence between the thigh and shin over a short bend.
+    for i in range(first_leg_vertex,len(m.points)):
+        y=m.points[i][1]
+        leg_weight=round(255*max(0,min(1,(hip+hem-y)/.22)))
+        influences=[(leg_weight,lower)]
+        if not robe and i<end_of_leg:
+            bend=max(0,min(1,(knee[1]+.052-y)/.11))
+            shin_weight=round(leg_weight*bend)
+            if shin_weight==0:
+                influences=[(leg_weight,upper)]
+            elif shin_weight<leg_weight:
+                influences=[(shin_weight,lower),(leg_weight-shin_weight,upper)]
+        if leg_weight<255:influences.append((255-leg_weight,spine))
+        influences.sort(reverse=True,key=lambda pair:pair[0])
+        padding=(0,)*(4-len(influences))
+        m.weights[i]=tuple(w for w,b in influences)+padding
+        m.joints[i]=tuple(b for w,b in influences)+padding
+
 def human(m,f,base=0):
     form=f.form; xw=.90+f.seed[0]/1100; ht=.95+f.seed[1]/2400
     broad=form in {'cuirass','crest','giant','bronze','bull','scale'}
@@ -133,34 +195,30 @@ def human(m,f,base=0):
     if form=='bull':skin='8a684f'
     mounted=form in MOUNTS
     hip=base+(.65 if mounted else .81)*ht
-    chest=hip+.15; head=chest+.45*ht
+    chest=hip+.15
+    head_pivot=chest+.45*ht
+    head=head_pivot-.024
     m.bone('Spine',(0,hip,0),'Root')
     m.lathe((0,hip,0),[(-.03,.15,.12,0),(.12,.16,.125,0),(.32,.21*xw,.14,-.006),(.44,shoulder,.12,0),(.48,.12,.09,0)],f.cloth,12)
     if form in {'cuirass','crest','rider','scale','bronze'}:
         m.lathe((0,hip,0),[(.11,.163,.139,0),(.22,.202,.15,0),(.36,.224,.16,0),(.44,.207,.132,0)],'ae8d58' if form!='scale' else '83938c',12)
-        for s in (-1,1):m.oval((s*.098,hip+.32,.123),(.102,.087,.044),'bf9b62')
     robe=form in {'robe','shawl','noble','wreath','crown','serpent','stone'}
     hem= -.49 if robe and not mounted else -.20
     m.lathe((0,hip,0),[(hem,.22,.166,-.014),(hem+.05,.217,.164,-.012),(.08,.148,.12,0)],f.cloth,20,.09)
     m.lathe((0,hip,0),[(hem+.02,.224,.168,-.014),(hem+.051,.22,.168,-.014)],f.trim,20,.08)
     m.lathe((0,hip,0),[(.07,.162,.132,0),(.122,.162,.132,0)],WOOD,12)
     m.box((.003,hip+.10,.134),(.06,.045,.019),GOLD)
-    # An overlapping diagonal fold and a pinned shoulder distinguish the draped silhouettes.
-    if form not in {'sash','apron','cuirass','crest','scale','bronze'}:
-        m.rod((-.145,hip+.43,.085),(.11,hip+.15,.12),.080,.052,f.trim,8)
-        m.oval((-.148,hip+.433,.112),(.038,.04,.025),GOLD)
     if form in {'shawl','mantle','noble','crown','wreath','travel','fleece','hood','ragged'}:
         cape='ba9c73' if form=='fleece' else f.trim
         m.lathe((0,hip,0),[(.01,.19,.044,-.125),(.20,.217,.056,-.136),(.405,shoulder+.032,.087,-.06)],cape,10,.08)
         if form=='fleece':
             for i in range(8):m.oval((.18*math.sin(i*TAU/8),hip+.422,.122*math.cos(i*TAU/8)),(.082,.08,.063),cape)
-    if form=='apron':
-        m.box((0,hip+.075,.134),(.24,.48,.028),'865d46')
-        m.box((-.06,hip+.045,.16),(.092,.06,.018),'bb8d62')
-    m.rod((0,hip+.43,0),(0,head+.055,.005),.076,.068,skin,9)
-    m.bone('Head',(0,head,0),'Spine')
-    m.oval((0,head+.011,0),(.094,.106,.09),skin)
-    m.lathe((0,head,0),[(.025,.062,.08,.025),(.066,.112,.109,.01),(.16,.131,.125,0),(.248,.119,.113,-.003),(.278,.082,.079,-.005)],skin,12)
+    # The neck follows the spine. Bury its upper end inside the moving jaw.
+    m.lathe((0,head,0),[(hip+.43-head,.078,.068,-.009),(-.025,.062,.058,-.009),
+                         (.079,.060,.055,-.008)],skin,12)
+    m.bone('Head',(0,head_pivot,0),'Spine')
+    m.lathe((0,head,0),[(.004,.052,.047,-.004),(.025,.062,.08,.025),(.066,.112,.109,.01),
+                        (.16,.131,.125,0),(.248,.119,.113,-.003),(.278,.082,.079,-.005)],skin,12)
     m.oval((0,head+.175,.123),(.031,.049,.037),skin)
     if form=='giant':m.oval((0,head+.213,.121),(.047,.031,.015),BONE);m.oval((0,head+.214,.134),(.014,.019,.009),DARK)
     else:
@@ -219,11 +277,7 @@ def human(m,f,base=0):
             m.oval(plus(center,(-.022,0,0)),(.058,.261,.224),f.cloth,12)
             m.oval(plus(center,(-.071,0,0)),(.039,.078,.079),GOLD)
         if form=='centaur':continue
-        thigh=(s*.10,hip,0);knee=(s*(.19 if mounted else .104),hip-.35,.13 if mounted else .018);foot=(s*(.21 if mounted else .106),hip-.67 if mounted else .10,.012)
-        m.bone('Thigh'+side,thigh,'Spine');m.rod(thigh,knee,.09,.066,skin)
-        m.bone('Knee'+side,knee,'Thigh'+side);m.oval(knee,(.065,.068,.066),skin)
-        m.rod(knee,foot,.066,.043,skin);m.oval(plus(foot,(0,-.042,.052)),(.064,.048,.11),WOOD)
-        for h in (.03,.09):m.rod(plus(foot,(0,h,0)),plus(foot,(0,h+.018,0)),.052,.053,f.trim)
+        human_leg(m,s,side,hip,hem,robe,mounted,skin,f.trim)
 
 def muzzle(m,p,kind,col,trim):
     x,y,z=p

@@ -16,7 +16,7 @@ def dye(hexcolor, factor):
 class Sculpture:
     def __init__(self):
         self.bones=[]; self.rest={}; self.parents={}; self.current=None
-        self.points=[]; self.normals=[]; self.colors=[]; self.joints=[]; self.faces=[]
+        self.points=[]; self.normals=[]; self.colors=[]; self.joints=[]; self.weights=[]; self.faces=[]
     def bone(self,name,pos,parent=None):
         self.rest[name]=pos; self.parents[name]=parent; self.bones.append(name); self.use(name)
     def use(self,name):
@@ -27,6 +27,7 @@ class Sculpture:
         for p in points:
             self.points.append(p); self.normals.append(normal); self.colors.append(dye(color,shade))
             self.joints.append((self.current,0,0,0))
+            self.weights.append((255,0,0,0))
         for i in range(1,len(points)-1): self.faces.extend([start,start+i,start+i+1])
     def lathe(self,center,rings,col,n=10,pleats=0):
         x,y,z=center; rows=[]
@@ -36,6 +37,9 @@ class Sculpture:
                 a=TAU*(i+.5)/n; v=1-pleats*(i%2)
                 row.append((x+rx*v*math.sin(a),y+height,z+dz+rz*v*math.cos(a)))
             rows.append(row)
+        self.ring_surface(rows,col)
+    def ring_surface(self,rows,col):
+        n=len(rows[0])
         for lo,hi in zip(rows,rows[1:]):
             for i in range(n):
                 k=(i+1)%n
@@ -79,7 +83,7 @@ def save_glb(path,fig,m,clips):
     norm=stream(m.normals,'3f','VEC3',5126)
     color=stream(m.colors,'4B','VEC4',5121,True)
     joints=stream(m.joints,'4B','VEC4',5121)
-    weights=stream([(255,0,0,0)]*len(m.points),'4B','VEC4',5121,True)
+    weights=stream(m.weights,'4B','VEC4',5121,True)
     idx=stream([(i,) for i in m.faces],'H','SCALAR',5123)
     for bone in m.bones:
         parent=m.parents[bone]

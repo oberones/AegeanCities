@@ -7,7 +7,7 @@ using UnityEngine;
 
 // Imports the tightly packed, single-skin glTF files produced by Tools/characters.
 // Convert glTF's right-handed coordinates by reflecting X, including the quaternion axes.
-[ScriptedImporter(1, "glb")]
+[ScriptedImporter(3, "glb")]
 public class CityCharacterImporter : ScriptedImporter {
     [Serializable] class Document {
         public Node[] nodes;
@@ -20,7 +20,7 @@ public class CityCharacterImporter : ScriptedImporter {
     [Serializable] class Node { public string name; public float[] translation; public int[] children; }
     [Serializable] class MeshData { public Primitive[] primitives; }
     [Serializable] class Primitive { public Attributes attributes; public int indices; }
-    [Serializable] class Attributes { public int POSITION, NORMAL, COLOR_0, JOINTS_0; }
+    [Serializable] class Attributes { public int POSITION, NORMAL, COLOR_0, JOINTS_0, WEIGHTS_0; }
     [Serializable] class Skin { public int[] joints; public int skeleton; }
     [Serializable] class Accessor { public int bufferView,count; }
     [Serializable] class View { public int byteOffset; }
@@ -43,11 +43,18 @@ public class CityCharacterImporter : ScriptedImporter {
         var colors=new Color32[count];var weights=new BoneWeight[count];
         int pos=Offset(prim.attributes.POSITION),norm=Offset(prim.attributes.NORMAL);
         int color=Offset(prim.attributes.COLOR_0),joint=Offset(prim.attributes.JOINTS_0);
+        int weight=Offset(prim.attributes.WEIGHTS_0);
         byte Gamma(byte linear)=>(byte)Mathf.RoundToInt(255*Mathf.LinearToGammaSpace(linear/255f));
         for(int i=0;i<count;i++){
             vertices[i]=VectorAt(pos+12*i);normals[i]=VectorAt(norm+12*i);
             int c=color+4*i;colors[i]=new Color32(Gamma(bytes[c]),Gamma(bytes[c+1]),Gamma(bytes[c+2]),255);
-            weights[i]=new BoneWeight{boneIndex0=bytes[joint+4*i],weight0=1};
+            int j=joint+4*i,w=weight+4*i;
+            weights[i]=new BoneWeight{
+                boneIndex0=bytes[j],weight0=bytes[w]/255f,
+                boneIndex1=bytes[j+1],weight1=bytes[w+1]/255f,
+                boneIndex2=bytes[j+2],weight2=bytes[w+2]/255f,
+                boneIndex3=bytes[j+3],weight3=bytes[w+3]/255f
+            };
         }
         var indices=new int[data.accessors[prim.indices].count];
         int index=Offset(prim.indices);
@@ -81,6 +88,7 @@ public class CityCharacterImporter : ScriptedImporter {
         var material=new Material(AssetDatabase.LoadAssetAtPath<Shader>(surface)){name="Painted surfaces"};
         ctx.AddObjectToAsset("paint",material);
         var render=root.AddComponent<SkinnedMeshRenderer>();
+        render.quality=SkinQuality.Bone4;
         render.sharedMesh=mesh;render.sharedMaterial=material;render.bones=bones;render.rootBone=bones[skin.skeleton];
         var bounds=mesh.bounds;bounds.Expand(1.2f);render.localBounds=bounds;
         var player=root.AddComponent<Animation>();player.playAutomatically=false;

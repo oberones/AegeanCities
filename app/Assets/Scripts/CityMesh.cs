@@ -297,6 +297,9 @@ public partial class CityMesh {
         if (key == "wharf") { ImportedBuilding("NavalWharf", Mathf.Min(w, d) / 3f); return; }
         if (key == "healer") { ImportedBuilding("Infirmary", Mathf.Min(w, d) / 2f); return; }
         if (key == "press") { ImportedBuilding("OilPress", Mathf.Min(w, d) / 2f); return; }
+        if (key == "college") { ImportedBuilding("College", Mathf.Min(w, d) / 3f); return; }
+        if (key == "gym") { ImportedBuilding("Gymnasium", Mathf.Min(w, d) / 3f); return; }
+        if (key == "podium") { ImportedBuilding("Podium", Mathf.Min(w, d) / 2f); return; }
         if(key=="market"){Villa(0,d*.31f,w*.77f,.7f,.71f,seed);Stall(-.6f,-.41f,1.04f,Wine);Stall(.62f,-.41f,1.04f,Blue);Ring(.94f,.1f,.3f,.14f,.16f,.32f,Tile);return;}
         if(key=="wheat"||key=="onion"||key=="carrot"){
             Box(0,.085f,0,w-.23f,.05f,d-.26f,C("917444"));
@@ -319,8 +322,8 @@ public partial class CityMesh {
             int tiers=5;for(int j=0;j<tiers;j++){float rad=w*(.17f+j*.05f);for(int k=0;k<13;k++){float a=(k/12f)*Mathf.PI;
                 Box(Mathf.Cos(a)*rad,.09f,Mathf.Sin(a)*rad-d*.18f,.42f,j*.14f+.16f,.33f,Marble);}}
             Box(0,.11f,-d*.28f,w*.62f,.18f,.44f,Tile);return;}
-        if(key=="college"||key=="gym"||key=="drama"||key=="podium"){float z=key=="podium"?0:.36f;Box(0,.09f,z,w*.8f,.2f,d*.65f,Marble);for(int i=0;i<4;i++)Column(Mathf.Lerp(-w*.31f,w*.31f,i/3f),.29f,z-d*.25f,.09f,.83f);
-            if(key!="podium")Front(0,.29f,z+.28f,w*.69f,.85f,d*.35f,Marble,4);
+        if(key=="drama"){const float z=.36f;Box(0,.09f,z,w*.8f,.2f,d*.65f,Marble);for(int i=0;i<4;i++)Column(Mathf.Lerp(-w*.31f,w*.31f,i/3f),.29f,z-d*.25f,.09f,.83f);
+            Front(0,.29f,z+.28f,w*.69f,.85f,d*.35f,Marble,4);
             Gable(0,1.15f,z,w*.86f,d*.68f,.32f,Tile);return;}
         if(key=="wall"||key=="tower"){float h=key=="wall"?.9f:1.6f;Box(0,.085f,0,w*.78f,h,d*.78f,Rock);for(int i=-1;i<=1;i++)for(int k=-1;k<=1;k++)if(i!=0||k!=0)Box(i*w*.29f,h+.08f,k*d*.29f,.19f,.21f,.19f,Marble);Box(0,.085f,-d*.398f,.29f,.61f,.04f,Dark);return;}
         if(key=="clear"){Stone(0,.1f,0,.35f,.35f,Rock,seed);return;}
