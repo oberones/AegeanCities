@@ -5,16 +5,71 @@ using System.Linq;
 using UnityEngine;
 
 [Serializable] public class CampaignRoad { public int x, z, dx, dz, length; }
-[Serializable] public class CampaignPlot { public string key; public int x, z, people, level, vendors; public bool rotated; }
+[Serializable] public class CampaignPlot { public string id, key; public int x, z, people, level, vendors; public bool rotated; }
 [Serializable] public class CampaignStock { public string good; public int loads; }
 [Serializable] public struct CampaignPoint {
     public int x, y;
     public static implicit operator Vector2(CampaignPoint p) => new Vector2(p.x,p.y);
     public static implicit operator Vector2Int(CampaignPoint p) => new Vector2Int(p.x,p.y);
 }
+[Serializable] public class CampaignPlace {
+    public string id, name, plot;
+    public CampaignPoint gate;
+    public bool landmark, staging, water;
+}
+[Serializable] public class CampaignCorridor {
+    public string id, mode, variant;
+    public int capacity;
+    public CampaignPoint[] cells;
+}
+[Serializable] public class EpisodeDifficulty {
+    public string id;
+    public int travelTicks, crewRation, watchCrew, warningTicks, foodReserve, winterInterval, shipmentCost, escapeDeadline, upperCarriers;
+}
+[Serializable] public class CivilizationSequence {
+    public EpisodeDifficulty[] balance;
+    public string id, name, premise, startId;
+    public string[] campaigns, difficulties;
+}
+[Serializable] public class SequenceCampaign {
+    public string id, sequenceId, title, premise, challenge, preceding;
+    public int order;
+    public string[] episodes;
+}
+[Serializable] public class EpisodeObjective {
+    public string id, good, unit, condition, warning, remedy, finish, loss, label;
+    public string[] recipients, sources;
+    public int quantity, startTick, endTick, payment;
+}
+[Serializable] public class EpisodeEvent {
+    public string id, actor, place, trigger, sign, response, cost, effect, recovery, corridor;
+    public int tick;
+}
+[Serializable] public class EpisodeNote {
+    public string setting, limit, inventions;
+    public string[] citations;
+}
+[Serializable] public class SequenceEpisode {
+    public string id, campaignId, title, landscapeId, layoutId, period, briefing, closing;
+    public int order, landscapeRevision;
+    public string[] buildings, cast;
+    public EpisodeObjective[] objectives;
+    public EpisodeEvent[] events;
+    public EpisodeNote note;
+    [NonSerialized] public CampaignLayout layout;
+
+    internal SequenceEpisode WithSavedLayout(CampaignLayout savedLayout) {
+        var saved=(SequenceEpisode)MemberwiseClone();
+        saved.layout=savedLayout;
+        saved.layoutId=savedLayout.id;
+        return saved;
+    }
+}
 [Serializable] public class CampaignLayout {
     public string id, landscapeId;
     public int landscapeRevision, year, funds, month, cameraX, cameraZ;
+    public CampaignPlace[] places;
+    public CampaignCorridor[] corridors;
     public CampaignRoad[] roads;
     public CampaignPlot[] sites, expansion;
     public CampaignStock[] stock;
@@ -60,12 +115,24 @@ using UnityEngine;
     [NonSerialized] public CampaignLayout layout;
     [NonSerialized] public CampaignAdventure adventure;
     [NonSerialized] public TutorialLesson lesson;
+    [NonSerialized] public SequenceEpisode episode;
+    public StartDefinition ForEpisode(SequenceEpisode selected) {
+        var start = (StartDefinition)MemberwiseClone();
+        start.episode = selected;
+        start.layout = selected.layout;
+        start.layoutId = selected.layoutId;
+        start.landscapeId = selected.landscapeId;
+        start.landscapeRevision = selected.landscapeRevision;
+        return start;
+    }
     public CitySave NewCity(string difficulty) {
         CampaignCatalogue.Require(difficulties.Contains(difficulty), "Unsupported difficulty " + difficulty);
         return new CitySave {
             edition = CitySave.Edition, version = CitySave.Schema, startId = id, landscapeId = landscapeId,
-            landscapeRevision = landscapeRevision, difficulty = difficulty, civilizationId = adventure?.civilization ?? "aegean",
-            adventureId = adventureId, lessonId = lessonId
+            landscapeRevision = landscapeRevision, difficulty = difficulty, civilizationId = episode != null ? "mycenaean" : "aegean",
+            adventureId = adventureId, lessonId = lessonId, layoutId = layoutId,
+            run = episode == null ? null : new SequenceRun { sequenceId = id, episodeId = episode.id,
+                campaignId = episode.campaignId, difficulty = difficulty, lifecycle = "active" }
         };
     }
 }
@@ -75,6 +142,11 @@ public sealed class UnavailableCityContent : Exception {
 }
 
 [Serializable] public class CampaignCatalogue {
+    public CivilizationSequence sequence;
+    public SequenceCampaign[] campaigns;
+    public SequenceEpisode[] episodes;
+    public SequenceCampaign Campaign(string id) => campaigns.FirstOrDefault(c => c.id == id) ?? throw new UnavailableCityContent(id);
+    public SequenceEpisode Episode(string id) => episodes.FirstOrDefault(e => e.id == id) ?? throw new UnavailableCityContent(id);
     public CampaignAdventure[] adventures;
     [NonSerialized] public StartDefinition[] starts;
     public string Stage { get; private set; }
@@ -95,14 +167,11 @@ public sealed class UnavailableCityContent : Exception {
             Require(entries.stage == "milestone" || entries.stage == "ga", "Unknown release stage");
             catalogue.Stage = entries.stage;
             Unique(catalogue.starts.Select(s => s.id), "start");
-            Unique(catalogue.adventures.Select(a => a.id), "adventure");
-            var ids = new HashSet<string>(catalogue.starts.Select(s => s.id));
-            var modes = new Dictionary<string,string> {
-                {"broken-route","campaign"}, {"coastal-watch","campaign"}, {"tutorial","tutorial"},
-                {"kallipolis","town"}, {"open-play","open"}
-            };
-            Require(ids.Contains("broken-route") && ids.IsSubsetOf(modes.Keys) &&
-                (entries.stage != "ga" || ids.SetEquals(modes.Keys)), "Unsupported release catalogue");
+            catalogue.ValidateSequence();
+            var sequence = catalogue.sequence;
+            var modes = new Dictionary<string,string> { {sequence.startId,"campaign"}, {"tutorial","tutorial"},
+                {"kallipolis","town"}, {"open-play","open"} };
+            Require(modes.Keys.ToHashSet().SetEquals(catalogue.starts.Select(s => s.id)), "Public start catalogue");
             foreach (var start in catalogue.starts) {
                 Require(start.ruleset == RulesFile.Identifier && !string.IsNullOrWhiteSpace(start.title) &&
                     !string.IsNullOrWhiteSpace(start.preview) && start.difficulties?.Length > 0 &&
@@ -110,7 +179,7 @@ public sealed class UnavailableCityContent : Exception {
                 Unique(start.difficulties, start.id + " difficulty");
                 Require(start.mode == modes[start.id], start.id + " mode");
                 Require((start.mode == "tutorial") == !string.IsNullOrEmpty(start.lessonId) &&
-                    (start.mode == "campaign" ? start.adventureId == start.id : string.IsNullOrEmpty(start.adventureId)),
+                    string.IsNullOrEmpty(start.adventureId),
                     start.id + " content");
                 if (start.mode == "tutorial") {
                     var lesson = start.lesson = Read<TutorialLesson>("Tutorials");
@@ -123,15 +192,13 @@ public sealed class UnavailableCityContent : Exception {
                 Require(start.layout.id == start.layoutId && start.layout.landscapeId == start.landscapeId &&
                     start.layout.landscapeRevision == start.landscapeRevision, start.id + " layout identity");
                 if (start.mode == "campaign") {
-                    start.adventure = catalogue.adventures.Single(a => a.id == start.adventureId);
-                    start.adventure.layout = start.layout;
-                    start.adventure.year = start.layout.year;
-                    start.adventure.funds = start.layout.funds;
-                    start.adventure.landscapeId = start.landscapeId;
-                    start.adventure.landscapeRevision = start.landscapeRevision;
+                    var first = catalogue.Episode(catalogue.Campaign(sequence.campaigns[0]).episodes[0]);
+                    Require(start.id == sequence.startId && start.layoutId == first.layoutId &&
+                        start.difficulties.SequenceEqual(sequence.difficulties), "Campaign entry");
+                    start.episode = first;
                 }
             }
-            Require(catalogue.adventures.All(a => catalogue.starts.Count(s => s.adventure == a) == 1), "Unbound campaign data");
+
             catalogue.Validate();
             current = catalogue;
             return current;
@@ -140,12 +207,20 @@ public sealed class UnavailableCityContent : Exception {
     public StartDefinition Start(string id) => starts.FirstOrDefault(s => s.id == id) ?? throw new UnavailableCityContent(id);
     public StartDefinition Resolve(CitySave city) {
         var start = Start(city.startId);
+        if (sequence != null && !string.IsNullOrEmpty(sequence.id) && start.id == sequence.startId) {
+            ValidateRun(city);
+            var episode=Episode(city.run.episodeId);
+            // An existing town keeps its gate, road endpoint and carts already on that road.
+            if (episode.id=="five-cups" && city.layoutId=="FeastVillage")
+                episode=episode.WithSavedLayout(Read<CampaignLayout>("Layouts/FeastVillage"));
+            start = start.ForEpisode(episode);
+        }
         if (city.edition != CitySave.Edition || city.version != CitySave.Schema ||
-            city.landscapeId != start.landscapeId || city.landscapeRevision != start.landscapeRevision)
+            city.layoutId != start.layoutId || city.landscapeId != start.landscapeId || city.landscapeRevision != start.landscapeRevision)
             throw new UnavailableCityContent(city.startId + " / " + city.landscapeId + " rev " + city.landscapeRevision);
         Require(start.difficulties.Contains(city.difficulty) &&
             (city.adventureId ?? "") == (start.adventureId ?? "") && (city.lessonId ?? "") == (start.lessonId ?? "") &&
-            city.civilizationId == (start.adventure?.civilization ?? "aegean"), start.id + " save mode");
+            city.civilizationId == (start.episode != null ? "mycenaean" : "aegean"), start.id + " save mode");
         return start;
     }
     internal static void Require(bool condition, string message) {
@@ -204,51 +279,158 @@ public sealed class UnavailableCityContent : Exception {
                 layout.sites.Single(p=>p.key=="house").people==0 && land.Buildable(gap.x,gap.y) && !occupied.Contains(gap) &&
                 CitySimulation.Dirs.Any(d=>roads.Contains(gap+d)), "Tutorial town and road repair");
         }
-        if(start.id=="coastal-watch"){
-            foreach(var entry in new[]{layout.landing,layout.inland}){
-                Vector2 p=entry;
-                while(p!=(Vector2)layout.target){
-                    Require(land.Buildable(Mathf.RoundToInt(p.x),Mathf.RoundToInt(p.y)),"Impassable harbor approach");
-                    p=Vector2.MoveTowards(p,layout.target,.5f);
-                }
-                Require(land.Buildable(layout.target.x,layout.target.y),"Invalid harbor target");
+
+    }
+
+    public string[] EpisodeOrderIds() => sequence.campaigns.SelectMany(id => Campaign(id).episodes).ToArray();
+
+    public void ValidateRun(CitySave city) {
+        var run = city.run;
+        var ids = EpisodeOrderIds();
+        int index = Array.IndexOf(ids,run.episodeId);
+        bool finished = run.lifecycle == "result" || run.lifecycle == "ending";
+        Require(index >= 0 && run.sequenceId == sequence.id && run.campaignId == Episode(ids[index]).campaignId &&
+            run.difficulty == city.difficulty && sequence.difficulties.Contains(run.difficulty) &&
+            run.outcomes.Count == index + (finished ? 1 : 0) &&
+            run.outcomes.Select(o => o.episodeId).SequenceEqual(ids.Take(run.outcomes.Count)),"Completed episode history");
+        string next = finished && index+1 < ids.Length ? ids[index+1] : "";
+        Require((run.nextEpisode ?? "") == next && (run.lifecycle == "ending") == (finished && index == ids.Length-1) &&
+            (run.lifecycle == "ending") == !string.IsNullOrEmpty(run.finalAccount),"Episode successor and ending");
+        Require(run.entry.sources.SequenceEqual(ids.Take(index)), "Entry history");
+        var incoming = index == 0 ? new EpisodeInheritance() : run.outcomes[index-1].choices;
+        Require((run.entry.hera ?? "") == (incoming.hera ?? "") && (run.entry.relief ?? "") == (incoming.relief ?? "") &&
+            (run.entry.cart ?? "") == (incoming.cart ?? "") && (run.entry.departure ?? "") == (incoming.departure ?? ""),
+            "Entry choices");
+        for (int i = 0; i < run.outcomes.Count; i++) {
+            var choice = run.outcomes[i].choices;
+            Require(choice != null && !string.IsNullOrEmpty(run.outcomes[i].narrative) &&
+                new[]{"honored","broken","declined"}.Contains(choice.hera) &&
+                (i < 1 ? string.IsNullOrEmpty(choice.relief) && string.IsNullOrEmpty(choice.departure) :
+                    new[]{"grain","tools"}.Contains(choice.relief) && new[]{"quay","beach"}.Contains(choice.departure)) &&
+                (i < 3 ? string.IsNullOrEmpty(choice.cart) : new[]{"seed","millstones"}.Contains(choice.cart)),
+                "Outcome choices " + ids[i]);
+            if (i > 0) {
+                var prior = run.outcomes[i-1].choices;
+                Require(prior.hera == choice.hera && (i == 1 || prior.relief == choice.relief && prior.departure == choice.departure) &&
+                    (i <= 3 || prior.cart == choice.cart),"Changed inheritance " + ids[i]);
             }
         }
+    }
+
+    public CitySimulation OpenEpisode(string episodeId,string difficulty,SequenceRun previous = null) {
+        var episode = Episode(episodeId);
+        var start = Start(sequence.startId).ForEpisode(episode);
+        var state = start.NewCity(difficulty);
+        var run = state.run;
+        run.sequenceId = sequence.id;
+        if (previous != null) {
+            Require(previous.difficulty == difficulty && (previous.lifecycle == "result" && previous.nextEpisode == episodeId ||
+                previous.lifecycle == "failed" && previous.episodeId == episodeId),"Episode transition");
+            run.outcomes.AddRange(previous.outcomes);
+            if (previous.lifecycle == "failed") run.entry = previous.entry;
+            else run.entry = JsonUtility.FromJson<EpisodeInheritance>(JsonUtility.ToJson(previous.outcomes.Last().choices));
+            run.entry.sources = run.outcomes.Select(o => o.episodeId).ToList();
+            run.active.choices = JsonUtility.FromJson<EpisodeInheritance>(JsonUtility.ToJson(run.entry));
+        }
+        ValidateRun(state);
+        return new CitySimulation(state,true,start);
+    }
+
+    public void ValidateSequence() {
+        Require(sequence != null && !string.IsNullOrEmpty(sequence.id) && sequence.difficulties != null &&
+            sequence.difficulties.SequenceEqual(RulesFile.Difficulties), "Sequence identity and difficulty choices");
+        Require(sequence.balance!=null && sequence.balance.Select(b=>b.id).SequenceEqual(sequence.difficulties) &&
+            sequence.balance.All(b=>b.travelTicks>0 && b.crewRation>0 && b.watchCrew>0 && b.warningTicks>0 &&
+                b.foodReserve>=2*b.crewRation && b.winterInterval>0 && b.shipmentCost>0 && b.escapeDeadline>0 &&
+                b.upperCarriers>0),"Campaign difficulty settings");
+        Unique(campaigns.Select(c => c.id),"campaign");
+        Unique(episodes.Select(e => e.id),"episode");
+        Require(sequence.campaigns.Length == 3 && campaigns.Length == 3 && episodes.Length == 6,"Campaign and episode count");
+        Unique(sequence.campaigns,"ordered campaign");
+        var ordered = sequence.campaigns.Select(Campaign).ToArray();
+        Unique(ordered.SelectMany(c => c.episodes),"ordered episode");
+        for (int i = 0; i < ordered.Length; i++) {
+            var campaign = ordered[i];
+            Require(campaign.sequenceId == sequence.id && campaign.order == i+1 && campaign.episodes.Length == 2 &&
+                (campaign.preceding ?? "") == (i == 0 ? "" : ordered[i-1].id),campaign.id + " progression");
+            for (int j = 0; j < campaign.episodes.Length; j++) {
+                var episode = Episode(campaign.episodes[j]);
+                Require(episode.order == j+1 && episode.campaignId == campaign.id,episode.id + " progression");
+                episode.layout = Read<CampaignLayout>("Layouts/" + episode.layoutId);
+                ValidateOpening(episode);
+            }
+        }
+    }
+
+    public static void ValidateOpening(SequenceEpisode episode) {
+        var layout = episode.layout;
+        var rules = RulesFile.Current.buildings.ToDictionary(r => r.key);
+        Require(layout != null && layout.id == episode.layoutId && layout.landscapeId == episode.landscapeId &&
+            layout.landscapeRevision == episode.landscapeRevision && episode.buildings.All(rules.ContainsKey) &&
+            layout.sites.Concat(layout.expansion).All(p => episode.buildings.Contains(p.key)),episode.id + " opening");
+        ValidateTerrain(new StartDefinition { id=episode.id, layout=layout, landscapeId=episode.landscapeId,
+            landscapeRevision=episode.landscapeRevision },rules);
+        var land = new CityLand(episode.landscapeId,episode.landscapeRevision);
+        var roads = new HashSet<Vector2Int>(layout.roads.SelectMany(r => Enumerable.Range(0,r.length)
+            .Select(i => new Vector2Int(r.x+r.dx*i,r.z+r.dz*i))));
+        Unique(layout.sites.Select(p => p.id),"opening plot");
+        Unique(layout.places.Select(p => p.id),"place");
+        foreach (var place in layout.places) {
+            Vector2Int gate = place.gate;
+            Require(!string.IsNullOrEmpty(place.name) && (place.water ? land.Get(gate.x,gate.y)==Land.Water : roads.Contains(gate)),place.id + " gate");
+            if (string.IsNullOrEmpty(place.plot)) continue;
+            var plot = layout.sites.Concat(layout.expansion).Single(p => p.id == place.plot);
+            var rule = rules[plot.key];
+            int w = plot.rotated ? rule.h : rule.w, h = plot.rotated ? rule.w : rule.h;
+            Require(CitySimulation.Dirs.Any(d => gate.x+d.x >= plot.x && gate.x+d.x < plot.x+w &&
+                gate.y+d.y >= plot.z && gate.y+d.y < plot.z+h),place.id + " plot entrance");
+        }
+        Unique(layout.corridors.Select(c => c.id),"corridor");
+        foreach (var c in layout.corridors) {
+            Require((c.mode == "road" || c.mode == "water") && c.capacity >= 0 && c.cells.Length > 0,c.id);
+            for (int i = 0; i < c.cells.Length; i++) {
+                Vector2Int cell = c.cells[i];
+                Require(c.mode == "road" ? roads.Contains(cell) : land.Get(cell.x,cell.y) == Land.Water,c.id + " terrain");
+                if (i > 0) Require((cell-(Vector2Int)c.cells[i-1]).sqrMagnitude == 1,c.id + " discontinuity");
+            }
+        }
+        var variants = layout.corridors.Where(c => !string.IsNullOrEmpty(c.variant)).ToArray();
+        foreach (var selected in variants) {
+            var open = new HashSet<Vector2Int>(roads);
+            foreach (var other in variants.Where(c => c.variant != selected.variant))
+                open.ExceptWith(other.cells.Select(p => (Vector2Int)p));
+            var reachable = new HashSet<Vector2Int>();
+            var queue = new Queue<Vector2Int>();
+            queue.Enqueue(selected.cells[0]);
+            while (queue.Count > 0) {
+                var cell = queue.Dequeue();
+                if (!open.Contains(cell) || !reachable.Add(cell)) continue;
+                foreach (var d in CitySimulation.Dirs) queue.Enqueue(cell+d);
+            }
+            Require(layout.places.Where(p => !string.IsNullOrEmpty(p.plot)).All(p => reachable.Contains(p.gate)),
+                episode.id + " disconnected inherited approach " + selected.variant);
+        }
+        var places = new HashSet<string>(layout.places.Select(p => p.id));
+        Unique(episode.objectives.Select(g => g.id),"objective");
+        Unique(episode.events.Select(e => e.id),"event");
+        foreach (var g in episode.objectives) {
+            Require(g.quantity > 0 && g.recipients.Length > 0 && g.recipients.All(places.Contains) &&
+                g.sources.All(places.Contains) && !string.IsNullOrWhiteSpace(g.unit) &&
+                !string.IsNullOrWhiteSpace(g.condition) && !string.IsNullOrWhiteSpace(g.remedy) &&
+                g.startTick >= 0 && (g.endTick == 0 || g.endTick > g.startTick && !string.IsNullOrWhiteSpace(g.warning)),
+                g.id + " objective");
+            Unique(g.recipients,g.id + " recipient");
+        }
+        foreach (var e in episode.events) Require(places.Contains(e.place) && !string.IsNullOrEmpty(e.actor) &&
+            !string.IsNullOrEmpty(e.trigger) && e.tick >= 0 && (string.IsNullOrEmpty(e.corridor) ||
+            layout.corridors.Any(c => c.id == e.corridor)),e.id + " event");
     }
 
     public void Validate() {
         var rules = RulesFile.Current;
         rules.Validate();
         var normal=rules.buildings.ToDictionary(r=>r.key);
-        var keys = new HashSet<string>(normal.Keys);
-        foreach (var start in starts) ValidateTerrain(start, normal);
-        foreach (var a in adventures) {
-            Require(a.civilization == "mycenaean" && a.episodes.Length == 3 && !string.IsNullOrWhiteSpace(a.preview), a.id + " episodes");
-            Require(a.buildings.All(keys.Contains), a.id + " resources");
-            Unique(a.episodes.Select(e => e.id), "episode");
-            Unique(a.partners.Select(p => p.id), "partner");
-            string exclusive = a.id == "broken-route" ? "Armor" : "Fish";
-            foreach (var p in a.partners) {
-                Unique(p.offers.Select(o => o.good + "/" + o.buy), "offer");
-                Require(p.reveal >= 0 && p.reveal < 3 && (p.transport == "sea" || p.transport == "land"), p.id);
-                foreach (var o in p.offers)
-                    Require(o.Good >= 0 && o.prices.Length == 3 && o.prices.All(n => n >= 0) && o.prices.Any(n => n > 0)
-                        && !(o.buy && o.good == exclusive), "Invalid offer at " + p.id);
-            }
-            Require(!a.layout.stock.Any(s => s.good == exclusive || Array.IndexOf(CitySimulation.Goods,s.good) < 0 || s.loads <= 0)
-                && (a.id != "broken-route" || !a.buildings.Contains("bronze")), a.id + " sources");
-            for (int i = 0; i < a.episodes.Length; i++) {
-                var e = a.episodes[i];
-                Require(e.ordinal == i+1 && !string.IsNullOrWhiteSpace(e.briefing) && e.goals.Length > 0, e.id);
-                Require(e.buildings != null && e.buildings.Length>0 && e.buildings.All(k=>a.buildings.Contains(k)), e.id+" resources");
-                foreach (var g in e.goals) Require(CitySimulation.CampaignGoalKinds.Contains(g.kind) && g.target > 0 &&
-                    !string.IsNullOrEmpty(g.unit) && (string.IsNullOrEmpty(g.partner) || a.partners.Any(p => p.id == g.partner))
-                    && (string.IsNullOrEmpty(g.good) || Array.IndexOf(CitySimulation.Goods,g.good) >= 0), e.id + " goal " + g.kind);
-            }
-            foreach (string id in new[] {a.localFigure, a.allyFigure, a.hostileFigure}) {
-                var figure = CityCharacters.Get(id);
-                Require(figure.clips.Contains("Walk") && figure.clips.Contains(figure.action) && figure.Prefab != null, id);
-            }
-        }
+        foreach (var start in starts.Where(s => s.mode != "campaign")) ValidateTerrain(start,normal);
+        ValidateSequence();
     }
 }

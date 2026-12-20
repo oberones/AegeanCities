@@ -20,6 +20,15 @@ public partial class AegeanGame {
         public BalanceTarget[] values;
     }
 
+    static void MeasureCampaign(Report report,string level,int fare,int warning,int ration,int fire,int carriers,int interval) {
+        report.Measure("voyage","Relief ship fare",fare,"drachmas",level);
+        report.Measure("warning","Repaired beacon lead",warning,"steps",level);
+        report.Measure("rescue","Cove food per fed crew",ration,"loads",level);
+        report.Measure("evacuation","Fire cutoff",fire,"steps",level);
+        report.Measure("carriers","Upper road labor",carriers,"workers",level);
+        report.Measure("winter","Second ration opens",interval,"steps",level);
+    }
+
     static void CompareMechanics(Report report) {
         var result = report.mechanicsComparison;
         try {

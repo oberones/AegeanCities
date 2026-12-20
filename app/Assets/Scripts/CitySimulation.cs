@@ -68,13 +68,21 @@ public partial class CitySimulation {
     }
     readonly DifficultyRule balance;
     int nextSpawn;
-    public CitySimulation(CitySave state,bool found) {
-        Start = CampaignCatalogue.Current.Resolve(state);
+    public CitySimulation(CitySave state,bool found) : this(state,found,CampaignCatalogue.Current.Resolve(state)) { }
+    internal CitySimulation(CitySave state,bool found,StartDefinition start) {
+        Start = start;
         Adventure = Start.adventure;
         data=state;land=new CityLand(state.landscapeId,state.landscapeRevision);grid=new Site[land.cells.Length];
         var file = RulesFile.Current;
         balance = file.difficulties.Single(d => d.id == state.difficulty);
         foreach (var r in file.buildings) rules.Add(r.key,r.AtCost(balance.constructionPercent));
+        if (IsFeast) {
+            rules["sheep"].label="Shepherd’s shed";
+            rules["sheep"].desc="A staffed shed within eight tiles of sheep pasture sends mutton to the connected feast granary.";
+            rules["sculpture"].label="Cup workshop";
+            rules["sculpture"].desc="Turn stored bronze from the local foundry into cups for the five households.";
+            rules["bronze"].group=2;
+        }
         figures = file.figures.ToDictionary(f => f.label);
         housing = file.houses;
         if (found) {
@@ -82,8 +90,17 @@ public partial class CitySimulation {
             FoundStart();
             if (Lesson!=null) StockTutorialGranary();
         } else RestoreSites();
+        if (Start.episode != null) {
+            if (!found) ValidateEpisodeState();
+            UpdateClosures();
+        } else {
+            CampaignCatalogue.Require(string.IsNullOrEmpty(data.run?.sequenceId),"Unexpected campaign run");
+            data.run = null;
+        }
         RestoreHouseholds();
-        Refresh(); if(found && Start.mode == "town"){for(int i=0;i<16;i++)Spawn();}
+        Refresh();
+        if (!found && IsFeast) RestoreFeastHousing();
+        if(found && Start.mode == "town"){for(int i=0;i<16;i++)Spawn();}
     }
     void RestoreSites() {
         void Require(bool condition, string detail) => CampaignCatalogue.Require(condition, "Invalid saved " + detail);
@@ -127,6 +144,9 @@ public partial class CitySimulation {
                 (!site.crewOffDuty || site.key=="wharf") && site.workers>=0 && site.workers<=JobsNeeded(site), site.key + " jobs");
             Require(site.health>=0 && site.health<=100 && site.risk>=0 && site.risk<balance.riskLimit &&
                 site.wear>=0 && site.wear<balance.riskLimit && site.progress>=0 && !float.IsInfinity(site.progress), site.key + " condition");
+            Require(site.feastMutton>=0 && site.feastCups>=0 && (site.key=="granary" || (site.feastMutton==0 && site.feastCups==0)), "granary feast stock");
+            Require(site.feastFoodMarket>=0 && site.feastFoodMarket<=grid.Length && (site.feastFoodMarket==0 || common) &&
+                (!site.feastMuttonStocked || site.key=="market"), "household food service");
             Require(site.water>=0 && site.water<=(residence ? 12 : 0) && site.food>=0 && site.food<=(residence ? 12 : 0) &&
                 site.fleece>=0 && site.fleece<=(residence ? 16 : 0) && site.oil>=0 && site.oil<=(residence ? 16 : 0) &&
                 site.culture>=0 && site.culture<=(residence ? 80 : 0) && new[]{site.philosophy,site.athletics,site.theater}
@@ -163,14 +183,34 @@ public partial class CitySimulation {
         for(int x=s.x;x<s.x+s.W;x++){yield return new Vector2Int(x,s.z-1);yield return new Vector2Int(x,s.z+s.H);}
         for(int z=s.z;z<s.z+s.H;z++){yield return new Vector2Int(s.x-1,z);yield return new Vector2Int(s.x+s.W,z);}
     }
-    public Vector2Int Gate(Site s){foreach(var p in Perimeter(s))if(At(p.x,p.y)?.Road==true)return p;return new Vector2Int(-1,-1);}
+    readonly HashSet<int> closedCells = new HashSet<int>();
+    internal bool PassableCell(int tile) => closedCells.Count == 0 || !closedCells.Contains(tile);
+    internal bool OpenRoad(int x,int z) => At(x,z)?.Road == true && PassableCell(land.Index(x,z));
+    void UpdateClosures() {
+        closedCells.Clear();
+        foreach (var corridor in Start.layout.corridors)
+            if (data.run.active.closed.Contains(corridor.id))
+                foreach (var p in corridor.cells) closedCells.Add(land.Index(p.x,p.y));
+        arrivalMapDirty = true;
+    }
+    public bool SetCorridorClosed(string id,bool closed) {
+        if (Start.episode == null || !Start.layout.corridors.Any(c => c.id == id)) return false;
+        var list = data.run.active.closed;
+        if (list.Contains(id) == closed) return true;
+        if (closed) list.Add(id);
+        else list.Remove(id);
+        UpdateClosures();
+        Refresh();
+        return true;
+    }
+    public Vector2Int Gate(Site s){foreach(var p in Perimeter(s))if(OpenRoad(p.x,p.y))return p;return new Vector2Int(-1,-1);}
     public void Refresh(){
         roads=0;reach=0;int net=0;foreach(var s in data.sites)s.net=-1;
         var q=new Queue<Site>();
         foreach(var s in data.sites){
-            if(!s.Road)continue;roads++;
+            if(!OpenRoad(s.x,s.z))continue;roads++;
             if(s.net>=0)continue;s.net=net;q.Enqueue(s);
-            while(q.Count>0){var a=q.Dequeue();foreach(var dir in Dirs){var b=At(a.x+dir.x,a.z+dir.y);if(b!=null&&b.Road&&b.net<0){b.net=net;q.Enqueue(b);}}}
+            while(q.Count>0){var a=q.Dequeue();foreach(var dir in Dirs){var b=At(a.x+dir.x,a.z+dir.y);if(b!=null&&OpenRoad(b.x,b.z)&&b.net<0){b.net=net;q.Enqueue(b);}}}
             net++;
         }
         foreach(var s in data.sites.Where(s=>!s.Road)){var gate=Gate(s);s.net=At(gate.x,gate.y)?.net??-1;if(s.net>=0)reach++;}
@@ -182,7 +222,7 @@ public partial class CitySimulation {
             var stop=walker.destination;
             if(stop==null)continue;
             if(At(stop.x,stop.z)==stop&&stop.net>=0&&stop.net==walker.source.net&&
-               walker.route.All(p=>At(p.x,p.y)?.Road==true))continue;
+               walker.route.All(p=>OpenRoad(p.x,p.y)))continue;
             walker.destination=null;walker.route=null;
         }
     }
@@ -210,6 +250,7 @@ public partial class CitySimulation {
         for (int z = min.y; z <= max.y; z++) {
             for (int x = min.x; x <= max.x; x++) {
                 var site = At(x, z);
+                if (IsFixedPlot(site) || !PassableCell(land.Index(x,z))) continue;
                 if (site != null) clearance.sites.Add(site);
                 else if (land.Get(x, z) == Land.Wood) clearance.woods.Add(new Vector2Int(x, z));
             }
@@ -240,7 +281,10 @@ public partial class CitySimulation {
         var r=rules[key];why="";int w=rot?r.h:r.w,h=rot?r.w:r.h;
         if(x<0||z<0||x+w>land.width||z+h>land.depth){why="Outside the city boundary";return false;}
         if(!Available(key)){why="Unavailable in this episode";return false;}
+        if (IsFeast && (key=="lion-gate" || key=="mycenae-palace") && data.sites.Any(s=>s.key==key)) {why="The palace gate already stands.";return false;}
         if(data.coins<r.cost){why="Insufficient drachmas";return false;}
+        for (int row=z; row<z+h; row++) for (int col=x; col<x+w; col++)
+            if (!PassableCell(land.Index(col,row))) { why="This route is closed"; return false; }
         if(key=="bridge"){
             if(land.Get(x,z)!=Land.Water||At(x,z)!=null||!Dirs.Any(d=>land.Buildable(x+d.x,z+d.y)||At(x+d.x,z+d.y)?.key=="bridge")){why="Extend a bridge from a clear shore";return false;}return true;
         }
@@ -283,6 +327,9 @@ public partial class CitySimulation {
     public void TickMonth(){
         if(Defeated)return;
         MonthSerial++;data.month++;if(data.month>=12){data.month=0;data.year--;}
+        if (IsFeast) {
+            foreach (var market in data.sites.Where(s=>s.key=="market")) StockFeastAgora(market);
+        }
         foreach(var s in data.sites.ToArray()){
             if (s.awaitingHousehold) {
                 MonthlyResidents(s, s.net >= 0 ? housing[0].capacity : 0, ImmigrationRate);
@@ -293,6 +340,7 @@ public partial class CitySimulation {
                 var next=housing[Math.Min(s.level+1,6)];
                 bool can=appeal>=level.high&&(!Needs(next.food)||s.food>0)&&(!Needs(next.water)||s.water>0)&&(!Needs(next.fleece)||s.fleece>0)&&(!Needs(next.oil)||s.oil>0)&&s.culture>=next.culture
                     &&(next.culture<housing[4].culture||s.CulturalServices>=2);
+                if (IsFeast && s.level<2) can=FeastHomeCanGrow(s);
                 if(s.net>=0&&s.level<6&&can){s.level++;changed.Add(s);}
                 else if(s.level>0&&(appeal<level.low||s.net<0||(housing[s.level-1].food>0&&s.food==0))){s.level--;changed.Add(s);}
                 int cap=s.net<0?0:housing[s.level].capacity;
@@ -319,57 +367,68 @@ public partial class CitySimulation {
             }
             if(s.workers>0){
                 float labor=(float)s.workers/Math.Max(1,JobsNeeded(s));
-                s.progress+=labor;
-                int good=-1,amount=0;
-                switch(s.key){
-                    case "wheat":if(data.month==6){good=0;amount=RulesFile.Current.wheatHarvest;}break;
-                    case "onion":if(data.month==3){good=14;amount=RulesFile.Current.onionHarvest;}break;
-                    case "carrot":if(data.month==9){good=15;amount=RulesFile.Current.carrotHarvest;}break;
-                    case "fish":good=12;amount=RulesFile.Current.catchYield;break;
-                    case "sheep":if(Nearby(s,"pasture",8)){good=1;amount=RulesFile.Current.materialYield;}break;
-                    case "grower":if(Nearby(s,"grape",8)&&(!Nearby(s,"olive",8)||data.month%2==0)){good=8;amount=RulesFile.Current.orchardYield;}else if(Nearby(s,"olive",8)){good=2;amount=RulesFile.Current.orchardYield;}break;
-                    case "wine":if(AvailableLoads(8,s.net)>0){good=9;amount=1;}break;
-                    case "sculpture":if(AvailableLoads(6,s.net)>0){good=10;amount=1;}break;
-                    case "ranch":if(FoodIds.Any(i=>AvailableLoads(i,s.net)>0)){good=11;amount=1;}break;
-                    case "dairy":if(Nearby(s,"goat",8)){good=13;amount=RulesFile.Current.materialYield;}break;
-                    case "hunt":if(NearLand(s,Land.Wood)){good=16;amount=RulesFile.Current.materialYield;}break;
-                    case "urchin":good=17;amount=RulesFile.Current.materialYield;break;
-                    case "mint":if(NearLand(s,Land.Rock))data.coins+=Mathf.RoundToInt(50*labor);break;
-                    case "press":if(AvailableLoads(2,s.net)>0){good=3;amount=1;}break;
-                    case "timber":if(NearLand(s,Land.Wood)){good=4;amount=RulesFile.Current.materialYield;}break;
-                    case "quarry":if(NearLand(s,Land.Rock)||NearLand(s,Land.Cliff)){good=5;amount=RulesFile.Current.materialYield;}break;
-                    case "bronze":if(NearLand(s,Land.Rock)){good=6;amount=1;}break;
-                    case "armor":if(AvailableLoads(6,s.net)>0){good=7;amount=1;}break;
-                }
-                if(good>=0&&s.progress>=1){
-                    int added=Deliver(good,amount,s.net, Adventure == null ? (Action<Site,int>)null :
-                        (shelf,loads) => RecordTransfer(s, shelf, good, loads, s.rule.label, true));
-                    if(added>0){
-                        if (Adventure?.id=="coastal-watch" && good==12) ProgressRecord.fishLanded+=added;
-                        if (Adventure?.id=="broken-route" && good==7) {
-                            ProgressRecord.localArmorProduced += added;
-                            if (data.episode==1) ProgressRecord.armorMade += added;
-                        }
-                        if(good==3)Withdraw(2,1,s.net);
-                        if(good==7||good==10)Withdraw(6,1,s.net);
-                        if(good==9)Withdraw(8,1,s.net);
-                        if(good==11)WithdrawFood(1,s.net);
-                        s.progress=0;
-                    }
+                if (IsFeast && (s.key=="sheep" || s.key=="sculpture")) {
+                    WorkFeastOrder(s,labor);
+                } else {
+                    ProduceGoods(s,labor);
                 }
             }
+            if (IsFixedPlot(s)) continue;
             s.risk+=s.rule.fire;s.wear+=s.rule.damage;
             if(s.risk >= balance.riskLimit||s.wear >= balance.riskLimit){News=s.rule.label+" was lost to "+(s.risk >= balance.riskLimit?"fire.":"collapse.");RemoveSite(s);sound?.Invoke(CityCue.Clear);}
         }
-        Refresh();data.coins-=MonthlyPayroll;
+        Refresh();
+        if (IsFeast) UpdateFeastHousing();
+        data.coins-=MonthlyPayroll;
         MonthOfFaith();
+    }
 
+    void ProduceGoods(Site s,float labor) {
+        s.progress+=labor;
+        int good=-1,amount=0;
+        switch(s.key){
+            case "wheat":if(data.month==6){good=0;amount=RulesFile.Current.wheatHarvest;}break;
+            case "onion":if(data.month==3){good=14;amount=RulesFile.Current.onionHarvest;}break;
+            case "carrot":if(data.month==9){good=15;amount=RulesFile.Current.carrotHarvest;}break;
+            case "fish":good=12;amount=RulesFile.Current.catchYield;break;
+            case "sheep":if(Nearby(s,"pasture",8)){good=1;amount=RulesFile.Current.materialYield;}break;
+            case "grower":if(Nearby(s,"grape",8)&&(!Nearby(s,"olive",8)||data.month%2==0)){good=8;amount=RulesFile.Current.orchardYield;}else if(Nearby(s,"olive",8)){good=2;amount=RulesFile.Current.orchardYield;}break;
+            case "wine":if(AvailableLoads(8,s.net)>0){good=9;amount=1;}break;
+            case "sculpture":if(AvailableLoads(6,s.net)>0){good=10;amount=1;}break;
+            case "ranch":if(FoodIds.Any(i=>AvailableLoads(i,s.net)>0)){good=11;amount=1;}break;
+            case "dairy":if(Nearby(s,"goat",8)){good=13;amount=RulesFile.Current.materialYield;}break;
+            case "hunt":if(NearLand(s,Land.Wood)){good=16;amount=RulesFile.Current.materialYield;}break;
+            case "urchin":good=17;amount=RulesFile.Current.materialYield;break;
+            case "mint":if(NearLand(s,Land.Rock))data.coins+=Mathf.RoundToInt(50*labor);break;
+            case "press":if(AvailableLoads(2,s.net)>0){good=3;amount=1;}break;
+            case "timber":if(NearLand(s,Land.Wood)){good=4;amount=RulesFile.Current.materialYield;}break;
+            case "quarry":if(NearLand(s,Land.Rock)||NearLand(s,Land.Cliff)){good=5;amount=RulesFile.Current.materialYield;}break;
+            case "bronze":if(NearLand(s,Land.Rock)){good=6;amount=1;}break;
+            case "armor":if(AvailableLoads(6,s.net)>0){good=7;amount=1;}break;
+        }
+        if(good>=0&&s.progress>=1){
+            int added=Deliver(good,amount,s.net, Adventure == null ? (Action<Site,int>)null :
+                (shelf,loads) => RecordTransfer(s, shelf, good, loads, s.rule.label, true));
+            if(added>0){
+                if (Adventure?.id=="coastal-watch" && good==12) ProgressRecord.fishLanded+=added;
+                if (Adventure?.id=="broken-route" && good==7) {
+                    ProgressRecord.localArmorProduced += added;
+                    if (data.episode==1) ProgressRecord.armorMade += added;
+                }
+                if(good==3)Withdraw(2,1,s.net);
+                if(good==7||good==10)Withdraw(6,1,s.net);
+                if(good==9)Withdraw(8,1,s.net);
+                if(good==11)WithdrawFood(1,s.net);
+                s.progress=0;
+            }
+        }
     }
     bool NearLand(Site s,Land t){for(int x=s.x-5;x<=s.x+s.W+5;x++)for(int z=s.z-5;z<=s.z+s.H+5;z++)if(land.Get(x,z)==t)return true;return false;}
     bool Needs(int value)=>value>0;
     public int GoalTarget => Adventure == null ? 0 : Outstanding?.target ?? 1;
     public int GoalValue => Adventure == null ? 0 : Outstanding == null ? 1 : GoalAmount(Outstanding);
-    public string GoalName => Lesson!=null ? TutorialObjective : Adventure == null ? "Open play" : data.won ? "Adventure complete" :
+    public string GoalName => Start.episode != null ? Start.episode.objectives.FirstOrDefault(g =>
+        !data.run.active.fulfilled.Contains(g.id))?.label ?? "Review the episode result" : Lesson!=null ? TutorialObjective : Adventure == null ? "Open play" : data.won ? "Adventure complete" :
         Defeated ? "Town lost" : Outstanding?.label ?? "Episode complete";
     public bool Trade(int good,bool buy){
         var networks=data.sites.Where(s=>s.key=="trade"&&s.net>=0&&s.workers>0).Select(s=>s.net).Distinct().ToArray();
@@ -385,6 +444,7 @@ public partial class CitySimulation {
         News=(buy?"Bought":"Sold")+" one load of "+Goods[good].ToLowerInvariant()+".";return true;}
     public void Walk(float dt){
         if(Defeated)return;
+        if (Start.episode != null) { StepEpisode(); if (data.run.lifecycle=="failed") return; }
         StepHouseholds(dt);StepCompanies(dt);clock++;if(++nextSpawn>=12){nextSpawn=0;Spawn();}
         for(int i=walkers.Count-1;i>=0;i--){var w=walkers[i];w.service=Mathf.Max(0,w.service-dt);w.phase+=dt*FigureSpeed(figures[w.role=="well"?"Water Bearer":w.role=="college"?"Actor":"Peddler"]);
             if(w.phase<1)continue;w.phase-=1;w.last=w.pos;w.pos=w.next;w.steps++;
@@ -397,7 +457,7 @@ public partial class CitySimulation {
             }
             if(w.steps>=48&&!(w.Resident&&w.destination!=null)){walkers.RemoveAt(i);continue;}
             if(w.route!=null&&w.route.Count>0){w.next=w.route[0];w.route.RemoveAt(0);continue;}
-            var choices=Dirs.Select(d=>w.pos+d).Where(p=>At(p.x,p.y)?.Road==true&&At(p.x,p.y).key!="block").ToList();
+            var choices=Dirs.Select(d=>w.pos+d).Where(p=>OpenRoad(p.x,p.y)&&At(p.x,p.y).key!="block").ToList();
             if(choices.Count>1)choices.Remove(w.last);
             if(choices.Count==0){walkers.RemoveAt(i);continue;}
             w.next=choices[UnityEngine.Random.Range(0,choices.Count)];
@@ -438,7 +498,7 @@ public partial class CitySimulation {
     }
     List<Vector2Int> Path(Vector2Int a,Vector2Int b){
         var prev=new Dictionary<Vector2Int,Vector2Int>{{a,a}};var q=new Queue<Vector2Int>();q.Enqueue(a);
-        while(q.Count>0&&!prev.ContainsKey(b)){var cur=q.Dequeue();foreach(var d in Dirs){var p=cur+d;if(At(p.x,p.y)?.Road==true&&!prev.ContainsKey(p)){prev[p]=cur;q.Enqueue(p);}}}
+        while(q.Count>0&&!prev.ContainsKey(b)){var cur=q.Dequeue();foreach(var d in Dirs){var p=cur+d;if(OpenRoad(p.x,p.y)&&!prev.ContainsKey(p)){prev[p]=cur;q.Enqueue(p);}}}
         var path=new List<Vector2Int>();if(!prev.ContainsKey(b))return path;for(var p=b;p!=a;p=prev[p])path.Add(p);path.Reverse();return path;
     }
     bool Serve(Walker w,out int deliveredGoods){

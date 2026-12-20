@@ -6,7 +6,8 @@ using UnityEngine;
 
 public partial class AegeanGame {
     System.Collections.IEnumerator TestWorkshopModels(Report report) {
-        StartCity(CampaignCatalogue.Current.Start("broken-route").NewCity("Normal"),true);
+        StartCity(CampaignCatalogue.Current.Start("tutorial").NewCity("Normal"),true);
+        foreach (var site in sim.data.sites.ToArray()) sim.ClearLand(new Vector2Int(site.x,site.z),new Vector2Int(site.x,site.z),out _,out _);
         page = tool = "";
         paused = true;
         var failures = new List<string>();

@@ -18,13 +18,20 @@ def check(report, sheet, sheet_hash, inventory, catalogue):
     steps = report['steps']
     require(steps and all(s.get('passed') is True and s.get('step') for s in steps),
             'failed or incomplete player steps: ' + ', '.join(s.get('step','unnamed') for s in steps if s.get('passed') is not True))
-    required_steps = {'title with an empty save slot', 'independent founding list scroll', 'load backup from the title',
-                      'found broken-route', 'TestPresentationAssets', 'opening trade and refused shipments',
-                      'bronze route closure', 'Argolid shipment and governance', 'standalone save protection',
-                      'save and quit, relaunch and continue', 'TestSimulationRateAcrossRenderTargets', 'Standalone balance comparison'}
+    required_steps = {'Mycenaean campaign entry', 'six episode openings', 'Five Cups meal and port',
+                      'load backup from the title', 'episode opening and delivery', 'TestPresentationAssets',
+                      'standalone save protection', 'save and quit, relaunch and continue',
+                      'TestSimulationRateAcrossRenderTargets', 'Standalone balance comparison'}
+    required_steps.update({'competing campaign Continue','interrupted and repeated episode transition'})
+    required_steps.update('inheritance '+relief+' and '+cart for relief in ('grain','tools') for cart in ('seed','millstones'))
+    required_steps.update({'turning tide and civilian meals','two winter neighborhoods','six campaign maps and landmarks'})
+    required_steps.update({'Hera’s feast and service lamps','Poseidon and both creature routes',
+                           'paused historical notes and ending archive'})
     scopes = ('VeryEasy','Easy','Normal','Hard','Impossible')
+    required_steps.add("coincident warning and strict fire cutoff")
+    required_steps.update("six episodes on "+level for level in scopes if level!="Normal")
     required_steps.update('Standalone balance on ' + scope for scope in scopes)
-    required_steps.update('found ' + start['id'] for start in catalogue['starts'])
+    required_steps.update('found ' + start['id'] for start in catalogue['starts'] if start['mode'] != 'campaign')
     if report['platform'] == 'macos':
         required_steps.add('Standalone views and inspection')
     if catalogue['stage'] == 'ga':
@@ -32,7 +39,6 @@ def check(report, sheet, sheet_hash, inventory, catalogue):
             'tutorial disconnected plot and inspected road repair',
             'tutorial household arrival', 'tutorial actual food delivery', 'tutorial restart and mode isolation',
             'Kallipolis service and occupied expansion', 'Open play neighborhoods and food',
-            'Messenian fish, grain and provisions', 'Messenian raids, losses and recovery',
         })
     require(len(steps) == len({step['step'] for step in steps}), 'duplicate player step')
     missing = required_steps - {step['step'] for step in steps}
@@ -42,7 +48,7 @@ def check(report, sheet, sheet_hash, inventory, catalogue):
     require(len(targets) == len(sheet['values']), 'duplicate target')
     for scope in scopes:
         require({k[0] for k in targets if k[1] == scope} >=
-                {'housing','workforce','production','trade','hazards','defense'}, 'incomplete target scope ' + scope)
+                {'housing','workforce','production','trade','hazards','defense','voyage','warning','rescue','evacuation','carriers','winter'}, 'incomplete target scope ' + scope)
     seen = set()
     for sample in report['measurements']:
         k = key(sample)

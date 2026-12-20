@@ -2,33 +2,14 @@
   "stage": "ga",
   "starts": [
     {
-      "id": "broken-route",
-      "title": "The Broken Route",
-      "preview": "The palace at Mycenae relies on this Argolid port for oil exports and bronze.",
+      "id": "mycenaean",
+      "title": "Mycenaeans",
       "mode": "campaign",
-      "landscapeId": "Argolid",
+      "preview": "Follow Maira and Iasos from the Lion Gate at Mycenae to the households below Tiryns.",
+      "landscapeId": "Mycenae",
       "landscapeRevision": 1,
-      "layoutId": "ArgolidPort",
+      "layoutId": "PalaceVillage",
       "ruleset": "aegean-coast-1",
-      "adventureId": "broken-route",
-      "difficulties": [
-        "VeryEasy",
-        "Easy",
-        "Normal",
-        "Hard",
-        "Impossible"
-      ]
-    },
-    {
-      "id": "coastal-watch",
-      "title": "The Coastal Watch",
-      "preview": "A Messenian fishing town must feed displaced families and defend its harbor.",
-      "mode": "campaign",
-      "landscapeId": "Messenia",
-      "landscapeRevision": 1,
-      "layoutId": "CoastalWatch",
-      "ruleset": "aegean-coast-1",
-      "adventureId": "coastal-watch",
       "difficulties": [
         "VeryEasy",
         "Easy",

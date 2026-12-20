@@ -4,7 +4,7 @@ using System.Linq;
 
 public partial class AegeanGame {
     static void TestStandaloneBalance(Report report) {
-        var start = CampaignCatalogue.Current.Start("broken-route");
+        var start = CampaignCatalogue.Current.Start("kallipolis");
         foreach (string difficulty in start.difficulties) {
             try {
                 var city = new CitySimulation(start.NewCity(difficulty),true);
@@ -20,12 +20,16 @@ public partial class AegeanGame {
                 if (home.awaitingHousehold) throw new InvalidOperationException("Cart failed to unload at the test house.");
                 Observe("housing","First household",home.people,"people");
 
-                if (!city.OpenRoute("alashiya")) throw new InvalidOperationException(city.News);
+                for (int x=15;x>=8;x--) city.Place("road",x,25,false,out _);
+                for (int x=34;x<=45;x++) city.Place("road",x,25,false,out _);
+                BuildConnected(city,"store");
+                BuildConnected(city,"trade");
+                BuildConnected(city,"armor");
                 int cash = city.data.coins;
                 int bronze = Array.IndexOf(CitySimulation.Goods,"Bronze");
-                if (!city.OrderTrade("alashiya",bronze,true,city.Quote("alashiya",bronze,true)))
+                if (!city.Trade(bronze,true))
                     throw new InvalidOperationException(city.News);
-                Observe("trade","Opening bronze payment",cash-city.data.coins,"drachmas/load");
+                Observe("trade","Kallipolis bronze purchase",cash-city.data.coins,"drachmas/load");
                 var armory = city.data.sites.First(s => s.key == "armor");
                 int risk = armory.risk, armor = city.data.goods[7];
                 city.TickMonth();

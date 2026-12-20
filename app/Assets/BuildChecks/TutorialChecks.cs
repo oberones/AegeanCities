@@ -68,7 +68,7 @@ public partial class AegeanGame {
         bool reset = sim.Start==entry && sim.data.tutorialStep==0 && !sim.data.tutorialCompleted &&
             sim.At(plot.x,plot.y).awaitingHousehold && sim.At(gap.x,gap.y)==null && sim.data.households.Count==0 &&
             sim.data.sites.Single(s=>s.key=="market").vendors==0;
-        StartCity(CampaignCatalogue.Current.Start("broken-route").NewCity("Normal"),true);
+        StartCity(CampaignCatalogue.Current.Start("mycenaean").NewCity("Normal"),true);
         report.steps.Add(new TestStep("tutorial restart and mode isolation",reset && string.IsNullOrEmpty(sim.data.lessonId) &&
             sim.data.tutorialStep==0 && !sim.data.tutorialRoadConnected && !sim.data.tutorialHouseholdArrived &&
             !sim.data.tutorialFoodDelivered && !sim.data.tutorialCompleted,"Restart restores the missing road and vacant plot. Founding a campaign clears all lesson progress."));

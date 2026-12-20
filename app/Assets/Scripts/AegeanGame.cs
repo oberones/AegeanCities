@@ -38,7 +38,7 @@ public partial class AegeanGame:MonoBehaviour {
         music=gameObject.AddComponent<AudioSource>();fx=gameObject.AddComponent<AudioSource>();music.playOnAwake=fx.playOnAwake=false;
         SetupAudio();
         Metrics();
-        StartCity(CampaignCatalogue.Current.Start("broken-route").NewCity("Normal"),true);
+        StartCity(CampaignCatalogue.Current.Start(CampaignCatalogue.Current.sequence.startId).NewCity("Normal"),true);
         string profile = Application.persistentDataPath;
         var arguments = Environment.GetCommandLineArgs();
         int index = Array.IndexOf(arguments,"--city-profile");
@@ -50,6 +50,7 @@ public partial class AegeanGame:MonoBehaviour {
         savePath = Path.Combine(profile,"standalone","city.json");
         atTitle=true;page="welcome";
         StartVerification();
+        ObserveSlot();
         RefreshSaveAvailability();
         if(!automated){
             Application.targetFrameRate=PlayerPrefs.GetInt("frameRate",120);
@@ -66,11 +67,13 @@ public partial class AegeanGame:MonoBehaviour {
         if(!found && city.Adventure!=null)city.ValidateCampaign();
         var cityView=new CityView(city,cam,rail*scale);
         if(view!=null)view.Dispose();chapterSource.Stop();sim=city;sim.sound=Play;view=cityView;
-        atTitle=false;fileMessage="";noticeUntil=0;displayedQuotes.Clear();
+        atTitle=false;mapFocus=null;storySelection=storyDestination="";fileMessage="";noticeUntil=0;displayedQuotes.Clear();
+        feastHintOrder=null;
         sim.blessingShown=(patron,site)=>view.Visit(CitySimulation.Gods[patron].ToLowerInvariant(),site,"Bless",anim);
-        page="";selected=null;selectedCharacter=pressedCharacter=null;tool="road";category=0;companyMask=0;palettePage=0;tick=state.monthSeconds;walkDebt=state.stepSeconds;anim=0;rotated=paused=drag=false;rightPressedOnMap=false;startNewConfirm=false;
+        page="";selected=null;selectedCharacter=pressedCharacter=null;tool="road";category=0;companyMask=0;palettePage=0;tick=state.monthSeconds;walkDebt=state.stepSeconds;anim=0;rotated=paused=drag=false;rightPressedOnMap=false;
         startNewConfirm=false;
-        if(sim.Defeated){page="defeat";RefreshSaveAvailability();}
+        if (city.Start.episode != null && (found || state.run.lifecycle != "active")) page="adventure";
+        else if(sim.Defeated){page="defeat";RefreshSaveAvailability();}
         else if(found && sim.Adventure!=null){page="adventure";Say(sim.Chapter.title);Briefing();}
         else if (sim.Lesson!=null) {
             tool="";
@@ -94,7 +97,7 @@ public partial class AegeanGame:MonoBehaviour {
         MixSound();
     }
     void AdvanceCityTime(float elapsed) {
-        if(paused || sim.Defeated || (page!="" && page!="inspect"))return;
+        if(paused || sim.Defeated || sim.Start.episode != null && (sim.data.run.lifecycle == "result" || sim.data.run.lifecycle == "failed") || (page!="" && page!="inspect"))return;
         const double step=1.0/30;
         const double epsilon=1e-9;
         double remaining=elapsed;
@@ -113,6 +116,13 @@ public partial class AegeanGame:MonoBehaviour {
             sim.data.monthSeconds=Mathf.Min((float)tick,7.9999995f);
             sim.data.stepSeconds=Mathf.Min((float)walkDebt,.03333333f);
             sim.CheckRaidDeadline();
+            if (sim.Start.episode != null && sim.data.run.lifecycle!="ending" && (sim.data.run.lifecycle == "failed" ||
+                    sim.Start.episode.objectives.All(g => sim.data.run.active.fulfilled.Contains(g.id)))) {
+                if (sim.data.run.lifecycle == "failed") {
+                    if (SaveGame()) page = "adventure";
+                } else CommitEpisodeResult();
+                break;
+            }
         }
         if(sim.changed.Count>0)view.SyncSites();
         if(sim.Defeated){page="defeat";tool="";companyMask=0;RefreshSaveAvailability();}
@@ -293,7 +303,7 @@ public partial class AegeanGame:MonoBehaviour {
     }
     void ChangeSpeed(int delta){sim.data.speed=Mathf.Clamp(sim.data.speed+delta,10,100);Say("Game speed "+sim.data.speed+"%");}
     void Say(string s){notice=s;noticeUntil=Time.realtimeSinceStartup+3.6f;}
-    string PlaceName => sim.Adventure?.settlement ?? sim.Start.title;
+    string PlaceName => sim.Start.episode?.period.Split('·')[0].Trim() ?? sim.Start.title;
     void FinishEpisode() {
         if (sim.Adventure != null && sim.AdvanceCampaign()) {
             page = "adventure";
