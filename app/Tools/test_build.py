@@ -66,16 +66,65 @@ class WorkflowTests(unittest.TestCase):
                     build.doctor(True)
 
     def test_report_corruption(self):
-        report = build.LOG / 'self-test.json'
-        if not report.exists():
-            self.skipTest('Requires an existing native validation report')
-        inventory = build.read(build.receipt('checks').with_name('inventory.json'))
+        # Synthetic input keeps the comparator unit test independent of local Unity outputs.
         sheet = build.APP / 'mechanics.json'
         catalogue = build.read(build.APP / 'Assets/Resources/Starts.json')
+        targets = build.read(sheet)
+        digest = hashlib.sha256(sheet.read_bytes()).hexdigest()
+        inventory = dict(flavor='checks', platform='macos', buildId='fixture', sheetSha256=digest)
+        steps = [
+            'episode opening and delivery',
+            'Mycenaean campaign entry',
+            'six episode openings',
+            'found tutorial',
+            'found kallipolis',
+            'found open-play',
+            'load backup from the title',
+            'TestPresentationAssets',
+            'Standalone balance on VeryEasy',
+            'Standalone balance on Easy',
+            'Standalone balance on Normal',
+            'Standalone balance on Hard',
+            'Standalone balance on Impossible',
+            'Five Cups meal and port',
+            'standalone save protection',
+            'tutorial disconnected plot and inspected road repair',
+            'tutorial household arrival',
+            'tutorial actual food delivery',
+            'tutorial restart and mode isolation',
+            'Kallipolis service and occupied expansion',
+            'Open play neighborhoods and food',
+            'inheritance grain and seed',
+            'inheritance grain and millstones',
+            'inheritance tools and seed',
+            'inheritance tools and millstones',
+            'six episodes on VeryEasy',
+            'six episodes on Easy',
+            'six episodes on Hard',
+            'six episodes on Impossible',
+            'coincident warning and strict fire cutoff',
+            'turning tide and civilian meals',
+            'two winter neighborhoods',
+            'six campaign maps and landmarks',
+            'Hera’s feast and service lamps',
+            'Poseidon and both creature routes',
+            'paused historical notes and ending archive',
+            'save and quit, relaunch and continue',
+            'competing campaign Continue',
+            'interrupted and repeated episode transition',
+            'Standalone views and inspection',
+            'Workshop models and footprints',
+            'TestSimulationRateAcrossRenderTargets',
+            'Standalone balance comparison',
+        ]
+        data = dict(version=targets['version'], ruleset=targets['ruleset'], platform='macos',
+                    buildId='fixture', sheetSha256=digest,
+                    steps=[dict(step=name, passed=True) for name in steps],
+                    measurements=[dict(row, observed=row['value']) for row in targets['values']])
+
         def compare(data):
-            return check_mechanics.check(data, build.read(sheet), hashlib.sha256(sheet.read_bytes()).hexdigest(),
-                                         inventory, catalogue)
-        data = build.read(report)
+            return check_mechanics.check(data, targets, digest, inventory, catalogue)
+
         self.assertGreater(compare(data), 0)
         data['measurements'][0]['observed'] += 1
         with self.assertRaisesRegex(ValueError, 'expected'):
