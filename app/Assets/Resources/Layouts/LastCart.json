@@ -1,0 +1,297 @@
+{
+  "id": "LastCart",
+  "landscapeId": "Pylos",
+  "landscapeRevision": 1,
+  "year": 1199,
+  "month": 2,
+  "funds": 1750,
+  "cameraX": 23,
+  "cameraZ": 23,
+  "roads": [
+    {
+      "x": 7,
+      "z": 23,
+      "dx": 1,
+      "dz": 0,
+      "length": 38
+    },
+    {
+      "x": 21,
+      "z": 12,
+      "dx": 0,
+      "dz": 1,
+      "length": 11
+    },
+    {
+      "x": 13,
+      "z": 12,
+      "dx": 1,
+      "dz": 0,
+      "length": 8
+    },
+    {
+      "x": 22,
+      "z": 12,
+      "dx": 1,
+      "dz": 0,
+      "length": 14
+    },
+    {
+      "x": 35,
+      "z": 13,
+      "dx": 0,
+      "dz": 1,
+      "length": 10
+    }
+  ],
+  "sites": [
+    {
+      "id": "palace",
+      "key": "palace",
+      "x": 10,
+      "z": 24
+    },
+    {
+      "id": "archives",
+      "key": "college",
+      "x": 17,
+      "z": 24
+    },
+    {
+      "id": "oil",
+      "key": "store",
+      "x": 22,
+      "z": 18
+    },
+    {
+      "id": "yard",
+      "key": "store",
+      "x": 22,
+      "z": 24
+    },
+    {
+      "id": "shrine",
+      "key": "oven",
+      "x": 27,
+      "z": 13
+    },
+    {
+      "id": "millers",
+      "key": "house",
+      "x": 12,
+      "z": 21,
+      "people": 8,
+      "level": 0
+    },
+    {
+      "id": "keepers",
+      "key": "house",
+      "x": 16,
+      "z": 13,
+      "people": 8,
+      "level": 0
+    }
+  ],
+  "places": [
+    {
+      "id": "steps",
+      "name": "Court steps",
+      "gate": {
+        "x": 11,
+        "y": 23
+      },
+      "plot": "palace",
+      "landmark": true,
+      "staging": false
+    },
+    {
+      "id": "archives",
+      "name": "Archives",
+      "gate": {
+        "x": 17,
+        "y": 23
+      },
+      "plot": "archives",
+      "landmark": false,
+      "staging": false
+    },
+    {
+      "id": "oil",
+      "name": "Oil stores",
+      "gate": {
+        "x": 21,
+        "y": 18
+      },
+      "plot": "oil",
+      "landmark": false,
+      "staging": false
+    },
+    {
+      "id": "yard",
+      "name": "Last-cart yard",
+      "gate": {
+        "x": 22,
+        "y": 23
+      },
+      "plot": "yard",
+      "landmark": false,
+      "staging": false
+    },
+    {
+      "id": "shrine",
+      "name": "Shrine fork",
+      "gate": {
+        "x": 27,
+        "y": 12
+      },
+      "plot": "shrine",
+      "landmark": false,
+      "staging": false
+    },
+    {
+      "id": "millers",
+      "name": "Millers",
+      "gate": {
+        "x": 12,
+        "y": 23
+      },
+      "plot": "millers",
+      "landmark": false,
+      "staging": false
+    },
+    {
+      "id": "keepers",
+      "name": "Seed keepers",
+      "gate": {
+        "x": 16,
+        "y": 12
+      },
+      "plot": "keepers",
+      "landmark": false,
+      "staging": false
+    },
+    {
+      "id": "staging",
+      "name": "Carter’s staging yard",
+      "gate": {
+        "x": 24,
+        "y": 23
+      },
+      "plot": "",
+      "landmark": false,
+      "staging": true
+    },
+    {
+      "id": "exit",
+      "name": "Inland road",
+      "gate": {
+        "x": 44,
+        "y": 23
+      },
+      "plot": "",
+      "landmark": false,
+      "staging": false
+    }
+  ],
+  "corridors": [
+    {
+      "id": "court-steps",
+      "mode": "road",
+      "cells": [
+        {
+          "x": 10,
+          "y": 23
+        },
+        {
+          "x": 11,
+          "y": 23
+        }
+      ],
+      "capacity": 0,
+      "variant": ""
+    },
+    {
+      "id": "service-lane",
+      "mode": "road",
+      "cells": [
+        {
+          "x": 35,
+          "y": 15
+        },
+        {
+          "x": 35,
+          "y": 16
+        },
+        {
+          "x": 35,
+          "y": 17
+        },
+        {
+          "x": 35,
+          "y": 18
+        },
+        {
+          "x": 35,
+          "y": 19
+        },
+        {
+          "x": 35,
+          "y": 20
+        },
+        {
+          "x": 35,
+          "y": 21
+        },
+        {
+          "x": 35,
+          "y": 22
+        }
+      ],
+      "capacity": 1,
+      "variant": ""
+    },
+    {
+      "id": "cart-turn",
+      "mode": "road",
+      "cells": [
+        {
+          "x": 39,
+          "y": 23
+        },
+        {
+          "x": 40,
+          "y": 23
+        }
+      ],
+      "capacity": 1,
+      "variant": ""
+    },
+    {
+      "id": "burning-yard",
+      "mode": "road",
+      "cells": [
+        {
+          "x": 27,
+          "y": 23
+        }
+      ]
+    }
+  ],
+  "stock": [
+    {
+      "good": "Wheat",
+      "loads": 9
+    },
+    {
+      "good": "Olive oil",
+      "loads": 5
+    }
+  ],
+  "expansion": [
+    {
+      "key": "house",
+      "x": 37,
+      "z": 24
+    }
+  ]
+}

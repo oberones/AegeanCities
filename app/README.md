@@ -1,28 +1,20 @@
 # Aegean Cities
 
-Choose **New Game** to open **Found a New City**. Select a start under **Campaigns** or **Free Play**, read its description, choose a difficulty and select **Found City**. To learn the controls, choose **Tutorial** directly from the title.
+From the title, choose **New Game → Campaigns → Mycenaeans → The King’s Measure**. Choose a difficulty and select **Start episode**. Your first city is Mycenae in 1200 BCE. Later campaigns unlock when you complete the preceding pair of episodes.
 
-| Start | Opening |
-| --- | --- |
-| The Broken Route | Govern Asine and rebuild its bronze trade across three episodes. |
-| The Coastal Watch | Supply a Messenian fishing town, take in displaced families and defend the harbor. |
-| Tutorial | Connect a household plot to the road, welcome its residents and follow a food delivery. |
-| Kallipolis | Expand an established town. Inspect a staffed service, extend a street and make room for the next household. |
-| Open play | Choose a neighborhood for the first homes and staff a local food supply. Continue governing at your own pace. |
+| Campaign | Episodes | Your responsibility |
+| --- | --- | --- |
+| The King’s Measure | Five Cups, The Empty Berth | Grow wheat, raise sheep for mutton, and cast five bronze cups for the palace feast. Choose a cargo and get the relief ship away before the wind turns. |
+| The Fires of Pylos | Two Sails, The Last Cart | Staff the watch and land and feed both civilian crews. Help the two families and their last cart escape the palace fire. |
+| The People Below the Walls | The Lion Road, A Place at the Table | Bring the travelers and provisions safely across the pass. House both families in lower Tiryns and deliver two winter rations to each household. |
 
-## The Broken Route
+In Five Cups, build a granary, a wheat farm on meadow, a fountain and an agora. Open the food vendor at the agora. Three shacks unlock sheep farming. Mutton at the agora lets the shacks it supplies become hovels. Three hovels and 125 residents unlock bronze working. Build at least two more homes and let the families move in. The main road ends at the Lion Gate, where the palace courtyard frames the great hall. Food sent to the Lion Gate comes out of the granary.
 
-You govern Asine, a coastal settlement charged with supplying the palace at Mycenae. The adventure begins with six loads of stored olive oil and an armory that needs imported bronze.
+Open the episode ledger to find a person or place, dispatch a load or read the historical note. A dispatch takes effect when its carrier arrives. During the coast watch, each crew needs its own ration at the cove. Cargo, vows and the departure you choose can change what the next settlement has available. In lower Tiryns, connect two homes, a store, field and oven in the same neighborhood.
 
-Use **Other cities** in the adventure ledger to inspect a partner’s offers. Open Alashiya and sell one load of olive oil. Buy one bronze, then continue the adventure from its objectives. Check the new price before placing another order. A staffed armory takes bronze from a connected storehouse and produces armor as city time passes. Close the ledger to let the simulation run.
+A clock in city steps advances while the city is running. Space pauses the city. Reading a historical note also pauses the clock. After a failed episode, **Retry episode** restores its opening with the cargo and decisions you brought there. The final feast preserves the outcome and all six notes.
 
-When Alashiya closes, inspect the armory and the trade ledger. Open Kythera and buy bronze there. Dispatch four locally produced armor through the adventure ledger. Keep four food loads for the port. If the shipment is ready first, the scribes remember it while your farms refill the granary. After victory you can keep playing and revisit the original account.
-
-## The Coastal Watch
-
-Fit a food stall in the Common agora. House 40 people, let the stall serve locally caught fish and buy wheat from Methone. When the grain supply ends, build connected housing for 20 displaced residents. Reach 60 housed before choosing whether to send four food for Arcadian aid or keep the food and defend locally.
-
-The raid begins three city months after the bargain. Use the palace to muster defenders. Follow the approaching attackers and order companies to intercept them before they reach the harbor. Sea trade pauses during the raid. Fishing continues. After a victory, recover to 60 housed and four food to record the ending. Defeat offers a fresh attempt or a return to a saved city.
+**Tutorial** opens directly from the title. Under **New Game → Free Play**, **Kallipolis** begins with a staffed settlement and **Open play** lets you establish a new neighborhood.
 
 ## City controls
 
@@ -32,4 +24,4 @@ Choose a building card and click a clear site. Drag to extend a road. Use **R** 
 
 On macOS, copy the Aegean Cities application and its accompanying documents to a local folder, then open the application. On Windows, extract the complete ZIP into its own folder and run **Aegean Cities.exe** there. Keep the executable and data folders together.
 
-Choose **Save city** from the city menu or press **F5**. On the next launch select **Load Saved Game**. The button is grayed out until a saved city or its backup is available. The standalone edition keeps a separate city slot and its previous generation. The accepted five-start public release establishes the compatibility baseline for future standalone saves.
+Choose **Save city** from the city menu or press **F5**. On the next launch select **Load Saved Game**. The button is grayed out until a saved city or its backup is available. The standalone edition keeps a separate city slot and its previous generation. Campaign saves resume in the build that created them. Completing an episode records the result before you continue.

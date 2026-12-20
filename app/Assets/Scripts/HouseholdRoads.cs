@@ -67,7 +67,7 @@ internal sealed class HouseholdRoads {
             }
         }
         foreach (var site in city.data.sites) {
-            if (!site.Road) continue;
+            if (!city.OpenRoad(site.x,site.z)) continue;
             int i = land.Index(site.x,site.z);
             if (parent[i] != -2 && distance[i] == approaches[site.net]) open.Enqueue(i);
             else parent[i] = -2;
@@ -77,7 +77,7 @@ internal sealed class HouseholdRoads {
             int current = open.Dequeue();
             foreach (var dir in CitySimulation.Dirs) {
                 int next = Neighbor(current, dir);
-                if (next < 0 || parent[next] != -2 || city.grid[next]?.Road != true) continue;
+                if (next < 0 || parent[next] != -2 || !city.OpenRoad(next % land.width,next / land.width)) continue;
                 parent[next] = current;
                 distance[next] = distance[current] + 1;
                 open.Enqueue(next);
@@ -91,6 +91,7 @@ internal sealed class HouseholdRoads {
     }
 
     bool Passable(int tile) {
+        if (!city.PassableCell(tile)) return false;
         var site = city.grid[tile];
         return site != null ? site.Road : land.Buildable(tile % land.width,tile / land.width);
     }
@@ -102,7 +103,7 @@ internal sealed class HouseholdRoads {
         if (sides == null) sides = FindSides();
         var gates = new List<int>();
         foreach (var p in city.Perimeter(home))
-            if (city.At(p.x,p.y)?.Road == true) gates.Add(land.Index(p.x,p.y));
+            if (city.OpenRoad(p.x,p.y)) gates.Add(land.Index(p.x,p.y));
 
         BoundarySide entrance = null;
         int gate = -1, bestApproach = int.MaxValue, bestTravel = int.MaxValue;
@@ -159,7 +160,7 @@ internal sealed class HouseholdRoads {
         while (open.Count > 0) {
             int current = open.Dequeue();
             bool road = city.grid[current]?.Road == true;
-            if (road && AtGate(current,home)) {
+            if (road && Passable(current) && AtGate(current,home)) {
                 var result = new List<int>();
                 for (int i = current; i >= 0; i = previous[i]) result.Add(i);
                 result.Reverse();

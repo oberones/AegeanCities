@@ -9,6 +9,8 @@ public partial class AegeanGame {
     }
 
     void ClosePanel() {
+        if (page=="history") { page=noteReturn; return; }
+        if (page=="places") { page="adventure"; return; }
         if (sim.Defeated) { page="defeat"; return; }
         if(page=="inspect"){selectedCharacter=null;selected=null;}
         fileMessage = "";
@@ -61,31 +63,108 @@ public partial class AegeanGame {
         return JsonUtility.ToJson(sim.data);
     }
 
+    string observedPath, observedRevision;
+    SequenceRun savedOverview;
+
+    CitySimulation ValidGeneration(string path) {
+        if (!File.Exists(path)) return null;
+        try { return ReadValidatedCity(path); }
+        catch (InvalidDataException) { return null; }
+        catch (UnavailableCityContent) { return null; }
+        catch (ArgumentException) { return null; }
+        catch (InvalidOperationException) { return null; }
+        catch (NullReferenceException) { return null; }
+        catch (IndexOutOfRangeException) { return null; }
+    }
+
+    void ObserveSlot() {
+        var valid = ValidGeneration(savePath) ?? ValidGeneration(savePath + ".bak");
+        observedRevision = valid?.data.slotRevision;
+        savedOverview = valid?.data.run;
+        observedPath = savePath;
+    }
+
     bool SaveGame() {
+        var candidate = JsonUtility.FromJson<CitySave>(CaptureCity());
+        if (!WriteCandidate(candidate)) return false;
+        sim.data.slotRevision = candidate.slotRevision;
+        page = "";
+        Say("City saved.");
+        return true;
+    }
+
+    bool WriteCandidate(CitySave candidate) {
         try {
             Directory.CreateDirectory(Path.GetDirectoryName(savePath));
-            using (var slotLock = new FileStream(savePath + ".lock",FileMode.OpenOrCreate,FileAccess.Write,FileShare.None)) {
+            using (var slotLock = new FileStream(savePath + ".lock",FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.ReadWrite)) {
+                slotLock.Lock(0,1);
+                var primary = ValidGeneration(savePath);
+                var current = primary ?? ValidGeneration(savePath + ".bak");
+                string expected = observedPath == savePath ? observedRevision : null;
+                if (expected != current?.data.slotRevision) {
+                    fileMessage = "Newer progress is available. Load the saved city to continue from it.";
+                    page = "load";
+                    return false;
+                }
                 string temp = savePath + ".tmp";
                 try {
-                    File.WriteAllText(temp,CaptureCity());
+                    candidate.slotRevision = Guid.NewGuid().ToString("N");
+                    File.WriteAllText(temp,JsonUtility.ToJson(candidate));
                     ReadValidatedCity(temp);
-                    if (File.Exists(savePath)) File.Replace(temp,savePath,ValidPrimary() ? savePath + ".bak" : null);
+                    if (File.Exists(savePath)) File.Replace(temp,savePath,primary == null ? null : savePath + ".bak");
                     else File.Move(temp,savePath);
                 } finally {
                     if (File.Exists(temp)) File.Delete(temp);
                 }
             }
+            observedPath = savePath;
+            observedRevision = candidate.slotRevision;
+            savedOverview = candidate.run;
             hasSave = true;
             fileMessage = "";
-            page = "";
-            Say("City saved.");
             return true;
         } catch (Exception e) {
             Debug.LogWarning("Saving a city failed. " + e.Message);
-            fileMessage = "Your city is still open. Check the available space on your device and try saving again.";
+            fileMessage = "Your city is still open. Try saving again.";
             if (page != "quit") page = "saveError";
             return false;
         }
+    }
+
+    bool CommitEpisodeResult() {
+        var catalogue = CampaignCatalogue.Current;
+        var state = JsonUtility.FromJson<CitySave>(CaptureCity());
+        var run = state.run;
+        if (run.lifecycle != "active" || sim.Start.episode.objectives.Any(g => !run.active.fulfilled.Contains(g.id))) return false;
+        var ordered = catalogue.EpisodeOrderIds();
+        int index = Array.IndexOf(ordered,run.episodeId);
+        run.outcomes.Add(new EpisodeOutcome { episodeId=run.episodeId, narrative=sim.Start.episode.closing,
+            choices=run.active.choices, receipts=run.active.receipts });
+        run.nextEpisode = index+1 < ordered.Length ? ordered[index+1] : "";
+        run.lifecycle = string.IsNullOrEmpty(run.nextEpisode) ? "ending" : "result";
+        if (run.lifecycle == "ending") {
+            run.finalAccount = sim.HouseholdAccount();
+            run.outcomes.Last().narrative = run.finalAccount;
+        }
+        if (!InstallCheckpoint(new CitySimulation(state,false))) return false;
+        page = "adventure";
+        return true;
+    }
+
+    bool ResumeEpisode() {
+        var run = sim.data.run;
+        if (run == null || run.lifecycle != "result" && run.lifecycle != "failed") return false;
+        string episode = run.lifecycle == "failed" ? run.episodeId : run.nextEpisode;
+        var candidate = CampaignCatalogue.Current.OpenEpisode(episode,run.difficulty,run);
+        if (!InstallCheckpoint(candidate)) return false;
+        page = "adventure";
+        return true;
+    }
+
+    bool InstallCheckpoint(CitySimulation candidate) {
+        if (!WriteCandidate(candidate.data)) return false;
+        InstallCity(candidate,false);
+        return true;
     }
 
     [Serializable] class SaveHeader { public string edition; public int version; }
@@ -108,12 +187,8 @@ public partial class AegeanGame {
     CitySimulation ReadValidatedCity(string path) {
         var city = new CitySimulation(ReadCandidate(File.ReadAllText(path)),false);
         if (city.Adventure != null) city.ValidateCampaign();
+        if (!Guid.TryParseExact(city.data.slotRevision,"N",out _)) throw new InvalidDataException("Invalid save revision.");
         return city;
-    }
-
-    bool ValidPrimary() {
-        try { ReadValidatedCity(savePath); return true; }
-        catch (Exception) { return false; }
     }
 
     enum LoadOutcome { Opened, Damaged, Unavailable }
@@ -122,6 +197,9 @@ public partial class AegeanGame {
             if (!File.Exists(path)) return LoadOutcome.Damaged;
             var candidate = ReadValidatedCity(path);
             InstallCity(candidate,false);
+            observedPath = savePath;
+            observedRevision = candidate.data.slotRevision;
+            savedOverview = candidate.data.run;
             return LoadOutcome.Opened;
         } catch (UnavailableCityContent e) {
             fileMessage = e.Message;

@@ -31,6 +31,14 @@ public partial class CitySimulation {
         return site.key == "wharf" && site.crewOffDuty ? 0 : site.rule.jobs + VendorJobs(site);
     }
 
+    bool AssignStoryWorkers(int count) {
+        if (Workforce - Active.assignedWorkers < count) return false;
+        Active.assignedWorkers+=count;
+        Staff();
+        return true;
+    }
+    void ReleaseStoryWorkers(int count) { Active.assignedWorkers-=count; Staff(); }
+
     public void SetWages(int adjustment) {
         data.wageAdjustment = Mathf.Clamp(adjustment, -2, 2);
         Staff();
@@ -65,7 +73,7 @@ public partial class CitySimulation {
             .OrderByDescending(group => group.Key);
         foreach (var group in priorities) {
             int demand = group.Sum(JobsNeeded);
-            int workers = Math.Min(demand, Workforce - Employed);
+            int workers = Math.Min(demand, Math.Max(0,Workforce - Employed - (data.run?.active?.assignedWorkers ?? 0)));
             if (workers == 0) break;
             // Use cumulative rounding so equally ranked workplaces share the entire allotment.
             int requested = 0, assigned = 0;

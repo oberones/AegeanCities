@@ -65,22 +65,33 @@ public partial class AegeanGame {
         using (var sha = System.Security.Cryptography.SHA256.Create())
             report.sheetSha256 = BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(Path.Combine(Application.streamingAssetsPath,"mechanics.json")))).Replace("-","").ToLowerInvariant();
         yield return null;
+        TestEpisodeOpening(report);
         yield return TestFoundingInterface(report);
         TestPresentationAssets(report);
         TestStandaloneBalance(report);
-        TestOpeningTrade(report);
-        TestBronzeRouteClosure(report);
-        TestArmorDispatchAndEnding(report);
+        yield return TestFeast(report);
         TestStandaloneSaveProtection(report);
         var catalogue = CampaignCatalogue.Current;
         if (catalogue.starts.Any(s => s.mode == "tutorial")) yield return TestTutorial(report);
         if (catalogue.starts.Any(s => s.id == "kallipolis")) TestKallipolisGrowth(report);
         if (catalogue.starts.Any(s => s.id == "open-play")) TestOpenPlayFood(report);
-        if (catalogue.starts.Any(s => s.id == "coastal-watch")) {
-            TestCoastalEconomy(report);
-            TestCoastalDefense(report);
+        foreach (var relief in new[]{"grain","tools"}) foreach (var cart in new[]{"seed","millstones"})
+        {
+            yield return BeginSweepCity("Normal");
+            PlayInheritance(report,relief,cart,relief=="grain" && cart=="seed");
         }
+        foreach (var level in RulesFile.Difficulties.Where(d=>d!="Normal")) {
+            yield return BeginSweepCity(level);
+            PlayInheritance(report,"grain","seed",false,level);
+        }
+        TestCoastalEconomy(report);
+        TestTideAndRescue(report);
+        yield return TestEpisodeGeography(report);
+        TestEncounters(report);
+        TestHistoricalNotes(report);
         yield return TestProcessResume(report);
+        yield return TestCompetingContinue(report);
+        TestTransitionProtection(report);
         yield return TestStandaloneViews(report);
         yield return TestWorkshopModels(report);
         yield return TestSimulationRateAcrossRenderTargets(report);

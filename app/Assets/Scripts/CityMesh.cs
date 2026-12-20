@@ -194,11 +194,13 @@ public partial class CityMesh {
     }
     static readonly string[] earlyHomes = { "Hut", "Shack", "Hovel" };
     static readonly Dictionary<string, Mesh> buildingAssets = new Dictionary<string, Mesh>();
-    void ImportedBuilding(string name, float fit) {
-        if (!buildingAssets.TryGetValue(name, out var mesh)) {
+    void ImportedBuilding(string name, float fit,string part=null) {
+        string assetKey=part==null ? name : name+"/"+part;
+        if (!buildingAssets.TryGetValue(assetKey, out var mesh)) {
             var model = Resources.Load<GameObject>("Buildings/" + name);
-            mesh = model.GetComponentInChildren<MeshFilter>().sharedMesh;
-            buildingAssets.Add(name, mesh);
+            mesh = part==null ? model.GetComponentInChildren<MeshFilter>().sharedMesh :
+                System.Array.Find(model.GetComponentsInChildren<MeshFilter>(),f=>f.sharedMesh.name==part).sharedMesh;
+            buildingAssets.Add(assetKey, mesh);
         }
 
         // The Blender meshes have ground-level origins and sit on the common plinth.
@@ -289,6 +291,22 @@ public partial class CityMesh {
             angle=savedAngle;return;
         }
         if(key=="well"){Box(0,.1f,0,1.4f,.14f,1.2f,Marble);Ring(0,.22f,0,.55f,.55f,.2f,Cream,12);Ring(0,.425f,0,.47f,.47f,.012f,Teal,12);Ring(0,.43f,0,.11f,.085f,.58f,Marble);Ring(0,1,0,.13f,.25f,.09f,Bronze);return;}
+        if (key=="citadel") { ImportedBuilding("TirynsCitadel",1); return; }
+        if (key=="lion-gate" || key=="mycenae-palace") {
+            string asset=key=="mycenae-palace"?"MycenaePalace":"LionGate";
+            if (key=="mycenae-palace") ImportedBuilding(asset,1,"WalledPalace");
+            ImportedBuilding(asset,1,"GateAndTable");
+            for (int i=1;i<=Mathf.Min(level,5);i++) ImportedBuilding(asset,1,"FeastCup"+i);
+            return;
+        }
+        if (key=="pottery" || key=="oven") {
+            Ring(-.33f,0,.16f,.48f,.28f,.6f,Tile,9);
+            Ring(-.33f,.6f,.16f,.28f,.14f,.13f,Roof,9);
+            Box(-.33f,.2f,-.23f,.34f,.29f,.08f,Dark);
+            Box(.46f,.25f,0,.64f,.12f,.95f,Wood);
+            for (int i=0;i<5;i++) Ring(.38f,.32f,-.32f+i*.16f,.04f,.072f,.08f,Tile,8);
+            return;
+        }
         if(key=="trade"){ImportedBuilding("TradingPost", Mathf.Min(w,d) / 3f);return;}
         if (key == "sculpture") { ImportedBuilding("BronzeSculptor", Mathf.Min(w, d) / 2f); return; }
         if (key == "armor") { ImportedBuilding("Armory", Mathf.Min(w, d) / 2f); return; }

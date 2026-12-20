@@ -26,7 +26,7 @@ doctor: ## Check the pinned editor, macOS toolchain and standalone inputs
 	@command -v "$$PYTHON" >/dev/null && "$$PYTHON" --version
 	@xcrun --find clang++
 	@for tool in /usr/bin/lipo /usr/bin/codesign /usr/libexec/PlistBuddy /usr/bin/zip; do test -x "$$tool" || { echo "Missing $$tool" >&2; exit 1; }; done
-	@for asset in Starts.json Landscapes/Argolid.json Layouts/ArgolidPort.json Landscapes/Messenia.json Layouts/CoastalWatch.json Tutorials.json Layouts/TutorialTown.json Landscapes/Kallipolis.json Layouts/Kallipolis.json Landscapes/OpenPlay.json Layouts/OpenPlay.json Campaigns/Mycenaean.json CityRules.json CityType.png TypeMetrics.json AmbientGroups.json MonumentPlans.json; do \
+	@for asset in Starts.json Landscapes/Argolid.json Landscapes/Mycenae.json Layouts/PalaceVillage.json Landscapes/Tiryns.json Layouts/EmptyBerth.json Layouts/PlaceAtTheTable.json Landscapes/WatchCoast.json Layouts/TwoSails.json Landscapes/Pylos.json Layouts/LastCart.json Landscapes/ArgolidPass.json Layouts/LionRoad.json Tutorials.json Layouts/TutorialTown.json Landscapes/Kallipolis.json Layouts/Kallipolis.json Landscapes/OpenPlay.json Layouts/OpenPlay.json Campaigns/Mycenaean.json CityRules.json CityType.png TypeMetrics.json AmbientGroups.json MonumentPlans.json; do \
 		test -s "app/Assets/Resources/$$asset" || { echo "Missing standalone resource $$asset." >&2; exit 1; }; \
 	done
 	@for file in Assets/Generated/AegeanIcon.png content-manifest.json CREDITS.md mechanics.json; do test -s "app/$$file" || { echo "Missing standalone input $$file." >&2; exit 1; }; done

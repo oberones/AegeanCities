@@ -1,560 +1,652 @@
 {
-  "adventures": [
+  "sequence": {
+    "id": "mycenaean",
+    "name": "Mycenaeans",
+    "startId": "mycenaean",
+    "premise": "Follow Maira and Iasos from the Lion Gate at Mycenae to the households below Tiryns.",
+    "campaigns": [
+      "kings-measure",
+      "fires-of-pylos",
+      "below-the-walls"
+    ],
+    "difficulties": [
+      "VeryEasy",
+      "Easy",
+      "Normal",
+      "Hard",
+      "Impossible"
+    ],
+    "balance": [
+      {
+        "id": "VeryEasy",
+        "travelTicks": 6,
+        "crewRation": 1,
+        "watchCrew": 1,
+        "warningTicks": 180,
+        "foodReserve": 14,
+        "winterInterval": 880,
+        "shipmentCost": 8,
+        "escapeDeadline": 1680,
+        "upperCarriers": 1
+      },
+      {
+        "id": "Easy",
+        "travelTicks": 7,
+        "crewRation": 2,
+        "watchCrew": 1,
+        "warningTicks": 150,
+        "foodReserve": 13,
+        "winterInterval": 830,
+        "shipmentCost": 12,
+        "escapeDeadline": 1590,
+        "upperCarriers": 1
+      },
+      {
+        "id": "Normal",
+        "travelTicks": 8,
+        "crewRation": 2,
+        "watchCrew": 2,
+        "warningTicks": 120,
+        "foodReserve": 12,
+        "winterInterval": 780,
+        "shipmentCost": 16,
+        "escapeDeadline": 1500,
+        "upperCarriers": 2
+      },
+      {
+        "id": "Hard",
+        "travelTicks": 9,
+        "crewRation": 3,
+        "watchCrew": 2,
+        "warningTicks": 100,
+        "foodReserve": 11,
+        "winterInterval": 750,
+        "shipmentCost": 20,
+        "escapeDeadline": 1410,
+        "upperCarriers": 2
+      },
+      {
+        "id": "Impossible",
+        "travelTicks": 10,
+        "crewRation": 4,
+        "watchCrew": 3,
+        "warningTicks": 90,
+        "foodReserve": 10,
+        "winterInterval": 730,
+        "shipmentCost": 24,
+        "escapeDeadline": 1320,
+        "upperCarriers": 3
+      }
+    ]
+  },
+  "campaigns": [
     {
-      "id": "broken-route",
-      "civilization": "mycenaean",
-      "title": "The Broken Route",
-      "settlement": "Asine",
-      "premise": "The palace at Mycenae relies on this Argolid port for oil exports and bronze.",
-      "preview": "Open Alashiya, sell olive oil and buy bronze.",
-      "ending": "The armor ship has reached the allied harbor. The palace scribes seal your account.",
-      "local": "Mycenaean levy",
-      "ally": "Inland Arcadians",
-      "hostile": "Sea Peoples",
-      "localFigure": "rabble",
-      "allyFigure": "hoplite",
-      "hostileFigure": "greek-hoplite",
-      "buildings": [
-        "road",
-        "house",
-        "well",
-        "maintenance",
-        "market",
-        "granary",
-        "store",
-        "trade",
-        "tax",
-        "garden",
-        "gym",
-        "college",
-        "podium",
-        "guard",
-        "palace",
-        "tower",
-        "temple",
-        "god6",
-        "god0",
-        "god9",
-        "grower",
-        "olive",
-        "press",
-        "wheat",
-        "armor"
-      ],
-      "partners": [
-        {
-          "id": "alashiya",
-          "name": "Alashiya",
-          "role": "Copper ships",
-          "transport": "sea",
-          "reveal": 0,
-          "offers": [
-            {
-              "good": "Bronze",
-              "buy": true,
-              "prices": [
-                76,
-                112,
-                0
-              ]
-            },
-            {
-              "good": "Olive oil",
-              "buy": false,
-              "prices": [
-                51,
-                51,
-                0
-              ]
-            }
-          ]
-        },
-        {
-          "id": "kythera",
-          "name": "Kythera",
-          "role": "Island transshipment port",
-          "transport": "sea",
-          "reveal": 2,
-          "offers": [
-            {
-              "good": "Bronze",
-              "buy": true,
-              "prices": [
-                0,
-                0,
-                98
-              ]
-            },
-            {
-              "good": "Olive oil",
-              "buy": false,
-              "prices": [
-                0,
-                0,
-                57
-              ]
-            },
-            {
-              "good": "Wheat",
-              "buy": false,
-              "prices": [
-                0,
-                0,
-                22
-              ]
-            }
-          ]
-        }
-      ],
+      "id": "kings-measure",
+      "sequenceId": "mycenaean",
+      "order": 1,
+      "title": "The King’s Measure",
+      "premise": "Prepare a feast for five households at Mycenae, then govern a relief voyage from Tiryns.",
+      "challenge": "I · Deliver meals at your own pace, then choose one relief cargo.",
+      "preceding": "",
       "episodes": [
-        {
-          "id": "last-cargo",
-          "title": "The Last Cargo",
-          "briefing": "The palace has weighed the oil jars. Open trade with Alashiya, sell a load of oil, then buy bronze for the armory.",
-          "completion": "Settle both orders to continue.",
-          "goals": [
-            {
-              "kind": "route",
-              "label": "Open Alashiya",
-              "target": 1,
-              "unit": "route",
-              "partner": "alashiya",
-              "good": ""
-            },
-            {
-              "kind": "oil",
-              "label": "Sell oil to Alashiya",
-              "target": 1,
-              "unit": "load",
-              "partner": "alashiya",
-              "good": "Olive oil"
-            },
-            {
-              "kind": "bronze",
-              "label": "Buy Alashiyan bronze",
-              "target": 1,
-              "unit": "load",
-              "partner": "alashiya",
-              "good": "Bronze"
-            }
-          ],
-          "entry": "",
-          "loss": "",
-          "ordinal": 1,
-          "buildings": [
-            "road",
-            "house",
-            "well",
-            "maintenance",
-            "market",
-            "granary",
-            "store",
-            "trade",
-            "tax",
-            "garden",
-            "gym",
-            "college",
-            "podium",
-            "guard",
-            "palace",
-            "tower",
-            "temple",
-            "god6",
-            "god0",
-            "god9",
-            "grower",
-            "olive",
-            "press",
-            "wheat",
-            "armor"
-          ]
-        },
-        {
-          "id": "fewer-sails",
-          "title": "Fewer Sails",
-          "briefing": "Only one ship made the crossing. Alashiya now asks {bronzePrice} drachmas per bronze load. Bring metal in and have the armory store fresh armor.",
-          "completion": "Receive bronze at the higher price and make armor.",
-          "goals": [
-            {
-              "kind": "bronze",
-              "label": "Buy at the higher price",
-              "target": 1,
-              "unit": "load",
-              "partner": "alashiya",
-              "good": "Bronze"
-            },
-            {
-              "kind": "armor",
-              "label": "Produce local armor",
-              "target": 1,
-              "unit": "load",
-              "partner": "",
-              "good": "Armor"
-            }
-          ],
-          "entry": "",
-          "loss": "",
-          "ordinal": 2,
-          "buildings": [
-            "road",
-            "house",
-            "well",
-            "maintenance",
-            "market",
-            "granary",
-            "store",
-            "trade",
-            "tax",
-            "garden",
-            "gym",
-            "college",
-            "podium",
-            "guard",
-            "palace",
-            "tower",
-            "temple",
-            "god6",
-            "god0",
-            "god9",
-            "grower",
-            "olive",
-            "press",
-            "wheat",
-            "armor"
-          ]
-        },
-        {
-          "id": "empty-berth",
-          "title": "An Empty Berth",
-          "briefing": "Alashiya has closed its route. Kytheran ships will bring bronze in exchange for oil or wheat. An allied harbor requests four loads of armor against the Sea Peoples.",
-          "completion": "Send the armor, receive Kytheran bronze and keep four food at home.",
-          "goals": [
-            {
-              "kind": "receipt",
-              "label": "Receive Kytheran bronze",
-              "target": 1,
-              "unit": "load",
-              "partner": "kythera",
-              "good": "Bronze"
-            },
-            {
-              "kind": "shipment",
-              "label": "Dispatch local armor",
-              "target": 4,
-              "unit": "loads",
-              "partner": "",
-              "good": "Armor"
-            },
-            {
-              "kind": "food",
-              "label": "Keep food at home",
-              "target": 4,
-              "unit": "loads",
-              "partner": "",
-              "good": ""
-            }
-          ],
-          "entry": "",
-          "loss": "",
-          "ordinal": 3,
-          "buildings": [
-            "road",
-            "house",
-            "well",
-            "maintenance",
-            "market",
-            "granary",
-            "store",
-            "trade",
-            "tax",
-            "garden",
-            "gym",
-            "college",
-            "podium",
-            "guard",
-            "palace",
-            "tower",
-            "temple",
-            "god6",
-            "god0",
-            "god9",
-            "grower",
-            "olive",
-            "press",
-            "wheat",
-            "armor"
-          ]
-        }
+        "five-cups",
+        "empty-berth"
       ]
     },
     {
-      "id": "coastal-watch",
-      "civilization": "mycenaean",
-      "title": "The Coastal Watch",
-      "settlement": "Pylian Harbor",
-      "premise": "A Messenian fishing town must feed displaced families and defend its harbor.",
-      "preview": "House 40, bring local fish to market and import wheat.",
-      "ending": "The harbor fires burn again. The surviving households bring their final tally to the palace.",
-      "local": "Mycenaean levy",
-      "ally": "Inland Arcadians",
-      "hostile": "Sea Peoples",
-      "localFigure": "rabble",
-      "allyFigure": "hoplite",
-      "hostileFigure": "greek-hoplite",
+      "id": "fires-of-pylos",
+      "sequenceId": "mycenaean",
+      "order": 2,
+      "title": "The Fires of Pylos",
+      "premise": "Keep the headland watch while families land. Carry two households out of the burning palace.",
+      "challenge": "II · Divide labor and food, then direct three travelers before the fire.",
+      "preceding": "kings-measure",
+      "episodes": [
+        "two-sails",
+        "last-cart"
+      ]
+    },
+    {
+      "id": "below-the-walls",
+      "sequenceId": "mycenaean",
+      "order": 3,
+      "title": "The People Below the Walls",
+      "premise": "Move the families across the pass and build a winter neighborhood below Tiryns.",
+      "challenge": "III · Supply a moving camp and build a town that can feed itself through winter.",
+      "preceding": "fires-of-pylos",
+      "episodes": [
+        "lion-road",
+        "place-at-table"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "five-cups",
+      "title": "Five Cups",
+      "campaignId": "kings-measure",
+      "order": 1,
+      "layoutId": "PalaceVillage",
+      "landscapeId": "Mycenae",
+      "landscapeRevision": 1,
+      "period": "Mycenae · 1200 BCE",
+      "briefing": "“Five huts, five places at our feast,” says Maira. “Bring wheat and water to our homes. When the shepherd joins us, we’ll have mutton. Make room for new families, and together we’ll cast five bronze cups for our guests.”",
+      "closing": "Five households take their places at the Lion Gate. Iasos breaks the bread, the shepherd shares the mutton, and Maira raises the fifth bronze cup. As the toast ends, a pilot from Tiryns asks for their help.",
       "buildings": [
         "road",
         "house",
+        "granary",
+        "market",
+        "clear",
+        "wheat",
+        "pasture",
+        "sheep",
+        "store",
+        "bronze",
+        "sculpture",
         "well",
         "maintenance",
-        "market",
-        "granary",
+        "mycenae-palace"
+      ],
+      "cast": [
+        "Maira, feast steward",
+        "Iasos, palace steward",
+        "The five households"
+      ],
+      "objectives": [
+        {
+          "id": "feast-wheat",
+          "condition": "receipt",
+          "good": "Wheat",
+          "quantity": 20,
+          "payment": 235,
+          "recipients": [
+            "court"
+          ],
+          "sources": [
+            "grain"
+          ],
+          "unit": "loads",
+          "label": "Grow wheat for the feast",
+          "remedy": "Build a granary and a wheat farm on the same road, with the field on meadow. Add a fountain and an agora. Open its food vendor to supply the huts.",
+          "finish": "Grow wheat for the feast"
+        },
+        {
+          "id": "feast-mutton",
+          "condition": "receipt",
+          "good": "Mutton",
+          "quantity": 4,
+          "payment": 630,
+          "recipients": [
+            "court"
+          ],
+          "sources": [
+            "grain"
+          ],
+          "unit": "loads",
+          "label": "Raise sheep for the feast",
+          "remedy": "Three shacks unlock sheep. Build pasture on meadow and a shepherd’s shed nearby. A food vendor collects mutton from the granary for the agora.",
+          "finish": "Raise sheep for the feast"
+        },
+        {
+          "id": "feast-cups",
+          "condition": "receipt",
+          "good": "Bronze cups",
+          "quantity": 5,
+          "payment": 100,
+          "recipients": [
+            "court"
+          ],
+          "sources": [
+            "grain"
+          ],
+          "unit": "cups",
+          "label": "Cast five bronze cups",
+          "remedy": "Connect a foundry near rock, a bronze storehouse and a cup workshop to the granary road. One bronze load makes one cup.",
+          "finish": "Cast five bronze cups"
+        }
+      ],
+      "events": [
+        {
+          "id": "hera-offer",
+          "actor": "Hera",
+          "place": "grain",
+          "trigger": "opening",
+          "sign": "Set aside one wheat for each of the five households before the palace cart leaves.",
+          "tick": 0,
+          "response": "Accept or decline",
+          "effect": "The shrine keepers remember the promise at Pylos.",
+          "recovery": "Honor all five invitations at the feast."
+        }
+      ],
+      "note": {
+        "setting": "The Lion Gate belongs to the fortifications at Mycenae.",
+        "limit": "The walls cannot tell us who ate together.",
+        "inventions": "The palace commissions, the five households, their bronze cups and Hera’s promise are inventions for this story.",
+        "citations": [
+          "UNESCO, Archaeological Sites of Mycenae and Tiryns · whc.unesco.org/en/list/941"
+        ]
+      }
+    },
+    {
+      "id": "empty-berth",
+      "title": "The Empty Berth",
+      "campaignId": "kings-measure",
+      "order": 2,
+      "layoutId": "EmptyBerth",
+      "landscapeId": "Tiryns",
+      "landscapeRevision": 1,
+      "period": "Tiryns · 1200 BCE",
+      "briefing": "The pilot points out the inner quay and the beach beyond the headland. Only one hold can leave on the evening wind. The millers have grain and the smiths offer bronze tools.",
+      "closing": "Doro watches the chosen load come ashore on the watch coast. She calls Iasos up to the beacon. Two sails are coming.",
+      "buildings": [
+        "road",
+        "house",
+        "clear",
+        "citadel",
         "store",
+        "granary",
         "trade",
-        "tax",
-        "garden",
-        "gym",
-        "college",
-        "podium",
-        "guard",
-        "palace",
+        "oven",
+        "wheat",
+        "well",
+        "maintenance"
+      ],
+      "cast": [
+        "Pilot",
+        "Maira",
+        "Bronze smith"
+      ],
+      "objectives": [
+        {
+          "id": "relief-arrival",
+          "condition": "relief",
+          "good": "",
+          "recipients": [
+            "landing"
+          ],
+          "sources": [
+            "grain",
+            "tools"
+          ],
+          "quantity": 1,
+          "unit": "hold",
+          "remedy": "Choose a load and carry it to a usable departure.",
+          "finish": "Doro receives the relief hold.",
+          "startTick": 0,
+          "endTick": 0,
+          "warning": "",
+          "loss": "",
+          "label": "Land the relief shipment"
+        }
+      ],
+      "events": [
+        {
+          "id": "wind-warning",
+          "actor": "Pilot",
+          "place": "quay",
+          "trigger": "clock",
+          "sign": "The wind is turning. Choose a departure before the calm.",
+          "tick": 90
+        },
+        {
+          "id": "bent-oar",
+          "actor": "Pilot",
+          "place": "quay",
+          "trigger": "opening",
+          "sign": "A broad wake curls around the broken oar.",
+          "tick": 0
+        },
+        {
+          "id": "wind-turn",
+          "actor": "Pilot",
+          "place": "beach",
+          "trigger": "clock",
+          "tick": 1050,
+          "sign": "The wind has turned. The relief ship must already be under sail."
+        }
+      ],
+      "note": {
+        "setting": "The shoreline around Tiryns changed over time.",
+        "limit": "The ancient channels cannot be reconstructed from the present shore alone.",
+        "inventions": "The quay, customs road, pilot and kētos are designed for this voyage.",
+        "citations": [
+          "J. Maran, Tiryns · Oxford Handbook of the Bronze Age Aegean"
+        ]
+      }
+    },
+    {
+      "id": "two-sails",
+      "title": "Two Sails",
+      "campaignId": "fires-of-pylos",
+      "order": 1,
+      "layoutId": "TwoSails",
+      "landscapeId": "WatchCoast",
+      "landscapeRevision": 1,
+      "period": "Messenian watch coast · 1199 BCE",
+      "briefing": "Doro points to the low boats towing families to the cove. The tall sail is heading for the exposed landing. Keep the watch standing until the tide and feed each crew ashore.",
+      "closing": "Doro shuts the watch book. A messenger from Pylos smells of smoke. The siblings take the inland road.",
+      "buildings": [
+        "road",
+        "house",
+        "clear",
+        "granary",
         "tower",
-        "temple",
-        "god6",
-        "god0",
-        "god9",
-        "fish",
-        "wheat"
+        "wheat",
+        "well",
+        "maintenance"
       ],
-      "arrivals": 20,
-      "warningMonths": 3,
-      "raiders": 4,
-      "reliefSize": 5,
-      "integrity": 96,
-      "partners": [
+      "cast": [
+        "Doro",
+        "Pilot",
+        "Refuge crews"
+      ],
+      "objectives": [
         {
-          "id": "methone",
-          "name": "Methone",
-          "role": "Coastal grain partner",
-          "transport": "sea",
-          "reveal": 0,
-          "offers": [
-            {
-              "good": "Wheat",
-              "buy": true,
-              "prices": [
-                34,
-                0,
-                0
-              ]
-            },
-            {
-              "good": "Fleece",
-              "buy": true,
-              "prices": [
-                44,
-                49,
-                49
-              ]
-            },
-            {
-              "good": "Olive oil",
-              "buy": false,
-              "prices": [
-                52,
-                47,
-                0
-              ]
-            }
-          ]
+          "id": "rescue",
+          "condition": "rescue",
+          "good": "",
+          "recipients": [
+            "cove"
+          ],
+          "sources": [
+            "granary"
+          ],
+          "quantity": 2,
+          "unit": "crews",
+          "remedy": "Land the families and send each its full ration.",
+          "finish": "Every crew has landed and eaten.",
+          "startTick": 0,
+          "endTick": 0,
+          "warning": "",
+          "loss": "",
+          "label": "Land and feed both crews"
         },
         {
-          "id": "arcadia",
-          "name": "Arcadia",
-          "role": "Inland ally",
-          "transport": "land",
-          "reveal": 1,
-          "offers": []
+          "id": "hold",
+          "condition": "hold",
+          "good": "",
+          "recipients": [
+            "watch"
+          ],
+          "sources": [
+            "beacon"
+          ],
+          "quantity": 1,
+          "unit": "watch",
+          "remedy": "Staff the watch through the turning tide.",
+          "finish": "The raiders withdraw at the tide.",
+          "startTick": 0,
+          "endTick": 0,
+          "warning": "",
+          "loss": "",
+          "label": "Hold the watch until the tide"
         }
       ],
-      "episodes": [
+      "events": [
         {
-          "id": "harbor-stores",
-          "title": "The Harbor Stores",
-          "briefing": "Fit a food stall in the Common agora. House forty residents, let the stall serve the local catch, and buy one load of wheat from Methone.",
-          "completion": "Serve local fish, house forty and receive the grain.",
-          "goals": [
-            {
-              "kind": "population",
-              "label": "House residents",
-              "target": 40,
-              "unit": "residents",
-              "partner": "",
-              "good": ""
-            },
-            {
-              "kind": "fish",
-              "label": "Serve local fish through the agora",
-              "target": 1,
-              "unit": "load",
-              "partner": "",
-              "good": "Fish"
-            },
-            {
-              "kind": "wheat",
-              "label": "Import coastal wheat",
-              "target": 1,
-              "unit": "load",
-              "partner": "methone",
-              "good": "Wheat"
-            }
-          ],
-          "entry": "",
-          "loss": "",
-          "ordinal": 1,
-          "buildings": [
-            "road",
-            "house",
-            "well",
-            "maintenance",
-            "market",
-            "granary",
-            "store",
-            "trade",
-            "tax",
-            "garden",
-            "gym",
-            "college",
-            "podium",
-            "guard",
-            "palace",
-            "tower",
-            "temple",
-            "god6",
-            "god0",
-            "god9",
-            "fish",
-            "wheat"
-          ]
+          "id": "sight",
+          "actor": "Doro",
+          "place": "beacon",
+          "trigger": "clock",
+          "sign": "The refuge boats are towing families. Another sail approaches the landing.",
+          "tick": 90
         },
         {
-          "id": "more-mouths",
-          "title": "More Mouths to Feed",
-          "briefing": "Methone lost its harvest and has withdrawn wheat. Twenty people wait for homes. The inland Arcadians will send a company if you send four loads of food.",
-          "completion": "House the newcomers, secure four food and choose whether to send provisions.",
-          "goals": [
-            {
-              "kind": "settled",
-              "label": "House displaced residents",
-              "target": 20,
-              "unit": "residents",
-              "partner": "",
-              "good": ""
-            },
-            {
-              "kind": "population",
-              "label": "House residents",
-              "target": 60,
-              "unit": "residents",
-              "partner": "",
-              "good": ""
-            },
-            {
-              "kind": "food",
-              "label": "Gather provisions",
-              "target": 4,
-              "unit": "loads",
-              "partner": "",
-              "good": ""
-            }
-          ],
-          "entry": "arrivals",
-          "loss": "",
-          "ordinal": 2,
-          "buildings": [
-            "road",
-            "house",
-            "well",
-            "maintenance",
-            "market",
-            "granary",
-            "store",
-            "trade",
-            "tax",
-            "garden",
-            "gym",
-            "college",
-            "podium",
-            "guard",
-            "palace",
-            "tower",
-            "temple",
-            "god6",
-            "god0",
-            "god9",
-            "fish",
-            "wheat"
-          ]
+          "id": "landing",
+          "actor": "Runner",
+          "place": "landing",
+          "trigger": "clock",
+          "sign": "The hostile sail has landed.",
+          "tick": 300
         },
         {
-          "id": "coastal-watch",
-          "title": "The Coastal Watch",
-          "briefing": "The lookout has sighted Sea Peoples ships. You have three city months. Muster the levy and rally your companies to the harbor before they land.",
-          "completion": "Repel the raid and restore housing and food.",
-          "goals": [
-            {
-              "kind": "defense",
-              "label": "Repel the Sea Peoples",
-              "target": 1,
-              "unit": "raid",
-              "partner": "",
-              "good": ""
-            },
-            {
-              "kind": "population",
-              "label": "House residents",
-              "target": 60,
-              "unit": "residents",
-              "partner": "",
-              "good": ""
-            },
-            {
-              "kind": "food",
-              "label": "Restore food reserves",
-              "target": 4,
-              "unit": "loads",
-              "partner": "",
-              "good": ""
-            }
-          ],
-          "entry": "warning",
-          "loss": "The town falls if the harbor is sacked or fighting costs your last defending company.",
-          "ordinal": 3,
-          "buildings": [
-            "road",
-            "house",
-            "well",
-            "maintenance",
-            "market",
-            "granary",
-            "store",
-            "trade",
-            "tax",
-            "garden",
-            "gym",
-            "college",
-            "podium",
-            "guard",
-            "palace",
-            "tower",
-            "temple",
-            "god6",
-            "god0",
-            "god9",
-            "fish",
-            "wheat"
-          ]
+          "id": "tide",
+          "actor": "Doro",
+          "place": "watch",
+          "trigger": "clock",
+          "sign": "The tide turns at the exposed landing.",
+          "tick": 720
         }
-      ]
+      ],
+      "note": {
+        "setting": "Egyptian sources describe fighting in the eastern Mediterranean.",
+        "limit": "“Sea Peoples” is a modern collective term. The sources do not record this Messenian landing.",
+        "inventions": "Doro, the civilians, the raid and its tide are fictional.",
+        "citations": [
+          "Epigraphic Survey, Medinet Habu I · Earlier Historical Records"
+        ]
+      }
+    },
+    {
+      "id": "last-cart",
+      "title": "The Last Cart",
+      "campaignId": "fires-of-pylos",
+      "order": 2,
+      "layoutId": "LastCart",
+      "landscapeId": "Pylos",
+      "landscapeRevision": 1,
+      "period": "Pylos · 1199 BCE",
+      "briefing": "The court steps are burning. Get the millers, the seed keepers and one loaded cart past the inland milestone before the fire reaches the yard.",
+      "closing": "The palace burns behind the cart. A miller makes room for Iasos. Maira remembers the houses below Tiryns.",
+      "buildings": [
+        "road",
+        "house",
+        "clear",
+        "palace",
+        "college",
+        "store",
+        "oven",
+        "well",
+        "maintenance"
+      ],
+      "cast": [
+        "Carter",
+        "Seed keepers",
+        "Millers"
+      ],
+      "objectives": [
+        {
+          "id": "escape",
+          "condition": "escape",
+          "good": "",
+          "recipients": [
+            "exit"
+          ],
+          "sources": [
+            "yard",
+            "millers",
+            "keepers"
+          ],
+          "quantity": 3,
+          "unit": "parties and cart",
+          "remedy": "Send both parties and the last cart through the turn.",
+          "finish": "All three reach the inland road.",
+          "startTick": 0,
+          "endTick": 1500,
+          "warning": "The fire will cut off the exit. Follow the evacuation clock.",
+          "loss": "Fire reached the yard before everyone escaped.",
+          "label": "Bring both families and the cart to safety"
+        }
+      ],
+      "events": [
+        {
+          "id": "fire",
+          "actor": "Carter",
+          "place": "steps",
+          "trigger": "clock",
+          "sign": "Fire closes the court steps.",
+          "tick": 1,
+          "corridor": "court-steps",
+          "effect": "close"
+        }
+      ],
+      "note": {
+        "setting": "The palace archives at Pylos preserved Linear B tablets in the destruction fire.",
+        "limit": "The cause of the fire remains unknown.",
+        "inventions": "The two parties, their last cart and Hera’s lamps are inventions.",
+        "citations": [
+          "University of Cincinnati, Pylos Excavation Archives · Department of Classics"
+        ]
+      }
+    },
+    {
+      "id": "lion-road",
+      "title": "The Lion Road",
+      "campaignId": "below-the-walls",
+      "order": 1,
+      "layoutId": "LionRoad",
+      "landscapeId": "ArgolidPass",
+      "landscapeRevision": 1,
+      "period": "Argolid pass · 1195 BCE",
+      "briefing": "Goats scatter above the spring. Draw the lion away with animals or staff the water stop on the ridge. Move the millers, keepers, inheritance cart and next meal east.",
+      "closing": "The pilot sees the rock. A runner waves the families past the old gate to the lower town.",
+      "buildings": [
+        "road",
+        "house",
+        "clear",
+        "well",
+        "granary",
+        "guard",
+        "maintenance"
+      ],
+      "cast": [
+        "Herder",
+        "Maira",
+        "Pilot"
+      ],
+      "objectives": [
+        {
+          "id": "camp",
+          "condition": "camp",
+          "good": "",
+          "recipients": [
+            "camp"
+          ],
+          "sources": [
+            "provisions"
+          ],
+          "quantity": 4,
+          "unit": "arrivals",
+          "remedy": "Send the families, cart and food by an open route.",
+          "finish": "All arrive at eastern camp.",
+          "startTick": 0,
+          "endTick": 0,
+          "warning": "",
+          "loss": "",
+          "label": "Bring the families and their meal to camp"
+        }
+      ],
+      "events": [
+        {
+          "id": "tracks",
+          "actor": "Herder",
+          "place": "den",
+          "trigger": "opening",
+          "sign": "Tracks cut the spring road and the flock is scattered.",
+          "tick": 0
+        }
+      ],
+      "note": {
+        "setting": "Lower Tiryns was rebuilt after palatial destruction.",
+        "limit": "The excavated houses do not identify the roads their occupants traveled.",
+        "inventions": "The family journey, goat lure and Nemean Lion draw on later myth.",
+        "citations": [
+          "German Archaeological Institute, Tiryns 2015 · e-Forschungsberichte 1628"
+        ]
+      }
+    },
+    {
+      "id": "place-at-table",
+      "title": "A Place at the Table",
+      "campaignId": "below-the-walls",
+      "order": 2,
+      "layoutId": "PlaceAtTheTable",
+      "landscapeId": "Tiryns",
+      "landscapeRevision": 1,
+      "period": "Lower Tiryns · 1190 BCE",
+      "briefing": "The old gate stores are bare. The families need homes near the working road, grain for winter, a sown field and flour delivered to a staffed communal oven.",
+      "closing": "Several harvests later Maira sets out five cups. Iasos counts portions. The former apprentice pours for both households.",
+      "buildings": [
+        "road",
+        "house",
+        "clear",
+        "citadel",
+        "store",
+        "granary",
+        "oven",
+        "wheat",
+        "well",
+        "maintenance"
+      ],
+      "cast": [
+        "Doro",
+        "Maira",
+        "Iasos",
+        "Former apprentice"
+      ],
+      "objectives": [
+        {
+          "id": "winter",
+          "condition": "winter",
+          "good": "",
+          "recipients": [
+            "north-one",
+            "north-two"
+          ],
+          "sources": [
+            "grain"
+          ],
+          "quantity": 2,
+          "unit": "households",
+          "remedy": "House and feed both parties, sow the field and deliver flour before winter ends.",
+          "finish": "The lower town endures the winter.",
+          "startTick": 0,
+          "endTick": 2400,
+          "warning": "Winter ends at step 2400.",
+          "loss": "Winter ended before the neighborhood was supplied.",
+          "label": "House and feed both families through winter"
+        }
+      ],
+      "events": [
+        {
+          "id": "water-warning",
+          "actor": "Runner",
+          "place": "crossing",
+          "trigger": "clock",
+          "sign": "High water is coming to the field crossing.",
+          "tick": 360
+        },
+        {
+          "id": "high-water",
+          "actor": "Runner",
+          "place": "crossing",
+          "trigger": "clock",
+          "sign": "The field crossing floods.",
+          "tick": 720,
+          "corridor": "field-crossing",
+          "effect": "close"
+        },
+        {
+          "id": "water-falls",
+          "actor": "Runner",
+          "place": "crossing",
+          "trigger": "clock",
+          "sign": "The water falls.",
+          "tick": 1440,
+          "corridor": "field-crossing",
+          "effect": "open"
+        }
+      ],
+      "note": {
+        "setting": "Excavators found five drinking cups in an oven in a later occupation horizon at Tiryns. Ramesses III’s Year Eight account is recorded at Medinet Habu in Egypt.",
+        "limit": "Neither the cups nor the Egyptian account identifies who burned Pylos or who shared a feast at Tiryns.",
+        "inventions": "Maira’s feast, the pilot’s news and Doro’s experience on the Messenian coast are invented.",
+        "citations": [
+          "Tiryns 2015, lower-city report fig. 12 · chronique.efa.gr report 5591",
+          "Medinet Habu I, Year Eight inscription · plate 46"
+        ]
+      }
     }
   ]
 }

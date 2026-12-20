@@ -84,7 +84,7 @@ def validate(root, records_only=False):
     if not records_only:
         expected = set(manifest['required']) | {
             'Assets/Scenes/Aegean.unity', 'Assets/Editor/CraftBuild.cs', 'Assets/Resources/Starts.json',
-            'Assets/Resources/Landscapes/Argolid.json', 'Assets/Resources/Layouts/ArgolidPort.json',
+            'Assets/Resources/Landscapes/Argolid.json', 'Assets/Resources/Layouts/PalaceVillage.json',
             'Tools/check_content.py', 'Tools/build_windows.sh', 'Tools/package_launcher.sh',
             'Tools/QuietLaunch.mm', 'README.md', 'CREDITS.md', 'mechanics.json', *NOTICES.values()
         }
