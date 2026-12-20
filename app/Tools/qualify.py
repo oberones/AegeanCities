@@ -115,7 +115,9 @@ def qualify():
     run(sys.executable, project / 'Tools/build.py', 'validate',
         env=dict(os.environ, REPORT=str(project / 'Logs/self-test.json'), UNITY=str(editor_path())))
     if not WIN:
-        run('lipo', '-verify_arch', 'arm64', 'x86_64', project / 'Release/Aegean Cities.app/Contents/MacOS/Aegean Cities')
+        # Some Apple toolchains parse a second architecture as another input.
+        for arch in ('arm64', 'x86_64'):
+            run('lipo', project / 'Release/Aegean Cities.app/Contents/MacOS/Aegean Cities', '-verify_arch', arch)
     content.write_json(candidate / 'candidate.json', dict(identity=identity(project), probes=probes(project)))
     content.write_json(candidate / 'reviews.json', {key: dict(status='pending', evidence='') for key in review_items(project)})
     print(f'Automated checks passed. Manual reviews pending in {candidate}')
