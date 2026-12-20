@@ -354,7 +354,7 @@
         },
         {
           "path": "ProjectSettings/ProjectSettings.asset",
-          "sha256": "53fb8c11d687a6e043a19ab0d78bcf93341698dc8c1ca163086bddf564e72e47"
+          "sha256": "2e575ab20afde2a496471de5305d180dacdbe2809e6a55ae1feb1251447524c3"
         },
         {
           "path": "ProjectSettings/ProjectVersion.txt",
@@ -1407,7 +1407,7 @@
       "members": [
         {
           "path": "Assets/Editor/CraftBuild.cs",
-          "sha256": "5213264ceaac3a79f8b366e0b38de5908e88e59774c3c765700516da26a5806d",
+          "sha256": "c32923ef1459baadc74d7e45da25d5a8b55ef57ed000a4d46e98b158fbad6ccd",
           "guid": "d2077ceffc17b4784afdf50934071a08",
           "metaSha256": "101a58465db9762432c6cc2a1db9413f62b145db079804120c9601c26e507a2d",
           "lines": [

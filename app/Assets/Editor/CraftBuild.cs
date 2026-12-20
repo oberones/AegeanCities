@@ -40,7 +40,7 @@ public static class CraftBuild {
     }
 
     static void ConfigurePlayer() {
-        PlayerSettings.productName="Aegean Cities";PlayerSettings.companyName="Coastal Workshop";PlayerSettings.bundleVersion="1.0";
+        PlayerSettings.productName="Aegean Cities";PlayerSettings.companyName="Coastal Workshop";
         PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone,"local.coastal.aegeancities");
         PlayerSettings.defaultScreenWidth=1600;PlayerSettings.defaultScreenHeight=960;PlayerSettings.fullScreenMode=FullScreenMode.Windowed;
         PlayerSettings.resizableWindow=true;PlayerSettings.runInBackground=true;PlayerSettings.colorSpace=ColorSpace.Gamma;
