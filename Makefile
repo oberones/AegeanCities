@@ -86,3 +86,20 @@ clean: ## Remove generated player bundles, packaged guide, launcher and default 
 	@rm -f "app/Release/Player Guide.md" app/Build/CityLauncher app/shots/now.png
 	@rm -f "app/Build/Player Guide.md" app/Build/Credits.md app/Release/Credits.md app/Build/Player-macOS-Mono-$(UNITY_VERSION).pdf app/Release/Player-macOS-Mono-$(UNITY_VERSION).pdf
 	@rm -f app/Release/Aegean-Cities-Windows-x64.zip app/Build/Aegean-Cities-Windows-x64-checks.zip
+
+.PHONY: unit package verify-release release
+unit: ## Run fast unit tests without Unity or signing credentials
+	@"$$PYTHON" -X utf8 -m unittest discover -s app/Tools -p 'test_*.py' -v
+
+export TAG
+package: ## Create the unsigned distribution DMG after native validation (TAG=v1.0.0)
+	@"$$PYTHON" app/Tools/release.py package "$$TAG"
+
+verify-release: ## Recheck a packaged candidate against its native build (TAG=v1.0.0)
+	@"$$PYTHON" app/Tools/release.py verify "$$TAG"
+
+release: ## Validate, package and verify locally without publishing (TAG=v1.0.0)
+	@"$$PYTHON" app/Tools/release.py check-tag "$$TAG"
+	@$(MAKE) unit
+	@"$$PYTHON" -X utf8 app/Tools/build.py play-check
+	@$(MAKE) validate package verify-release

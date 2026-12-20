@@ -2,6 +2,8 @@
 
 Use the same checkout for development on either host. Each host builds, runs and tests its own player. The Mac can also produce the two Windows ZIPs.
 
+See [Phase 7 distribution](DISTRIBUTION.md) for PR unit tests, native packaging, version tags and GitHub Release drafts.
+
 ## Set up
 
 Install the licensed Unity editor **6000.6.10f1** and Python 3.9 or newer. Use Git and a checkout with the repository's LF rules. Keep private imports outside the Unity project. Exact SHA-256 checks cover source files and Unity metadata. If an old Windows checkout has converted files to CRLF, preserve any local edits and use a fresh checkout. Do not regenerate manifest hashes to work around conversion.
@@ -21,7 +23,7 @@ On Mac install macOS support, command-line developer tools, Make and the Windows
 | Rebuild and test | `.\build.ps1 validate` | `make validate` |
 | Qualify a new candidate | `.\build.ps1 qualify` | `make qualify` |
 
-Close the project in Unity before running batch commands on it. For rapid workflow tests run `python app/Tools/test_build.py` (use `python3` on Mac). The report corruption test needs a previous native validation. For ordinary tests set `REPORT` to override `app/Logs/self-test.json`. Check the exit code before using any report. A failed launch with no new report can leave the last run on disk.
+Close the project in Unity before running batch commands on it. For rapid workflow tests run `python app/Tools/test_build.py` (use `python3` on Mac). The report corruption unit test uses a fixture. Native validation checks the actual player report. For ordinary tests set `REPORT` to override `app/Logs/self-test.json`. Check the exit code before using any report. A failed launch with no new report can leave the last run on disk.
 
 ## Outputs and troubleshooting
 
