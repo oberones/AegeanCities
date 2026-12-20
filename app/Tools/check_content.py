@@ -32,14 +32,14 @@ def member_name(name):
 
 def write_json(path, data):
     temp = path.with_name(path.name + '.tmp')
-    temp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    temp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     temp.replace(path)
 
 
 
 def validate(root, records_only=False):
     root = root.resolve()
-    manifest = json.loads((root / 'content-manifest.json').read_text())
+    manifest = json.loads((root / 'content-manifest.json').read_text(encoding='utf-8-sig'))
     if manifest.get('version') != 1 or not isinstance(manifest.get('records'), list):
         raise ValueError('content-manifest.json: unsupported record format')
     records = {}
@@ -67,12 +67,12 @@ def validate(root, records_only=False):
                 meta = Path(str(path) + '.meta')
                 if not meta.is_file() or meta.is_symlink() or digest(meta) != member.get('metaSha256'):
                     raise ValueError(f'{name}: missing or changed import metadata')
-                match = re.search(r'^guid: ([a-f0-9]{32})$', meta.read_text(), re.M)
+                match = re.search(r'^guid: ([a-f0-9]{32})$', meta.read_text(encoding='utf-8-sig'), re.M)
                 if not match or match[1] != member.get('guid') or match[1] in guids:
                     raise ValueError(f'{name}: invalid or duplicate asset GUID')
                 guids[match[1]] = name
             if path.suffix in ('.cs', '.mm'):
-                if member.get('lines') != [1, len(path.read_text().splitlines())]:
+                if member.get('lines') != [1, len(path.read_text(encoding='utf-8-sig').splitlines())]:
                     raise ValueError(f'{name}: compiled source range incomplete')
     for key, record in records.items():
         for dependency in record['dependencies']:
@@ -85,7 +85,7 @@ def validate(root, records_only=False):
         expected = set(manifest['required']) | {
             'Assets/Scenes/Aegean.unity', 'Assets/Editor/CraftBuild.cs', 'Assets/Resources/Starts.json',
             'Assets/Resources/Landscapes/Argolid.json', 'Assets/Resources/Layouts/PalaceVillage.json',
-            'Tools/check_content.py', 'Tools/build_windows.sh', 'Tools/package_launcher.sh',
+            'Tools/check_content.py', 'Tools/build.py', 'Tools/qualify.py', 'Tools/build_windows.sh', 'Tools/package_launcher.sh',
             'Tools/QuietLaunch.mm', 'README.md', 'CREDITS.md', 'mechanics.json', *NOTICES.values()
         }
         for folder in ('Assets', 'Packages', 'ProjectSettings'):
@@ -109,10 +109,10 @@ UNITY_RECORD = 'desktop-toolchain'
 
 def reviewed_contributions(root, raw, members):
     """Resolve Unity's build-time dependency closure and each serialized object."""
-    manifest = json.loads((root / 'content-manifest.json').read_text())
+    manifest = json.loads((root / 'content-manifest.json').read_text(encoding='utf-8-sig'))
     guids = {member['path']: member['guid'] for record in manifest['records']
              for member in record['members'] if 'guid' in member}
-    modules = json.loads((root / 'Packages/packages-lock.json').read_text())['dependencies']
+    modules = json.loads((root / 'Packages/packages-lock.json').read_text(encoding='utf-8-sig'))['dependencies']
     for module, dep in modules.items():
         if dep['source'] != 'builtin' or dep['version'] != '1.0.0':
             raise ValueError(f'{module}: unreviewed Unity module origin or version')
@@ -172,6 +172,8 @@ def document_sources(platform):
 
 def unity_home(executable):
     path = executable.resolve()
+    if path.name.lower() == 'unity.exe' and path.parent.name == 'Editor' and path.parents[1].name == VERSION:
+        return path.parent / 'Data'
     bundle = next((p for p in (path, *path.parents) if p.name == 'Unity.app'), None)
     if not bundle or bundle.parent.name != VERSION:
         raise ValueError(f'{path}: expected the pinned Unity {VERSION} installation')
@@ -219,7 +221,7 @@ def classify_file(name, item, raw, root, editor, members, packed_names):
         return [UNITY_RECORD, 'unity.json#packed']
 
     support = editor / 'PlaybackEngines' / ('MacStandaloneSupport' if mac else 'WindowsStandaloneSupport')
-    scripting = editor / 'Unity.app/Contents/Resources/Scripting'
+    scripting = editor if editor.name == 'Data' else editor / 'Unity.app/Contents/Resources/Scripting'
     variations = support / 'Variations'
     candidates = []
     if data.startswith('Managed/') and data.count('/') == 1 and data.endswith('.dll'):
@@ -241,12 +243,12 @@ def classify_file(name, item, raw, root, editor, members, packed_names):
             candidates.append(support / 'External/AgilitySDK/x64/D3D12Core.dll')
     for candidate in candidates:
         if candidate.is_file() and digest(candidate) == item['sha256']:
-            return [UNITY_RECORD, str(candidate.relative_to(editor))]
+            return [UNITY_RECORD, candidate.relative_to(editor).as_posix()]
     raise ValueError(f'{name}: unaccounted for by packed objects, compiled sources or exact vendor bytes')
 
 
 def prepare(root, path, editor, members):
-    raw = json.loads(path.read_text())
+    raw = json.loads(path.read_text(encoding='utf-8-sig'))
     if (raw['platform'] not in NOTICES or raw['flavor'] not in ('checks', 'release') or raw['editor'] != VERSION
             or not re.fullmatch('[0-9a-f]{32}', raw['buildId']) or raw['buildId'] == '0' * 32):
         raise ValueError(f'{path}: invalid build identity')
@@ -282,7 +284,7 @@ def prepare(root, path, editor, members):
 
 
 def load_receipt(root, path):
-    receipt = json.loads(path.read_text())
+    receipt = json.loads(path.read_text(encoding='utf-8-sig'))
     if receipt['manifestSha256'] != digest(root / 'content-manifest.json'):
         raise ValueError(f'{path}: this receipt belongs to another content review')
     for field, filename in [('unityReportSha256', 'unity.json'), ('packedSha256', 'packed.json')]:
@@ -345,7 +347,7 @@ def reconcile(root, path, artifact):
         actual = mac_hashes(artifact, receipt)
         subprocess.run(['/usr/bin/codesign', '--verify', '--strict', str(artifact)], check=True)
         if receipt['flavor'] == 'checks':
-            signing = json.loads(path.with_name('launcher.json').read_text())
+            signing = json.loads(path.with_name('launcher.json').read_text(encoding='utf-8-sig'))
             if signing['buildId'] != receipt['buildId'] or signing['expectedSha256'] != digest(path):
                 raise ValueError('Launcher receipt belongs to a different build')
             for name in ('Contents/MacOS/Aegean Cities', 'Contents/_CodeSignature/CodeResources'):

@@ -14,23 +14,13 @@ export UNITY PYTHON DISC REPORT SCREENSHOT
 PLAYER := app/Build/Game.app/Contents/MacOS/Aegean Cities
 RELEASE := app/Release/Aegean Cities.app
 
-.PHONY: help doctor content-review reconcile private-import editor compile build build-windows run self-test mechanics test validate screenshot characters private-mechanics clean
+.PHONY: help doctor content-review reconcile private-import editor compile build build-windows run self-test mechanics test validate qualify screenshot characters private-mechanics clean
 help: ## Show commands and configurable paths
 	@awk 'BEGIN {FS=":.*## "} /^[a-z][a-z-]*:.*## / {printf "  %-16s %s\n", $$1, $$2}' Makefile
 	@printf '\n%s\n' 'Overrides: UNITY, PYTHON, DISC, REPORT, SCREENSHOT. Relative paths start at the repository root.'
 
-doctor: ## Check the pinned editor, macOS toolchain and standalone inputs
-	@test -x "$$UNITY" || { echo "Unity $(UNITY_VERSION) executable missing: $$UNITY" >&2; exit 1; }
-	@test -d "$$(dirname "$$UNITY")/../../../PlaybackEngines/MacStandaloneSupport" || { echo "Install Unity macOS build support." >&2; exit 1; }
-	@test "$$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$$(dirname "$$UNITY")/../Info.plist")" = "Unity version $(UNITY_VERSION)" || { echo "Expected Unity $(UNITY_VERSION)." >&2; exit 1; }
-	@command -v "$$PYTHON" >/dev/null && "$$PYTHON" --version
-	@xcrun --find clang++
-	@for tool in /usr/bin/lipo /usr/bin/codesign /usr/libexec/PlistBuddy /usr/bin/zip; do test -x "$$tool" || { echo "Missing $$tool" >&2; exit 1; }; done
-	@for asset in Starts.json Landscapes/Argolid.json Landscapes/Mycenae.json Layouts/PalaceVillage.json Landscapes/Tiryns.json Layouts/EmptyBerth.json Layouts/PlaceAtTheTable.json Landscapes/WatchCoast.json Layouts/TwoSails.json Landscapes/Pylos.json Layouts/LastCart.json Landscapes/ArgolidPass.json Layouts/LionRoad.json Tutorials.json Layouts/TutorialTown.json Landscapes/Kallipolis.json Layouts/Kallipolis.json Landscapes/OpenPlay.json Layouts/OpenPlay.json Campaigns/Mycenaean.json CityRules.json CityType.png TypeMetrics.json AmbientGroups.json MonumentPlans.json; do \
-		test -s "app/Assets/Resources/$$asset" || { echo "Missing standalone resource $$asset." >&2; exit 1; }; \
-	done
-	@for file in Assets/Generated/AegeanIcon.png content-manifest.json CREDITS.md mechanics.json; do test -s "app/$$file" || { echo "Missing standalone input $$file." >&2; exit 1; }; done
-	@echo "Build prerequisites found for Unity $(UNITY_VERSION)."
+doctor: ## Check the pinned editor, toolchain and standalone inputs
+	@"$$PYTHON" -X utf8 app/Tools/build.py $@
 
 content-review: ## Validate build inputs against their provenance records
 	@"$$PYTHON" app/Tools/check_content.py
@@ -50,13 +40,11 @@ compile: ## Import the project and compile scripts in Unity batch mode
 	@mkdir -p app/Logs
 	@"$$UNITY" -batchmode -quit -projectPath "$$PWD/app" -logFile "$$PWD/app/Logs/compile.log"
 
-build: doctor content-review ## Build both Mac players, verify release startup and capture the opening view
-	@mkdir -p app/Logs
-	@"$$UNITY" -batchmode -quit -projectPath "$$PWD/app" -buildTarget OSXUniversal -executeMethod CraftBuild.Build -logFile "$$PWD/app/Logs/build.log"
+build: ## Build both Mac players and verify startup and capture
+	@"$$PYTHON" -X utf8 app/Tools/build.py $@
 
-build-windows: doctor content-review ## Cross-build and zip the Windows x64 Mono release and verification player
-	@test -d "$$(dirname "$$UNITY")/../../../PlaybackEngines/WindowsStandaloneSupport/Variations/win64_player_nondevelopment_mono" || { echo "Install Unity Windows Build Support (Mono) for x64." >&2; exit 1; }
-	@cd app && /bin/sh Tools/build_windows.sh
+build-windows: ## Cross-build and package Windows x64 Mono players
+	@"$$PYTHON" -X utf8 app/Tools/build.py $@
 
 run: ## Launch the existing macOS release
 	@open "$(RELEASE)"
@@ -72,11 +60,14 @@ self-test: ## Run the existing verification player and write REPORT
 mechanics: ## Compare an existing REPORT against the mechanics sheet
 	@"$$PYTHON" app/Tools/check_mechanics.py "$$REPORT"
 
-test: self-test ## Run the player suite, then compare its fresh measurements
-	@$(MAKE) mechanics
+test: ## Run the player suite and compare fresh measurements
+	@"$$PYTHON" -X utf8 app/Tools/build.py $@
 
-validate: build ## Rebuild from source, then run the complete verification sequence
-	@$(MAKE) test
+validate: ## Rebuild and test both players
+	@"$$PYTHON" -X utf8 app/Tools/build.py $@
+
+qualify: ## Validate a clean release and prepare the evidence checklist
+	@"$$PYTHON" -X utf8 app/Tools/build.py $@
 
 screenshot: ## Capture the opening view with the existing verification player
 	@test -x "$(PLAYER)" || { echo "Verification player missing. Run make build." >&2; exit 1; }

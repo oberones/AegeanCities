@@ -187,7 +187,6 @@ public partial class AegeanGame {
     }
 
     IEnumerator TestStandaloneViews(Report report) {
-        if (Application.platform != RuntimePlatform.OSXPlayer) yield break;
         var original = new Vector2Int(Screen.width,Screen.height);
         var originalMode = Screen.fullScreenMode;
         var directory = Path.Combine(CheckEvidenceDirectory,"views");
@@ -200,7 +199,7 @@ public partial class AegeanGame {
             Screen.SetResolution(size.x,size.y,mode);
             for (int i=0;i<30 && (Screen.width!=size.x || Screen.height!=size.y || Screen.fullScreenMode!=mode);i++) yield return null;
             if (Screen.width!=size.x || Screen.height!=size.y) {
-                // The macOS work area can be shorter than a supported fullscreen preset.
+                // The desktop work area can be shorter than a supported fullscreen preset.
                 Screen.SetResolution(size.x,size.y,FullScreenMode.FullScreenWindow);
                 for (int i=0;i<120 && (Screen.width!=size.x || Screen.height!=size.y);i++) yield return null;
             }

@@ -1407,29 +1407,37 @@
       "members": [
         {
           "path": "Assets/Editor/CraftBuild.cs",
-          "sha256": "341b33db0defd9e67a0b316fb1cdd5c6c06ad29184ec8309516df7f6ae00377f",
+          "sha256": "5213264ceaac3a79f8b366e0b38de5908e88e59774c3c765700516da26a5806d",
           "guid": "d2077ceffc17b4784afdf50934071a08",
           "metaSha256": "101a58465db9762432c6cc2a1db9413f62b145db079804120c9601c26e507a2d",
           "lines": [
             1,
-            213
+            235
           ]
         },
         {
           "path": "Tools/build_windows.sh",
-          "sha256": "599719a6ce8acb4699d5bf6da8c806f66a5423194fad6d57059c57793d65ef29"
+          "sha256": "525a0a9e468823f2b5494e5319fd22b3672b7b438ef9f3664980384cce737291"
         },
         {
           "path": "Tools/check_content.py",
-          "sha256": "bb3ccb5fe69f63f8a8c123c5e86485b6f56539104258cf456b43fac16d5e6a2b"
+          "sha256": "885e021033adcebec698b741b9ae0c3c06a527a21a6d5c4d0340f8b2cdb8d81b"
         },
         {
           "path": "Tools/check_mechanics.py",
-          "sha256": "006191e390f40bbd7cd23c077ee516b86856842d7642786290d54a15bac6268b"
+          "sha256": "1d81c837e31c30fcff21d0e7eff7548cdb08488ede19dfb6ceb9ff639c500486"
         },
         {
           "path": "Tools/package_launcher.sh",
           "sha256": "d277aeff61d4912edda43a9d408f3dee06d1a8f305585fd4fd51c2892171b73a"
+        },
+        {
+          "path": "Tools/build.py",
+          "sha256": "2d58dd1f98fd030c1fa7dcbc793a5ce6d37ab0a8fec2d7a078e40f0521c16718"
+        },
+        {
+          "path": "Tools/qualify.py",
+          "sha256": "584875b7c76fb8c9d09acad092a078f3db9909f2949fb4b8faf0d2fe0b38c889"
         }
       ]
     },
@@ -1648,12 +1656,12 @@
         },
         {
           "path": "Assets/BuildChecks/CampaignFoundingChecks.cs",
-          "sha256": "48b5d10ed14803c68601b0f39c14d16f7d3c86d2baec7015cb702bbbc6020bb8",
+          "sha256": "aa896baf6b06065f459415133cad4d26a8a9d49ca636ad6acddde06e13c8b920",
           "guid": "3cd3302c18e1b4849ac3a68893bb2dd9",
           "metaSha256": "2622babecfd78edb0b230ffafb9724e99497a34cfa69ec32163384bed6c50cb6",
           "lines": [
             1,
-            287
+            286
           ]
         },
         {

@@ -32,8 +32,7 @@ def check(report, sheet, sheet_hash, inventory, catalogue):
     required_steps.update("six episodes on "+level for level in scopes if level!="Normal")
     required_steps.update('Standalone balance on ' + scope for scope in scopes)
     required_steps.update('found ' + start['id'] for start in catalogue['starts'] if start['mode'] != 'campaign')
-    if report['platform'] == 'macos':
-        required_steps.add('Standalone views and inspection')
+    required_steps.add('Standalone views and inspection')
     if catalogue['stage'] == 'ga':
         required_steps.update({
             'tutorial disconnected plot and inspected road repair',
@@ -69,14 +68,14 @@ def main():
     parser.add_argument('--inventory',type=Path,help='matching final checks package inventory')
     args = parser.parse_args()
     try:
-        report = json.loads(args.report.read_text())
+        report = json.loads(args.report.read_text(encoding='utf-8-sig'))
         if report['platform'] not in ('macos','windows'):
             raise ValueError('unrecognized player platform')
         path = args.inventory or root/'Logs/standalone/packages'/f'{report["platform"]}-checks'/'inventory.json'
         sheet = (root/'mechanics.json').read_bytes()
-        catalogue = json.loads((root/'Assets/Resources/Starts.json').read_text())
+        catalogue = json.loads((root/'Assets/Resources/Starts.json').read_text(encoding='utf-8-sig'))
         count = check(report,json.loads(sheet),hashlib.sha256(sheet).hexdigest(),
-                      json.loads(path.read_text()),catalogue)
+                      json.loads(path.read_text(encoding='utf-8-sig')),catalogue)
     except (ValueError, KeyError, TypeError, OSError) as error:
         parser.exit(1,f'Mechanics comparison failed: {error}\n')
     print(f'{count} observations matched the {report["platform"]} check build {report["buildId"]}.')

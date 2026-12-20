@@ -19,6 +19,26 @@ public static class CraftBuild {
     internal const string CheckDefine = "AEGEAN_BUILD_CHECK";
     const string ScenePath = "Assets/Scenes/Aegean.unity";
 
+    public static void CheckEditorPlay() {
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene(ScenePath);
+        EditorApplication.EnterPlaymode();
+    }
+
+    [InitializeOnLoadMethod]
+    static void VerifyEditorScene() {
+        if (!Application.isBatchMode || !Environment.GetCommandLineArgs().Contains("CraftBuild.CheckEditorPlay")) return;
+        EditorApplication.update += CheckSimulation;
+    }
+
+    static void CheckSimulation() {
+        if (!EditorApplication.isPlaying || Time.frameCount < 2) return;
+        var game = UnityEngine.Object.FindFirstObjectByType<AegeanGame>();
+        if (game == null || game.sim == null) return;
+        EditorApplication.update -= CheckSimulation;
+        Debug.Log("Aegean scene initialized in Play mode.");
+        EditorApplication.Exit(0);
+    }
+
     static void ConfigurePlayer() {
         PlayerSettings.productName="Aegean Cities";PlayerSettings.companyName="Coastal Workshop";PlayerSettings.bundleVersion="1.0";
         PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone,"local.coastal.aegeancities");
@@ -35,6 +55,7 @@ public static class CraftBuild {
         CampaignCatalogue.Current.Validate();
     }
 
+#if UNITY_EDITOR_OSX
     public static void Build(){
         try{
             ConfigurePlayer();
@@ -53,6 +74,7 @@ public static class CraftBuild {
             CaptureBuiltGame();
         }catch(Exception e){Debug.LogException(e);EditorApplication.Exit(1);}
     }
+#endif
 #if UNITY_STANDALONE_WIN
     public static void BuildWindows() {
         try {
@@ -115,8 +137,8 @@ public static class CraftBuild {
     }
 
     static void Run(string command, params string[] args) {
-        // Unity's Mono supports a single quoted argument string on the Mac build host.
-        string Quote(string value) => "\"" + value.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"";
+        // Only file paths and fixed switches are passed. Use forward slashes on Windows.
+        string Quote(string value) => "\"" + value.Replace(Path.DirectorySeparatorChar, '/').Replace("\"", "\\\"") + "\"";
         var start = new System.Diagnostics.ProcessStartInfo(command, string.Join(" ", args.Select(Quote))) {
             UseShellExecute = false, RedirectStandardError = false
         };
@@ -139,8 +161,8 @@ public static class CraftBuild {
         var files = new List<BuiltFile>();
         foreach (var file in report.GetFiles()) {
             string full = Path.GetFullPath(file.path);
-            if (!full.StartsWith(output, StringComparison.Ordinal) || !File.Exists(full)) continue;
-            files.Add(new BuiltFile { path = full.Substring(output.Length), role = file.role, sha256 = HashFile(full) });
+            if (!full.StartsWith(output, Application.platform == RuntimePlatform.WindowsEditor ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal) || !File.Exists(full)) continue;
+            files.Add(new BuiltFile { path = full.Substring(output.Length).Replace('\\', '/'), role = file.role, sha256 = HashFile(full) });
         }
         var evidence = new Evidence {
             buildId = report.summary.guid.ToString(), platform = platform, flavor = flavor,
@@ -149,7 +171,7 @@ public static class CraftBuild {
             dependencies = AssetDatabase.GetDependencies(inputs, true).OrderBy(p => p).ToArray(),
             files = files.OrderBy(f => f.path).ToArray(),
             packed = report.packedAssets.Select(pack => new PackedFile {
-                name = pack.shortPath,
+                name = pack.shortPath.Replace('\\', '/'),
                 objects = pack.contents.Select(entry => new Contribution {
                     path = entry.sourceAssetPath, guid = entry.sourceAssetGUID.ToString(), objectId = entry.id.ToString(),
                     type = entry.type?.FullName, bytes = (ulong)entry.packedSize, offset = (ulong)entry.offset
