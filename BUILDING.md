@@ -47,6 +47,8 @@ Exchange copies of the representative saves under each candidate's `app/Logs/sta
 
 ## Phase 6 transfer verification
 
+The [independent Phase 6 sign-off](app/Logs/standalone/final-release-signoff.md) accepts the tested candidates and records the return-to-Mac sweeps. Public distribution remains on hold pending signing and final package verification.
+
 The [Phase 6 comparison](app/Logs/standalone/cross-platform-parity.md) records the qualified revisions, Windows execution of the Mac-built ZIPs, transfer results and evidence archive. Match the build IDs before reusing a report. For a repeat run, retain each host's original ZIPs separately, verify SHA-256 and CRCs, and reconcile disposable receipt copies against the original archives. Run the transfer sweep separately for each checks executable. Compare the initial load to the source and each restored city to its own saved state. Service walkers can take different routes on independent advances.
 
 See the [Mac review](app/Logs/standalone/macos-native.md) and [Windows baseline](app/Logs/standalone/windows-native.md). The [Mac handoff](https://github.com/oberones/AegeanCities/raw/refs/heads/codex/mac-handoff-phase6/Mac-Windows-handoff.zip) contains reverse.md, transfer.py and expected states. Use a freshly qualified checks player from the corrected sources. Older checks players do not recognize the transfer actions.

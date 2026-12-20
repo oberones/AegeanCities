@@ -1,5 +1,7 @@
 # Phase 6 platform comparison
 
+The [independent Phase 6 sign-off](final-release-signoff.md) accepts the tested candidates and records the return-to-Mac sweeps. Public distribution remains on hold pending signing and final package verification.
+
 **Full Phase 6 parity passed for the tested revisions and packages.** Both native qualifications, Windows execution of both Mac-built players and both directions of save compatibility passed. The comparison covers functional behavior. Independent simulations can make different random service visits.
 
 December 20, 2026. Windows 11 x64 build 22631, Unity 6000.6.10f1 with Windows Mono, Python 3.13.13, PowerShell 7.6.3 and Git 2.49.0.windows.1. See the [Mac qualification](macos-native.md) and [original Windows review](windows-native.md).
