@@ -108,6 +108,26 @@ public partial class AegeanGame {
         yield return null;
         yield return ClickCampaignButton("Load Saved Game");
         if(atTitle){QuitGame(2);yield break;}
+        if (replayAction == "transfer" || replayAction == "restore") {
+            File.WriteAllText(savePath + ".loaded", CaptureCity());
+            File.WriteAllText(savePath + ".population", sim.Population.ToString());
+            if (replayAction == "restore") {
+                File.WriteAllText(savePath + ".observed", CampaignSignature() + "\n" + NextEpisodeObservation());
+                QuitGame();
+                yield break;
+            }
+            if (sim.Start.episode != null && sim.data.run.lifecycle == "result" && !ResumeEpisode()) {
+                QuitGame(10);
+                yield break;
+            }
+            if (page == "adventure") yield return ClickCampaignButton("Close");
+            AdvanceCityTime(1f);
+            File.WriteAllText(savePath + ".expected", CampaignSignature() + "\n" + NextEpisodeObservation());
+            File.WriteAllText(savePath + ".advanced", CaptureCity());
+            File.WriteAllText(savePath + ".residents", sim.Population.ToString());
+            QuitGame(SaveGame() ? 0 : 11);
+            yield break;
+        }
         if (replayAction=="advance-a" || replayAction=="advance-b") {
             bool first=replayAction=="advance-a";
             File.WriteAllText(savePath+"."+replayAction,"loaded");

@@ -1433,7 +1433,7 @@
         },
         {
           "path": "Tools/build.py",
-          "sha256": "2d58dd1f98fd030c1fa7dcbc793a5ce6d37ab0a8fec2d7a078e40f0521c16718"
+          "sha256": "a0e81c4d339d6198d96c057bb0935a8a1190de234235902f60a81f29d23a330d"
         },
         {
           "path": "Tools/qualify.py",
@@ -1666,12 +1666,12 @@
         },
         {
           "path": "Assets/BuildChecks/CampaignResumeChecks.cs",
-          "sha256": "9943caec7a2123ba475e74b27339e93cdd2a75e8a86173c976b4da27e283acd4",
+          "sha256": "6756ac53f7d05babe14372d7d3f7d2bfdbb7b920b3040cc728fce7ed070e44ee",
           "guid": "01f9c1ec4d54f485cb5158332674fd2c",
           "metaSha256": "5172247f2b47244e5b2663b4d78c1c6c6781554ddaa64987002d205feb1c9b57",
           "lines": [
             1,
-            198
+            218
           ]
         },
         {

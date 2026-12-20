@@ -137,7 +137,8 @@ def build(editor, windows):
     target = 'Win64' if windows else 'OSXUniversal'
     method = 'CraftBuild.BuildWindows' if windows else 'CraftBuild.Build'
     log = LOG / ('build-windows.log' if windows else 'build.log')
-    with tempfile.TemporaryDirectory(dir=APP / 'Build') as temp:
+    # Mac reconciliation rejects every unexpected sibling of Game.app.
+    with tempfile.TemporaryDirectory(dir=APP / 'Build' if windows else LOG) as temp:
         print(f'Building {target}. See {log}', flush=True)
         run(editor, '-batchmode', '-quit', '-projectPath', APP, '-buildTarget', target,
             '-executeMethod', method, '-logFile', log,
