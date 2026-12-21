@@ -1,3 +1,9 @@
+## v1.1.1 (2026-12-21)
+
+### Fix
+
+- sync Unity release settings and content hash on Commitizen bumps
+
 ## v1.1.0 (2026-12-21)
 
 ### Feat
