@@ -1,134 +1,169 @@
 #if AEGEAN_BUILD_CHECK
-using System.Linq;
 using System;
+using System.Collections;
+using System.Linq;
 using UnityEngine;
 
 public partial class AegeanGame {
-    void AdvanceUntil(Func<bool> condition,int budget,string reason) {
-        page=""; paused=false;
-        for (int i=0;i<budget && !condition();i++) {
-            if (page!="" || sim.data.run.lifecycle!="active") break;
-            AdvanceCityTime(1f/30);
+    static void SettleHomes(CitySimulation city,int target) {
+        if (target==5000) {
+            int needed=(target-city.Population+9)/10;
+            for (int road=28;road<=81 && needed>0;road+=6)
+                foreach (int z in new[]{road-2,road+1})
+                    for (int x=5;x<=103 && needed>0;x+=2) {
+                        if (city.Place("house",x,z,false,out _)) {
+                            needed--;
+                            city.StepHouseholds(300);
+                        }
+                    }
+            ExpectCampaign(needed==0,"Athens buildable space");
+        } else {
+            int houses=(target-city.Population+9)/10;
+            for (int i=0;i<houses;i++) BuildConnected(city,"house");
         }
-        ExpectCampaign(condition(),reason+" · "+sim.News+" · "+sim.data.run.episodeId+" "+sim.data.run.active.elapsed);
+        for (int month=0;month<12 && city.Population<target;month++) {
+            city.TickMonth();
+            city.StepHouseholds(300);
+        }
+        ExpectCampaign(city.Population>=target,city.Start.id+" population "+city.Population+" / "+target);
     }
 
-    void Act(string action,string target="") {
-        ExpectCampaign(sim.StoryAction(action,target),sim.Start.episode.id+" "+action+" "+target+" · "+sim.News);
-    }
-
-    System.Collections.IEnumerator BeginSweepCity(string level) {
-        atTitle=true; page="welcome"; RefreshSaveAvailability();
-        yield return ClickCampaignButton("New Game");
-        yield return ClickCampaignButton("Campaigns");
-        yield return ClickCampaignButton("Mycenaeans");
-        yield return ClickCampaignButton(CampaignCatalogue.Current.campaigns[0].title);
-        yield return ClickCampaignButton(level=="VeryEasy"?"Very easy":level);
-        yield return ClickCampaignButton("Start episode");
-        if (startNewConfirm) yield return ClickCampaignButton("Replace current city");
-    }
-
-    void PlayInheritance(Report report,string relief,string cart,bool record,string level="Normal") {
-        bool measure=relief=="grain" && cart=="seed";
-        CampaignCheck(report,level=="Normal" ? "inheritance "+relief+" and "+cart : "six episodes on "+level,() => {
-            ExpectCampaign(!atTitle && sim.Start.episode?.id=="five-cups" && sim.data.difficulty==level && sim.data.run.outcomes.Count==0,"Found the selected difficulty through New Game");
-            string verdict=relief=="tools" ? cart=="seed"?"honored":"broken" : "declined";
-            PlayFeast(verdict);
-            ExpectCampaign(ResumeEpisode(),"Enter Tiryns");
-            if (record) RememberCampaign("harbor-opening");
-            string departure=(relief=="grain")== (cart=="seed")?"quay":"beach";
-            if (departure=="quay") { Act("pledge"); Act("oil"); }
-            Act("haul-"+relief,departure);
-            AdvanceUntil(()=>sim.data.run.active.orders.Any(o=>o.id=="quay-haul" && o.phase=="delivered"),700,"Quayside haul");
-            int departureStep=sim.data.run.active.elapsed;
-            int before=sim.data.coins;
-            Act("sail",departure);
-            int fare=before-sim.data.coins;
-            if (record) RememberCampaign("relief-under-sail");
-            ExpectCampaign(sim.data.run.active.choices.relief==relief && sim.data.run.active.choices.departure==departure &&
-                sim.StoryStock(relief=="grain"?"tools":"grain",relief=="grain"?"Bronze tools":"Relief grain")>0,"One hold left ashore");
-            AdvanceUntil(()=>sim.data.run.lifecycle=="result",900,"Coast landing");
-            if (record) RememberCampaign("between-campaigns");
-            ExpectCampaign(ResumeEpisode(),"Enter Two Sails");
-            var active=sim.data.run.active;
-            ExpectCampaign(active.beacon==(relief=="tools") && sim.StoryStock("granary","Relief grain")==
-                (relief=="grain"?sim.EpisodeBalance.foodReserve:0),"Inherited relief delivered once");
-            if (!active.beacon) Act("repair");
-            Act("watch"); Act("rescue","crew-one"); Act("rescue","crew-two");
-            Act("cove-food");
-            AdvanceUntil(()=>active.events.Contains("sight"),300,"Warned at the coast");
-            int sighted=active.elapsed;
-            if (record) RememberCampaign("coast-warning");
-            AdvanceUntil(()=>active.events.Contains("landing"),400,"Approach reaches the coast");
-            int warning=active.elapsed-sighted;
-            AdvanceUntil(()=>sim.data.run.lifecycle=="result",1300,"Hold watch and feed crews");
-            ExpectCampaign(active.fedCrews.Distinct().Count()==2 && sim.data.run.outcomes.Count==3,"Two individual crew meals");
-            int coveReady=active.receipts.Max(r=>r.tick);
-            int ration=active.receipts.Where(r=>r.recipient=="cove" && r.cargo!="").Sum(r=>r.quantity)/active.fedCrews.Count;
-            ExpectCampaign(ResumeEpisode(),"Enter Pylos");
-            if (level=="Normal") RememberCampaign("pylos-"+verdict);
-            int fire=0;
-            if (measure) {
-                Act("scout");
-                AdvanceUntil(()=>sim.data.run.lifecycle=="failed",1800,"Miss fire cutoff");
-                fire=sim.data.run.active.elapsed;
-                ExpectCampaign(ResumeEpisode() && sim.data.run.active.elapsed==0 && sim.data.run.entry.relief==relief &&
-                    sim.data.run.active.orders.Count==0,"Retry from inherited Pylos opening");
+    IEnumerator TestGrandCampaign(Report report) {
+        StartCity(CampaignCatalogue.Current.Start("mycenaean").NewCity("Normal"),true);
+        paused=true;
+        SettleHomes(sim,80);
+        sim.Walk(1f/30);
+        string order=CaptureCheckpoint();
+        foreach (bool map in new[]{true,false}) {
+            StartCity(ReadCandidate(order),false);
+            paused=true;
+            page="adventure";
+            if (map) yield return ClickCampaignButton("Aegean map");
+            int cash=sim.data.coins;
+            yield return ClickCampaignButton("Dispatch to Thebes");
+            page=map?"adventure":"world";
+            yield return new WaitForEndOfFrame();
+            bool dispatched=sim.data.run.active.remaining>0 && !sim.Dispatch("serpent") && sim.data.coins==cash-sim.MissionFare;
+            if (!dispatched) {
+                report.steps.Add(new TestStep("Regional orders in both views",false,"Dispatch from "+(map?"map":"ledger")));
+                break;
             }
-            Act("keepers","exit"); Act("millers","exit"); Act("cart-"+cart,"exit");
-            if (record) RememberCampaign("last-cart-moving");
-            AdvanceUntil(()=>sim.data.run.lifecycle=="result",1300,"Two groups and loaded cart escape");
-            int escaped=sim.data.run.active.elapsed;
-            ExpectCampaign(ResumeEpisode(),"Enter Argolid pass");
-            if (record) RememberCampaign("pass-opening");
-            Act("ridge");
-            foreach (var id in new[]{"keepers","millers","inheritance","meal"}) Act(id,"camp");
-            AdvanceUntil(()=>sim.data.run.lifecycle=="result",1800,"Travelers and next meal reach camp");
-            ExpectCampaign(ResumeEpisode(),"Return to lower Tiryns");
-            if (record) RememberCampaign("winter-opening");
-            int interval=GovernWinter(false,record);
-            if (measure) MeasureCampaign(report,level,fare,warning,ration,fire,sim.data.run.active.assignedWorkers,interval);
-            var haul=sim.data.run.active.orders.First(o=>o.id=="winter-stock");
-            var trace=sim.Start.layout.corridors.First(c=>c.variant==departure);
-            ExpectCampaign(haul.route.Any(tile=>trace.cells.Any(p=>sim.land.Index(p.x,p.y)==tile)), "Inherited approach carried the winter provisions");
-            ExpectCampaign(sim.data.run.lifecycle=="ending" && sim.data.run.outcomes.Count==6 &&
-                sim.data.run.finalAccount.Contains(relief=="grain"?"grain":"tools") &&
-                sim.data.run.finalAccount.Contains(cart=="seed"?"seed jars":"millstones"),"Household credits");
-            if (record) RememberCampaign("final-feast");
-            int lastMeal=sim.data.run.active.receipts.Where(r=>r.orderId.StartsWith("winter-keepers-") || r.orderId.StartsWith("winter-millers-")).Max(r=>r.tick);
-            return $"{level}, {departure}. Relief sailed at step {departureStep} before wind at 1050. The cove was supplied by {coveReady} before tide at 720. Both parties and the cart cleared Pylos at {escaped} before {sim.EpisodeBalance.escapeDeadline}. The last household meal arrived at {lastMeal} before winter ended at 2400. "+sim.data.run.finalAccount;
-        });
+            if (!map) report.steps.Add(new TestStep("Regional orders in both views",true,"Both views dispatched the guard and rejected duplicate charges."));
+        }
+        foreach (string level in RulesFile.Difficulties) {
+            CampaignCheck(report,"Road to Troy on "+level,()=>PlayChronicle(report,level,false));
+            yield return null;
+        }
+        CampaignCheck(report,"Alternative treaties",()=>PlayChronicle(report,"Normal",true));
+        if (campaignSaves.TryGetValue("retreat",out var home)) {
+            StartCity(ReadCandidate(home),false);
+            paused=true;
+            page="adventure";
+            yield return ClickCampaignButton("Depart for Amphipolis");
+            bool locked=CheckpointLocked && sim.data.run.lifecycle=="result";
+            yield return ClickCampaignButton("Close");
+            string before=CampaignSignature();
+            paused=false;
+            AdvanceCityTime(10);
+            yield return FindCampaignButton("City ledger");
+            locked &= page=="" && !checkButtonCenter.HasValue && before==CampaignSignature();
+            yield return ClickCampaignButton("Campaign panel");
+            yield return ClickCampaignButton("Continue to Amphipolis");
+            report.steps.Add(new TestStep("Departure checkpoint",locked && !CheckpointLocked &&
+                sim.Start.episode?.id=="crossing","Closed the result, checked the cargo and clock, then continued to Amphipolis."));
+        }
+        paused=false;
     }
 
-    int GovernWinter(bool low,bool record=false) {
-        var city=sim;
-        string neighborhood=low ? "field" : "upper";
-        if (low) {
-            // Extend a side street for a home outside its suggested plot.
-            foreach (int x in new[]{13,14}) ExpectCampaign(city.Place("road",x,29,false,out var reason),reason);
+    string PlayChronicle(Report report,string level,bool alternate) {
+        var catalogue=CampaignCatalogue.Current;
+        var city=catalogue.OpenEpisode("cadmus",level);
+        bool record=level=="Normal" && !alternate;
+        void Remember(string name) {
+            if (!record) return;
+            city.data.slotRevision=Guid.NewGuid().ToString("N");
+            campaignSaves[name]=JsonUtility.ToJson(city.data);
         }
-        foreach (var plot in city.Start.layout.expansion.Where(p=>p.id.StartsWith(neighborhood,StringComparison.Ordinal))) {
-            ExpectCampaign(city.Place(plot.key,plot.x+(low && plot.id=="field-house-a"?2:0),plot.z-(low && plot.id=="field-house-a"?1:0),plot.rotated,out var why),plot.id+" "+why);
+        var seen=new System.Collections.Generic.HashSet<string>();
+        foreach (string id in catalogue.EpisodeOrderIds()) {
+            var episode=city.Start.episode;
+            ExpectCampaign(id==episode.id,"Unexpected successor "+episode.id);
+            seen.Add(city.data.layoutId);
+            if (episode.landing) {
+                string checkpoint=JsonUtility.ToJson(city.data);
+                if (id=="crossing") {
+                    Remember("colony");
+                    while (city.data.run.lifecycle=="active") city.Walk(1f/30);
+                    if (!alternate) report.Measure("landing","Supply fleet departure",city.data.run.active.elapsed,"steps",level);
+                    var failed=new CitySimulation(ReadCandidate(JsonUtility.ToJson(city.data)),false);
+                    var retreat=catalogue.Retreat(failed.data);
+                    ExpectCampaign(retreat.data.landscapeId=="Athens" && retreat.data.run.outcomes.Any(o=>o.episodeId=="charter")
+                        && retreat.CurrentGoal.id=="sail" && retreat.data.goods[6]>=2,"Retreat to Athens");
+                    city=retreat;
+                    Remember("retreat");
+                    ExpectCampaign(city.Dispatch("sail",true) && catalogue.RecordResult(city.data),"Prepare again");
+                    var second=catalogue.OpenEpisode(id,level,city.data);
+                    city=catalogue.OpenEpisode(id,level,failed.data);
+                    ExpectCampaign(second.LandingLimit==city.LandingLimit+CitySimulation.ReserveSteps,"Retreat and reinforce");
+                    ExpectCampaign(city.data.run.active.elapsed==0 && second.data.goods.SequenceEqual(city.data.goods) &&
+                        city.data.goods.SequenceEqual(ReadCandidate(checkpoint).goods),"Retry with original cargo");
+                }
+            }
+            if (id=="cadmus") {
+                city.TickMonth();
+                ExpectCampaign(city.data.goods[5]==0 && city.QuarryBlocked,"Closed marble spring");
+                for (int x=city.Start.layout.cameraX-16;x>=0;x--)
+                    if (city.land.Buildable(x,city.Start.layout.cameraZ))
+                        city.Place("road",x,city.Start.layout.cameraZ,false,out _);
+            }
+            foreach (var goal in episode.objectives) {
+                ExpectCampaign(city.CurrentGoal==goal,id+" / "+goal.id);
+                if (goal.condition=="population") SettleHomes(city,goal.quantity);
+                else if (goal.condition=="building") {
+                    int missing=goal.quantity-city.ProgressFor(goal);
+                    for (int i=0;i<missing;i++) BuildConnected(city,goal.target);
+                } else if (goal.condition=="sanctuary") {
+                    foreach (string key in new[]{"god0","god1","god3","god4"}) BuildConnected(city,key);
+                } else {
+                    if (goal.condition=="branch") ExpectCampaign(city.Alternate(goal)==alternate,"Inherited route "+goal.id);
+                    if (goal.id=="crete") {
+                        ExpectCampaign(!city.QuarryBlocked,"Serpent removed");
+                        for (int i=0;i<8 && city.data.goods[5]<2;i++) city.TickMonth();
+                        ExpectCampaign(city.data.goods[5]>=2,"Cut marble");
+                    }
+                    if (goal.id=="hydra") {
+                        for (int i=0;i<5;i++) city.TickMonth();
+                        ExpectCampaign(city.data.goods[7]>=3,"Forge armor");
+                    }
+                    int good=Array.IndexOf(CitySimulation.Goods,city.OrderGood(goal));
+                    while (good>=0 && city.data.goods[good]<goal.quantity)
+                        ExpectCampaign(city.Trade(good,true),"Purchase "+goal.good+" "+city.News);
+                    int cash=city.data.coins;
+                    ExpectCampaign(city.Dispatch(goal.id,alternate && goal.condition=="choice"),id+" dispatch "+goal.id+" "+city.OrderBlock(goal));
+                    ExpectCampaign(!city.Dispatch(goal.id),"Duplicate order");
+                    if (goal.id=="serpent") {
+                        Remember("envoys");
+                        if (!alternate) report.Measure("voyage","Expedition fee",cash-city.data.coins,"drachmas",level);
+                        city=new CitySimulation(ReadCandidate(JsonUtility.ToJson(city.data)),false);
+                    }
+                    int steps=0;
+                    while (city.data.run.active.remaining>0 && steps<600) { city.Walk(1f/30); steps++; }
+                    if (goal.id=="serpent" && !alternate) report.Measure("travel","Expedition duration",steps,"steps",level);
+                    if (goal.id=="crete") ExpectCampaign(city.data.goods[4]==4 && city.data.goods[9]==4,"Cretan cargo");
+                }
+                city.Walk(1f/30);
+                ExpectCampaign(city.data.run.active.fulfilled.Contains(goal.id),id+" credit "+goal.id);
+            }
+            ExpectCampaign(catalogue.RecordResult(city.data) && !catalogue.RecordResult(city.data),"Single result "+id);
+            city=new CitySimulation(ReadCandidate(JsonUtility.ToJson(city.data)),false);
+            if (id=="cadmus") Remember("between-campaigns");
+            if (city.data.run.lifecycle=="ending") break;
+            city=catalogue.OpenEpisode(city.data.run.nextEpisode,level,city.data);
         }
-        Act("settle",neighborhood);
-        if (city.data.difficulty=="Impossible") city.SetWages(2);
-        if (!low) Act("carriers");
-        Act("provision",neighborhood);
-        if (city.data.run.entry.cart=="seed") { Act("sow"); Act("hire-mill"); }
-        else { Act("exchange-seed"); Act("sow"); }
-        Act("mill"); Act("oven");
-        if (city.data.difficulty=="Impossible") city.SetLaborPriority(CitySimulation.Sector.Distribution,5);
-        AdvanceUntil(()=>city.StoryStock(neighborhood+"-store","Winter grain")>=4,900,"Local winter reserve");
-        Act("winter-meal","keepers"); Act("winter-meal","millers");
-        if (record) {
-            AdvanceUntil(()=>city.data.run.active.events.Contains("high-water"),850,"High water closed the field crossing");
-            RememberCampaign("high-water");
-        }
-        AdvanceUntil(()=>city.data.run.active.elapsed>=city.EpisodeBalance.winterInterval,1000,"Second household ration period");
-        Act("winter-meal","keepers"); Act("winter-meal","millers");
-        int interval=city.data.run.active.elapsed;
-        AdvanceUntil(()=>sim.data.run.lifecycle=="ending",2400,"House and feed both groups through winter");
-        return interval;
+        ExpectCampaign(seen.Count==11 && city.data.run.outcomes.Count==14 && city.data.run.lifecycle=="ending" &&
+            city.Start.episode.id=="horse","Shared victory");
+        Remember("victory");
+        return "Played 14 episodes on 11 maps, returned from both colonies, grew Athens to 5,000 and took Troy.";
     }
 }
 #endif

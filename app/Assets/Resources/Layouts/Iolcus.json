@@ -1,0 +1,252 @@
+{
+  "id": "Iolcus",
+  "landscapeId": "Iolcus",
+  "landscapeRevision": 1,
+  "year": 1335,
+  "month": 0,
+  "funds": 5175,
+  "cameraX": 36,
+  "cameraZ": 22,
+  "roads": [
+    {
+      "x": 23,
+      "z": 25,
+      "dx": 1,
+      "dz": 0,
+      "length": 31
+    },
+    {
+      "x": 51,
+      "z": 24,
+      "dx": 0,
+      "dz": -1,
+      "length": 7
+    },
+    {
+      "x": 24,
+      "z": 24,
+      "dx": 0,
+      "dz": -1,
+      "length": 7
+    },
+    {
+      "x": 25,
+      "z": 18,
+      "dx": 1,
+      "dz": 0,
+      "length": 19
+    },
+    {
+      "x": 23,
+      "z": 24,
+      "dx": 0,
+      "dz": -1,
+      "length": 10
+    }
+  ],
+  "sites": [
+    {
+      "id": "house0",
+      "key": "house",
+      "x": 27,
+      "z": 19,
+      "people": 10
+    },
+    {
+      "id": "house1",
+      "key": "house",
+      "x": 29,
+      "z": 19,
+      "people": 10
+    },
+    {
+      "id": "house2",
+      "key": "house",
+      "x": 31,
+      "z": 19,
+      "people": 10
+    },
+    {
+      "id": "house3",
+      "key": "house",
+      "x": 32,
+      "z": 23,
+      "people": 10
+    },
+    {
+      "id": "house4",
+      "key": "house",
+      "x": 34,
+      "z": 23,
+      "people": 10
+    },
+    {
+      "id": "house5",
+      "key": "house",
+      "x": 36,
+      "z": 23,
+      "people": 10,
+      "level": 1
+    },
+    {
+      "id": "house6",
+      "key": "house",
+      "x": 38,
+      "z": 23,
+      "people": 10,
+      "level": 2
+    },
+    {
+      "id": "granary7",
+      "key": "granary",
+      "x": 26,
+      "z": 26
+    },
+    {
+      "id": "market8",
+      "key": "market",
+      "x": 29,
+      "z": 26,
+      "vendors": 1
+    },
+    {
+      "id": "store9",
+      "key": "store",
+      "x": 32,
+      "z": 26
+    },
+    {
+      "id": "trade10",
+      "key": "trade",
+      "x": 35,
+      "z": 26
+    },
+    {
+      "id": "well11",
+      "key": "well",
+      "x": 38,
+      "z": 26
+    },
+    {
+      "id": "maintenance12",
+      "key": "maintenance",
+      "x": 40,
+      "z": 26
+    },
+    {
+      "id": "tax13",
+      "key": "tax",
+      "x": 42,
+      "z": 26
+    },
+    {
+      "id": "bronze14",
+      "key": "bronze",
+      "x": 47,
+      "z": 23
+    },
+    {
+      "id": "wine15",
+      "key": "wine",
+      "x": 44,
+      "z": 26
+    },
+    {
+      "id": "district-4",
+      "key": "grape",
+      "x": 30,
+      "z": 17
+    },
+    {
+      "id": "district-5",
+      "key": "grape",
+      "x": 31,
+      "z": 17
+    },
+    {
+      "id": "district-6",
+      "key": "grape",
+      "x": 32,
+      "z": 17
+    },
+    {
+      "id": "district-7",
+      "key": "grower",
+      "x": 33,
+      "z": 16
+    },
+    {
+      "id": "district-10",
+      "key": "wine",
+      "x": 36,
+      "z": 16
+    },
+    {
+      "id": "ships",
+      "key": "wharf",
+      "x": 20,
+      "z": 14
+    }
+  ],
+  "expansion": [
+    {
+      "id": "extension",
+      "key": "house",
+      "x": 40,
+      "z": 23
+    }
+  ],
+  "places": [
+    {
+      "id": "court",
+      "name": "Hall of Oars",
+      "landmark": true,
+      "gate": {
+        "x": 45,
+        "y": 26
+      }
+    },
+    {
+      "id": "gate",
+      "name": "West road",
+      "gate": {
+        "x": 23,
+        "y": 25
+      }
+    },
+    {
+      "id": "port",
+      "name": "Anchorage",
+      "gate": {
+        "x": 21,
+        "y": 15
+      }
+    }
+  ],
+  "stock": [
+    {
+      "good": "Wheat",
+      "loads": 28
+    },
+    {
+      "good": "Timber",
+      "loads": 8
+    },
+    {
+      "good": "Bronze",
+      "loads": 5
+    },
+    {
+      "good": "Armor",
+      "loads": 4
+    },
+    {
+      "good": "Wine",
+      "loads": 4
+    },
+    {
+      "good": "Olive oil",
+      "loads": 4
+    }
+  ]
+}

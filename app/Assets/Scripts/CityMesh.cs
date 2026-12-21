@@ -296,15 +296,6 @@ public partial class CityMesh {
             string asset=key=="mycenae-palace"?"MycenaePalace":"LionGate";
             if (key=="mycenae-palace") ImportedBuilding(asset,1,"WalledPalace");
             ImportedBuilding(asset,1,"GateAndTable");
-            for (int i=1;i<=Mathf.Min(level,5);i++) ImportedBuilding(asset,1,"FeastCup"+i);
-            return;
-        }
-        if (key=="pottery" || key=="oven") {
-            Ring(-.33f,0,.16f,.48f,.28f,.6f,Tile,9);
-            Ring(-.33f,.6f,.16f,.28f,.14f,.13f,Roof,9);
-            Box(-.33f,.2f,-.23f,.34f,.29f,.08f,Dark);
-            Box(.46f,.25f,0,.64f,.12f,.95f,Wood);
-            for (int i=0;i<5;i++) Ring(.38f,.32f,-.32f+i*.16f,.04f,.072f,.08f,Tile,8);
             return;
         }
         if(key=="trade"){ImportedBuilding("TradingPost", Mathf.Min(w,d) / 3f);return;}

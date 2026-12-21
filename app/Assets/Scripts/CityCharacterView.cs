@@ -44,37 +44,11 @@ public partial class CityView {
             var f=pair.Value;f.Pose(f.design.action,time,pair.Key.x*.28f);
         }
         DrawHouseholds();
-        DrawEpisodeTravelers(time);
         DrawEpisodeSites();
         if(visitor!=null){
             float elapsed=time-visitStart;
             if(elapsed>=5){visitor.Remove();visitor=null;}
             else visitor.Pose(visitAction,time);
-        }
-    }
-    readonly Dictionary<string,CharacterFigure> episodeTravelers = new Dictionary<string,CharacterFigure>();
-    void DrawEpisodeTravelers(float time) {
-        if (sim.Start.episode == null) return;
-        foreach (var order in sim.data.run.active.orders) {
-            int tile=order.Cell, next=order.route[Math.Min(order.index+1,order.route.Count-1)];
-            var a=new Vector3(tile%sim.land.width,sim.land.height[tile]+.06f,tile/sim.land.width);
-            var b=new Vector3(next%sim.land.width,sim.land.height[next]+.06f,next/sim.land.width);
-            var position=Vector3.Lerp(a,b,(float)order.travelTicks/order.ticksPerCell);
-            if (order.mode=="water") {
-                DrawStoryProp("voyage-"+order.id,"boat",order.phase!="delivered",position,b-a);
-                continue;
-            }
-            if (order.phase=="delivered" && order.actor!="millers" && order.actor!="keepers") {
-                if (episodeTravelers.TryGetValue(order.id,out var retired)) { retired.Remove(); episodeTravelers.Remove(order.id); }
-                continue;
-            }
-            if (!episodeTravelers.TryGetValue(order.id,out var figure)) {
-                var design=CityCharacters.Get(order.id=="pack-grain" || order.id=="last-cart" || order.id=="inheritance" ? "moving-household" : "worker");
-                episodeTravelers[order.id]=figure=new CharacterFigure(design,root.transform,.5f);
-            }
-            figure.transform.position=position;
-            figure.Face(new Vector2(b.x-a.x,b.z-a.z));
-            figure.Pose(order.phase=="traveling" ? "Walk" : figure.design.action,time);
         }
     }
     void DrawHouseholds() {

@@ -44,7 +44,7 @@ def expect_rejection(action, name):
 
 
 def probes(project):
-    landscape = 'Assets/Resources/Landscapes/Mycenae.json'
+    landscape = 'Assets/Resources/Landscapes/Thebes.json'
     with tempfile.TemporaryDirectory(dir=project.parent) as temp:
         copy = Path(temp) / 'app'
         shutil.copytree(project, copy, ignore=shutil.ignore_patterns('Library', 'Logs', 'Release', 'Build', 'Temp'))

@@ -1,0 +1,289 @@
+{
+  "id": "Troy",
+  "landscapeId": "Troy",
+  "landscapeRevision": 1,
+  "year": 1220,
+  "month": 0,
+  "funds": 5550,
+  "cameraX": 25,
+  "cameraZ": 19,
+  "roads": [
+    {
+      "x": 12,
+      "z": 22,
+      "dx": 1,
+      "dz": 0,
+      "length": 31
+    },
+    {
+      "x": 40,
+      "z": 21,
+      "dx": 0,
+      "dz": -1,
+      "length": 7
+    },
+    {
+      "x": 13,
+      "z": 21,
+      "dx": 0,
+      "dz": -1,
+      "length": 7
+    },
+    {
+      "x": 14,
+      "z": 15,
+      "dx": 1,
+      "dz": 0,
+      "length": 19
+    },
+    {
+      "x": 12,
+      "z": 21,
+      "dx": 0,
+      "dz": -1,
+      "length": 10
+    }
+  ],
+  "sites": [
+    {
+      "id": "house0",
+      "key": "house",
+      "x": 16,
+      "z": 16,
+      "people": 10
+    },
+    {
+      "id": "house1",
+      "key": "house",
+      "x": 18,
+      "z": 16,
+      "people": 10
+    },
+    {
+      "id": "house2",
+      "key": "house",
+      "x": 20,
+      "z": 16,
+      "people": 10
+    },
+    {
+      "id": "house3",
+      "key": "house",
+      "x": 22,
+      "z": 16,
+      "people": 10
+    },
+    {
+      "id": "house4",
+      "key": "house",
+      "x": 23,
+      "z": 20,
+      "people": 10
+    },
+    {
+      "id": "house5",
+      "key": "house",
+      "x": 25,
+      "z": 20,
+      "people": 10
+    },
+    {
+      "id": "house6",
+      "key": "house",
+      "x": 27,
+      "z": 20,
+      "people": 10
+    },
+    {
+      "id": "granary7",
+      "key": "granary",
+      "x": 15,
+      "z": 23
+    },
+    {
+      "id": "market8",
+      "key": "market",
+      "x": 18,
+      "z": 23,
+      "vendors": 1
+    },
+    {
+      "id": "store9",
+      "key": "store",
+      "x": 21,
+      "z": 23
+    },
+    {
+      "id": "trade10",
+      "key": "trade",
+      "x": 24,
+      "z": 23
+    },
+    {
+      "id": "well11",
+      "key": "well",
+      "x": 27,
+      "z": 23
+    },
+    {
+      "id": "maintenance12",
+      "key": "maintenance",
+      "x": 29,
+      "z": 23
+    },
+    {
+      "id": "tax13",
+      "key": "tax",
+      "x": 31,
+      "z": 23
+    },
+    {
+      "id": "bronze14",
+      "key": "bronze",
+      "x": 36,
+      "z": 20
+    },
+    {
+      "id": "armor15",
+      "key": "armor",
+      "x": 33,
+      "z": 23
+    },
+    {
+      "id": "district-2",
+      "key": "wall",
+      "x": 17,
+      "z": 14
+    },
+    {
+      "id": "district-3",
+      "key": "wall",
+      "x": 18,
+      "z": 14
+    },
+    {
+      "id": "district-4",
+      "key": "wall",
+      "x": 19,
+      "z": 14
+    },
+    {
+      "id": "district-5",
+      "key": "guard",
+      "x": 20,
+      "z": 13
+    },
+    {
+      "id": "district-7",
+      "key": "wall",
+      "x": 22,
+      "z": 14
+    },
+    {
+      "id": "district-8",
+      "key": "wall",
+      "x": 23,
+      "z": 14
+    },
+    {
+      "id": "district-9",
+      "key": "wall",
+      "x": 24,
+      "z": 14
+    },
+    {
+      "id": "district-10",
+      "key": "wall",
+      "x": 25,
+      "z": 14
+    },
+    {
+      "id": "district-11",
+      "key": "wall",
+      "x": 26,
+      "z": 14
+    },
+    {
+      "id": "district-12",
+      "key": "wall",
+      "x": 27,
+      "z": 14
+    },
+    {
+      "id": "ships",
+      "key": "wharf",
+      "x": 9,
+      "z": 11
+    }
+  ],
+  "expansion": [
+    {
+      "id": "extension",
+      "key": "house",
+      "x": 29,
+      "z": 20
+    }
+  ],
+  "places": [
+    {
+      "id": "court",
+      "name": "Camp forge",
+      "landmark": true,
+      "gate": {
+        "x": 34,
+        "y": 23
+      }
+    },
+    {
+      "id": "gate",
+      "name": "West road",
+      "gate": {
+        "x": 12,
+        "y": 22
+      }
+    },
+    {
+      "id": "port",
+      "name": "Anchorage",
+      "gate": {
+        "x": 10,
+        "y": 12
+      }
+    },
+    {
+      "id": "horse",
+      "name": "Horse yard",
+      "gate": {
+        "x": 27,
+        "y": 28
+      },
+      "landmark": true
+    }
+  ],
+  "stock": [
+    {
+      "good": "Wheat",
+      "loads": 28
+    },
+    {
+      "good": "Timber",
+      "loads": 8
+    },
+    {
+      "good": "Bronze",
+      "loads": 5
+    },
+    {
+      "good": "Armor",
+      "loads": 4
+    },
+    {
+      "good": "Wine",
+      "loads": 4
+    },
+    {
+      "good": "Olive oil",
+      "loads": 4
+    }
+  ]
+}

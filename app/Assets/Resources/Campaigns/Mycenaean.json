@@ -1,13 +1,17 @@
 {
   "sequence": {
     "id": "mycenaean",
-    "name": "Mycenaeans",
+    "name": "Mycenae",
     "startId": "mycenaean",
-    "premise": "Follow Maira and Iasos from the Lion Gate at Mycenae to the households below Tiryns.",
+    "premise": "From the spring at Thebes to the shores of Troy, seven rulers inherit the promises of their predecessors.",
     "campaigns": [
-      "kings-measure",
-      "fires-of-pylos",
-      "below-the-walls"
+      "gods",
+      "gorgon",
+      "athens",
+      "argo",
+      "labors",
+      "sparta",
+      "helen"
     ],
     "difficulties": [
       "VeryEasy",
@@ -16,637 +20,882 @@
       "Hard",
       "Impossible"
     ],
-    "balance": [
-      {
-        "id": "VeryEasy",
-        "travelTicks": 6,
-        "crewRation": 1,
-        "watchCrew": 1,
-        "warningTicks": 180,
-        "foodReserve": 14,
-        "winterInterval": 880,
-        "shipmentCost": 8,
-        "escapeDeadline": 1680,
-        "upperCarriers": 1
-      },
-      {
-        "id": "Easy",
-        "travelTicks": 7,
-        "crewRation": 2,
-        "watchCrew": 1,
-        "warningTicks": 150,
-        "foodReserve": 13,
-        "winterInterval": 830,
-        "shipmentCost": 12,
-        "escapeDeadline": 1590,
-        "upperCarriers": 1
-      },
-      {
-        "id": "Normal",
-        "travelTicks": 8,
-        "crewRation": 2,
-        "watchCrew": 2,
-        "warningTicks": 120,
-        "foodReserve": 12,
-        "winterInterval": 780,
-        "shipmentCost": 16,
-        "escapeDeadline": 1500,
-        "upperCarriers": 2
-      },
-      {
-        "id": "Hard",
-        "travelTicks": 9,
-        "crewRation": 3,
-        "watchCrew": 2,
-        "warningTicks": 100,
-        "foodReserve": 11,
-        "winterInterval": 750,
-        "shipmentCost": 20,
-        "escapeDeadline": 1410,
-        "upperCarriers": 2
-      },
-      {
-        "id": "Impossible",
-        "travelTicks": 10,
-        "crewRation": 4,
-        "watchCrew": 3,
-        "warningTicks": 90,
-        "foodReserve": 10,
-        "winterInterval": 730,
-        "shipmentCost": 24,
-        "escapeDeadline": 1320,
-        "upperCarriers": 3
-      }
+    "fares": [
+      20,
+      30,
+      40,
+      55,
+      70
+    ],
+    "travelTicks": [
+      90,
+      120,
+      150,
+      180,
+      210
+    ],
+    "landingTicks": [
+      10800,
+      9000,
+      7200,
+      6000,
+      4800
     ]
   },
   "campaigns": [
     {
-      "id": "kings-measure",
-      "sequenceId": "mycenaean",
+      "id": "gods",
       "order": 1,
-      "title": "The King’s Measure",
-      "premise": "Prepare a feast for five households at Mycenae, then govern a relief voyage from Tiryns.",
-      "challenge": "I · Deliver meals at your own pace, then choose one relief cargo.",
+      "sequenceId": "mycenaean",
       "preceding": "",
+      "title": "Meet the Gods",
+      "challenge": "Open the marble spring and unite three cities under four divine patrons.",
       "episodes": [
-        "five-cups",
-        "empty-berth"
-      ]
+        "cadmus"
+      ],
+      "premise": "Cadmus has brought seven households to a spring guarded by a serpent. The stonecutters have left their tools on the bank. Give them a reason to return.",
+      "ruler": "Cadmus"
     },
     {
-      "id": "fires-of-pylos",
-      "sequenceId": "mycenaean",
+      "id": "gorgon",
       "order": 2,
-      "title": "The Fires of Pylos",
-      "premise": "Keep the headland watch while families land. Carry two households out of the burning palace.",
-      "challenge": "II · Divide labor and food, then direct three travelers before the fire.",
-      "preceding": "kings-measure",
+      "sequenceId": "mycenaean",
+      "preceding": "gods",
+      "title": "Slay the Gorgon",
+      "challenge": "Keep Argos growing while Perseus seeks two gifts and rescues Andromeda.",
       "episodes": [
-        "two-sails",
-        "last-cart"
-      ]
+        "perseus"
+      ],
+      "premise": "A stone fisherman stands on the quay, still clutching his net. Perseus asks for a shield bright enough to show what no living person can look at directly.",
+      "ruler": "Perseus"
     },
     {
-      "id": "below-the-walls",
-      "sequenceId": "mycenaean",
+      "id": "athens",
       "order": 3,
-      "title": "The People Below the Walls",
-      "premise": "Move the families across the pass and build a winter neighborhood below Tiryns.",
-      "challenge": "III · Supply a moving camp and build a town that can feed itself through winter.",
-      "preceding": "fires-of-pylos",
+      "sequenceId": "mycenaean",
+      "preceding": "gorgon",
+      "title": "Age of Athens",
+      "challenge": "Free Athens, settle two colonies and sustain a city of 5,000.",
       "episodes": [
-        "lion-road",
-        "place-at-table"
-      ]
+        "tribute",
+        "charter",
+        "river",
+        "crossing",
+        "walls"
+      ],
+      "premise": "The ship from Knossos waits for another levy. At dawn the assembly meets to decide how Athens will take back the harbor.",
+      "ruler": "Theseus"
+    },
+    {
+      "id": "argo",
+      "order": 4,
+      "sequenceId": "mycenaean",
+      "preceding": "athens",
+      "title": "The Argonauts",
+      "challenge": "Free Theseus and bring the Golden Fleece to the harbor of Iolcus.",
+      "episodes": [
+        "fleece"
+      ],
+      "premise": "A bench aboard the Argo stands empty. Hercules will not take up his oar until Theseus is free. His absence delays every ship on the quay.",
+      "ruler": "Jason"
+    },
+    {
+      "id": "labors",
+      "order": 5,
+      "sequenceId": "mycenaean",
+      "preceding": "argo",
+      "title": "Redemption of Hercules",
+      "challenge": "Supply Hercules at Lerna and make peace on Mount Pelion.",
+      "episodes": [
+        "hydra"
+      ],
+      "premise": "The Hydra has fouled the wells. Every head Hercules cuts away becomes two. Iolaus asks for a steady supply of bronze blades and dry wood.",
+      "ruler": "Hercules"
+    },
+    {
+      "id": "sparta",
+      "order": 6,
+      "sequenceId": "mycenaean",
+      "preceding": "labors",
+      "title": "The Spartans Advance",
+      "challenge": "Rebuild Sparta and bring four cities under Spartan rule.",
+      "episodes": [
+        "muster",
+        "garrison",
+        "league"
+      ],
+      "premise": "A line of battered shields marks the old city boundary. Give the watch new towers and take the road to Olympia before the next campaigning season.",
+      "ruler": "Menelaus"
+    },
+    {
+      "id": "helen",
+      "order": 7,
+      "sequenceId": "mycenaean",
+      "preceding": "sparta",
+      "title": "Helen of Troy",
+      "challenge": "Provision the fleet, establish a beachhead and bring the war to an end.",
+      "episodes": [
+        "fleet",
+        "horse"
+      ],
+      "premise": "Every port has sent a ship. No two captains agree on who should feed the crews. Stock the transports and carry the pact across the sea.",
+      "ruler": "Agamemnon"
     }
   ],
   "episodes": [
     {
-      "id": "five-cups",
-      "title": "Five Cups",
-      "campaignId": "kings-measure",
+      "id": "cadmus",
+      "campaignId": "gods",
+      "title": "The teeth of the spring",
+      "period": "Thebes · Meet the Gods",
+      "landscapeId": "Thebes",
+      "landscapeRevision": 1,
       "order": 1,
-      "layoutId": "PalaceVillage",
-      "landscapeId": "Mycenae",
-      "landscapeRevision": 1,
-      "period": "Mycenae · 1200 BCE",
-      "briefing": "“Five huts, five places at our feast,” says Maira. “Bring wheat and water to our homes. When the shepherd joins us, we’ll have mutton. Make room for new families, and together we’ll cast five bronze cups for our guests.”",
-      "closing": "Five households take their places at the Lion Gate. Iasos breaks the bread, the shepherd shares the mutton, and Maira raises the fifth bronze cup. As the toast ends, a pilot from Tiryns asks for their help.",
-      "buildings": [
-        "road",
-        "house",
-        "granary",
-        "market",
-        "clear",
-        "wheat",
-        "pasture",
-        "sheep",
-        "store",
-        "bronze",
-        "sculpture",
-        "well",
-        "maintenance",
-        "mycenae-palace"
-      ],
-      "cast": [
-        "Maira, feast steward",
-        "Iasos, palace steward",
-        "The five households"
-      ],
+      "briefing": "Cadmus has brought seven households to a spring guarded by a serpent. The stonecutters have left their tools on the bank. Give them a reason to return.",
+      "closing": "Four sacred fires burn above Thebes. Argos sends a bronze seal as tribute. A generation later that seal falls to Perseus, who needs allies of his own.",
+      "landing": false,
+      "returning": false,
       "objectives": [
         {
-          "id": "feast-wheat",
-          "condition": "receipt",
-          "good": "Wheat",
-          "quantity": 20,
-          "payment": 235,
-          "recipients": [
-            "court"
-          ],
-          "sources": [
-            "grain"
-          ],
-          "unit": "loads",
-          "label": "Grow wheat for the feast",
-          "remedy": "Build a granary and a wheat farm on the same road, with the field on meadow. Add a fountain and an agora. Open its food vendor to supply the huts.",
-          "finish": "Grow wheat for the feast"
-        },
-        {
-          "id": "feast-mutton",
-          "condition": "receipt",
-          "good": "Mutton",
-          "quantity": 4,
-          "payment": 630,
-          "recipients": [
-            "court"
-          ],
-          "sources": [
-            "grain"
-          ],
-          "unit": "loads",
-          "label": "Raise sheep for the feast",
-          "remedy": "Three shacks unlock sheep. Build pasture on meadow and a shepherd’s shed nearby. A food vendor collects mutton from the granary for the agora.",
-          "finish": "Raise sheep for the feast"
-        },
-        {
-          "id": "feast-cups",
-          "condition": "receipt",
-          "good": "Bronze cups",
-          "quantity": 5,
-          "payment": 100,
-          "recipients": [
-            "court"
-          ],
-          "sources": [
-            "grain"
-          ],
-          "unit": "cups",
-          "label": "Cast five bronze cups",
-          "remedy": "Connect a foundry near rock, a bronze storehouse and a cup workshop to the granary road. One bronze load makes one cup.",
-          "finish": "Cast five bronze cups"
-        }
-      ],
-      "events": [
-        {
-          "id": "hera-offer",
-          "actor": "Hera",
-          "place": "grain",
-          "trigger": "opening",
-          "sign": "Set aside one wheat for each of the five households before the palace cart leaves.",
-          "tick": 0,
-          "response": "Accept or decline",
-          "effect": "The shrine keepers remember the promise at Pylos.",
-          "recovery": "Honor all five invitations at the feast."
-        }
-      ],
-      "note": {
-        "setting": "The Lion Gate belongs to the fortifications at Mycenae.",
-        "limit": "The walls cannot tell us who ate together.",
-        "inventions": "The palace commissions, the five households, their bronze cups and Hera’s promise are inventions for this story.",
-        "citations": [
-          "UNESCO, Archaeological Sites of Mycenae and Tiryns · whc.unesco.org/en/list/941"
-        ]
-      }
-    },
-    {
-      "id": "empty-berth",
-      "title": "The Empty Berth",
-      "campaignId": "kings-measure",
-      "order": 2,
-      "layoutId": "EmptyBerth",
-      "landscapeId": "Tiryns",
-      "landscapeRevision": 1,
-      "period": "Tiryns · 1200 BCE",
-      "briefing": "The pilot points out the inner quay and the beach beyond the headland. Only one hold can leave on the evening wind. The millers have grain and the smiths offer bronze tools.",
-      "closing": "Doro watches the chosen load come ashore on the watch coast. She calls Iasos up to the beacon. Two sails are coming.",
-      "buildings": [
-        "road",
-        "house",
-        "clear",
-        "citadel",
-        "store",
-        "granary",
-        "trade",
-        "oven",
-        "wheat",
-        "well",
-        "maintenance"
-      ],
-      "cast": [
-        "Pilot",
-        "Maira",
-        "Bronze smith"
-      ],
-      "objectives": [
-        {
-          "id": "relief-arrival",
-          "condition": "relief",
+          "id": "settle",
+          "label": "Grow to 80 residents",
+          "target": "",
           "good": "",
-          "recipients": [
-            "landing"
-          ],
-          "sources": [
-            "grain",
-            "tools"
-          ],
+          "quantity": 80,
+          "remedy": "Extend roads and build homes. Water, food and culture help households grow.",
+          "condition": "population",
+          "result": "The new households send their first volunteers to the spring."
+        },
+        {
+          "id": "serpent",
+          "label": "Drive out the serpent",
+          "target": "Thebes",
+          "good": "Armor",
+          "quantity": 2,
+          "remedy": "Arm the spring guard. Until they return, every marble quarry lies idle.",
+          "condition": "mission",
+          "result": "The serpent falls. The quarries can cut marble again."
+        },
+        {
+          "id": "crete",
+          "label": "Trade marble for wine and timber",
+          "target": "Crete",
+          "good": "Marble",
+          "quantity": 2,
+          "remedy": "Let the quarry work near the rocks. A Cretan captain offers four loads each of wine and timber.",
+          "condition": "import",
+          "result": "The Cretan ship unloads timber and wine."
+        },
+        {
+          "id": "temples",
+          "label": "Honor four different gods",
+          "target": "",
+          "good": "",
+          "quantity": 4,
+          "remedy": "Build four different sanctuaries under Culture. Each needs a road and priests.",
+          "condition": "sanctuary",
+          "result": "Four columns of incense rise over the valley."
+        },
+        {
+          "id": "harbor",
+          "label": "Open the grain harbors",
+          "target": "",
+          "good": "",
           "quantity": 1,
-          "unit": "hold",
-          "remedy": "Choose a load and carry it to a usable departure.",
-          "finish": "Doro receives the relief hold.",
-          "startTick": 0,
-          "endTick": 0,
-          "warning": "",
-          "loss": "",
-          "label": "Land the relief shipment"
-        }
-      ],
-      "events": [
-        {
-          "id": "wind-warning",
-          "actor": "Pilot",
-          "place": "quay",
-          "trigger": "clock",
-          "sign": "The wind is turning. Choose a departure before the calm.",
-          "tick": 90
+          "remedy": "A trading pact gives later rulers a way to supply the fleet. Forts will leave them trained guards.",
+          "condition": "choice",
+          "result": "The scribes seal the council decree.",
+          "decision": "harbor",
+          "alternative": "harbor-other",
+          "alternateLabel": "Fortify the coast"
         },
         {
-          "id": "bent-oar",
-          "actor": "Pilot",
-          "place": "quay",
-          "trigger": "opening",
-          "sign": "A broad wake curls around the broken oar.",
-          "tick": 0
+          "id": "calydon",
+          "label": "Bind Calydon by treaty",
+          "target": "Calydon",
+          "good": "Wine",
+          "quantity": 2,
+          "remedy": "Bring a share of the Cretan vintage to the council.",
+          "condition": "control",
+          "result": "Calydon’s delegates pour the last cup together and sign the treaty."
         },
         {
-          "id": "wind-turn",
-          "actor": "Pilot",
-          "place": "beach",
-          "trigger": "clock",
-          "tick": 1050,
-          "sign": "The wind has turned. The relief ship must already be under sail."
+          "id": "argos",
+          "label": "Secure the Argive gates",
+          "target": "Argos",
+          "good": "Armor",
+          "quantity": 1,
+          "remedy": "Escort the magistrates to the gates.",
+          "condition": "control",
+          "result": "The Argive watch opens the gates to our guard."
+        },
+        {
+          "id": "orchomenos",
+          "label": "Rebuild the causeway",
+          "target": "Orchomenos",
+          "good": "Timber",
+          "quantity": 3,
+          "remedy": "Restore the causeway in exchange for the city’s oath.",
+          "condition": "control",
+          "result": "The first wagon crosses the marsh to Orchomenos."
         }
-      ],
-      "note": {
-        "setting": "The shoreline around Tiryns changed over time.",
-        "limit": "The ancient channels cannot be reconstructed from the present shore alone.",
-        "inventions": "The quay, customs road, pilot and kētos are designed for this voyage.",
-        "citations": [
-          "J. Maran, Tiryns · Oxford Handbook of the Bronze Age Aegean"
-        ]
-      }
+      ]
     },
     {
-      "id": "two-sails",
-      "title": "Two Sails",
-      "campaignId": "fires-of-pylos",
-      "order": 1,
-      "layoutId": "TwoSails",
-      "landscapeId": "WatchCoast",
+      "id": "perseus",
+      "campaignId": "gorgon",
+      "title": "The polished shield",
+      "period": "Argos · Slay the Gorgon",
+      "landscapeId": "Argos",
       "landscapeRevision": 1,
-      "period": "Messenian watch coast · 1199 BCE",
-      "briefing": "Doro points to the low boats towing families to the cove. The tall sail is heading for the exposed landing. Keep the watch standing until the tide and feed each crew ashore.",
-      "closing": "Doro shuts the watch book. A messenger from Pylos smells of smoke. The siblings take the inland road.",
-      "buildings": [
-        "road",
-        "house",
-        "clear",
-        "granary",
-        "tower",
-        "wheat",
-        "well",
-        "maintenance"
-      ],
-      "cast": [
-        "Doro",
-        "Pilot",
-        "Refuge crews"
-      ],
+      "order": 1,
+      "briefing": "A stone fisherman stands on the quay, still clutching his net. Perseus asks for a shield bright enough to show what no living person can look at directly.",
+      "closing": "Andromeda hangs the shield above the assembly. Her captains carry the secret of its bronze to the tribute ships of Athens.",
+      "landing": false,
+      "returning": false,
       "objectives": [
+        {
+          "id": "settle",
+          "label": "Grow to 100 residents",
+          "target": "",
+          "good": "",
+          "quantity": 100,
+          "remedy": "Extend roads and build homes. Water, food and culture help households grow.",
+          "condition": "population",
+          "result": "The bronze workers have enough hands to take on Perseus’s commission."
+        },
+        {
+          "id": "shield",
+          "label": "Seek the mirrored shield",
+          "target": "Olympia",
+          "good": "Bronze",
+          "quantity": 3,
+          "remedy": "Send Perseus to the smiths with polished bronze.",
+          "condition": "mission",
+          "result": "Perseus returns with the shield."
+        },
+        {
+          "id": "sandals",
+          "label": "Earn the winged sandals",
+          "target": "Delos",
+          "good": "Olive oil",
+          "quantity": 2,
+          "remedy": "Offer oil to the runners who keep the shrine of Hermes.",
+          "condition": "mission",
+          "result": "The sandals lift Perseus above the surf."
+        },
         {
           "id": "rescue",
-          "condition": "rescue",
-          "good": "",
-          "recipients": [
-            "cove"
-          ],
-          "sources": [
-            "granary"
-          ],
-          "quantity": 2,
-          "unit": "crews",
-          "remedy": "Land the families and send each its full ration.",
-          "finish": "Every crew has landed and eaten.",
-          "startTick": 0,
-          "endTick": 0,
-          "warning": "",
-          "loss": "",
-          "label": "Land and feed both crews"
-        },
-        {
-          "id": "hold",
-          "condition": "hold",
-          "good": "",
-          "recipients": [
-            "watch"
-          ],
-          "sources": [
-            "beacon"
-          ],
-          "quantity": 1,
-          "unit": "watch",
-          "remedy": "Staff the watch through the turning tide.",
-          "finish": "The raiders withdraw at the tide.",
-          "startTick": 0,
-          "endTick": 0,
-          "warning": "",
-          "loss": "",
-          "label": "Hold the watch until the tide"
-        }
-      ],
-      "events": [
-        {
-          "id": "sight",
-          "actor": "Doro",
-          "place": "beacon",
-          "trigger": "clock",
-          "sign": "The refuge boats are towing families. Another sail approaches the landing.",
-          "tick": 90
-        },
-        {
-          "id": "landing",
-          "actor": "Runner",
-          "place": "landing",
-          "trigger": "clock",
-          "sign": "The hostile sail has landed.",
-          "tick": 300
-        },
-        {
-          "id": "tide",
-          "actor": "Doro",
-          "place": "watch",
-          "trigger": "clock",
-          "sign": "The tide turns at the exposed landing.",
-          "tick": 720
-        }
-      ],
-      "note": {
-        "setting": "Egyptian sources describe fighting in the eastern Mediterranean.",
-        "limit": "“Sea Peoples” is a modern collective term. The sources do not record this Messenian landing.",
-        "inventions": "Doro, the civilians, the raid and its tide are fictional.",
-        "citations": [
-          "Epigraphic Survey, Medinet Habu I · Earlier Historical Records"
-        ]
-      }
-    },
-    {
-      "id": "last-cart",
-      "title": "The Last Cart",
-      "campaignId": "fires-of-pylos",
-      "order": 2,
-      "layoutId": "LastCart",
-      "landscapeId": "Pylos",
-      "landscapeRevision": 1,
-      "period": "Pylos · 1199 BCE",
-      "briefing": "The court steps are burning. Get the millers, the seed keepers and one loaded cart past the inland milestone before the fire reaches the yard.",
-      "closing": "The palace burns behind the cart. A miller makes room for Iasos. Maira remembers the houses below Tiryns.",
-      "buildings": [
-        "road",
-        "house",
-        "clear",
-        "palace",
-        "college",
-        "store",
-        "oven",
-        "well",
-        "maintenance"
-      ],
-      "cast": [
-        "Carter",
-        "Seed keepers",
-        "Millers"
-      ],
-      "objectives": [
-        {
-          "id": "escape",
-          "condition": "escape",
-          "good": "",
-          "recipients": [
-            "exit"
-          ],
-          "sources": [
-            "yard",
-            "millers",
-            "keepers"
-          ],
+          "label": "Rescue Andromeda",
+          "target": "Miletos",
+          "good": "Timber",
           "quantity": 3,
-          "unit": "parties and cart",
-          "remedy": "Send both parties and the last cart through the turn.",
-          "finish": "All three reach the inland road.",
-          "startTick": 0,
-          "endTick": 1500,
-          "warning": "The fire will cut off the exit. Follow the evacuation clock.",
-          "loss": "Fire reached the yard before everyone escaped.",
-          "label": "Bring both families and the cart to safety"
-        }
-      ],
-      "events": [
+          "remedy": "Send timbers for a rescue raft beneath the cliffs.",
+          "condition": "mission",
+          "result": "Andromeda is safe. She marks the Gorgon’s hiding place."
+        },
         {
-          "id": "fire",
-          "actor": "Carter",
-          "place": "steps",
-          "trigger": "clock",
-          "sign": "Fire closes the court steps.",
-          "tick": 1,
-          "corridor": "court-steps",
-          "effect": "close"
+          "id": "medusa",
+          "label": "Defeat Medusa",
+          "target": "Gorgon Isle",
+          "good": "Armor",
+          "quantity": 2,
+          "remedy": "Send the equipped Perseus with guards to draw Medusa into the light.",
+          "condition": "mission",
+          "result": "Perseus turns the shield toward the sea. Medusa will claim no more fishermen."
+        },
+        {
+          "id": "capital",
+          "label": "Grow to 160 residents",
+          "target": "",
+          "good": "",
+          "quantity": 160,
+          "remedy": "Extend roads and build homes. Water, food and culture help households grow.",
+          "condition": "population",
+          "result": "The harbor is busy again. Children play among the statues."
         }
-      ],
-      "note": {
-        "setting": "The palace archives at Pylos preserved Linear B tablets in the destruction fire.",
-        "limit": "The cause of the fire remains unknown.",
-        "inventions": "The two parties, their last cart and Hera’s lamps are inventions.",
-        "citations": [
-          "University of Cincinnati, Pylos Excavation Archives · Department of Classics"
-        ]
-      }
+      ]
     },
     {
-      "id": "lion-road",
-      "title": "The Lion Road",
-      "campaignId": "below-the-walls",
-      "order": 1,
-      "layoutId": "LionRoad",
-      "landscapeId": "ArgolidPass",
+      "id": "tribute",
+      "campaignId": "athens",
+      "title": "The last tribute",
+      "period": "Athens · Age of Athens",
+      "landscapeId": "Athens",
       "landscapeRevision": 1,
-      "period": "Argolid pass · 1195 BCE",
-      "briefing": "Goats scatter above the spring. Draw the lion away with animals or staff the water stop on the ridge. Move the millers, keepers, inheritance cart and next meal east.",
-      "closing": "The pilot sees the rock. A runner waves the families past the old gate to the lower town.",
-      "buildings": [
-        "road",
-        "house",
-        "clear",
-        "well",
-        "granary",
-        "guard",
-        "maintenance"
-      ],
-      "cast": [
-        "Herder",
-        "Maira",
-        "Pilot"
-      ],
+      "order": 1,
+      "briefing": "The ship from Knossos waits for another levy. At dawn the assembly meets to decide how Athens will take back the harbor.",
+      "closing": "The tribute ship leaves empty. A second ship, full of settlers, turns north for Eretria.",
+      "landing": false,
+      "returning": false,
       "objectives": [
         {
-          "id": "camp",
-          "condition": "camp",
-          "good": "",
-          "recipients": [
-            "camp"
-          ],
-          "sources": [
-            "provisions"
-          ],
-          "quantity": 4,
-          "unit": "arrivals",
-          "remedy": "Send the families, cart and food by an open route.",
-          "finish": "All arrive at eastern camp.",
-          "startTick": 0,
-          "endTick": 0,
-          "warning": "",
-          "loss": "",
-          "label": "Bring the families and their meal to camp"
-        }
-      ],
-      "events": [
+          "id": "knossos",
+          "label": "Buy out the tribute fleet",
+          "target": "Knossos",
+          "good": "Wine",
+          "quantity": 3,
+          "remedy": "The open harbors of Thebes make a trade settlement possible. Send wine to redeem the levy.",
+          "condition": "branch",
+          "result": "The last ship of Knossos leaves the harbor.",
+          "decision": "harbor",
+          "alternateLabel": "Break the Cretan blockade",
+          "alternateGood": "Armor",
+          "alternateRemedy": "Theban forts left experienced crews. Equip them to break the blockade."
+        },
         {
-          "id": "tracks",
-          "actor": "Herder",
-          "place": "den",
-          "trigger": "opening",
-          "sign": "Tracks cut the spring road and the flock is scattered.",
-          "tick": 0
+          "id": "sail",
+          "label": "Set sail for Eretria",
+          "target": "Eretria",
+          "good": "Timber",
+          "quantity": 3,
+          "remedy": "Reserve cargo for the landing. Your city will wait. A failed landing lets you retry or return here to prepare.",
+          "condition": "sail",
+          "result": "The settlers stow their tools and set a course for Eretria."
         }
-      ],
-      "note": {
-        "setting": "Lower Tiryns was rebuilt after palatial destruction.",
-        "limit": "The excavated houses do not identify the roads their occupants traveled.",
-        "inventions": "The family journey, goat lure and Nemean Lion draw on later myth.",
-        "citations": [
-          "German Archaeological Institute, Tiryns 2015 · e-Forschungsberichte 1628"
-        ]
-      }
+      ]
     },
     {
-      "id": "place-at-table",
-      "title": "A Place at the Table",
-      "campaignId": "below-the-walls",
+      "id": "charter",
+      "campaignId": "athens",
+      "title": "A charter in wet clay",
+      "period": "Eretria · Age of Athens",
+      "landscapeId": "Eretria",
+      "landscapeRevision": 1,
       "order": 2,
-      "layoutId": "PlaceAtTheTable",
+      "briefing": "Two families have laid rival claims to the quay. Build a public hall and settle who will speak for Eretria before the supply fleet leaves.",
+      "closing": "The charter dries beside the hearth. Its words will outlast the council that wrote them.",
+      "landing": true,
+      "returning": false,
+      "objectives": [
+        {
+          "id": "works-hall",
+          "label": "Build a council hall",
+          "target": "hall",
+          "good": "",
+          "quantity": 1,
+          "remedy": "Build beside a road and assign workers. Check the workforce ledger if jobs are vacant.",
+          "condition": "building",
+          "result": "Both families take their seats in the new council hall."
+        },
+        {
+          "id": "settle",
+          "label": "Grow to 90 residents",
+          "target": "",
+          "good": "",
+          "quantity": 90,
+          "remedy": "Extend roads and build homes. Water, food and culture help households grow.",
+          "condition": "population",
+          "result": "The newest households have asked for a voice in the council."
+        },
+        {
+          "id": "autonomy",
+          "label": "Grant the council autonomy",
+          "target": "",
+          "good": "",
+          "quantity": 1,
+          "remedy": "A free council may hear Spartan envoys. Tribute pays for an Athenian garrison.",
+          "condition": "choice",
+          "result": "The scribes seal the council decree.",
+          "decision": "autonomy",
+          "alternative": "autonomy-other",
+          "alternateLabel": "Require tribute to Athens"
+        }
+      ]
+    },
+    {
+      "id": "river",
+      "campaignId": "athens",
+      "title": "The northern passage",
+      "period": "Athens · Age of Athens",
+      "landscapeId": "Athens",
+      "landscapeRevision": 1,
+      "order": 3,
+      "briefing": "The first charter has arrived. Now the timber rafts need a safe bend in the river at Amphipolis.",
+      "closing": "The pilot points out a sheltered bank beyond the reed beds.",
+      "landing": false,
+      "returning": true,
+      "objectives": [
+        {
+          "id": "sail",
+          "label": "Set sail for Amphipolis",
+          "target": "Amphipolis",
+          "good": "Bronze",
+          "quantity": 2,
+          "remedy": "Reserve cargo for the landing. Your city will wait. A failed landing lets you retry or return here to prepare.",
+          "condition": "sail",
+          "result": "The river pilots take the bronze fittings aboard."
+        }
+      ]
+    },
+    {
+      "id": "crossing",
+      "campaignId": "athens",
+      "title": "The river toll",
+      "period": "Amphipolis · Age of Athens",
+      "landscapeId": "Amphipolis",
+      "landscapeRevision": 1,
+      "order": 4,
+      "briefing": "Give the rafts a timber yard and a tower that can signal the next crossing. The grain crews cannot stay through winter.",
+      "closing": "The beacon shines over a river full of rafts. Athens can now recall its ships.",
+      "landing": true,
+      "returning": false,
+      "objectives": [
+        {
+          "id": "works-tower",
+          "label": "Staff a signal tower",
+          "target": "tower",
+          "good": "",
+          "quantity": 1,
+          "remedy": "Build beside a road and assign workers. Check the workforce ledger if jobs are vacant.",
+          "condition": "building",
+          "result": "The watch lights a beacon above the bend in the river."
+        },
+        {
+          "id": "works-timber",
+          "label": "Staff a timber yard",
+          "target": "timber",
+          "good": "",
+          "quantity": 1,
+          "remedy": "Build beside a road and assign workers. Check the workforce ledger if jobs are vacant.",
+          "condition": "building",
+          "result": "Fresh timber is stacked on the bank for the next convoy."
+        },
+        {
+          "id": "settle",
+          "label": "Grow to 90 residents",
+          "target": "",
+          "good": "",
+          "quantity": 90,
+          "remedy": "Extend roads and build homes. Water, food and culture help households grow.",
+          "condition": "population",
+          "result": "The new settlement can keep the crossing open through winter."
+        }
+      ]
+    },
+    {
+      "id": "walls",
+      "campaignId": "athens",
+      "title": "The wooden walls",
+      "period": "Athens · Age of Athens",
+      "landscapeId": "Athens",
+      "landscapeRevision": 1,
+      "order": 5,
+      "briefing": "The Persian fleet is in sight. Your colonies have bought time to gather the oarsmen. Theseus must bring the people of the coast into one city.",
+      "closing": "Five thousand voices fill the assembly. One is missing. Theseus has disappeared, and a plea for help reaches Iolcus.",
+      "landing": false,
+      "returning": true,
+      "objectives": [
+        {
+          "id": "persia",
+          "label": "Repel the Persian fleet",
+          "target": "Persia",
+          "good": "Armor",
+          "quantity": 4,
+          "remedy": "Equip the marines for the narrows.",
+          "condition": "mission",
+          "result": "The Persian ships turn east. The sea lanes are clear."
+        },
+        {
+          "id": "hero",
+          "label": "Send Theseus for the sacred fire",
+          "target": "Delos",
+          "good": "Olive oil",
+          "quantity": 3,
+          "remedy": "Light the lamps of the allied villages from a single flame.",
+          "condition": "mission",
+          "result": "Theseus carries a live coal from Delos to the public hearth."
+        },
+        {
+          "id": "settle",
+          "label": "Grow to 5,000 residents",
+          "target": "",
+          "good": "",
+          "quantity": 5000,
+          "remedy": "Extend roads and build homes. Water, food and culture help households grow.",
+          "condition": "population",
+          "result": "The assembly fills the hill above Athens."
+        }
+      ]
+    },
+    {
+      "id": "fleece",
+      "campaignId": "argo",
+      "title": "The empty bench",
+      "period": "Iolcus · The Argonauts",
+      "landscapeId": "Iolcus",
+      "landscapeRevision": 1,
+      "order": 1,
+      "briefing": "A bench aboard the Argo stands empty. Hercules will not take up his oar until Theseus is free. His absence delays every ship on the quay.",
+      "closing": "The fleece hangs beside the harbor fire. Hercules leaves the feast early. A letter from Tiryns tells of water turning black.",
+      "landing": false,
+      "returning": false,
+      "objectives": [
+        {
+          "id": "free",
+          "label": "Hercules frees Theseus",
+          "target": "Lerna",
+          "good": "Armor",
+          "quantity": 2,
+          "remedy": "Equip Hercules to break the prison gate.",
+          "condition": "mission",
+          "result": "Hercules lifts the stone. Theseus takes his first steps back into daylight."
+        },
+        {
+          "id": "horn",
+          "label": "Theseus seeks the Horn of Amalthea",
+          "target": "Crete",
+          "good": "Wine",
+          "quantity": 3,
+          "remedy": "Carry the Cretan keepers a gift worthy of the horn.",
+          "condition": "mission",
+          "result": "Theseus empties the horn into a bowl, and the horn fills again."
+        },
+        {
+          "id": "fleece",
+          "label": "Jason seeks the Golden Fleece",
+          "target": "Colchis",
+          "good": "Timber",
+          "quantity": 5,
+          "remedy": "Repair the Argo before Jason takes the eastern passage.",
+          "condition": "mission",
+          "result": "Jason lays the fleece over the prow. The harbor shines gold."
+        },
+        {
+          "id": "exchange",
+          "label": "Open the Colchis trade route",
+          "target": "Colchis",
+          "good": "Bronze",
+          "quantity": 2,
+          "remedy": "Give the returning pilot a permanent cargo contract.",
+          "condition": "control",
+          "result": "A Colchian merchant opens a counting house on the quay."
+        },
+        {
+          "id": "works-god0",
+          "label": "Dedicate a sanctuary to Zeus",
+          "target": "god0",
+          "good": "",
+          "quantity": 1,
+          "remedy": "Build beside a road and assign workers. Check the workforce ledger if jobs are vacant.",
+          "condition": "building",
+          "result": "The priests of Zeus light the altar beside the harbor."
+        }
+      ]
+    },
+    {
+      "id": "hydra",
+      "campaignId": "labors",
+      "title": "Ash on the water",
+      "period": "Tiryns · Redemption of Hercules",
       "landscapeId": "Tiryns",
       "landscapeRevision": 1,
-      "period": "Lower Tiryns · 1190 BCE",
-      "briefing": "The old gate stores are bare. The families need homes near the working road, grain for winter, a sown field and flour delivered to a staffed communal oven.",
-      "closing": "Several harvests later Maira sets out five cups. Iasos counts portions. The former apprentice pours for both households.",
-      "buildings": [
-        "road",
-        "house",
-        "clear",
-        "citadel",
-        "store",
-        "granary",
-        "oven",
-        "wheat",
-        "well",
-        "maintenance"
-      ],
-      "cast": [
-        "Doro",
-        "Maira",
-        "Iasos",
-        "Former apprentice"
-      ],
+      "order": 1,
+      "briefing": "The Hydra has fouled the wells. Every head Hercules cuts away becomes two. Iolaus asks for a steady supply of bronze blades and dry wood.",
+      "closing": "Hercules leaves his blackened torch at the altar. Messengers carry the news south, where Sparta must build its walls again.",
+      "landing": false,
+      "returning": false,
       "objectives": [
         {
-          "id": "winter",
-          "condition": "winter",
+          "id": "works-armor",
+          "label": "Staff an armory",
+          "target": "armor",
           "good": "",
-          "recipients": [
-            "north-one",
-            "north-two"
-          ],
-          "sources": [
-            "grain"
-          ],
+          "quantity": 1,
+          "remedy": "Build beside a road and assign workers. Check the workforce ledger if jobs are vacant.",
+          "condition": "building",
+          "result": "The first bronze blades come off the anvils."
+        },
+        {
+          "id": "hydra",
+          "label": "Burn the Hydra’s wounds",
+          "target": "Lerna",
+          "good": "Timber",
+          "quantity": 5,
+          "remedy": "Send Iolaus dry timber for his torches.",
+          "condition": "mission",
+          "result": "Iolaus seals the last wound. The water at Lerna runs clear."
+        },
+        {
+          "id": "centaurs",
+          "label": "Drive back the Centaurs",
+          "target": "Pelion",
+          "good": "Armor",
+          "quantity": 3,
+          "remedy": "Forge armor from local bronze or import a shipment.",
+          "condition": "mission",
+          "result": "The Centaurs withdraw into the high country."
+        },
+        {
+          "id": "pelion",
+          "label": "Subdue Mount Pelion",
+          "target": "Pelion",
+          "good": "Wine",
           "quantity": 2,
-          "unit": "households",
-          "remedy": "House and feed both parties, sow the field and deliver flour before winter ends.",
-          "finish": "The lower town endures the winter.",
-          "startTick": 0,
-          "endTick": 2400,
-          "warning": "Winter ends at step 2400.",
-          "loss": "Winter ended before the neighborhood was supplied.",
-          "label": "House and feed both families through winter"
-        }
-      ],
-      "events": [
-        {
-          "id": "water-warning",
-          "actor": "Runner",
-          "place": "crossing",
-          "trigger": "clock",
-          "sign": "High water is coming to the field crossing.",
-          "tick": 360
+          "remedy": "Seal the truce at the mountain pass.",
+          "condition": "control",
+          "result": "The mountain villages send their seals to Tiryns."
         },
         {
-          "id": "high-water",
-          "actor": "Runner",
-          "place": "crossing",
-          "trigger": "clock",
-          "sign": "The field crossing floods.",
-          "tick": 720,
-          "corridor": "field-crossing",
-          "effect": "close"
+          "id": "works-god0",
+          "label": "Honor Zeus with a sanctuary",
+          "target": "god0",
+          "good": "",
+          "quantity": 1,
+          "remedy": "Build beside a road and assign workers. Check the workforce ledger if jobs are vacant.",
+          "condition": "building",
+          "result": "Hercules sets his torch down at the feet of Zeus."
+        }
+      ]
+    },
+    {
+      "id": "muster",
+      "campaignId": "sparta",
+      "title": "The broken shields",
+      "period": "Sparta · The Spartans Advance",
+      "landscapeId": "Sparta",
+      "landscapeRevision": 1,
+      "order": 1,
+      "briefing": "A line of battered shields marks the old city boundary. Give the watch new towers and take the road to Olympia before the next campaigning season.",
+      "closing": "The road is clear. The garrison needs a permanent base at Olympia.",
+      "landing": false,
+      "returning": false,
+      "objectives": [
+        {
+          "id": "works-tower",
+          "label": "Raise two watchtowers",
+          "target": "tower",
+          "good": "",
+          "quantity": 2,
+          "remedy": "Build beside a road and assign workers. Check the workforce ledger if jobs are vacant.",
+          "condition": "building",
+          "result": "The watches can signal each other across the valley."
         },
         {
-          "id": "water-falls",
-          "actor": "Runner",
-          "place": "crossing",
-          "trigger": "clock",
-          "sign": "The water falls.",
-          "tick": 1440,
-          "corridor": "field-crossing",
-          "effect": "open"
+          "id": "settle",
+          "label": "Grow to 110 residents",
+          "target": "",
+          "good": "",
+          "quantity": 110,
+          "remedy": "Extend roads and build homes. Water, food and culture help households grow.",
+          "condition": "population",
+          "result": "The levy has enough hands to march on Olympia."
+        },
+        {
+          "id": "olympia",
+          "label": "Take Olympia",
+          "target": "Olympia",
+          "good": "Armor",
+          "quantity": 3,
+          "remedy": "Arm the advance guard for the western road.",
+          "condition": "control",
+          "result": "The defenders yield the gates of Olympia."
+        },
+        {
+          "id": "sail",
+          "label": "Set sail for Olympia",
+          "target": "Olympia",
+          "good": "Timber",
+          "quantity": 3,
+          "remedy": "Reserve cargo for the landing. Your city will wait. A failed landing lets you retry or return here to prepare.",
+          "condition": "sail",
+          "result": "The garrison follows the supply train to Olympia."
         }
-      ],
-      "note": {
-        "setting": "Excavators found five drinking cups in an oven in a later occupation horizon at Tiryns. Ramesses III’s Year Eight account is recorded at Medinet Habu in Egypt.",
-        "limit": "Neither the cups nor the Egyptian account identifies who burned Pylos or who shared a feast at Tiryns.",
-        "inventions": "Maira’s feast, the pilot’s news and Doro’s experience on the Messenian coast are invented.",
-        "citations": [
-          "Tiryns 2015, lower-city report fig. 12 · chronique.efa.gr report 5591",
-          "Medinet Habu I, Year Eight inscription · plate 46"
-        ]
-      }
+      ]
+    },
+    {
+      "id": "garrison",
+      "campaignId": "sparta",
+      "title": "The sacred road",
+      "period": "Olympia · The Spartans Advance",
+      "landscapeId": "Olympia",
+      "landscapeRevision": 1,
+      "order": 2,
+      "briefing": "The gates are yours but the road remains exposed. Build a garrison before the supply train departs.",
+      "closing": "A fresh watch takes the gate. Its messengers reach Sparta ahead of the Persian scouts.",
+      "landing": true,
+      "returning": false,
+      "objectives": [
+        {
+          "id": "works-guard",
+          "label": "Staff two watchposts",
+          "target": "guard",
+          "good": "",
+          "quantity": 2,
+          "remedy": "Build beside a road and assign workers. Check the workforce ledger if jobs are vacant.",
+          "condition": "building",
+          "result": "Two watches now guard the approaches to Olympia."
+        },
+        {
+          "id": "works-store",
+          "label": "Add a second storehouse",
+          "target": "store",
+          "good": "",
+          "quantity": 2,
+          "remedy": "Build beside a road and assign workers. Check the workforce ledger if jobs are vacant.",
+          "condition": "building",
+          "result": "The garrison has room for a winter’s provisions."
+        }
+      ]
+    },
+    {
+      "id": "league",
+      "campaignId": "sparta",
+      "title": "Four seals",
+      "period": "Sparta · The Spartans Advance",
+      "landscapeId": "Sparta",
+      "landscapeRevision": 1,
+      "order": 3,
+      "briefing": "The old Athenian charter lies on the table. Read it before sending an army to Eretria. The other three cities each name their own price.",
+      "closing": "Four seals close the pact. The fleet answers to a new council at Mycenae, where Helen’s empty chair stands beside the king.",
+      "landing": false,
+      "returning": true,
+      "objectives": [
+        {
+          "id": "works-armor",
+          "label": "Prepare for Persia with an armory",
+          "target": "armor",
+          "good": "",
+          "quantity": 1,
+          "remedy": "Build beside a road and assign workers. Check the workforce ledger if jobs are vacant.",
+          "condition": "building",
+          "result": "The smiths begin fitting shields for the Persian campaign."
+        },
+        {
+          "id": "attica",
+          "label": "Bring Athens into the league",
+          "target": "Athens",
+          "good": "Wine",
+          "quantity": 3,
+          "remedy": "Host the captains of Athens and negotiate their oath.",
+          "condition": "control",
+          "result": "The Athenian ships join the league."
+        },
+        {
+          "id": "river",
+          "label": "Purchase the river tolls",
+          "target": "Amphipolis",
+          "good": "Bronze",
+          "quantity": 3,
+          "remedy": "Assume responsibility for the crossings built by Athens.",
+          "condition": "control",
+          "result": "Amphipolis hands over the river tolls."
+        },
+        {
+          "id": "island",
+          "label": "Secure Delos",
+          "target": "Delos",
+          "good": "Olive oil",
+          "quantity": 3,
+          "remedy": "Endow the sanctuary in exchange for control of the port.",
+          "condition": "control",
+          "result": "The lamps of Delos burn for the league."
+        },
+        {
+          "id": "euboea",
+          "label": "Negotiate the Eretrian treaty",
+          "target": "Eretria",
+          "good": "Wine",
+          "quantity": 1,
+          "remedy": "Athens granted autonomy. Send envoys to the independent council.",
+          "condition": "branch",
+          "result": "The fourth seal is in place. Eretria joins the pact.",
+          "decision": "autonomy",
+          "alternateLabel": "Overcome the Eretrian garrison",
+          "alternateGood": "Armor",
+          "alternateRemedy": "Athens imposed tribute. Equip a company to dislodge the garrison."
+        }
+      ]
+    },
+    {
+      "id": "fleet",
+      "campaignId": "helen",
+      "title": "A thousand oars",
+      "period": "Mycenae · Helen of Troy",
+      "landscapeId": "Mycenae",
+      "landscapeRevision": 1,
+      "order": 1,
+      "briefing": "Every port has sent a ship. No two captains agree on who should feed the crews. Stock the transports and carry the pact across the sea.",
+      "closing": "The ships run ashore in the dark. Beyond the dunes the watch fires of Troy still burn.",
+      "landing": false,
+      "returning": false,
+      "objectives": [
+        {
+          "id": "stores",
+          "label": "Provision the expedition",
+          "target": "Troy",
+          "good": "Wheat",
+          "quantity": 8,
+          "remedy": "Reserve wheat for the crossing. Buy more at the trading post if the granary is low.",
+          "condition": "mission",
+          "result": "The bakers load the last sacks of wheat onto the transports."
+        },
+        {
+          "id": "sail",
+          "label": "Set sail for Troy",
+          "target": "Troy",
+          "good": "Timber",
+          "quantity": 4,
+          "remedy": "Reserve cargo for the landing. Your city will wait. A failed landing lets you retry or return here to prepare.",
+          "condition": "sail",
+          "result": "The fleet makes for the Trojan shore."
+        }
+      ]
+    },
+    {
+      "id": "horse",
+      "campaignId": "helen",
+      "title": "The hollow horse",
+      "period": "Trojan beachhead · Helen of Troy",
+      "landscapeId": "Troy",
+      "landscapeRevision": 1,
+      "order": 2,
+      "briefing": "The fleet cannot stay on this beach forever. Give the crews a defensible camp. A carpenter has a plan for getting past the gates.",
+      "closing": "At dawn the gates stand open. Helen walks down to the ships. From the spring at Thebes to the last watch on this beach, seven rulers have written one account. The war is over.",
+      "landing": true,
+      "returning": false,
+      "objectives": [
+        {
+          "id": "works-tower",
+          "label": "Defend the beachhead",
+          "target": "tower",
+          "good": "",
+          "quantity": 1,
+          "remedy": "Build beside a road and assign workers. Check the workforce ledger if jobs are vacant.",
+          "condition": "building",
+          "result": "The beach watch has a clear view of the gates."
+        },
+        {
+          "id": "horse",
+          "label": "Build and deliver the Trojan Horse",
+          "target": "Troy",
+          "good": "Timber",
+          "quantity": 6,
+          "remedy": "Send the carpenters with dry timber. Wait for the signal from inside the walls.",
+          "condition": "mission",
+          "result": "The horse passes the gates. The beacon is lit."
+        },
+        {
+          "id": "allies",
+          "label": "Capture Troy’s allies",
+          "target": "Dardania",
+          "good": "Bronze",
+          "quantity": 3,
+          "remedy": "Take the allied outposts before the signal fades.",
+          "condition": "control",
+          "result": "The Dardanians surrender their weapons. Troy stands alone."
+        },
+        {
+          "id": "troy",
+          "label": "Capture Troy",
+          "target": "Troy",
+          "good": "Armor",
+          "quantity": 4,
+          "remedy": "Send the final company through the open gates.",
+          "condition": "control",
+          "result": "The gates of Troy swing open to the fleet."
+        }
+      ]
     }
   ]
 }

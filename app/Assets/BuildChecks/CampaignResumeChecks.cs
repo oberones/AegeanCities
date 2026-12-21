@@ -21,13 +21,8 @@ public partial class AegeanGame {
         var snapshot=JsonUtility.FromJson<CitySave>(CaptureCity());
         var copy=new CitySimulation(snapshot,false);
         var active=snapshot.run.active;
-        int events=active.events.Count, receipts=active.receipts.Count;
-        for (int i=0;i<1600 && snapshot.run.lifecycle=="active" && active.events.Count==events && active.receipts.Count==receipts;i++) {
-            copy.Walk(1f/30);
-            snapshot.monthSeconds+=1f/30;
-            if (snapshot.monthSeconds>=8) { snapshot.monthSeconds-=8; copy.TickMonth(); }
-            if (!active.orders.Any(o=>o.phase=="traveling") && !copy.Start.episode.events.Any(e=>e.trigger=="clock" && copy.EventTick(e)>active.elapsed)) break;
-        }
+        int remaining=active.remaining;
+        for (int i=0;i<remaining;i++) copy.Walk(1f/30);
         return JsonUtility.ToJson(active);
     }
 
@@ -56,7 +51,7 @@ public partial class AegeanGame {
 
     IEnumerator TestCompetingContinue(Report report) {
         if (!campaignSaves.TryGetValue("between-campaigns",out var result)) {
-            report.steps.Add(new TestStep("competing campaign Continue",false,"No earned coast result.")); yield break;
+            report.steps.Add(new TestStep("competing campaign Continue",false,"No earned Thebes result.")); yield break;
         }
         var dir=Path.Combine(Path.GetTempPath(),"AegeanContinue-"+Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(dir);
@@ -135,17 +130,16 @@ public partial class AegeanGame {
             float until=Time.realtimeSinceStartup+60;
             while (!File.Exists(signal) && Time.realtimeSinceStartup<until) yield return null;
             if (!File.Exists(signal)) { QuitGame(5); yield break; }
-            yield return ClickCampaignButton("Continue to Messenian watch coast");
+            yield return ClickCampaignButton("Continue to Argos");
             if (first) {
-                if (sim.Start.episode?.id!="two-sails") { QuitGame(6); yield break; }
+                if (sim.Start.episode?.id!="perseus") { QuitGame(6); yield break; }
                 sim.SetWages(2);
                 QuitGame(SaveGame()?0:7);
             } else QuitGame(page=="load" && fileMessage.Contains("Newer progress") && sim.data.run.lifecycle=="result"?0:8);
             yield break;
         }
         if (replayAction=="verify-successor") {
-            bool match=sim.Start.episode?.id=="two-sails" && sim.data.wageAdjustment==2 && sim.data.run.outcomes.Count==2 &&
-                sim.StoryStock("granary","Relief grain")==sim.EpisodeBalance.foodReserve;
+            bool match=sim.Start.episode?.id=="perseus" && sim.data.wageAdjustment==2 && sim.data.run.outcomes.Count==1;
             QuitGame(match?0:9); yield break;
         }
         if(replayAction=="save"){
@@ -173,7 +167,7 @@ public partial class AegeanGame {
         var saves=new Dictionary<string,string>(campaignSaves);
         var failures=new List<string>();
         var requiredSaves = CampaignCatalogue.Current.starts.Select(start => start.id + "-town")
-            .Concat(new[]{"tutorial-incoming","tutorial-fed","kallipolis-grown","open-play-fed","feast-wheat-moving","feast-wheat-paid","coast-warning","relief-under-sail","last-cart-moving","between-campaigns","final-feast","broken-vow","beast-response","high-water","coincident-warning"});
+            .Concat(new[]{"tutorial-incoming","tutorial-fed","kallipolis-grown","open-play-fed","envoys","between-campaigns","colony","retreat","victory"});
         foreach (string required in requiredSaves)
             if (!saves.ContainsKey(required)) failures.Add("Missing "+required);
         foreach(var entry in saves.Where(s=>requiredSaves.Contains(s.Key))){

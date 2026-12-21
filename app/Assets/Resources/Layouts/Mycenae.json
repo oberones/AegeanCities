@@ -1,0 +1,240 @@
+{
+  "id": "Mycenae",
+  "landscapeId": "Mycenae",
+  "landscapeRevision": 1,
+  "year": 1243,
+  "month": 0,
+  "funds": 5475,
+  "cameraX": 35,
+  "cameraZ": 23,
+  "roads": [
+    {
+      "x": 22,
+      "z": 26,
+      "dx": 1,
+      "dz": 0,
+      "length": 31
+    },
+    {
+      "x": 50,
+      "z": 25,
+      "dx": 0,
+      "dz": -1,
+      "length": 6
+    },
+    {
+      "x": 41,
+      "z": 25,
+      "dx": 0,
+      "dz": -1,
+      "length": 7
+    },
+    {
+      "x": 40,
+      "z": 19,
+      "dx": -1,
+      "dz": 0,
+      "length": 18
+    },
+    {
+      "x": 22,
+      "z": 25,
+      "dx": 0,
+      "dz": -1,
+      "length": 10
+    }
+  ],
+  "sites": [
+    {
+      "id": "house0",
+      "key": "house",
+      "x": 39,
+      "z": 20,
+      "people": 10
+    },
+    {
+      "id": "house1",
+      "key": "house",
+      "x": 37,
+      "z": 20,
+      "people": 10
+    },
+    {
+      "id": "house2",
+      "key": "house",
+      "x": 35,
+      "z": 20,
+      "people": 10
+    },
+    {
+      "id": "house3",
+      "key": "house",
+      "x": 31,
+      "z": 24,
+      "people": 10
+    },
+    {
+      "id": "house4",
+      "key": "house",
+      "x": 33,
+      "z": 24,
+      "people": 10
+    },
+    {
+      "id": "house5",
+      "key": "house",
+      "x": 35,
+      "z": 24,
+      "people": 10,
+      "level": 1
+    },
+    {
+      "id": "house6",
+      "key": "house",
+      "x": 37,
+      "z": 24,
+      "people": 10,
+      "level": 2
+    },
+    {
+      "id": "granary7",
+      "key": "granary",
+      "x": 25,
+      "z": 27
+    },
+    {
+      "id": "market8",
+      "key": "market",
+      "x": 28,
+      "z": 27,
+      "vendors": 1
+    },
+    {
+      "id": "store9",
+      "key": "store",
+      "x": 31,
+      "z": 27
+    },
+    {
+      "id": "trade10",
+      "key": "trade",
+      "x": 34,
+      "z": 27
+    },
+    {
+      "id": "well11",
+      "key": "well",
+      "x": 37,
+      "z": 27
+    },
+    {
+      "id": "maintenance12",
+      "key": "maintenance",
+      "x": 39,
+      "z": 27
+    },
+    {
+      "id": "tax13",
+      "key": "tax",
+      "x": 41,
+      "z": 27
+    },
+    {
+      "id": "bronze14",
+      "key": "bronze",
+      "x": 46,
+      "z": 24
+    },
+    {
+      "id": "hall15",
+      "key": "hall",
+      "x": 43,
+      "z": 27
+    },
+    {
+      "id": "district-2",
+      "key": "mycenae-palace",
+      "x": 27,
+      "z": 12
+    },
+    {
+      "id": "district-11",
+      "key": "guard",
+      "x": 36,
+      "z": 17
+    },
+    {
+      "id": "district-13",
+      "key": "guard",
+      "x": 38,
+      "z": 17
+    },
+    {
+      "id": "ships",
+      "key": "wharf",
+      "x": 19,
+      "z": 15
+    }
+  ],
+  "expansion": [
+    {
+      "id": "extension",
+      "key": "house",
+      "x": 39,
+      "z": 24
+    }
+  ],
+  "places": [
+    {
+      "id": "court",
+      "name": "Muster Hall",
+      "landmark": true,
+      "gate": {
+        "x": 44,
+        "y": 27
+      }
+    },
+    {
+      "id": "gate",
+      "name": "West road",
+      "gate": {
+        "x": 22,
+        "y": 26
+      }
+    },
+    {
+      "id": "port",
+      "name": "Anchorage",
+      "gate": {
+        "x": 20,
+        "y": 16
+      }
+    }
+  ],
+  "stock": [
+    {
+      "good": "Wheat",
+      "loads": 28
+    },
+    {
+      "good": "Timber",
+      "loads": 8
+    },
+    {
+      "good": "Bronze",
+      "loads": 5
+    },
+    {
+      "good": "Armor",
+      "loads": 4
+    },
+    {
+      "good": "Wine",
+      "loads": 4
+    },
+    {
+      "good": "Olive oil",
+      "loads": 4
+    }
+  ]
+}

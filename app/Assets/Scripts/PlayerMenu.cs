@@ -9,7 +9,7 @@ public partial class AegeanGame {
     }
 
     void ClosePanel() {
-        if (page=="history") { page=noteReturn; return; }
+        if (page=="history" || page=="world" && sim.Start.episode!=null) { page="adventure"; return; }
         if (page=="places") { page="adventure"; return; }
         if (sim.Defeated) { page="defeat"; return; }
         if(page=="inspect"){selectedCharacter=null;selected=null;}
@@ -134,18 +134,7 @@ public partial class AegeanGame {
     bool CommitEpisodeResult() {
         var catalogue = CampaignCatalogue.Current;
         var state = JsonUtility.FromJson<CitySave>(CaptureCity());
-        var run = state.run;
-        if (run.lifecycle != "active" || sim.Start.episode.objectives.Any(g => !run.active.fulfilled.Contains(g.id))) return false;
-        var ordered = catalogue.EpisodeOrderIds();
-        int index = Array.IndexOf(ordered,run.episodeId);
-        run.outcomes.Add(new EpisodeOutcome { episodeId=run.episodeId, narrative=sim.Start.episode.closing,
-            choices=run.active.choices, receipts=run.active.receipts });
-        run.nextEpisode = index+1 < ordered.Length ? ordered[index+1] : "";
-        run.lifecycle = string.IsNullOrEmpty(run.nextEpisode) ? "ending" : "result";
-        if (run.lifecycle == "ending") {
-            run.finalAccount = sim.HouseholdAccount();
-            run.outcomes.Last().narrative = run.finalAccount;
-        }
+        if (!catalogue.RecordResult(state)) return false;
         if (!InstallCheckpoint(new CitySimulation(state,false))) return false;
         page = "adventure";
         return true;
@@ -155,7 +144,7 @@ public partial class AegeanGame {
         var run = sim.data.run;
         if (run == null || run.lifecycle != "result" && run.lifecycle != "failed") return false;
         string episode = run.lifecycle == "failed" ? run.episodeId : run.nextEpisode;
-        var candidate = CampaignCatalogue.Current.OpenEpisode(episode,run.difficulty,run);
+        var candidate = CampaignCatalogue.Current.OpenEpisode(episode,run.difficulty,sim.data);
         if (!InstallCheckpoint(candidate)) return false;
         page = "adventure";
         return true;
@@ -244,6 +233,7 @@ public partial class AegeanGame {
     }
 
     void OnDestroy() {
+        if (seaChart!=null) Destroy(seaChart);
         Application.wantsToQuit -= CanQuit;
     }
 

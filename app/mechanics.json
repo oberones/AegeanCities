@@ -214,213 +214,108 @@
     },
     {
       "group": "voyage",
-      "name": "Relief ship fare",
       "scope": "VeryEasy",
-      "unit": "drachmas",
-      "value": 8
+      "name": "Expedition fee",
+      "value": 20,
+      "unit": "drachmas"
+    },
+    {
+      "group": "travel",
+      "scope": "VeryEasy",
+      "name": "Expedition duration",
+      "value": 90,
+      "unit": "steps"
+    },
+    {
+      "group": "landing",
+      "scope": "VeryEasy",
+      "name": "Supply fleet departure",
+      "value": 10800,
+      "unit": "steps"
     },
     {
       "group": "voyage",
-      "name": "Relief ship fare",
       "scope": "Easy",
-      "unit": "drachmas",
-      "value": 12
+      "name": "Expedition fee",
+      "value": 30,
+      "unit": "drachmas"
+    },
+    {
+      "group": "travel",
+      "scope": "Easy",
+      "name": "Expedition duration",
+      "value": 120,
+      "unit": "steps"
+    },
+    {
+      "group": "landing",
+      "scope": "Easy",
+      "name": "Supply fleet departure",
+      "value": 9000,
+      "unit": "steps"
     },
     {
       "group": "voyage",
-      "name": "Relief ship fare",
       "scope": "Normal",
-      "unit": "drachmas",
-      "value": 16
+      "name": "Expedition fee",
+      "value": 40,
+      "unit": "drachmas"
+    },
+    {
+      "group": "travel",
+      "scope": "Normal",
+      "name": "Expedition duration",
+      "value": 150,
+      "unit": "steps"
+    },
+    {
+      "group": "landing",
+      "scope": "Normal",
+      "name": "Supply fleet departure",
+      "value": 7200,
+      "unit": "steps"
     },
     {
       "group": "voyage",
-      "name": "Relief ship fare",
       "scope": "Hard",
-      "unit": "drachmas",
-      "value": 20
+      "name": "Expedition fee",
+      "value": 55,
+      "unit": "drachmas"
+    },
+    {
+      "group": "travel",
+      "scope": "Hard",
+      "name": "Expedition duration",
+      "value": 180,
+      "unit": "steps"
+    },
+    {
+      "group": "landing",
+      "scope": "Hard",
+      "name": "Supply fleet departure",
+      "value": 6000,
+      "unit": "steps"
     },
     {
       "group": "voyage",
-      "name": "Relief ship fare",
       "scope": "Impossible",
-      "unit": "drachmas",
-      "value": 24
+      "name": "Expedition fee",
+      "value": 70,
+      "unit": "drachmas"
     },
     {
-      "group": "warning",
-      "name": "Repaired beacon lead",
-      "scope": "VeryEasy",
-      "unit": "steps",
-      "value": 299
-    },
-    {
-      "group": "warning",
-      "name": "Repaired beacon lead",
-      "scope": "Easy",
-      "unit": "steps",
-      "value": 299
-    },
-    {
-      "group": "warning",
-      "name": "Repaired beacon lead",
-      "scope": "Normal",
-      "unit": "steps",
-      "value": 240
-    },
-    {
-      "group": "warning",
-      "name": "Repaired beacon lead",
-      "scope": "Hard",
-      "unit": "steps",
-      "value": 200
-    },
-    {
-      "group": "warning",
-      "name": "Repaired beacon lead",
+      "group": "travel",
       "scope": "Impossible",
-      "unit": "steps",
-      "value": 180
+      "name": "Expedition duration",
+      "value": 210,
+      "unit": "steps"
     },
     {
-      "group": "rescue",
-      "name": "Cove food per fed crew",
-      "scope": "VeryEasy",
-      "unit": "loads",
-      "value": 1
-    },
-    {
-      "group": "rescue",
-      "name": "Cove food per fed crew",
-      "scope": "Easy",
-      "unit": "loads",
-      "value": 2
-    },
-    {
-      "group": "rescue",
-      "name": "Cove food per fed crew",
-      "scope": "Normal",
-      "unit": "loads",
-      "value": 2
-    },
-    {
-      "group": "rescue",
-      "name": "Cove food per fed crew",
-      "scope": "Hard",
-      "unit": "loads",
-      "value": 3
-    },
-    {
-      "group": "rescue",
-      "name": "Cove food per fed crew",
+      "group": "landing",
       "scope": "Impossible",
-      "unit": "loads",
-      "value": 4
-    },
-    {
-      "group": "evacuation",
-      "name": "Fire cutoff",
-      "scope": "VeryEasy",
-      "unit": "steps",
-      "value": 1680
-    },
-    {
-      "group": "evacuation",
-      "name": "Fire cutoff",
-      "scope": "Easy",
-      "unit": "steps",
-      "value": 1590
-    },
-    {
-      "group": "evacuation",
-      "name": "Fire cutoff",
-      "scope": "Normal",
-      "unit": "steps",
-      "value": 1500
-    },
-    {
-      "group": "evacuation",
-      "name": "Fire cutoff",
-      "scope": "Hard",
-      "unit": "steps",
-      "value": 1410
-    },
-    {
-      "group": "evacuation",
-      "name": "Fire cutoff",
-      "scope": "Impossible",
-      "unit": "steps",
-      "value": 1320
-    },
-    {
-      "group": "carriers",
-      "name": "Upper road labor",
-      "scope": "VeryEasy",
-      "unit": "workers",
-      "value": 1
-    },
-    {
-      "group": "carriers",
-      "name": "Upper road labor",
-      "scope": "Easy",
-      "unit": "workers",
-      "value": 1
-    },
-    {
-      "group": "carriers",
-      "name": "Upper road labor",
-      "scope": "Normal",
-      "unit": "workers",
-      "value": 2
-    },
-    {
-      "group": "carriers",
-      "name": "Upper road labor",
-      "scope": "Hard",
-      "unit": "workers",
-      "value": 2
-    },
-    {
-      "group": "carriers",
-      "name": "Upper road labor",
-      "scope": "Impossible",
-      "unit": "workers",
-      "value": 3
-    },
-    {
-      "group": "winter",
-      "name": "Second ration opens",
-      "scope": "VeryEasy",
-      "unit": "steps",
-      "value": 880
-    },
-    {
-      "group": "winter",
-      "name": "Second ration opens",
-      "scope": "Easy",
-      "unit": "steps",
-      "value": 830
-    },
-    {
-      "group": "winter",
-      "name": "Second ration opens",
-      "scope": "Normal",
-      "unit": "steps",
-      "value": 780
-    },
-    {
-      "group": "winter",
-      "name": "Second ration opens",
-      "scope": "Hard",
-      "unit": "steps",
-      "value": 750
-    },
-    {
-      "group": "winter",
-      "name": "Second ration opens",
-      "scope": "Impossible",
-      "unit": "steps",
-      "value": 730
+      "name": "Supply fleet departure",
+      "value": 4800,
+      "unit": "steps"
     }
   ]
 }

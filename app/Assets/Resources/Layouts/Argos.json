@@ -1,0 +1,223 @@
+{
+  "id": "Argos",
+  "landscapeId": "Argos",
+  "landscapeRevision": 1,
+  "year": 1427,
+  "month": 0,
+  "funds": 4875,
+  "cameraX": 33,
+  "cameraZ": 22,
+  "roads": [
+    {
+      "x": 20,
+      "z": 25,
+      "dx": 1,
+      "dz": 0,
+      "length": 31
+    },
+    {
+      "x": 48,
+      "z": 24,
+      "dx": 0,
+      "dz": -1,
+      "length": 7
+    },
+    {
+      "x": 39,
+      "z": 24,
+      "dx": 0,
+      "dz": -1,
+      "length": 7
+    },
+    {
+      "x": 38,
+      "z": 18,
+      "dx": -1,
+      "dz": 0,
+      "length": 17
+    }
+  ],
+  "sites": [
+    {
+      "id": "house0",
+      "key": "house",
+      "x": 37,
+      "z": 19,
+      "people": 10
+    },
+    {
+      "id": "house1",
+      "key": "house",
+      "x": 35,
+      "z": 19,
+      "people": 10
+    },
+    {
+      "id": "house2",
+      "key": "house",
+      "x": 33,
+      "z": 19,
+      "people": 10
+    },
+    {
+      "id": "house3",
+      "key": "house",
+      "x": 29,
+      "z": 23,
+      "people": 10
+    },
+    {
+      "id": "house4",
+      "key": "house",
+      "x": 31,
+      "z": 23,
+      "people": 10
+    },
+    {
+      "id": "house5",
+      "key": "house",
+      "x": 33,
+      "z": 23,
+      "people": 10
+    },
+    {
+      "id": "house6",
+      "key": "house",
+      "x": 35,
+      "z": 23,
+      "people": 10
+    },
+    {
+      "id": "granary7",
+      "key": "granary",
+      "x": 23,
+      "z": 26
+    },
+    {
+      "id": "market8",
+      "key": "market",
+      "x": 26,
+      "z": 26,
+      "vendors": 1
+    },
+    {
+      "id": "store9",
+      "key": "store",
+      "x": 29,
+      "z": 26
+    },
+    {
+      "id": "trade10",
+      "key": "trade",
+      "x": 32,
+      "z": 26
+    },
+    {
+      "id": "well11",
+      "key": "well",
+      "x": 35,
+      "z": 26
+    },
+    {
+      "id": "maintenance12",
+      "key": "maintenance",
+      "x": 37,
+      "z": 26
+    },
+    {
+      "id": "tax13",
+      "key": "tax",
+      "x": 39,
+      "z": 26
+    },
+    {
+      "id": "bronze14",
+      "key": "bronze",
+      "x": 44,
+      "z": 23
+    },
+    {
+      "id": "hall15",
+      "key": "hall",
+      "x": 41,
+      "z": 26
+    },
+    {
+      "id": "district-3",
+      "key": "palace",
+      "x": 26,
+      "z": 14
+    },
+    {
+      "id": "district-8",
+      "key": "garden",
+      "x": 31,
+      "z": 17
+    },
+    {
+      "id": "district-9",
+      "key": "garden",
+      "x": 32,
+      "z": 17
+    },
+    {
+      "id": "district-10",
+      "key": "sculpture",
+      "x": 33,
+      "z": 16
+    }
+  ],
+  "expansion": [
+    {
+      "id": "extension",
+      "key": "house",
+      "x": 37,
+      "z": 23
+    }
+  ],
+  "places": [
+    {
+      "id": "court",
+      "name": "Perseus Court",
+      "landmark": true,
+      "gate": {
+        "x": 42,
+        "y": 26
+      }
+    },
+    {
+      "id": "gate",
+      "name": "West road",
+      "gate": {
+        "x": 20,
+        "y": 25
+      }
+    }
+  ],
+  "stock": [
+    {
+      "good": "Wheat",
+      "loads": 28
+    },
+    {
+      "good": "Timber",
+      "loads": 8
+    },
+    {
+      "good": "Bronze",
+      "loads": 5
+    },
+    {
+      "good": "Armor",
+      "loads": 4
+    },
+    {
+      "good": "Wine",
+      "loads": 4
+    },
+    {
+      "good": "Olive oil",
+      "loads": 4
+    }
+  ]
+}

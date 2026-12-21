@@ -1,0 +1,219 @@
+{
+  "id": "Olympia",
+  "landscapeId": "Olympia",
+  "landscapeRevision": 1,
+  "year": 1266,
+  "month": 0,
+  "funds": 5400,
+  "cameraX": 26,
+  "cameraZ": 18,
+  "roads": [
+    {
+      "x": 13,
+      "z": 21,
+      "dx": 1,
+      "dz": 0,
+      "length": 31
+    },
+    {
+      "x": 41,
+      "z": 20,
+      "dx": 0,
+      "dz": -1,
+      "length": 7
+    },
+    {
+      "x": 14,
+      "z": 20,
+      "dx": 0,
+      "dz": -1,
+      "length": 7
+    },
+    {
+      "x": 15,
+      "z": 14,
+      "dx": 1,
+      "dz": 0,
+      "length": 14
+    }
+  ],
+  "sites": [
+    {
+      "id": "house0",
+      "key": "house",
+      "x": 17,
+      "z": 15,
+      "people": 10
+    },
+    {
+      "id": "house1",
+      "key": "house",
+      "x": 19,
+      "z": 15,
+      "people": 10
+    },
+    {
+      "id": "house2",
+      "key": "house",
+      "x": 20,
+      "z": 19,
+      "people": 10
+    },
+    {
+      "id": "house3",
+      "key": "house",
+      "x": 22,
+      "z": 19,
+      "people": 10
+    },
+    {
+      "id": "house4",
+      "key": "house",
+      "x": 24,
+      "z": 19,
+      "people": 10
+    },
+    {
+      "id": "house5",
+      "key": "house",
+      "x": 26,
+      "z": 19,
+      "people": 10,
+      "level": 1
+    },
+    {
+      "id": "house6",
+      "key": "house",
+      "x": 28,
+      "z": 19,
+      "people": 10,
+      "level": 2
+    },
+    {
+      "id": "granary7",
+      "key": "granary",
+      "x": 16,
+      "z": 22
+    },
+    {
+      "id": "market8",
+      "key": "market",
+      "x": 19,
+      "z": 22,
+      "vendors": 1
+    },
+    {
+      "id": "store9",
+      "key": "store",
+      "x": 22,
+      "z": 22
+    },
+    {
+      "id": "trade10",
+      "key": "trade",
+      "x": 25,
+      "z": 22
+    },
+    {
+      "id": "well11",
+      "key": "well",
+      "x": 28,
+      "z": 22
+    },
+    {
+      "id": "maintenance12",
+      "key": "maintenance",
+      "x": 30,
+      "z": 22
+    },
+    {
+      "id": "tax13",
+      "key": "tax",
+      "x": 32,
+      "z": 22
+    },
+    {
+      "id": "bronze14",
+      "key": "bronze",
+      "x": 37,
+      "z": 19
+    },
+    {
+      "id": "guard15",
+      "key": "guard",
+      "x": 34,
+      "z": 22
+    },
+    {
+      "id": "district-3",
+      "key": "stadium",
+      "x": 19,
+      "z": 10
+    },
+    {
+      "id": "district-7",
+      "key": "garden",
+      "x": 23,
+      "z": 13
+    },
+    {
+      "id": "district-8",
+      "key": "garden",
+      "x": 24,
+      "z": 13
+    }
+  ],
+  "expansion": [
+    {
+      "id": "extension",
+      "key": "house",
+      "x": 30,
+      "z": 19
+    }
+  ],
+  "places": [
+    {
+      "id": "court",
+      "name": "Sacred Road",
+      "landmark": true,
+      "gate": {
+        "x": 35,
+        "y": 22
+      }
+    },
+    {
+      "id": "gate",
+      "name": "West road",
+      "gate": {
+        "x": 13,
+        "y": 21
+      }
+    }
+  ],
+  "stock": [
+    {
+      "good": "Wheat",
+      "loads": 28
+    },
+    {
+      "good": "Timber",
+      "loads": 8
+    },
+    {
+      "good": "Bronze",
+      "loads": 5
+    },
+    {
+      "good": "Armor",
+      "loads": 4
+    },
+    {
+      "good": "Wine",
+      "loads": 4
+    },
+    {
+      "good": "Olive oil",
+      "loads": 4
+    }
+  ]
+}

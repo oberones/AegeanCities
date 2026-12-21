@@ -20,16 +20,20 @@ The six system checks in the verification player exercise a housing plot, workfo
 
 A staffed Kallipolis trading post buys one bronze load for 81 drachmas on each difficulty. The warehouse must accept the shipment before the city pays. This gives the armory a predictable first input while labor and construction costs still vary.
 
-## Five Cups campaign
+## Mycenae grand campaign
 
-A running city advances 30 steps per second at normal speed. The campaign gives harder cities less time to act, larger crews to feed and more workers to spare from ordinary jobs. The relief fare is charged once on departure. A stocked beacon advances the warning, and a crew eats only after its own arrival. The last cart must clear the exit before the fire cutoff. The upper neighborhood needs carriers to keep its longer supply road open.
+Each expedition consumes the listed cargo and a fixed fee at dispatch. Orders resolve once after a voyage measured in simulation steps. At full speed, 30 steps take one second. The player can continue to build and produce goods while a mission travels. The map and campaign panel pause time.
 
-| Difficulty | Ship fare (dr) | Repaired beacon lead (steps) | Food per crew | Fire cutoff (steps) | Upper road workers | Second winter ration opens (step) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Very easy | 8 | 299 | 1 | 1680 | 1 | 880 |
-| Easy | 12 | 299 | 2 | 1590 | 1 | 830 |
-| Normal | 16 | 240 | 2 | 1500 | 2 | 780 |
-| Hard | 20 | 200 | 3 | 1410 | 2 | 750 |
-| Impossible | 24 | 180 | 4 | 1320 | 3 | 730 |
+| Difficulty | Fee in drachmas | Journey in steps | Landing deadline in steps |
+| --- | ---: | ---: | ---: |
+| Very easy | 20 | 90 | 10,800 |
+| Easy | 30 | 120 | 9,000 |
+| Normal | 40 | 150 | 7,200 |
+| Hard | 55 | 180 | 6,000 |
+| Impossible | 70 | 210 | 4,800 |
 
-On the two easiest settings a repaired beacon signals on the first city step. In winter the second ration window opens earlier on harder settings, so the first loads must reach the neighborhood sooner. The verification player pays the pilot, logs both coastal signals, feeds both crews, misses and retries an evacuation, and settles an upper neighborhood on each difficulty.
+Higher difficulties leave less time to settle and make dispatches more expensive. Two extra loads extend a landing by 900 steps. A landing that completes its last goal on the deadline succeeds. Retrying restores the starting settlement. Retreat restores the departure city before the cargo reservation. Each successful homecoming spends the reserved cargo and grants 300 drachmas once.
+
+Thebes must clear its spring to enable quarry production. Its harbor policy determines whether Athens can buy its release from Knossos or must break a blockade. The Eretrian charter later determines whether Sparta sends wine to the council or armor to the garrison. Both histories end at Troy.
+
+The verification player measures the fee, actual travel time and missed landing deadline on each difficulty. It uses connected homes and household arrivals for the 5,000 population check.

@@ -6,62 +6,6 @@ using System.Linq;
 using UnityEngine;
 
 public partial class AegeanGame {
-    static SequenceEpisode FoundationEpisode() {
-        var layout = CampaignCatalogue.Read<CampaignLayout>("Layouts/FiveCups");
-        return new SequenceEpisode {
-            id = "fixture-feast", campaignId = "fixture-campaign", order = 1, title = "Founding trial",
-            landscapeId = layout.landscapeId, landscapeRevision = layout.landscapeRevision,
-            layoutId = layout.id, layout = layout,
-            buildings = layout.sites.Concat(layout.expansion).Select(p => p.key).Append("road").Distinct().ToArray(),
-            objectives = new[] { new EpisodeObjective {
-                id = "millers-meal", good = "Wheat", unit = "load", quantity = 1,
-                sources = new[] { "grain" }, recipients = new[] { "miller" },
-                condition = "receipt", remedy = "Connect the streets", finish = "The miller ate."
-            }},
-            events = new[] { new EpisodeEvent { id = "bell", actor = "Maira", place = "grain",
-                trigger = "clock", tick = 1, sign = "The feast bell rings." } }
-        };
-    }
-    void TestEpisodeOpening(Report report) {
-        CampaignCheck(report,"episode opening and delivery",() => {
-            var episode = FoundationEpisode();
-            CampaignCatalogue.ValidateOpening(episode);
-            var start = new StartDefinition { id = "fixture", mode = "campaign", difficulties = RulesFile.Difficulties };
-            start = start.ForEpisode(episode);
-            var state = start.NewCity("Normal");
-            var city = new CitySimulation(state,true,start);
-            int wheat = city.data.goods[0];
-            ExpectCampaign(city.DispatchEpisodeOrder("basket","porter","grain","miller","Wheat",1),"Dispatch from stocked granary");
-            city.Walk(1f/30);
-            ExpectCampaign(state.run.active.elapsed == 1 && state.run.active.events.Contains("bell"),"Opening bell");
-            var restored = new CitySimulation(JsonUtility.FromJson<CitySave>(JsonUtility.ToJson(state)),false,start);
-            var attempt = restored.data.run.active;
-            ExpectCampaign(attempt.orders.Single().travelTicks > 0,"Restore carrier between cells");
-            for (int i = 0; i < 240; i++) restored.Walk(1f/30);
-            ExpectCampaign(restored.data.goods[0] == wheat-1 && attempt.receipts.Count == 1 &&
-                attempt.receipts[0].recipient == "miller" && attempt.fulfilled.Contains("millers-meal") &&
-                !restored.DispatchEpisodeOrder("basket","porter","grain","miller","Wheat",1),"Exactly one household delivery");
-            ExpectCampaign(restored.DispatchEpisodeOrder("court-basket","carter","grain","court","Wheat",1) &&
-                restored.SetCorridorClosed("ramp",true),"Close the ramp after loading");
-            for (int i = 0; i < 240; i++) restored.Walk(1f/30);
-            var waiting = attempt.orders.Last();
-            ExpectCampaign(waiting.phase == "blocked" && attempt.receipts.Count == 1,"Closed ramp retained the load");
-            ExpectCampaign(restored.SetCorridorClosed("ramp",false),"Reopen the ramp");
-            for (int i = 0; i < 400; i++) restored.Walk(1f/30);
-            ExpectCampaign(waiting.phase == "delivered" && attempt.receipts.Count == 2,"Court received the original load");
-            ExpectCampaign(!restored.Place("clear",26,29,false,out _),"Protected court footprint");
-            ExpectCampaign(restored.DispatchEpisodeOrder("third-basket","carter","grain","weaver","Wheat",1) &&
-                restored.Place("clear",14,18,false,out _),"Demolish the destination after departure");
-            restored.Walk(1f/30);
-            ExpectCampaign(attempt.orders.Last().phase == "blocked" && restored.RedirectEpisodeOrder("third-basket","herder"),
-                "Redirect a stranded basket to a surviving household");
-            for (int i = 0; i < 240; i++) restored.Walk(1f/30);
-            ExpectCampaign(attempt.receipts.Count == 3 && attempt.receipts.Last().recipient == "herder" &&
-                restored.data.goods[0] == wheat-3,"Three withdrawals for three deliveries");
-            return "Resumed a loaded porter, reopened a blocked ramp and redirected a stranded basket without losing cargo.";
-        });
-    }
-
     string checkButton;
     Vector2? checkButtonCenter;
     bool checkButtonEnabled;
@@ -97,16 +41,16 @@ public partial class AegeanGame {
         bool empty = atTitle && checkButtonCenter.HasValue && !checkButtonEnabled;
         yield return ClickCampaignButton("New Game");
         yield return ClickCampaignButton("Campaigns");
-        yield return ClickCampaignButton("Mycenaeans");
+        yield return ClickCampaignButton(sequence.name);
         bool locks = true;
         foreach (var campaign in catalogue.campaigns.Skip(1)) {
-            yield return ClickCampaignButton(campaign.title);
+            yield return ClickCampaignButton(campaign.order+"   "+campaign.title+"    ·    Locked");
             yield return FindCampaignButton("Start episode");
             locks &= previewCampaign == campaign.id && !checkButtonEnabled &&
                 LockReason(campaign).Contains(catalogue.Campaign(campaign.preceding).title);
             yield return ClickCampaignButton("Back");
         }
-        yield return ClickCampaignButton(catalogue.campaigns[0].title);
+        yield return ClickCampaignButton("1   Meet the Gods    ·    New campaign");
         bool levels = true;
         foreach (var level in RulesFile.Difficulties) {
             yield return ClickCampaignButton(level == "VeryEasy" ? "Very easy" : level);
@@ -115,36 +59,33 @@ public partial class AegeanGame {
         yield return ClickCampaignButton("Normal");
         yield return ClickCampaignButton("Start episode");
         var live = sim;
-        bool first = !atTitle && sim.Start.episode?.id == "five-cups" && sim.data.year == 1200 && sim.data.difficulty == "Normal";
+        bool first = !atTitle && sim.Start.episode?.id == "cadmus" && sim.data.landscapeId == "Thebes" && sim.data.difficulty == "Normal";
         string before = File.ReadAllText(savePath);
         page = "";
         OpenFounding();
         yield return ClickCampaignButton("Campaigns");
-        yield return ClickCampaignButton("Mycenaeans");
-        yield return ClickCampaignButton(catalogue.campaigns[0].title);
+        yield return ClickCampaignButton(sequence.name);
+        yield return ClickCampaignButton("1   Meet the Gods    ·    New campaign");
         yield return ClickCampaignButton("Start episode");
         bool prompted = startNewConfirm && sim == live;
         yield return ClickCampaignButton("Back");
         yield return ClickCampaignButton("Close");
         bool cancelled = sim == live && before == File.ReadAllText(savePath);
         report.steps.Add(new TestStep("Mycenaean campaign entry", empty && locks && levels && first && prompted && cancelled &&
-            catalogue.starts.Count(s => s.mode == "campaign") == 1,"Both lock reasons, five difficulties, founding and replacement cancellation."));
+            catalogue.starts.Count(s => s.mode == "campaign") == 1,"Six chapter locks, five difficulties, founding and replacement cancellation."));
         RememberCampaign(sequence.startId+"-town");
-        CampaignCheck(report,"six episode openings",() => {
+        CampaignCheck(report,"Grand campaign maps",()=>{
             catalogue.ValidateSequence();
+            ExpectCampaign(catalogue.campaigns.Length==7 && catalogue.episodes.Length==14 &&
+                catalogue.episodes.Select(e=>e.landscapeId).Distinct().Count()==11,"Roster");
             foreach (var episode in catalogue.episodes) {
-                var start = catalogue.Start(sequence.startId).ForEpisode(episode);
-                foreach (var variant in (episode.id == "place-at-table" ? new[]{"quay","beach"} : new[]{""})) {
-                    var state = start.NewCity("Normal");
-                    state.run.entry.departure = variant;
-                    var town = new CitySimulation(state,true,start);
-                    ExpectCampaign(town.Population > 0 && town.roads > 0 && town.data.layoutId == episode.layout.id,episode.id);
-                    if (variant.Length == 0) continue;
-                    foreach (var approach in episode.layout.corridors.Where(c => !string.IsNullOrEmpty(c.variant)))
-                        ExpectCampaign(approach.cells.All(p => town.OpenRoad(p.x,p.y) == (approach.variant == variant)),approach.id);
-                }
+                var start=catalogue.Start(sequence.startId).ForEpisode(episode);
+                var city=new CitySimulation(start.NewCity("Normal"),true,start);
+                ExpectCampaign(city.Population>0 && city.roads>0 && city.data.sites.All(s=>s.net>=0),episode.id);
+                ExpectCampaign(episode.objectives.All(g=>string.IsNullOrEmpty(g.target) || g.condition=="building" ||
+                    Ports.ContainsKey(g.target)),episode.id+" regional target");
             }
-            return "Founded six layouts, including both inherited approaches to lower Tiryns.";
+            return "Seven chapters, fourteen episodes and eleven connected settlements.";
         });
         foreach (var entry in catalogue.starts.Where(s => s.mode != "campaign")) {
             atTitle=true;page="welcome";
@@ -186,6 +127,30 @@ public partial class AegeanGame {
         }
     }
 
+    IEnumerator TestChapterViews(Report report) {
+        var catalogue=CampaignCatalogue.Current;
+        var maps=catalogue.episodes.GroupBy(e=>e.landscapeId).Select(g=>g.First()).ToArray();
+        var directory=Path.Combine(CheckEvidenceDirectory,"chapters");
+        foreach (var episode in maps) {
+            var start=catalogue.Start(catalogue.sequence.startId).ForEpisode(episode);
+            var city=new CitySimulation(start.NewCity("Normal"),true,start);
+            if (episode.id=="horse" && campaignSaves.ContainsKey("victory")) {
+                city=new CitySimulation(ReadCandidate(campaignSaves["victory"]),false);
+            }
+            InstallCity(city,true);
+            paused=true;
+            page="";
+            tool="";
+            yield return null;
+            yield return new WaitForEndOfFrame();
+            var image=ScreenCapture.CaptureScreenshotAsTexture();
+            Write(Path.Combine(directory,episode.landscapeId+".png"),image.EncodeToPNG());
+            Destroy(image);
+        }
+        report.steps.Add(new TestStep("Chapter views",maps.Length==11,"Captured each home, colony and military foothold."));
+        paused=false;
+    }
+
     IEnumerator TestStandaloneViews(Report report) {
         var original = new Vector2Int(Screen.width,Screen.height);
         var originalMode = Screen.fullScreenMode;
@@ -208,12 +173,12 @@ public partial class AegeanGame {
                 continue;
             }
             if (mode==FullScreenMode.FullScreenWindow && !Screen.fullScreen) failures.Add("Fullscreen at "+size);
-            foreach (string panel in new[]{"welcome","new","town","adventure","history","ledger"}) {
+            foreach (string panel in new[]{"welcome","new","town","adventure","world","history","ledger"}) {
                 atTitle=panel=="welcome" || panel=="new";
                 if (panel == "new") {
                     OpenFounding();
                     foundingStep="preview"; previewCampaign=catalogue.campaigns[0].id;
-                } else if (panel=="history") OpenHistoricalNote("five-cups");
+                }
                 else page=panel=="town" ? "" : panel;
                 paused=true;
                 yield return null;
@@ -223,11 +188,10 @@ public partial class AegeanGame {
                 Destroy(frame);
             }
             page="adventure"; atTitle=false;
-            yield return ClickCampaignButton("Decline Hera’s vow");
-            PlantFeastWheat();
-            page="adventure";
-            yield return ClickCampaignButton("Send wheat to the feast");
-            if (!sim.FeastCartMoving) failures.Add("Feast dispatch at "+size);
+            yield return ClickCampaignButton("Aegean map");
+            if (page!="world") failures.Add("Open map at "+size);
+            yield return ClickCampaignButton("Campaign panel");
+            if (page!="adventure") failures.Add("Return to orders at "+size);
             page=""; tool="house"; rotated=false;
             var plot=sim.Start.layout.expansion.First(p=>p.key=="house");
             Act(new Vector2Int(plot.x,plot.z)); tool="";
@@ -236,7 +200,7 @@ public partial class AegeanGame {
             var center=shop.Center;
             var screen=cam.WorldToScreenPoint(new Vector3(center.x,sim.land.Y(shop.x,shop.z),center.y));
             Inspect(view.Pick(screen));
-            if (selected!=shop) failures.Add($"Feast granary picking at {size.x}x{size.y}");
+            if (selected!=shop) failures.Add($"Theban granary picking at {size.x}x{size.y}");
             if (catalogue.Stage == "ga") {
                 StartCity(catalogue.Start("kallipolis").NewCity("Normal"),true);
                 page="";
@@ -253,7 +217,7 @@ public partial class AegeanGame {
         paused=false;
         Screen.SetResolution(original.x,original.y,originalMode);
         report.steps.Add(new TestStep("Standalone views and inspection",failures.Count==0,
-            failures.Count==0 ? "Captured the campaign preview, historical note and city panels at four supported sizes including fullscreen; dispatched a meal, placed a home and picked the granary at each size." : string.Join(", ",failures)));
+            failures.Count==0 ? "Captured the campaign preview, regional map and city panels at four supported sizes including fullscreen; switched views, placed a home and picked the granary at each size." : string.Join(", ",failures)));
     }
 
     IEnumerator TestSimulationRateAcrossRenderTargets(Report report) {
@@ -261,7 +225,7 @@ public partial class AegeanGame {
         var rates = new System.Collections.Generic.List<double>();
         var details = new System.Collections.Generic.List<string>();
         var old = Application.targetFrameRate;
-        string snapshot = campaignSaves["coast-warning"];
+        string snapshot = campaignSaves["mycenaean-town"];
         foreach (int cap in new[]{24,60}) {
             Application.targetFrameRate = cap;
             StartCity(ReadCandidate(snapshot),false);

@@ -101,115 +101,67 @@ public partial class CityView {
         preview.targetTexture=null;Object.Destroy(cameraGo);
     }
     readonly Dictionary<string,GameObject> storyObjects=new Dictionary<string,GameObject>();
-    Mesh propHull, propCrate, propStone, propFire, propFlag;
-    Mesh StoryMesh(string kind) {
-        var mesh=new CityMesh();
-        switch (kind) {
-            case "boat":
-                if (propHull!=null) return propHull;
-                mesh.Boat(0,0,0,1.5f,true); propHull=mesh.Finish("Relief hull"); own.Add(propHull); return propHull;
-            case "fire":
-                if (propFire!=null) return propFire;
-                mesh.Ring(0,.1f,0,.28f,.02f,.85f,CityMesh.Tile,7); mesh.Ring(.12f,.04f,.12f,.17f,0,.56f,CityMesh.Gold,7);
-                propFire=mesh.Finish("Beacon and lamps"); own.Add(propFire); return propFire;
-            case "stone":
-                if (propStone!=null) return propStone;
-                mesh.Ring(0,.02f,0,.38f,.36f,.21f,CityMesh.Rock,12); mesh.Ring(0,.23f,0,.3f,.12f,.09f,CityMesh.Dark,12);
-                propStone=mesh.Finish("Milling stone"); own.Add(propStone); return propStone;
-            case "signal":
-                if (propFlag!=null) return propFlag;
-                mesh.Box(0,0,0,.09f,1.65f,.09f,CityMesh.Wood);
-                mesh.Box(.24f,1.05f,0,.5f,.46f,.035f,CityMesh.Wine);
-                propFlag=mesh.Finish("Watch standard"); own.Add(propFlag); return propFlag;
-            default:
-                if (propCrate!=null) return propCrate;
-                mesh.Box(0,0,0,.55f,.38f,.43f,CityMesh.Wood);
-                mesh.Box(0,.38f,0,.59f,.05f,.45f,CityMesh.Sand);
-                mesh.Box(.16f,.37f,0,.05f,.08f,.47f,CityMesh.Dark);
-                propCrate=mesh.Finish("Freight chest"); own.Add(propCrate); return propCrate;
-        }
-    }
-    void DrawStoryProp(string id,string kind,bool visible,Vector3 position,Vector3 heading=default) {
-        if (!storyObjects.TryGetValue(id,out var go)) {
-            if (!visible) return;
-            go=storyObjects[id]=Shape(id,StoryMesh(kind),stone,root.transform);
-        }
-        go.SetActive(visible);
-        if (!visible) return;
-        go.transform.position=position;
-        if (heading.sqrMagnitude>.01f) go.transform.rotation=Quaternion.LookRotation(heading,Vector3.up);
-    }
-    Vector3 PlacePosition(CampaignPlace place) {
-        int x=place.gate.x,z=place.gate.y;
-        if (sim.IsFeast && place.id=="grain" && sim.FeastGranary is Site granary) { x=granary.x; z=granary.z; }
-        return new Vector3(x,sim.land.Y(x,z)+.08f,z);
-    }
-    GameObject creatureView;
-    Mesh rangeMesh;
-    void DrawEncounters(SequenceEpisode episode,EpisodeState state) {
-        bool sea=episode.id=="empty-berth", lion=episode.id=="lion-road";
-        if (!sea && !lion && episode.id!="place-at-table") return;
-        string range=sea?"inner-channel":lion?"goat-track":"field-crossing";
-        var corridor=episode.layout.corridors.First(c=>c.id==range);
-        bool show=sea?state.vow!="safe" && state.vow!="restored":lion?state.creature!="lured":state.closed.Contains(range);
-        var middle=corridor.cells[corridor.cells.Length/2];
-        if (sea || lion) {
-            if (creatureView==null) {
-                var model=Resources.Load<GameObject>("Creatures/"+(sea?"Ketos":"NemeanLion"));
-                creatureView=Object.Instantiate(model,root.transform,false);
-                foreach (var renderer in creatureView.GetComponentsInChildren<MeshRenderer>()) renderer.sharedMaterial=stone;
-            }
-            var p=lion && !show?episode.layout.places.First(place=>place.id=="flock").gate:middle;
-            creatureView.SetActive(lion || show);
-            creatureView.transform.position=new Vector3(p.x,sim.land.Y(p.x,p.y)+.05f,p.y);
-            creatureView.transform.localScale=Vector3.one*(sea?1.45f:1f);
-        }
-        if (rangeMesh==null) {
-            var m=new CityMesh();
-            if (!lion) {
-                m.Box(0,0,0,.8f,.04f,.18f,CityMesh.Teal);
-                m.Box(.15f,.02f,.17f,.48f,.035f,.10f,CityMesh.Cream);
-            } else {
-                m.Stone(-.18f,.03f,-.12f,.13f,.05f,CityMesh.Dark,2);
-                m.Stone(.18f,.03f,.15f,.11f,.05f,CityMesh.Dark,3);
-            }
-            rangeMesh=m.Finish("Affected route"); own.Add(rangeMesh);
-        }
-        foreach (var p in corridor.cells) {
-            string id=range+" "+p.x+","+p.y;
-            if (!storyObjects.TryGetValue(id,out var tile)) {
-                tile=storyObjects[id]=Shape(id,rangeMesh,stone,root.transform);
-                tile.transform.position=new Vector3(p.x,sim.land.Y(p.x,p.y)+.12f,p.y);
-            }
-            tile.SetActive(show);
-        }
-    }
+
     void DrawEpisodeSites() {
-        if (sim.Start.episode==null) return;
-        var episode=sim.Start.episode;
-        var active=sim.data.run.active;
-        DrawEncounters(episode,active);
-        foreach (var stock in active.stocks) {
-            if (sim.IsFeast && stock.place=="court") continue;
-            var place=episode.layout.places.FirstOrDefault(p=>p.id==stock.place);
-            if (place==null) continue;
-            DrawStoryProp(stock.place+"-"+stock.cargo,stock.cargo=="Millstones"?"stone":"crate",stock.quantity>0,
-                PlacePosition(place)+new Vector3(.3f,0,.28f));
+        if (sim.Start.episode?.id=="horse") {
+            DrawHorse();
+            return;
         }
-        foreach (var place in episode.layout.places) {
-            var pos=PlacePosition(place);
-            if (place.id=="beacon" || place.id=="shrine" || place.id=="steps")
-                DrawStoryProp("light-"+place.id,"fire",place.id=="beacon"?active.beacon:
-                    episode.id=="five-cups"?active.vow!="cold":place.id=="steps"?active.events.Contains("fire"):active.lamps,pos);
-            if (episode.id=="two-sails" && (place.id=="crew-one" || place.id=="crew-two" || place.id=="landing"))
-                DrawStoryProp("waiting-"+place.id,"boat",place.id=="landing"?active.events.Contains("sight") && !active.events.Contains("tide"):
-                    !active.orders.Any(o=>o.id==place.id),pos);
+        if (sim.Start.episode?.id!="cadmus") return;
+        if (!storyObjects.TryGetValue("serpent",out var guardian)) {
+            var mesh=new CityMesh();
+            for (int i=0;i<38;i++) {
+                float a=i*.38f, radius=1.5f-i*.032f;
+                float lift=i<28 ? .04f*i : 1.12f+.17f*(i-28);
+                mesh.Ring(Mathf.Cos(a)*radius,lift,Mathf.Sin(a)*radius,.3f,.24f,.4f,
+                    i%5==0 ? CityMesh.Gold : CityMesh.Dark,9);
+            }
+            mesh.Box(0,2.72f,.42f,.78f,.46f,1.12f,CityMesh.Dark);
+            foreach (int side in new[]{-1,1}) {
+                mesh.Box(.36f*side,2.96f,.6f,.1f,.13f,.16f,CityMesh.Gold);
+                mesh.Ring(.21f*side,2.43f,.84f,.01f,.08f,.3f,CityMesh.Cream,6);
+            }
+            var serpent=mesh.Finish("Guardian of the marble spring");
+            own.Add(serpent);
+            guardian=storyObjects["serpent"]=Shape("serpent",serpent,stone,root.transform);
+            var spring=sim.Start.layout.places.First(p=>p.id=="spring").gate;
+            guardian.transform.position=new Vector3(spring.x,sim.land.Y(spring.x,spring.y),spring.y);
         }
-        foreach (var o in active.orders.Where(o=>o.mode=="water")) {
-            var dest=episode.layout.places.First(p=>p.id==o.destination);
-            if (o.phase=="delivered") DrawStoryProp("landed-"+o.id,o.id=="relief-voyage"?"crate":"signal",true,
-                PlacePosition(dest)+Vector3.right*(o.id=="crew-two"?.5f:0));
+        guardian.SetActive(sim.QuarryBlocked);
+    }
+
+    void DrawHorse() {
+        bool built=sim.data.run.active.fulfilled.Contains("horse");
+        if (!storyObjects.TryGetValue("horse",out var horse)) {
+            if (!built) return;
+            var m=new CityMesh();
+            m.Box(0,.4f,0,3.8f,.24f,1.65f,CityMesh.Wood);
+            foreach (int side in new[]{-1,1}) foreach (int end in new[]{-1,1}) {
+                float x=end*1.16f, z=side*.57f;
+                m.Box(x,.6f,z,.28f,1.84f,.28f,CityMesh.Wood);
+                m.Box(x,.02f,z*1.55f,.56f,.59f,.24f,CityMesh.Dark);
+                m.Box(x,.23f,z*1.76f,.18f,.18f,.09f,CityMesh.Gold);
+            }
+            for (int i=0;i<9;i++) {
+                float width=1.48f-.036f*(i-4)*(i-4);
+                m.Box(0,2+i*.16f,0,3.25f,width*.11f,width,i%2==0?CityMesh.Wood:CityMesh.Bronze);
+            }
+            for (int i=0;i<9;i++) {
+                m.Box(1.09f+.075f*i,3+i*.18f,0,1.04f,.2f,.81f,CityMesh.Wood);
+                m.Box(.51f+.075f*i,3+i*.18f,0,.28f,.22f,.46f,CityMesh.Wine);
+            }
+            m.Box(2.15f,4.27f,0,1.57f,.72f,.86f,CityMesh.Bronze);
+            foreach (int side in new[]{-1,1}) {
+                m.Box(1.64f,4.95f,side*.27f,.19f,.46f,.16f,CityMesh.Wood);
+                m.Box(2.1f,4.65f,side*.44f,.15f,.13f,.055f,CityMesh.Dark);
+            }
+            var model=m.Finish("Hollow horse");
+            own.Add(model);
+            horse=storyObjects["horse"]=Shape("Horse of Troy",model,stone,root.transform);
+            var yard=sim.Start.layout.places.First(p=>p.id=="horse").gate;
+            horse.transform.position=new Vector3(yard.x,sim.land.Y(yard.x,yard.y),yard.y);
         }
+        horse.SetActive(built);
     }
 
     void MakeAtlas(){
@@ -271,7 +223,6 @@ public partial class CityView {
         foreach(var s in sim.data.sites){
             if(sites.ContainsKey(s)&&!sim.changed.Contains(s))continue;
             int level=s.awaitingHousehold ? -1 : s.level;
-            if ((s.key=="lion-gate" || s.key=="mycenae-palace") && sim.IsFeast) level=sim.StoryStock("court","Bronze cups");
             var mesh=Model(s.key,level,(s.x*13+s.z)%5);
             if(!sites.TryGetValue(s,out var go)){
                 go=Shape(s.rule.label,mesh,stone,root.transform);sites[s]=go;
@@ -285,7 +236,7 @@ public partial class CityView {
     }
     public void CameraMove(float panelWidth){
         panel=panelWidth;float frac=Mathf.Clamp(panel/Screen.width,.15f,.42f);
-        camera.rect=new Rect(0,0,1-frac,1);camera.orthographicSize=zoom;camera.transform.rotation=Quaternion.Euler(34,sim.HasPalaceCompound?64:-45,0);
+        camera.rect=new Rect(0,0,1-frac,1);camera.orthographicSize=zoom;camera.transform.rotation=Quaternion.Euler(34,-45,0);
         center=new Vector2(Mathf.Clamp(center.x,0,sim.land.width-1),Mathf.Clamp(center.y,0,sim.land.depth-1));
         Vector3 p=new Vector3(center.x,sim.land.Y(Mathf.RoundToInt(center.x),Mathf.RoundToInt(center.y)),center.y);
         camera.transform.position=p-camera.transform.forward*68;

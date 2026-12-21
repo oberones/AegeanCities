@@ -13,8 +13,7 @@ public partial class CitySimulation {
     public int Price(int good) => RulesFile.Current.marketPrices[good];
     public int BuyPrice(int good) => Price(good) + Math.Max(2,Price(good) / 5);
     public bool CanTrade(int good,bool buy) => Adventure == null && good >= 0 && good < Goods.Length;
-    public bool Available(string key) => rules.ContainsKey(key) && (key == "clear" || (Start.episode != null
-        ? Start.episode.buildings.Contains(key) && (!IsFeast || FeastBuildingTier(key)<=Active.feastHousingTier) : !rules[key].episodeOnly && (Adventure == null || Chapter.buildings.Contains(key))));
+    public bool Available(string key) => rules.ContainsKey(key) && (key == "clear" || (!rules[key].episodeOnly && (Adventure == null || Chapter.buildings.Contains(key))));
     public string NameOf(int partner) => Adventure.partners[partner].name;
     public bool EpisodeReady => Adventure != null && CampaignReady;
 }

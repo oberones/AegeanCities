@@ -3,44 +3,6 @@ using System.Linq;
 using UnityEngine;
 
 public partial class CitySimulation {
-    bool HarborVow(string action) {
-        if (action=="pledge") {
-            if (Active.vow!="offered") return false;
-            Active.vow="promised"; return true;
-        }
-        if (action=="sell-oil") {
-            if (StoryStock("customs","Offering oil")<1 || Active.vow=="surge") return false;
-            AddStock("customs","Offering oil",-1); data.coins+=Price(3);
-            if (Active.vow=="promised") {
-                Active.vow="surge"; SetCorridorClosed("inner-channel",true); SetCorridorClosed("quay-ramp",true);
-                News="A surge closes the inner quay. Offer a replacement oil jar or carry the hold to the outer beach.";
-            } else Active.vow="declined";
-            return true;
-        }
-        if (Active.vow!="promised" && Active.vow!="surge" || StoryStock("customs","Offering oil")<1) return false;
-        AddStock("customs","Offering oil",-1);
-        Active.vow=Active.vow=="surge"?"restored":"safe";
-        SetCorridorClosed("inner-channel",false); SetCorridorClosed("quay-ramp",false); return true;
-    }
-
-    public bool OfferFeastVow(bool accept) {
-        var active = data.run?.active;
-        if (Start.episode?.id != "five-cups" || active.vow != "offered") return false;
-        active.vow = accept ? "promised" : "declined";
-        if (!accept) active.choices.hera = "declined";
-        return true;
-    }
-
-    void ResolveFeastDeparture() {
-        var active = data.run.active;
-        if (active.vow == "offered") OfferFeastVow(false);
-        if (active.vow != "promised") return;
-        bool kept = active.feastReserved;
-        active.choices.hera = kept ? "honored" : "broken";
-        active.vow = kept ? "honored" : "cold";
-        if (kept) active.orders.Last().kitchen = "Hera’s shrine bread";
-    }
-
     public Action<int,Site> blessingShown;
     public string PrayerLabel(Site shrine) => "Pray to " + Gods[God(shrine.key)];
 

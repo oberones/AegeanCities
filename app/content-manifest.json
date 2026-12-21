@@ -22,17 +22,26 @@
     "Assets/Resources/Layouts/TutorialTown.json",
     "Assets/Resources/Landscapes/Mycenae.json",
     "Assets/Resources/Landscapes/Tiryns.json",
-    "Assets/Resources/Landscapes/Pylos.json",
-    "Assets/Resources/Landscapes/WatchCoast.json",
-    "Assets/Resources/Landscapes/ArgolidPass.json",
-    "Assets/Resources/Layouts/FiveCups.json",
-    "Assets/Resources/Layouts/EmptyBerth.json",
-    "Assets/Resources/Layouts/TwoSails.json",
-    "Assets/Resources/Layouts/LastCart.json",
-    "Assets/Resources/Layouts/LionRoad.json",
-    "Assets/Resources/Layouts/PlaceAtTheTable.json",
-    "Assets/Resources/Layouts/FeastVillage.json",
-    "Assets/Resources/Layouts/PalaceVillage.json"
+    "Assets/Resources/Landscapes/Amphipolis.json",
+    "Assets/Resources/Landscapes/Argos.json",
+    "Assets/Resources/Landscapes/Athens.json",
+    "Assets/Resources/Landscapes/Eretria.json",
+    "Assets/Resources/Landscapes/Iolcus.json",
+    "Assets/Resources/Landscapes/Olympia.json",
+    "Assets/Resources/Landscapes/Sparta.json",
+    "Assets/Resources/Landscapes/Thebes.json",
+    "Assets/Resources/Landscapes/Troy.json",
+    "Assets/Resources/Layouts/Amphipolis.json",
+    "Assets/Resources/Layouts/Argos.json",
+    "Assets/Resources/Layouts/Athens.json",
+    "Assets/Resources/Layouts/Eretria.json",
+    "Assets/Resources/Layouts/Iolcus.json",
+    "Assets/Resources/Layouts/Mycenae.json",
+    "Assets/Resources/Layouts/Olympia.json",
+    "Assets/Resources/Layouts/Sparta.json",
+    "Assets/Resources/Layouts/Thebes.json",
+    "Assets/Resources/Layouts/Tiryns.json",
+    "Assets/Resources/Layouts/Troy.json"
   ],
   "records": [
     {
@@ -1004,17 +1013,17 @@
       "members": [
         {
           "path": "Assets/Resources/CityRules.json",
-          "sha256": "56632a15caa328a975941c37144a9d0b5c7143d48b2bc2f22e69c12c6799c64e",
+          "sha256": "42ef67e4c8375c8c19373f8319c3deca8f5174089d3f0ef2635de1c97dd027cb",
           "guid": "7a4bce6618a24d6792ef2b3faf261a3b",
           "metaSha256": "398a06939e8cf1b2ab61e9347a95f7bb615e96595d143896a6e27a6b65fe5659"
         },
         {
           "path": "MECHANICS.md",
-          "sha256": "96d44801d26101aa22dc85f6b3a690a55babb3415d7f64668fe8a75f8ecdd625"
+          "sha256": "5d5dfdb89260108de04e93e91f855b3edef0ae4faff04680deec46c868f9105e"
         },
         {
           "path": "mechanics.json",
-          "sha256": "ebbbbbeaf0dfa94126fec7e009c3f343056cdf12bc022364b9925b14afd25346"
+          "sha256": "7da788ba40dbff054f582fd66089283fc4e2bd16afa11222bda3e70d7aceeff6"
         }
       ]
     },
@@ -1068,12 +1077,12 @@
       "members": [
         {
           "path": "Assets/Scripts/CityMesh.cs",
-          "sha256": "3ad0a06ac00d9929d2fad25883736be53e6413789e35b33592dfc8437d75de4e",
+          "sha256": "e8acb95f2f7c2fe140b9fc4ecb81bcff13ec6ea9daef31e8de349c51ef624e4e",
           "guid": "9182d9d8e3ef04f69b5b9882811580e1",
           "metaSha256": "65e7fd5d7f2370059f5abb357100153685e7ddee97bd83066a54432e8336c3cb",
           "lines": [
             1,
-            368
+            359
           ]
         },
         {
@@ -1129,12 +1138,12 @@
         },
         {
           "path": "Assets/Scripts/CityCharacterView.cs",
-          "sha256": "e5a99a90a6f94c394af66f3c3ff9d2384176abba5633a5504e3c03c8ea69a9fc",
+          "sha256": "9915a0ecb453e6218b4f10bfdad578747339c56208b39941c774f62e60246be8",
           "guid": "56c662ce33ca847098632abbe024892f",
           "metaSha256": "bc697215676f85138336473860a00b9b8f2bfa5f6f1468ec514594bb6b036dab",
           "lines": [
             1,
-            230
+            204
           ]
         },
         {
@@ -1149,12 +1158,12 @@
         },
         {
           "path": "Assets/Scripts/CityInterface.cs",
-          "sha256": "1e52237a91e7119f7f612514fc6f59f932fda19545448706b7f1853ec4282c6b",
+          "sha256": "7f61ed02cb5279dc6e6f29aa9a6e220ea3845cc87731c00b2950ae279ffe1129",
           "guid": "76ea26ae9ba884983a388b5a21d4eff7",
           "metaSha256": "2194eb95cb3cc0de8186dc2052e87f77ea8413337e0ffe1d1dfedbf186018ba0",
           "lines": [
             1,
-            548
+            531
           ]
         },
         {
@@ -1169,12 +1178,12 @@
         },
         {
           "path": "Assets/Scripts/CityView.cs",
-          "sha256": "1d08179c71687af7d8f15c93ab9616ee35b0dc099b1fa05cdb6644e817a5b651",
+          "sha256": "ac4c2aa60f6a93a6a88b2506e0499d14d60a73659cac516b5cc4939de235e5b9",
           "guid": "8577d58e7e1c44adaa2dd33669894efe",
           "metaSha256": "d177f281c3ab7e04c867af863da3c7c0edced3b31838ea6075c719ab77de3911",
           "lines": [
             1,
-            309
+            260
           ]
         }
       ]
@@ -1200,72 +1209,72 @@
       "members": [
         {
           "path": "Assets/Scripts/AegeanGame.cs",
-          "sha256": "57341b6868241bbeb0b2b983cbf3c7a106ae9bdc4bfefd76c8d1b329eedf3ae4",
+          "sha256": "bf341277a0275b3a6328a2bb159e66f9efd87825b6fcef2cda2eef1510ff385c",
           "guid": "fc833a918a1a64b3e8f7bc6fd478f3f7",
           "metaSha256": "143655c1434f5bc90da43d016988dd37a8c51d5a887721b4d5ac9e588be8d163",
           "lines": [
             1,
-            313
+            315
           ]
         },
         {
           "path": "Assets/Scripts/CampaignCatalogue.cs",
-          "sha256": "5ec47332db92bf4062f9f386645911715f1bd9d81d3303711eaed56ebbf28719",
+          "sha256": "5dc081d3f8c0b1a1d67e3cb6735d6b8e5e075bb818c9d2cf1fc962bc891fd6ec",
           "guid": "a3bf87ec009b748c981b28ca48a521eb",
           "metaSha256": "803a5904ad469e67fddc54e31bb11c05d67405db5a850af5b176e75208aadf22",
           "lines": [
             1,
-            436
+            419
           ]
         },
         {
           "path": "Assets/Scripts/CityCampaign.cs",
-          "sha256": "2f0c88f9d09a93b462fce1b18f8bcace6fc024492c776d17d4ea09078cb02a8d",
+          "sha256": "13cb23c9f49d65cb2ea5c432bfc2497881365cfec921064f2d2d9f2cd1cf383c",
           "guid": "0d49d14e9e1904f2082f1589937a4ca3",
           "metaSha256": "bcc58b60d16453c22055a71bd44572422d7af1af1f0356a132826c0677d24c33",
           "lines": [
             1,
-            717
+            352
           ]
         },
         {
           "path": "Assets/Scripts/CityData.cs",
-          "sha256": "2a33c42680fce76c99fb7671e0ab5940b03c69d5da7ebea847ef5d4dc736310d",
+          "sha256": "0d831e5e7923a7fc2381afb879a740f889126861262506226eec2431fef066a8",
           "guid": "6ad6b945d1d0a4952b19f00f21c9d523",
           "metaSha256": "202010f2fab5617d197643b8ba9f4a059005f2500245cb3ac092715036160401",
           "lines": [
             1,
-            251
+            213
           ]
         },
         {
           "path": "Assets/Scripts/CityHouseholds.cs",
-          "sha256": "4b1a52d11bdda793717c057c284c31b11fb8a146422537a4163944da8248808c",
+          "sha256": "2a8c0ce0c05af152758a2ef8e210259fd1d86c506a56289b3117323774d81a86",
           "guid": "5e26c3901ed14eb0bb4b5efa2f6a19c0",
           "metaSha256": "d906fc321f9478c2056df6945f0ec5413737a09b0a6574e1fcebba17beb65b74",
           "lines": [
             1,
-            330
+            189
           ]
         },
         {
           "path": "Assets/Scripts/HouseholdRoads.cs",
-          "sha256": "55a2bc536003a616a313ab7c4ed54268e7abd0f16b358c8f391af82bd222d59c",
+          "sha256": "982022663b56aba7607a03bf1f30d0b161e532ddb1478e19c31613daf8dd1c2d",
           "guid": "7a769ec268cf43778c687e96e1a6d454",
           "metaSha256": "09b77aae0f807bf011027dbc531a27c2541f3b26289b8f1730f99ef5c55ef29e",
           "lines": [
             1,
-            200
+            199
           ]
         },
         {
           "path": "Assets/Scripts/PlayerMenu.cs",
-          "sha256": "76dbefbec083746bec89b03c1594a270674aac6fa7a8628c636555945fd71c8a",
+          "sha256": "692b9d4cb965cd00ab518bd7aacb556df50b46e8c98581f4a4c72d64770b7840",
           "guid": "6a4771acb32e473cab532d73d4bf021f",
           "metaSha256": "02f45b11d4ea3ab1470bc766a2a4c341334b49152ce5a32e7760220c82c6f048",
           "lines": [
             1,
-            270
+            260
           ]
         },
         {
@@ -1301,22 +1310,22 @@
       "members": [
         {
           "path": "Assets/Scripts/AdventureInterface.cs",
-          "sha256": "5869f7e5451dcd512af170b6bfffee5952a8e51a18b44d4c5c2e2a48839ebe2e",
+          "sha256": "8106506f82efdd5bc1ad980c6e7da994f23a85e6adb24d220a4b578cf822121c",
           "guid": "103bfdaf7f40c43b1b1f2a84ad9ca641",
           "metaSha256": "65d74474378d404703ebfd1dbd8c5d203b8417b298389005418d8ad24e3cd723",
           "lines": [
             1,
-            293
+            336
           ]
         },
         {
           "path": "Assets/Scripts/CityAdventure.cs",
-          "sha256": "053bd04e49c2efe1d6965235d542ef390708bd3f21d96235711eb779bc8a03d7",
+          "sha256": "1b08622b56a325053ab978ff4e139866b277b393bebe92dd45288b10090da423",
           "guid": "6076d4e768d1448f084d5c3fa85b9fd3",
           "metaSha256": "10317af0eb2a1e21f506424090e1b273155aaea759a709289266aa5eb328dcde",
           "lines": [
             1,
-            94
+            93
           ]
         },
         {
@@ -1341,42 +1350,42 @@
         },
         {
           "path": "Assets/Scripts/CityFaith.cs",
-          "sha256": "7a37af4ff43bd8767e26c8c17575e90b9cc1cd47886ce9e61047b24dc2e94d90",
+          "sha256": "57574edfdcf85d4092139a78641612a1f1c3c0c2bea7ce0c872062e378588906",
           "guid": "f2fc70c9ead26424583bf05f691af808",
           "metaSha256": "8964ef16e7237535d23be741ace0174dd0671a305e209e13acf2d72d2baec61a",
           "lines": [
             1,
-            112
+            74
           ]
         },
         {
           "path": "Assets/Scripts/CitySimulation.cs",
-          "sha256": "1cd1a05aea2563f1c3cb3c9f0383257bcdf03a38830f0d57c7615cbd654c87f0",
+          "sha256": "6062c21b223d1acbf94f63f328dd479d65f94c5c8df63dad585b300cb136c6be",
           "guid": "59d95e745bd2d4e8c94cffcffa2259aa",
           "metaSha256": "025828ccb3781ff3586040da49ecb2845311847957f72f9856e8b56ac560bbea",
           "lines": [
             1,
-            525
+            488
           ]
         },
         {
           "path": "Assets/Scripts/CityStorage.cs",
-          "sha256": "975feaad89a30d2a112b3128fc871af65c3c0047da18d19b1dcde98f794eebbc",
+          "sha256": "cd7a296fb1816dbea5e2d220a11c23abde79ff4ea4897f104e31ea2812aa9fe4",
           "guid": "d5e39e69bf5e4e6da09f66eb6e604410",
           "metaSha256": "c24218720d01f830f27387bab72e1fc9077bedce3fe56db218eba1e2d590a159",
           "lines": [
             1,
-            247
+            132
           ]
         },
         {
           "path": "Assets/Scripts/CityWorkforce.cs",
-          "sha256": "4b2812cae3f9c1f78feb60414ce6340d5a498d481dfc5cf910061a84f32c5597",
+          "sha256": "acf1115e0d866093f6c9b4c16e75d9adc7965ed60beaa8953513508d8b7397eb",
           "guid": "5cf96d54bebb74feab8aaac2eea7fdc6",
           "metaSha256": "fc149012bed58ad2651e2bdb01ab0f4b51a33a02164b2be8f39972e6151ee7fa",
           "lines": [
             1,
-            90
+            82
           ]
         },
         {
@@ -1421,11 +1430,11 @@
         },
         {
           "path": "Tools/check_content.py",
-          "sha256": "885e021033adcebec698b741b9ae0c3c06a527a21a6d5c4d0340f8b2cdb8d81b"
+          "sha256": "e3243bcec78b5dee785e0ea3019a26be3a36046ccbfc8b469c5958916edab556"
         },
         {
           "path": "Tools/check_mechanics.py",
-          "sha256": "1d81c837e31c30fcff21d0e7eff7548cdb08488ede19dfb6ceb9ff639c500486"
+          "sha256": "ae18cf4479554a9efcb8447ed6d54f6ceffcf99c4d4aa4e9326fdea86326c1d7"
         },
         {
           "path": "Tools/package_launcher.sh",
@@ -1437,7 +1446,7 @@
         },
         {
           "path": "Tools/qualify.py",
-          "sha256": "d835e53bd0ec8637e23a176049a83d057b8aee7e29bf6c5677f17633794d117f"
+          "sha256": "7e216c4c7885a8d7e1e2567633268655066a1e6ea436e9bb14e7340312663430"
         }
       ]
     },
@@ -1580,30 +1589,30 @@
     {
       "id": "campaign-writing",
       "creator": "Coastal Workshop",
-      "source": "Original Three-campaign Five Cups sequence, episode texts and four public standalone starts.",
+      "source": "Original Mycenae story and objectives from the project campaign outline, with four standalone starts.",
       "permission": "Written for Aegean Cities. Historical settings and original characters are distinguished in the episode notes.",
-      "revision": "standalone-1",
+      "revision": "mycenae-1",
       "credit": "Aegean Cities credits",
-      "transformation": "Direct project source",
+      "transformation": "Seven chapters, named missions, council decisions and return journeys.",
       "dependencies": [
         "argolid-chart",
         "messenian-coast",
         "first-household-lesson",
         "kallipolis-coast",
         "open-founding-coast",
-        "five-cups-landscapes"
+        "mycenae-landscapes"
       ],
       "derivedOutputs": [],
       "members": [
         {
           "path": "Assets/Resources/Campaigns/Mycenaean.json",
-          "sha256": "12f2096a2588f39feab68528eff93404333d7d6de41638a37cc7bbc04450e63e",
+          "sha256": "0e71637882f093afe54cba2b432cf2f13bf7f66f68cb21c6b797b71ae7a11339",
           "guid": "98597cd9f5259485899171933fe95bd5",
           "metaSha256": "73acd08020f9ef09bdf05e5d410fa1b77238f2692559d7a9f7f98edee4e7454f"
         },
         {
           "path": "Assets/Resources/Starts.json",
-          "sha256": "230e8c55127484663e7a4da2e968ac522715c88478d0891b4af2c24e49439de1",
+          "sha256": "78e687559bc8b929dc30edb5a64431c3eb31d320464eff7aebd811e9fb7389f9",
           "guid": "fbaf71bfe52f4c18b4e467ec9bd91bf7",
           "metaSha256": "d3e03f26ff7894cf22c6112407db9ec86039846f7f7e01fb65e1328ca7f7ab83"
         }
@@ -1612,7 +1621,7 @@
     {
       "id": "credits",
       "creator": "Coastal Workshop",
-      "source": "Standalone attribution and player guide for the five available starts.",
+      "source": "Standalone attribution and player guide for four starts.",
       "permission": "Project documentation written against the founding, tutorial, trade, defense and save controls released in this build.",
       "revision": "standalone-1",
       "credit": "Aegean Cities credits",
@@ -1622,20 +1631,20 @@
       "members": [
         {
           "path": "CREDITS.md",
-          "sha256": "8ad8aaa1bc9aee570403f59f9de9f323868d38163b16864201230cf4b3d85283"
+          "sha256": "b5c7b3f2ca5b586f1989224ba43d248fb4317b8f99b8c988f7298adc577b1d23"
         },
         {
           "path": "README.md",
-          "sha256": "71079b67480047d2b3801e8abf474fdf844d5d0db6356a1627cef57b843c2d27"
+          "sha256": "91ed63dc8905452253f3a4cbb141922195b239fb3c69436872435c2df1b14d8f"
         }
       ]
     },
     {
       "id": "player-verification",
       "creator": "Coastal Workshop",
-      "source": "Standalone native tests for all five starts, tutorial results, city economies, both Mycenaean campaigns, save/relaunch/recovery, presentation and timing.",
+      "source": "Project player checks for four starts, fourteen episodes, replay, recovery, economics and presentation.",
       "permission": "Project-authored checks run with the catalogue and newly constructed city records, independently chosen outcomes and native process checkpoints.",
-      "revision": "standalone-1",
+      "revision": "mycenae-1",
       "credit": "Aegean Cities credits",
       "transformation": "Direct project source",
       "dependencies": [
@@ -1646,42 +1655,42 @@
       "members": [
         {
           "path": "Assets/BuildChecks/CampaignEndingChecks.cs",
-          "sha256": "29a597f54ac07fb658f2a9ed0a42b9937b2a6d7198b1a634a6074c8bba25c9ad",
+          "sha256": "e3e07ca6d49e87a80357f5dfd23e7a9da3421767dfeca241f85cc8ce2bfc1135",
           "guid": "7eb9f897c19b4491ba80532273ca665b",
           "metaSha256": "9fbbe2361eaf746d9a987b632525ad50f21ebac809d80e313e6854ca1db6ccac",
           "lines": [
             1,
-            134
+            169
           ]
         },
         {
           "path": "Assets/BuildChecks/CampaignFoundingChecks.cs",
-          "sha256": "aa896baf6b06065f459415133cad4d26a8a9d49ca636ad6acddde06e13c8b920",
+          "sha256": "0b00d21ba2594e1cf21a60face51a2c84b46a19a6ce7af7c8295c0b28ac5fefe",
           "guid": "3cd3302c18e1b4849ac3a68893bb2dd9",
           "metaSha256": "2622babecfd78edb0b230ffafb9724e99497a34cfa69ec32163384bed6c50cb6",
           "lines": [
             1,
-            286
+            250
           ]
         },
         {
           "path": "Assets/BuildChecks/CampaignResumeChecks.cs",
-          "sha256": "6756ac53f7d05babe14372d7d3f7d2bfdbb7b920b3040cc728fce7ed070e44ee",
+          "sha256": "8e793d331cbb50f3e4e937c3c3cfa2f5c517f7ae4394d407b4dee46973a8fddb",
           "guid": "01f9c1ec4d54f485cb5158332674fd2c",
           "metaSha256": "5172247f2b47244e5b2663b4d78c1c6c6781554ddaa64987002d205feb1c9b57",
           "lines": [
             1,
-            218
+            212
           ]
         },
         {
           "path": "Assets/BuildChecks/CampaignSaveChecks.cs",
-          "sha256": "3e9b4c3c40d707745f96392b041f693d5f27d8e05f2c411b86f269eb3b5b2dc0",
+          "sha256": "ca864b729daf2a29a94f4b263afe00aa5444ff598a786322b4490e89d84ad124",
           "guid": "10bfd9ae07aa54de8bd726866f7b5e42",
           "metaSha256": "5248c5ae5a6aeaa50ff79c14818648f7ae852a8b3ec4310e9d82f7e10159926b",
           "lines": [
             1,
-            101
+            100
           ]
         },
         {
@@ -1705,26 +1714,6 @@
           ]
         },
         {
-          "path": "Assets/BuildChecks/CoastalEconomyChecks.cs",
-          "sha256": "259ee16dc6c413a3eefea6d431a1671b60ca031d23725785841def6d0df62ba2",
-          "guid": "cc66d6ebb55e493ca0a520788d14ed16",
-          "metaSha256": "d6e0cc0dba797821432c5ca7fcd80133aefcbe2ac4935896e3de39801eb1d14f",
-          "lines": [
-            1,
-            51
-          ]
-        },
-        {
-          "path": "Assets/BuildChecks/CoastalRaidChecks.cs",
-          "sha256": "37ebb8ffb9459f7535c19a356b7b4266fd82f783aecb6ed814a8e0cfb5423689",
-          "guid": "733f094ce47f4ae4b739b97e2f8150f0",
-          "metaSha256": "13a9fa9f5d25b0ee9c01ebc40adc2e0560759615390f6a729b5553fa704dcc7a",
-          "lines": [
-            1,
-            46
-          ]
-        },
-        {
           "path": "Assets/BuildChecks/HouseholdChecks.cs",
           "sha256": "b79d51be8d103d67afc909cb264516d67ecb0142ab7a5cd612ae4445839e6156",
           "guid": "460cb9046cab489eb96e428818a4d24a",
@@ -1736,22 +1725,22 @@
         },
         {
           "path": "Assets/BuildChecks/MechanicsChecks.cs",
-          "sha256": "fcc1928866fcf37a73b77baa2e32fcf3a6c2a17e4975a0a15dbf9a0b1658018c",
+          "sha256": "dc5c1063318dcc66a46a0d884cf7e801ac692f9039205c80051a5ab6ff2e96c0",
           "guid": "ca2d8e7545918408abe885f6fed97a15",
           "metaSha256": "305220076bd8a48eda1082e6c0c13501ca1112ee7a58df51ade98e9cfdb3b731",
           "lines": [
             1,
-            60
+            51
           ]
         },
         {
           "path": "Assets/BuildChecks/PlayerChecks.cs",
-          "sha256": "cc3e99481da64759df10f8fe4be60568a95a1624c8446597938e1cffc65c809b",
+          "sha256": "40660fde7ed8391b04c52e2fb0e955f264625cb96fb8e027f4d3ed28f5f05f96",
           "guid": "15c774b8d7c94f10b74a0e1072cc9021",
           "metaSha256": "f4d7a63fa5eb6825a13cd75dec84c40d9310d2e238c1409670085f45a1890206",
           "lines": [
             1,
-            101
+            87
           ]
         },
         {
@@ -1773,129 +1762,153 @@
             1,
             77
           ]
-        },
-        {
-          "path": "Assets/BuildChecks/FeastChecks.cs",
-          "sha256": "9b4378cbd435928ac58c776eb9bc5ca9fe53d2b63c6579a6edbf875dabf77cde",
-          "guid": "fb656c5c9c1940cc86c664b1bcb969be",
-          "metaSha256": "0f29dc40f8bec8267b4177896e305b78bbf0993b9ea16159bdf87a83dfbb0e76",
-          "lines": [
-            1,
-            172
-          ]
-        },
-        {
-          "path": "Assets/BuildChecks/CampaignMapChecks.cs",
-          "sha256": "ff9ab99f7f3c821f9ef470a72a806cd134e57f86a061d33c2899c76b5011be1c",
-          "guid": "f3991196b5e049cf8d421634ac0f554a",
-          "metaSha256": "e3a2394a5efb5b63f93978375b658203d5b88c3c550ec006b5b81442ce33ce33",
-          "lines": [
-            1,
-            40
-          ]
-        },
-        {
-          "path": "Assets/BuildChecks/CampaignEncounterChecks.cs",
-          "sha256": "1ba405f5ece9bc64e9c271b213a5cb8688b4329b5441e04b73a65bd7a5f74ef7",
-          "guid": "ba15b187fc5e4086b33f6a352ba5d1a5",
-          "metaSha256": "bb87a38a27b4eaf6ab797fd810fb6aca2365fde1e84c73ea9ae02cea8758d99b",
-          "lines": [
-            1,
-            85
-          ]
         }
       ]
     },
     {
-      "id": "five-cups-landscapes",
+      "id": "mycenae-landscapes",
       "creator": "Aegean Cities project",
-      "source": "Original terrain, elevation grids, roads, building sites and named approaches for the six Five Cups episodes.",
-      "permission": "Created for Aegean Cities from original grid designs.",
-      "revision": "five-cups-1",
-      "credit": "Aegean Cities credits",
-      "transformation": "Direct project source",
+      "source": "Eleven original landscapes and settlement layouts for the seven chapters of Mycenae.",
+      "permission": "Original project terrain and town plans.",
+      "revision": "mycenae-1",
+      "credit": "Aegean Cities",
+      "transformation": "Hand-planned settlement roads and terrain grids encoded for CityLand.",
       "dependencies": [
         "standalone-balance"
       ],
       "derivedOutputs": [],
       "members": [
         {
+          "path": "Assets/Resources/Landscapes/Amphipolis.json",
+          "sha256": "9e99ca7093ebf4c6e446ea927cd1ade4491a44c84387140fd6490014be0cf182",
+          "guid": "8719029e24dc5012b1d602b9fe57df9e",
+          "metaSha256": "d0acf9060661eeed1184b3cbebb2d003885e8d59bff7d643eff0334746c6244f"
+        },
+        {
+          "path": "Assets/Resources/Landscapes/Argos.json",
+          "sha256": "3b7764a3cd73a49db7b3a84b08fda65b0b150ad4fe7b22dc8ad149e272efc1da",
+          "guid": "ecb98408a6d75b54932751df942828d9",
+          "metaSha256": "ceb668132e0b180489f829e2af6dac159362a324ffd2741668b8b60e20924d69"
+        },
+        {
+          "path": "Assets/Resources/Landscapes/Athens.json",
+          "sha256": "c93913917b7ed2dcb8e946c17a329171ec78cea2ed1f5104ef9df66bdb56986e",
+          "guid": "51df0b8b5396578480d068513c4df3b8",
+          "metaSha256": "b31007763f19b18414a792f84147d2c66c079f107cbb9821838cfef898bd8b39"
+        },
+        {
+          "path": "Assets/Resources/Landscapes/Eretria.json",
+          "sha256": "dac1f535f97bfa54493618b519b8f861262c00bf07022a41b58b346f14273928",
+          "guid": "30d9c484a8ee52c2b84a135022c1dd11",
+          "metaSha256": "d99862b0efbc42477b44ff26c749c1264c221a68fec0bf1468918e0e273ea75b"
+        },
+        {
+          "path": "Assets/Resources/Landscapes/Iolcus.json",
+          "sha256": "542724ed0048a4afae029557a5c8f8ffdfb93bbb81afa5534c22a83633c46a54",
+          "guid": "9d1a779a282f5efe85fceb399c47d8c3",
+          "metaSha256": "aae592e0a0af87c072a263485340ce71a42aa18d2947eeac23757dfffaaa520c"
+        },
+        {
           "path": "Assets/Resources/Landscapes/Mycenae.json",
-          "sha256": "86437c3da47a6980b2c4429d3eddb65ed62286c8139c5ff0a89533d1d091327a",
+          "sha256": "d0d2d894f097478ed45e929ba319be0a6972583016c054817f31b71093d3e2a9",
           "guid": "c08ec7c83c774186a49d94a3d2770d30",
           "metaSha256": "9f20738452ae28723baa24a55f8af48c1cecabaddb8efc932498f3c73be4e199"
         },
         {
+          "path": "Assets/Resources/Landscapes/Olympia.json",
+          "sha256": "3eb98720df263099d9f0306e52c874d9e41014548507b1afaccc47e99bb5c860",
+          "guid": "3df6eaa0870d569189209841634996b8",
+          "metaSha256": "78cc4908d8711249161eb875c7c8820d8ff8e7fcc8169e65b8ab10e9a9caabd2"
+        },
+        {
+          "path": "Assets/Resources/Landscapes/Sparta.json",
+          "sha256": "29fef78cfed0ecb710418acdce431674775c64290adea2ea196686a9994ae309",
+          "guid": "fdeeef55b35e5f0dbcc757d073a8521e",
+          "metaSha256": "1bab09c770215326e083e0d2ea24e04bb8d365d11617ef79229822dd41763db8"
+        },
+        {
+          "path": "Assets/Resources/Landscapes/Thebes.json",
+          "sha256": "bd123c179754f9e5ef8bfe09236110ea577a8e1c739a95e83fb9c591ad207c2f",
+          "guid": "12c139cec29556f39dcc85b2fedcf853",
+          "metaSha256": "95b1d9ee25f3e122a23230b5b07eb5ce1f292aa06fc9878772be69ad03db9775"
+        },
+        {
           "path": "Assets/Resources/Landscapes/Tiryns.json",
-          "sha256": "efffa7163c34bab6319144044385f593fd9c81878e1fdc07f155b7c955c1d414",
+          "sha256": "f4b1ac8d419e817d070ab69d655ab14bf42261de5e81121db51a1ce4a87d8ff3",
           "guid": "3b989306e5924a38b407c374d234b6aa",
           "metaSha256": "a8e5219ad35c0f9efbbaa145d637e285b1ca04f07410cc238247bb936f2fbca8"
         },
         {
-          "path": "Assets/Resources/Landscapes/Pylos.json",
-          "sha256": "8eb1d43463e642a4853253f3e644e8bbdbae6cf2ea1d6f7db3b0bb3733b3a0f9",
-          "guid": "414377f3fe0243ed8df77e57788b8320",
-          "metaSha256": "d5491d866ccb4b6019ac3783cf28ca1d8ad8e6669dde65858be04b4d423480d6"
+          "path": "Assets/Resources/Landscapes/Troy.json",
+          "sha256": "8ac0453c1d0a7bb0cb8eb6b288d1ba2ee5a657d7eb19be29a5592ff17ed9ee0d",
+          "guid": "67cef62a57985018a099e093477f1614",
+          "metaSha256": "e52851b9e66f4a371c1a743165f3e5770cef24281d36c40584760a4429796595"
         },
         {
-          "path": "Assets/Resources/Landscapes/WatchCoast.json",
-          "sha256": "ea400379c92f5e3ff6c4d600dae15ea232ce104b6b3ba4654321c9320b956b0b",
-          "guid": "e08762d36c5f48938a6f0f0520b81947",
-          "metaSha256": "dfa5c7681e0e1ca3e10f2520e771ffd34df223ae46fdcd5edeaf1ed917589985"
+          "path": "Assets/Resources/Layouts/Amphipolis.json",
+          "sha256": "f02e8fd7b3bd7f4cd81743a411285717438700471195b9dc16872cd3093092f7",
+          "guid": "806b63bf56715e4ba7189f0a79cc2e3b",
+          "metaSha256": "078106db6d089dbbfe978c3cca6a19aea60787e5551f4329b571c1c78cca654e"
         },
         {
-          "path": "Assets/Resources/Landscapes/ArgolidPass.json",
-          "sha256": "35608e9a545fac482499ac35180898e354354eb58f6b3a381f0c79d5422f673d",
-          "guid": "e523e8738851472c8e0ccafbe20350be",
-          "metaSha256": "71370b681a17c3f05e2c3be23bfe7977707ae6ee081bc72f741f812e7b9d4281"
+          "path": "Assets/Resources/Layouts/Argos.json",
+          "sha256": "a88584e64c8815150f5400b04cb0108c1cc7a251636e8d1e2a1ec401915d589e",
+          "guid": "65ef049dccb95fb78170e969f69912dc",
+          "metaSha256": "182e7febc31420f975cdfb706cf35d69189dc991785d91d2feb7ec622f5b16de"
         },
         {
-          "path": "Assets/Resources/Layouts/FiveCups.json",
-          "sha256": "fcf4128755c1165e5b27fe3778b453945d15f422e7ceb3e9a181734ea4309969",
-          "guid": "65ce4604049f4cd3b3da5cf2b33cdb09",
-          "metaSha256": "83dee63a58eec1f9654e44309de6dd6c847567ed9cbc338f772f78c5ddb99fe0"
+          "path": "Assets/Resources/Layouts/Athens.json",
+          "sha256": "9f8b54c054aa419523c748e4b81804467120ec46cf92d1e29271d542057dba94",
+          "guid": "9f6b0c5e59a357a09c2743d563abf102",
+          "metaSha256": "4a24a8c71422ed3f0ffda12543122c2e5ff346ba3d95a1fa94d6bea1f43d4fdb"
         },
         {
-          "path": "Assets/Resources/Layouts/EmptyBerth.json",
-          "sha256": "51c22276f0dd2e4c6dc643c9612e5eaa1bb7ca8b9dc94f888971ade6a140d1de",
-          "guid": "e18b02ca094e4c89a0adfc419178803d",
-          "metaSha256": "b94b6ae7197b85314a0c8d84c4707fb3eff23ece381608d0bdb4e2bab8f4c26e"
+          "path": "Assets/Resources/Layouts/Eretria.json",
+          "sha256": "d35fce029a6f906c38ce5049ffc312d746ef53965deefa8563056ad9f760c13f",
+          "guid": "e53413c36c2e5afa85f7c9affe556d14",
+          "metaSha256": "19c5a5110175ec808db71be7e8f6f5964b4dcea4ca5b80b06a51e9650916c9d1"
         },
         {
-          "path": "Assets/Resources/Layouts/TwoSails.json",
-          "sha256": "54c0aa34b6992c9aad2ce4d0c357ab4711ca9492e3fe44dbf1879595e2d5a631",
-          "guid": "4bcf530ec83a48af8c7f025be1914133",
-          "metaSha256": "442d44475052df32d3219d3e9491f4c85c4139d18d413c37885886892163b3af"
+          "path": "Assets/Resources/Layouts/Iolcus.json",
+          "sha256": "79a2703442769cfc37ad5f42c99eb9d45621ab7e15722e365d3e4aec381c3d34",
+          "guid": "e9d730d444c850faa3f7b13f3e311e15",
+          "metaSha256": "e81752855ac17c52bf11e4e8ffda4395ac5424093c42a94b6b67b3fefaf14e26"
         },
         {
-          "path": "Assets/Resources/Layouts/LastCart.json",
-          "sha256": "c4db61454b1b6c686b5a11de7a57d8d263dd78b91b9f96bdc030ba8a0172904f",
-          "guid": "e08a46c802874f2d9ad822aac0c29ba3",
-          "metaSha256": "67f690c9c4f8c5b408369cc38647fce16c135eef3dbcc60d40e4b4d689d3e693"
+          "path": "Assets/Resources/Layouts/Mycenae.json",
+          "sha256": "a777a0fe0cec0247178e848dc2bf5f6198768219aa93eb746c7c1a7240c2c711",
+          "guid": "e5546689d3c15bfd91f1eaa11a5d1d02",
+          "metaSha256": "6b0657d2d677238abfccef45bb174c90692e4f95bc770c9ebd4dadd0953f144a"
         },
         {
-          "path": "Assets/Resources/Layouts/LionRoad.json",
-          "sha256": "8c7e4a89529cfb964e2c57a27fee3bebe12cb0027002bd4b600468084eaae093",
-          "guid": "c00a87d536044cb6b9c9c855cf0d7c09",
-          "metaSha256": "5636e2cc54613c0908d41c55287cea5c6447fc572e6f1212a5a346b192197ce3"
+          "path": "Assets/Resources/Layouts/Olympia.json",
+          "sha256": "3e184577f7f4e02be3b65bda499fe783fb6b59857723b99295ae1d7674d337f8",
+          "guid": "0ae009b3b6f05199a47d848497b50f23",
+          "metaSha256": "c15d6d1efc71c19003e3a1f6e022bfbac4c8cffc2f07240c1db9ad51b2ff534a"
         },
         {
-          "path": "Assets/Resources/Layouts/PlaceAtTheTable.json",
-          "sha256": "1e6d3841c9b9ad3fc9dec34000459ac46b3f85f3917f173e5794a2dc359982ed",
-          "guid": "3d037ad7dfb440fe8e61877cae5d6509",
-          "metaSha256": "e8764206bc4f6c319e541a999fe3b242cb9a7bcb69684fc52955bc350e2a376e"
+          "path": "Assets/Resources/Layouts/Sparta.json",
+          "sha256": "54189946144a39c9fde960f5a08a471fd7fd350341491ac032ca30fc49071ff5",
+          "guid": "18313fe1aa8652eabe0b08e3087efb1b",
+          "metaSha256": "b33161a71f0e90c5916a35149a7d7a55ccf181a0ed1dfbbdce3aa9c4fda8b719"
         },
         {
-          "path": "Assets/Resources/Layouts/FeastVillage.json",
-          "sha256": "fbaa909b139962c3172a929b0f91ef8c9b3e079cd06b151cffc35528aebe3e3d",
-          "guid": "04a0a614384a4658ba60ad786ddc894c",
-          "metaSha256": "b217e000bdafc93c9385f8e8a3c6761866c477ac949a758c172956df7eaf3685"
+          "path": "Assets/Resources/Layouts/Thebes.json",
+          "sha256": "329859f933bcd88f219c55f0bacb63961e74989f6263fbce6fcaf54a2689ab7d",
+          "guid": "27b797431be351928b6fb3993b1a48c1",
+          "metaSha256": "11dd2a487616752f927351f1681f0298c1269b4bfa5ad2378b26b588b13823df"
         },
         {
-          "path": "Assets/Resources/Layouts/PalaceVillage.json",
-          "sha256": "5fdc6613d2eca28f3137ca1b279b765aad10d00dbc4ea224e712706dad6f4517",
-          "guid": "8257ac7a91264989bf8b709d3eac3aa0",
-          "metaSha256": "bd9ac78329dab13fac61df9b4359f99368d3d98a92f157565b57c4ac50ef016b"
+          "path": "Assets/Resources/Layouts/Tiryns.json",
+          "sha256": "f091a55aac78279041f669c494b77c6ef87b24eb4d3a778ecf51badfc1cfaf23",
+          "guid": "446d7f788eb855ccaabe41165ddff095",
+          "metaSha256": "a5098bd9d369146a8fedad10b3032bfdaf3aa9315f9ed287a2e85a8acf878282"
+        },
+        {
+          "path": "Assets/Resources/Layouts/Troy.json",
+          "sha256": "a8cb9bfdcdf1cbaf8ab4272cbd8700695d7d1d6cae27384c22b3dda560099ef0",
+          "guid": "0720ca84e932558ba9e039d4700a0251",
+          "metaSha256": "1b2a0024196b635e554580844801eec91a5cc1e2011695046fa2a8201be15d5e"
         }
       ]
     },
@@ -1908,7 +1921,7 @@
       "revision": "five-cups-1",
       "transformation": "Painted mesh exports from corresponding editable Blender sources.",
       "dependencies": [
-        "five-cups-landscapes"
+        "mycenae-landscapes"
       ],
       "derivedOutputs": [
         "Assets/Resources/Creatures/Ketos.fbx",

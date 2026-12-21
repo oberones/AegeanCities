@@ -4,471 +4,112 @@ using System.Linq;
 using UnityEngine;
 
 public partial class CitySimulation {
+    EpisodeState Active => data.run.active;
+    CivilizationSequence Sequence => CampaignCatalogue.Current.sequence;
+    int DifficultyIndex => Array.IndexOf(Sequence.difficulties,data.difficulty);
+    public int MissionFare => Sequence.fares[DifficultyIndex];
+    public int TravelTicks => Sequence.travelTicks[DifficultyIndex];
+    public const int ReserveCargo = 2;
+    public const int ReserveSteps = 900;
+    public int LandingLimit => Sequence.landingTicks[DifficultyIndex] + (Active.reinforced ? ReserveSteps : 0);
+    public bool QuarryBlocked => Start.episode?.id=="cadmus" && !Active.fulfilled.Contains("serpent");
+    public EpisodeObjective CurrentGoal => Start.episode?.objectives.ElementAtOrDefault(Active.fulfilled.Count);
+    public bool Alternate(EpisodeObjective goal) => goal.condition=="branch" &&
+        !data.run.outcomes.Any(o=>o.choice==goal.decision);
+    public string OrderLabel(EpisodeObjective goal) => Alternate(goal) ? goal.alternateLabel : goal.label;
+    public string OrderGood(EpisodeObjective goal) => Alternate(goal) ? goal.alternateGood : goal.good;
+    public string OrderHint(EpisodeObjective goal) => Alternate(goal) ? goal.alternateRemedy : goal.remedy;
+    bool IsFixedPlot(Site site) => site!=null && Start.episode!=null &&
+        (site.rule.episodeOnly || site.key=="trade" || site.key=="granary" || site.key=="store") &&
+        Start.layout.sites.Any(p=>p.x==site.x && p.z==site.z && p.key==site.key);
+
+    public int ProgressFor(EpisodeObjective goal) {
+        bool Staffed(Site s) => s.net>=0 && (JobsNeeded(s)==0 || s.workers>0);
+        switch (goal.condition) {
+            case "population": return Population;
+            case "building": return data.sites.Count(s=>s.key==goal.target && Staffed(s));
+            case "sanctuary": return data.sites.Where(s=>IsSanctuary(s.key) && Staffed(s)).Select(s=>God(s.key)).Distinct().Count();
+            case "choice": return 1;
+            default: return data.goods[Array.IndexOf(Goods,OrderGood(goal))];
+        }
+    }
+
+    public static bool LocalGoal(EpisodeObjective goal) => goal.condition=="population" ||
+        goal.condition=="building" || goal.condition=="sanctuary";
+
+    public string OrderBlock(EpisodeObjective goal) {
+        if (goal==null || goal!=CurrentGoal || data.run.lifecycle!="active") return "Order closed";
+        if (Active.remaining>0) return "Under way";
+        if (goal.condition=="choice" || LocalGoal(goal)) return "";
+        if (ProgressFor(goal)<goal.quantity) return "Need "+(goal.quantity-ProgressFor(goal))+" more "+OrderGood(goal);
+        if (goal.condition=="sail") return "";
+        if (data.coins<MissionFare) return "Raise "+(MissionFare-data.coins)+" more drachmas";
+        if (!data.sites.Any(s=>s.key=="trade" && s.net>=0 && s.workers>0)) return "Staff a connected trading post";
+        return "";
+    }
+
+    public bool Dispatch(string id,bool alternative=false) {
+        var goal = CurrentGoal;
+        if (goal==null || goal.id!=id || LocalGoal(goal) || OrderBlock(goal)!="") return false;
+        if (goal.condition=="choice") {
+            Active.choice = alternative ? goal.alternative : goal.decision;
+            CompleteOrder(goal);
+        } else if (goal.condition=="sail") {
+            if (alternative && ProgressFor(goal)<goal.quantity+ReserveCargo) return false;
+            Active.reinforced=alternative;
+            CompleteOrder(goal);
+        } else {
+            Withdraw(Array.IndexOf(Goods,OrderGood(goal)),goal.quantity);
+            data.coins-=MissionFare;
+            Active.remaining=TravelTicks;
+        }
+        return true;
+    }
+
+    void CompleteOrder(EpisodeObjective goal) {
+        Active.fulfilled.Add(goal.id);
+        if (goal.condition=="import") {
+            // Only the named Cretan ship grants the route and cargo. General purchases give no credit.
+            data.goods[4]+=4;
+            data.goods[9]+=4;
+            RefreshStorage();
+        }
+        News=goal.result;
+        sound?.Invoke(CityCue.Inspect);
+    }
+
     void StepEpisode() {
-        var run = data.run;
-        if (run.lifecycle != "active") return;
-        var active = run.active;
-        active.elapsed++;
-        foreach (var e in Start.episode.events) {
-            if (e.trigger != "clock" || EventTick(e) > active.elapsed || active.events.Contains(e.id)) continue;
-            active.events.Add(e.id);
-            if (!string.IsNullOrEmpty(e.corridor)) SetCorridorClosed(e.corridor,e.effect != "open");
-            News = e.sign;
-            if (e.id=="wind-turn" && string.IsNullOrEmpty(active.choices.departure)) {
-                active.failure="The evening wind turned before the relief ship left Tiryns.";
-                run.lifecycle="failed"; News=active.failure; return;
-            }
-        }
-        if (Start.episode.id=="place-at-table" && active.elapsed==Start.episode.objectives[0].endTick) ResolveWinter();
-        foreach (var goal in Start.episode.objectives) {
-            int deadline = goal.id=="escape" ? EpisodeBalance.escapeDeadline : goal.endTick;
-            if (deadline > 0 && active.elapsed >= deadline && !active.fulfilled.Contains(goal.id)) {
-                run.lifecycle = "failed";
-                News = active.failure = goal.loss;
-                return;
-            }
-        }
-        if (Start.episode.id=="two-sails" && active.events.Contains("landing") && active.elapsed<=720 &&
-            active.watchCrew<EpisodeBalance.watchCrew && --active.integrity<=0) {
-            run.lifecycle="failed"; News=active.failure="The landing watch fell before the turning tide."; return;
-        }
-        if (Start.episode.id=="lion-road" && active.creature=="lured" && active.elapsed>=active.lureUntil) {
-            active.creature="at the spring"; SetCorridorClosed("goat-track",true);
-            News="The lion has finished feeding. Staff the ridge to bring any remaining travelers through.";
-        }
-        foreach (var order in active.orders) AdvanceOrder(order);
-        ResolveStory();
-        foreach (var goal in Start.episode.objectives) {
-            if (goal.condition != "receipt" || active.fulfilled.Contains(goal.id) || active.elapsed < goal.startTick) continue;
-            if (goal.recipients.All(id => active.receipts.Where(r => r.recipient == id && r.cargo == goal.good &&
-                r.tick >= goal.startTick && active.orders.Any(o => o.id == r.orderId && goal.sources.Contains(o.source)))
-                .Sum(r => (long)r.quantity) >= goal.quantity)) {
-                active.fulfilled.Add(goal.id);
-                if (goal.payment>0) {
-                    data.coins+=goal.payment;
-                    News="Iasos received the "+goal.good.ToLowerInvariant()+" order and paid "+goal.payment+" dr.";
-                }
-            }
+        if (data.run.lifecycle!="active") return;
+        var goal=CurrentGoal;
+        if (goal==null) return;
+        Active.elapsed++;
+        if (Active.remaining>0) {
+            if (--Active.remaining==0) CompleteOrder(goal);
+        } else if (LocalGoal(goal) && ProgressFor(goal)>=goal.quantity) CompleteOrder(goal);
+        if (Start.episode.landing && Active.elapsed>=LandingLimit && CurrentGoal!=null) {
+            data.run.lifecycle="failed";
+            Active.failure="The supply fleet sailed before we could finish. Unfinished order: "+OrderLabel(CurrentGoal)+".";
         }
     }
 
     void ValidateEpisodeState() {
-        var run = data.run;
-        var e = Start.episode;
-        CampaignCatalogue.Require(run != null && !string.IsNullOrEmpty(run.sequenceId) && data.layoutId == e.layoutId &&
-            run.episodeId == e.id && run.campaignId == e.campaignId && run.difficulty == data.difficulty &&
-            new[] { "active","result","failed","ending" }.Contains(run.lifecycle),"Episode identity");
-        var state = run.active;
-        CampaignCatalogue.Require(state != null && state.elapsed >= 0 && state.orders != null && state.receipts != null &&
-            state.events.Distinct().Count() == state.events.Count && state.events.All(id => e.events.Any(ev => ev.id == id)) &&
-            state.closed.Distinct().Count() == state.closed.Count && state.closed.All(id => Start.layout.corridors.Any(c => c.id == id)) &&
-            state.fulfilled.Distinct().Count() == state.fulfilled.Count && state.fulfilled.All(id => e.objectives.Any(g => g.id == id)) &&
-            state.orders.Select(o => o.id).Distinct().Count() == state.orders.Count &&
-            state.receipts.Select(r => r.orderId).Distinct().Count() == state.receipts.Count,"Episode clock, events and orders");
-        void Check(bool valid,string detail) => CampaignCatalogue.Require(valid,"Episode save: "+detail);
-        Check(state.stocks!=null && state.stocks.All(b=>b!=null && FindPlace(b.place)!=null && !string.IsNullOrEmpty(b.cargo) && b.quantity>=0) &&
-            state.stocks.Select(b=>(b.place,b.cargo)).Distinct().Count()==state.stocks.Count,"local stores");
-        Check(state.fedCrews!=null && state.fedCrews.Distinct().Count()==state.fedCrews.Count &&
-            state.fedCrews.All(id=>(id=="crew-one" || id=="crew-two") && state.receipts.Any(r=>r.orderId==id && r.recipient=="cove")),"crew meal receipts");
-        Check(state.assignedWorkers>=0 && state.assignedWorkers<=12 && state.watchCrew>=0 && state.watchCrew<=state.assignedWorkers &&
-            state.integrity>=0 && state.integrity<=120,"watch workers and integrity");
-        if (e.id=="two-sails") {
-            long supplied=state.receipts.Where(r=>r.recipient=="cove" && (r.cargo=="Relief grain" || r.cargo=="Wheat")).Sum(r=>(long)r.quantity);
-            Check(supplied==StoryStock("cove","Crew food")+(long)state.fedCrews.Count*EpisodeBalance.crewRation,"cove ration balance");
-        }
-        Check(state.events.All(id=> {
-            var ev=e.events.First(x=>x.id==id);
-            return ev.trigger!="clock" || EventTick(ev)<=state.elapsed;
-        }),"future clock event");
-        Check(state.assignments!=null && state.assignments.All(b=>b!=null && land.Contains(b.x,b.z) &&
-            Start.layout.expansion.Any(p=>p.id==b.place && p.key==b.key)) &&
-            state.assignments.Select(b=>(b.x,b.z)).Distinct().Count()==state.assignments.Count &&
-            state.assignments.Select(b=>b.place).Distinct().Count()==state.assignments.Count,"winter addresses");
-        if (IsFeast) {
-            bool priorDelivered=true;
-            foreach (var goal in e.objectives) {
-                int packed=state.orders.Where(o=>o.cargo==goal.good).Sum(o=>o.quantity);
-                int received=FeastReceived(goal);
-                Check(packed<=goal.quantity && (priorDelivered || packed==0) &&
-                    state.fulfilled.Contains(goal.id)==(received==goal.quantity),"feast commission "+goal.id);
-                priorDelivered=received==goal.quantity;
-            }
-            Check(state.orders.All(o=>o.source=="grain" && o.destination=="court" &&
-                e.objectives.Any(g=>g.good==o.cargo)) && state.orders.Count(o=>o.phase!="delivered")<=1,"feast carts");
-            Check(state.feastHousingTier>=0 && state.feastHousingTier<=2,"feast housing unlocks");
-            Check(StoryStock("court","Bronze cups")==FeastReceived(e.objectives.Last()),"cups at the table");
-        }
-        if (e.id=="empty-berth") {
-            var ship=state.orders.FirstOrDefault(o=>o.id=="relief-voyage");
-            Check(ship==null ? string.IsNullOrEmpty(state.choices.relief) && string.IsNullOrEmpty(state.choices.departure) :
-                ship.source==state.choices.departure && ship.destination=="landing" && ship.mode=="water" &&
-                (ship.cargo=="Relief grain" ? state.choices.relief=="grain" : ship.cargo=="Bronze tools" && state.choices.relief=="tools"),"relief commitment");
-        }
-        if (e.id=="last-cart") {
-            var cart=state.orders.FirstOrDefault(o=>o.id=="last-cart");
-            Check(cart==null ? string.IsNullOrEmpty(state.choices.cart) :
-                cart.cargo==(state.choices.cart=="seed"?"Seed jars":"Millstones") && (state.choices.cart=="seed" || state.choices.cart=="millstones"),"last cart commitment");
-        }
-        foreach (var o in state.orders) {
-            CampaignCatalogue.Require(!string.IsNullOrEmpty(o.id) && !string.IsNullOrEmpty(o.actor) && o.quantity > 0 &&
-                FindPlace(o.source) != null && FindPlace(o.destination) != null && (o.mode == "road" || o.mode == "water") &&
-                new[]{"traveling","blocked","staged","delivered"}.Contains(o.phase) && o.route != null &&
-                o.index >= 0 && o.index < o.route.Count && o.ticksPerCell > 0 && o.travelTicks >= 0 &&
-                o.travelTicks < o.ticksPerCell && o.route.All(i => i >= 0 && i < grid.Length), "Episode traveler");
-            for (int i=1;i<o.route.Count;i++) {
-                int a=o.route[i-1], b=o.route[i];
-                CampaignCatalogue.Require(Math.Abs(a%land.width-b%land.width)+Math.Abs(a/land.width-b/land.width)==1,"Traveler route");
-            }
-            var receipt = state.receipts.FirstOrDefault(r => r.orderId == o.id);
-            CampaignCatalogue.Require((receipt != null) == (o.phase == "delivered") && (receipt == null ||
-                receipt.recipient == o.destination && receipt.quantity == o.quantity && receipt.cargo == o.cargo &&
-                receipt.tick >= 0 && receipt.tick <= state.elapsed),"Episode delivery receipt");
-        }
-        CampaignCatalogue.Require(state.receipts.All(r => state.orders.Any(o => o.id == r.orderId)),"Unknown receipt order");
-    }
-
-    public EpisodeDifficulty EpisodeBalance => CampaignCatalogue.Current.sequence.balance.First(b => b.id==data.difficulty);
-    EpisodeState Active => data.run.active;
-    public int StoryStock(string place,string cargo) => Active.stocks.FirstOrDefault(b=>b.place==place && b.cargo==cargo)?.quantity ?? 0;
-    void AddStock(string place,string cargo,int delta) {
-        var batch=Active.stocks.FirstOrDefault(b=>b.place==place && b.cargo==cargo);
-        if (batch==null) { batch=new EpisodeBatch { place=place,cargo=cargo }; Active.stocks.Add(batch); }
-        CampaignCatalogue.Require((long)batch.quantity+delta>=0 && (long)batch.quantity+delta<=int.MaxValue,"Local stock "+place);
-        batch.quantity+=delta;
-    }
-    bool Explain(string reason) { News=reason; return false; }
-    bool DoneOrder(string id) => Active.receipts.Any(r=>r.orderId==id);
-    void CreditObjective(string id) { if (!Active.fulfilled.Contains(id)) Active.fulfilled.Add(id); }
-    public int EventTick(EpisodeEvent e) {
-        if (e.id=="sight") return Math.Max(1,300-EpisodeBalance.warningTicks*(Active.beacon?2:1));
-        return e.tick;
-    }
-
-    void FoundStory() {
-        switch (Start.episode.id) {
-            case "five-cups": Active.vow="offered"; Active.feastHousingStarted=true; break;
-            case "empty-berth":
-                AddStock("grain","Relief grain",EpisodeBalance.foodReserve);
-                AddStock("tools","Bronze tools",1);
-                AddStock("customs","Offering oil",2);
-                AddStock("customs","Palace jars",2);
-                DispatchEpisodeOrder("palace-jars","customs porter","customs","gate","Palace jars",2);
-                Active.vow="offered"; Active.creature="wake";
-                break;
-            case "two-sails":
-                Active.beacon=data.run.entry.relief=="tools";
-                if (!Active.beacon) AddStock("granary","Relief grain",EpisodeBalance.foodReserve);
-                Active.integrity=120; break;
-            case "last-cart":
-                AddStock("yard","Seed jars",1); AddStock("yard","Millstones",1);
-                Active.lamps=data.run.entry.hera=="honored";
-                SetCorridorClosed("burning-yard",true);
-                SetCorridorClosed("service-lane",!Active.lamps); break;
-            case "lion-road":
-                AddStock("flock",CartGood,1); AddStock("flock","Goats",3);
-                SetCorridorClosed("goat-track",true); SetCorridorClosed("dry-ridge",true);
-                Active.creature="scattered flock"; break;
-            case "place-at-table":
-                AddStock(ArrivalGate,"Winter grain",8);
-                AddStock(ArrivalGate,"Arrival ration",1);
-                AddStock(ArrivalGate,CartGood,1);
-                SetCorridorClosed("upper-road",true);
-                break;
-        }
-    }
-    string CartGood => data.run.entry.cart=="seed" ? "Seed jars" : "Millstones";
-    string ArrivalGate => data.run.entry.departure=="beach" ? "beach" : "quay";
-
-    public bool StoryAction(string action,string target="") {
-        if (Start.episode==null || data.run.lifecycle!="active") return false;
-        switch (Start.episode.id) {
-            case "empty-berth": return HarborAction(action,target);
-            case "two-sails": return CoastAction(action,target);
-            case "last-cart": return EscapeAction(action,target);
-            case "lion-road": return PassAction(action,target);
-            case "place-at-table": return WinterAction(action,target);
-            default: return false;
-        }
-    }
-
-    void ResolveStory() {
-        switch (Start.episode.id) {
-            case "empty-berth":
-                if (DoneOrder("relief-voyage")) CreditObjective("relief-arrival");
-                break;
-            case "two-sails":
-                foreach (var crew in new[]{"crew-one","crew-two"}) {
-                    int ration=EpisodeBalance.crewRation;
-                    if (DoneOrder(crew) && !Active.fedCrews.Contains(crew) && StoryStock("cove","Crew food")>=ration) {
-                        AddStock("cove","Crew food",-ration);
-                        Active.fedCrews.Add(crew);
-                    }
-                }
-                if (Active.fedCrews.Count==2) CreditObjective("rescue");
-                if (Active.events.Contains("tide") && Active.integrity>0) CreditObjective("hold");
-                break;
-            case "last-cart":
-                if (DoneOrder("millers") && DoneOrder("keepers") && DoneOrder("last-cart")) CreditObjective("escape");
-                break;
-            case "lion-road":
-                if (new[]{"keepers","millers","inheritance","meal"}.All(DoneOrder)) CreditObjective("camp");
-                break;
-            case "place-at-table": ResolveWinter(); break;
-        }
-    }
-
-    bool HarborAction(string action,string target) {
-        if (action=="pledge" || action=="oil" || action=="sell-oil") return HarborVow(action);
-        if (target!="quay" && target!="beach") return false;
-        if (target=="quay" && Active.vow!="safe" && Active.vow!="restored") return Explain("The pilot needs a safe inner channel or the outer beach.");
-        if (action=="sail") {
-            var haul=Active.receipts.FirstOrDefault(r=>r.orderId=="quay-haul" && r.recipient==target);
-            if (haul==null) return Explain("Bring the selected load to this departure first.");
-            if (data.coins<EpisodeBalance.shipmentCost) return Explain("The pilot needs "+EpisodeBalance.shipmentCost+" drachmas for the crossing.");
-            if (!DispatchEpisodeOrder("relief-voyage","relief ship",target,"landing",haul.cargo,haul.quantity,"water")) return false;
-            data.coins-=EpisodeBalance.shipmentCost;
-            Active.choices.relief=haul.cargo=="Relief grain"?"grain":"tools";
-            Active.choices.departure=target;
-            return true;
-        }
-        if (action!="haul-grain" && action!="haul-tools") return false;
-        bool grain=action=="haul-grain";
-        return DispatchEpisodeOrder("quay-haul","quay carter",grain?"grain":"tools",target,
-            grain?"Relief grain":"Bronze tools",grain?EpisodeBalance.foodReserve:1);
-    }
-
-    bool CoastAction(string action,string target) {
-        switch (action) {
-            case "repair":
-                if (Active.beacon || data.coins<45 || PlaceSite(FindPlace("beacon"))?.workers<=0) return Explain("Staff the beacon and spend 45 drachmas on repairs.");
-                data.coins-=45; Active.beacon=true; return true;
-            case "watch":
-                if (Active.watchCrew>0 || !Active.beacon || AvailableLoads(0,null)<1 || !AssignStoryWorkers(EpisodeBalance.watchCrew)) return Explain("Repair the beacon and assign its watch crew.");
-                Withdraw(0,1); Active.watchCrew=EpisodeBalance.watchCrew; return true;
-            case "rescue":
-                return (target=="crew-one" || target=="crew-two") && DispatchEpisodeOrder(target,target,target,"cove","",1,"water");
-            case "one-ration":
-            case "cove-food":
-                int needed=(action=="one-ration"?1:2)*EpisodeBalance.crewRation;
-                string cargo=StoryStock("granary","Relief grain")>=needed ? "Relief grain" : "Wheat";
-                return DispatchEpisodeOrder("cove-provisions-"+Active.orders.Count,"cove porter","granary","cove",cargo,needed);
-            default: return false;
-        }
-    }
-
-    bool EscapeAction(string action,string target) {
-        if (action=="scout") {
-            if (Active.lamps || Active.scouted || data.coins<20) return false;
-            data.coins-=20; Active.scouted=true; return SetCorridorClosed("service-lane",false);
-        }
-        if (target!="staging" && target!="exit") return false;
-        bool first=!Active.orders.Any(o=>o.id=="millers" || o.id=="keepers");
-        if (action=="keepers" && first && !Active.scouted) {
-            Active.lamps=true; SetCorridorClosed("service-lane",false);
-        }
-        if (action=="millers" || action=="keepers") {
-            if (Active.orders.Any(o=>o.id==action)) return RedirectEpisodeOrder(action,target);
-            // A miller can start for the staging yard while the carter scouts.
-            return DispatchEpisodeOrder(action,action,action,target,"",1);
-        }
-        if (action!="cart-seed" && action!="cart-millstones") return false;
-        if (Active.orders.Any(o=>o.id=="last-cart")) return RedirectEpisodeOrder("last-cart",target);
-        bool seed=action=="cart-seed";
-        if (!DispatchEpisodeOrder("last-cart","last carter","yard",target,seed?"Seed jars":"Millstones",1)) return false;
-        Active.choices.cart=seed?"seed":"millstones"; return true;
-    }
-
-    bool PassAction(string action,string target) {
-        if (action=="ridge") {
-            if (Active.ridge || Active.creature=="lured" || !AssignStoryWorkers(2)) return Explain("Assign two workers to the ridge relay.");
-            if (Withdraw(0,1)<1) { ReleaseStoryWorkers(2); return Explain("The water stop crew needs one load of wheat."); }
-            Active.ridge=true; return SetCorridorClosed("dry-ridge",false);
-        }
-        if (action=="lure") {
-            if (Active.ridge || StoryStock("flock","Goats")<2) return false;
-            AddStock("flock","Goats",-2); Active.creature="lured"; Active.lureUntil=Active.elapsed+900; return SetCorridorClosed("goat-track",false);
-        }
-        if (target!="camp" || !Active.ridge && Active.creature!="lured") return false;
-        if (action=="meal") return DispatchEpisodeOrder(action,"provision carter","provisions",target,"Wheat",2);
-        if (action=="inheritance") return DispatchEpisodeOrder(action,"inheritance carter","flock",target,CartGood,1);
-        return (action=="millers" || action=="keepers") && DispatchEpisodeOrder(action,action,action,target,"",1);
-    }
-
-    public string DescribePlace(CampaignPlace place) {
-        var active=Active;
-        var approaches=Start.layout.corridors.Where(c=>c.cells.Any(p=>p.x==place.gate.x && p.y==place.gate.y));
-        string closed=string.Join(", ",approaches.Where(c=>active.closed.Contains(c.id)).Select(c=>c.id));
-        if (closed.Length>0) return "Closed route · "+closed+". "+Start.episode.objectives[0].remedy;
-        if (IsFeast && place.id=="grain") return FeastAvailable("Wheat")+" wheat · "+FeastAvailable("Mutton")+" mutton · "+
-            FeastAvailable("Bronze cups")+" bronze cups ready for collection.";
-        if (IsFeast && place.id=="court") return StoryStock("court","Bronze cups")+"/5 bronze cups at the table. "+(FeastOrder?.label ?? "All five guests can drink.");
-        if (place.id=="cove")
-            return active.receipts.Count(r=>r.recipient=="cove" && r.cargo=="")+"/2 crews ashore · "+active.fedCrews.Count+
-                "/2 fed. "+StoryStock("cove","Crew food")+" loads at the cove. Each crew needs "+EpisodeBalance.crewRation+".";
-        if (Start.episode.id=="place-at-table") {
-            var batches=active.stocks.Where(b=>b.place==place.id && b.quantity>0).Select(b=>b.quantity+" "+b.cargo).ToArray();
-            if (batches.Length>0) return string.Join(", ",batches)+". "+(PlaceSite(place) is Site store ? store.workers+" workers assigned." : "Ready to dispatch.");
-        }
-        var goal=Start.episode.objectives.FirstOrDefault(g=>g.recipients.Contains(place.id));
-        var delivery=active.orders.LastOrDefault(o=>o.destination==place.id);
-        if (goal!=null && goal.condition=="receipt") {
-            int credited=active.receipts.Where(r=>r.recipient==place.id && r.cargo==goal.good).Sum(r=>r.quantity);
-            return credited+"/"+goal.quantity+" "+goal.unit+". "+(delivery?.phase=="blocked" ? goal.remedy : delivery?.kitchen ?? goal.remedy);
-        }
-        if (delivery!=null) return delivery.actor+" · "+delivery.quantity+" "+delivery.cargo+" · "+delivery.phase+".";
-        if (place.id=="quay" && Start.episode.id=="empty-berth")
-            return Active.vow=="safe" || Active.vow=="restored" ? "Safe passage to Doro’s coast." : "The kētos circles the channel. Offer oil or take the beach road.";
-        if (place.id=="watch") return "Watch strength "+active.integrity+"/120. "+Math.Max(0,720-active.elapsed)+" steps to the tide.";
-        if (place.plot!="" && Start.layout.expansion.Any(p=>p.id==place.plot)) {
-            var plot=Start.layout.expansion.First(p=>p.id==place.plot);
-            return PlaceSite(place)==null?"Build "+rules[plot.key].label+" here at "+plot.x+", "+plot.z+".":"Connected "+rules[plot.key].label+".";
-        }
-        return goal?.remedy ?? "Road entrance at "+place.gate.x+", "+place.gate.y+".";
-    }
-
-    public string NamedSite(Site site) => Start.episode?.layout.places.FirstOrDefault(p => PlaceSite(p) == site)?.name;
-
-    public bool IsFeast => Start.episode?.id=="five-cups";
-    public EpisodeObjective FeastOrder => IsFeast ? Start.episode.objectives.FirstOrDefault(g=>!Active.fulfilled.Contains(g.id)) : null;
-    public int FeastReceived(EpisodeObjective goal) => Active.receipts.Where(r=>r.recipient=="court" && r.cargo==goal.good).Sum(r=>r.quantity);
-    public Site FeastGranary => stores.FirstOrDefault(s=>s.key=="granary");
-
-    // Retain stock and earned industries when reopening the previous Five Cups opening.
-    void RestoreFeastHousing() {
-        if (Active.feastHousingStarted) return;
-        var shelf=FeastGranary;
-        if (shelf!=null) {
-            shelf.feastMutton=StoryStock("grain","Mutton");
-            shelf.feastCups=StoryStock("grain","Bronze cups");
-            Active.stocks.RemoveAll(b=>b.place=="grain" && (b.cargo=="Mutton" || b.cargo=="Bronze cups"));
-        }
-        int built=data.sites.Max(s=>FeastBuildingTier(s.key));
-        int paid=Active.fulfilled.Contains("feast-mutton")?2:Active.fulfilled.Contains("feast-wheat")?1:0;
-        Active.feastHousingTier=Math.Max(built,paid);
-        Active.feastHousingStarted=true;
-    }
-
-    static int FeastBuildingTier(string key) {
-        switch (key) {
-            case "pasture": case "sheep": return 1;
-            case "store": case "bronze": case "sculpture": return 2;
-            default: return 0;
-        }
-    }
-
-    public const int FeastBronzePopulation=125;
-    public bool HasPalaceCompound => IsFeast && Start.layoutId=="PalaceVillage";
-
-    public int FeastHouseholds(int level) {
-        return Start.layout.sites.Count(p=>p.key=="house" && At(p.x,p.z) is Site home &&
-            home.key=="house" && home.people>0 && home.level>=level);
-    }
-
-    void UpdateFeastHousing() {
-        int next=Active.feastHousingTier+1;
-        if (next>2 || (next==2 && HasPalaceCompound && Population<FeastBronzePopulation) || FeastHouseholds(next)<3) return;
-        Active.feastHousingTier=next;
-        News=next==1 ? "Three households live in shacks. Sheep pasture and the shepherd’s shed are available."
-            : "The town can now support a foundry, a bronze storehouse and a cup workshop.";
-    }
-
-    bool FeastHomeCanGrow(Site home) {
-        if (home.people==0 || home.food==0 || home.water==0 || home.feastFoodMarket<=0) return false;
-        int tile=home.feastFoodMarket-1;
-        var market=grid[tile];
-        if (market?.key!="market" || !(market.workers>0 && market.net==home.net && (market.vendors&1)!=0)) return false;
-        return home.level==0 || market.feastMuttonStocked;
-    }
-
-    void StockFeastAgora(Site market) {
-        if (market.feastMuttonStocked || (market.vendors&1)==0 || market.workers==0 || market.net<0) return;
-        var granary=FeastShelf(market.net,"Mutton");
-        if (granary==null || granary.feastMutton==0) return;
-        granary.feastMutton--;
-        market.feastMuttonStocked=true;
-        News="Mutton has reached the agora. The shacks it supplies can now become hovels.";
-    }
-
-    static int FeastStock(Site shelf,string cargo) {
-        return cargo=="Wheat" ? shelf.stored[0] : cargo=="Mutton" ? shelf.feastMutton : shelf.feastCups;
-    }
-
-    // A cart loads at one staffed granary on the recipient's road network.
-    Site FeastShelf(int network,string cargo) {
-        Site best=null;
-        foreach (var shelf in stores) {
-            if (shelf.key!="granary" || shelf.net!=network || !CanDeliverTo(shelf,network)) continue;
-            if (best==null || FeastStock(shelf,cargo)>FeastStock(best,cargo)) best=shelf;
-        }
-        return best;
-    }
-
-    Site PalaceShelf(string cargo) => FeastShelf(PlaceSite(FindPlace("court"))?.net ?? -1,cargo);
-    public int FeastAvailable(string cargo) {
-        var shelf=PalaceShelf(cargo);
-        return shelf==null ? 0 : FeastStock(shelf,cargo);
-    }
-    public bool FeastCartMoving => Active.orders.Any(o=>o.actor=="feast carter" && o.phase!="delivered");
-
-    bool FeastBatchReady(string cargo,Site shelf) {
-        var commission=Start.episode.objectives.First(g=>g.good==cargo);
-        int packed=Active.orders.Where(o=>o.cargo==cargo).Sum(o=>o.quantity);
-        int remaining=commission.quantity-packed;
-        // A fed palace can still leave an agora waiting for its first mutton.
-        if (cargo=="Mutton") remaining=Math.Max(1,remaining);
-        return FeastStock(shelf,cargo)>=remaining;
-    }
-
-    public bool ReserveFeastWheat() {
-        if (!IsFeast || data.run.lifecycle!="active" || Active.vow!="promised" || Active.feastReserved) return false;
-        var shelf=PalaceShelf("Wheat");
-        if (shelf==null || !LoadEpisodeCargo(FindPlace("grain"),"Wheat",5,shelf)) return Explain("Bring five wheat loads to the staffed feast granary first.");
-        Active.feastReserved=true;
-        News="One wheat load is set aside for each invited household.";
-        return true;
-    }
-
-    public bool SendFeastCart() {
-        var goal=FeastOrder;
-        if (goal==null || data.run.lifecycle!="active" || FeastCartMoving) return false;
-        var shelf=PalaceShelf(goal.good);
-        if (shelf==null || shelf.net<0 || shelf.workers==0) return Explain("Staff the feast granary and connect it to the Lion Gate.");
-        int quantity=Math.Min(FeastStock(shelf,goal.good),goal.quantity-FeastReceived(goal));
-        if (quantity<=0) return Explain("The granary has no "+goal.good.ToLowerInvariant()+" ready to send.");
-        if (!DispatchLoadedOrder(goal.id+"-"+Active.orders.Count,"feast carter","grain","court",goal.good,quantity,"road",shelf)) return false;
-        if (goal.good=="Wheat") ResolveFeastDeparture();
-        News=quantity+" "+goal.good.ToLowerInvariant()+" on the road to the feast.";
-        return true;
-    }
-
-    public string FeastWorkStatus(Site site) {
-        bool sheep=site.key=="sheep";
-        string cargo=sheep?"Mutton":"Bronze cups";
-        var shelf=FeastShelf(site.net,cargo);
-        if (shelf==null) return "Needs staffed granary";
-        if (site.workers==0) return "Needs workers";
-        if (FeastBatchReady(cargo,shelf)) return "Feast order produced";
-        if (sheep && !Nearby(site,"pasture",8)) return "Needs pasture";
-        if (!sheep && !HasBronze(site)) return "Needs stored bronze";
-        int months=(int)Math.Ceiling(((sheep?3:4)-site.progress)*JobsNeeded(site)/site.workers);
-        return months+" city months";
-    }
-
-    // These two workshops pack their feast orders at the connected granary.
-    void WorkFeastOrder(Site site,float labor) {
-        bool sheep=site.key=="sheep";
-        string cargo=sheep?"Mutton":"Bronze cups";
-        var shelf=FeastShelf(site.net,cargo);
-        if (shelf==null || FeastBatchReady(cargo,shelf)) return;
-        if (sheep ? !Nearby(site,"pasture",8) : !HasBronze(site)) return;
-        site.progress+=labor;
-        int months=sheep?3:4;
-        if (site.progress<months) return;
-        if (!sheep && Withdraw(6,1,site.net)!=1) return;
-        site.progress-=months;
-        if (sheep) shelf.feastMutton++;
-        else shelf.feastCups++;
-        News=site.rule.label+" delivered "+(sheep?"mutton":"a bronze cup")+" to the feast granary.";
+        var goals=Start.episode.objectives;
+        var run=data.run;
+        bool finished=run.lifecycle=="result" || run.lifecycle=="ending";
+        CampaignCatalogue.Require(Active.elapsed>=0 && Active.remaining>=0 && Active.remaining<=TravelTicks &&
+            goals.Take(Active.fulfilled.Count).Select(g=>g.id).SequenceEqual(Active.fulfilled) &&
+            (finished ? CurrentGoal==null : CurrentGoal!=null || run.lifecycle=="active") &&
+            (Active.remaining==0 || CurrentGoal!=null && !LocalGoal(CurrentGoal) &&
+                CurrentGoal.condition!="choice" && CurrentGoal.condition!="sail"),"Episode progress");
+        if (Active.reinforced && !Start.episode.landing)
+            CampaignCatalogue.Require(CurrentGoal==null && goals.Last().condition=="sail","Supply reserve");
+        if (run.lifecycle=="failed")
+            CampaignCatalogue.Require(Active.elapsed>=LandingLimit && CurrentGoal!=null,"Landing deadline");
+        if (finished)
+            CampaignCatalogue.Require(run.outcomes.Last().choice==Active.choice,"Recorded verdict");
+        var choice=goals.Take(Active.fulfilled.Count).FirstOrDefault(g=>g.condition=="choice");
+        CampaignCatalogue.Require(choice==null ? string.IsNullOrEmpty(Active.choice) :
+            Active.choice==choice.decision || Active.choice==choice.alternative,"Council choice");
     }
 
     public readonly CampaignAdventure Adventure;
@@ -563,21 +204,14 @@ public partial class CitySimulation {
         };
         data.year = layout.year;
         data.month = layout.month;
-        data.coins = IsFeast ? (layout.funds*balance.constructionPercent+50)/100 : layout.funds;
+        data.coins = layout.funds;
         data.cx = layout.cameraX;
         data.cz = layout.cameraZ;
-        var omitted = new HashSet<Vector2Int>();
-        if (Start.episode != null) {
-            foreach (var corridor in layout.corridors.Where(c => !string.IsNullOrEmpty(c.variant) && c.variant != data.run.entry.departure)) {
-                data.run.active.closed.Add(corridor.id);
-                omitted.UnionWith(corridor.cells.Select(p => (Vector2Int)p));
-            }
-        }
         foreach (var road in layout.roads) {
             CampaignCatalogue.Require(Math.Abs(road.dx) + Math.Abs(road.dz) == 1 && road.length > 0, "Road direction");
             for (int i = 0; i < road.length; i++) {
                 var tile = new Vector2Int(road.x+i*road.dx,road.z+i*road.dz);
-                if (!omitted.Contains(tile)) PlaceFoundingSite("road",tile.x,tile.y);
+                PlaceFoundingSite("road",tile.x,tile.y);
             }
         }
         foreach (var plot in layout.sites) {
@@ -589,12 +223,11 @@ public partial class CitySimulation {
             if (plot.key == "house") {
                 CampaignCatalogue.Require(plot.people >= 0 && plot.people <= housing[plot.level].capacity, "Founding occupants");
                 site.awaitingHousehold = plot.people == 0;
-                site.water = plot.people > 0 && !IsFeast ? 12 : 0;
+                site.water = plot.people > 0 ? 12 : 0;
             }
         }
         foreach (var stock in layout.stock) data.goods[Array.IndexOf(Goods,stock.good)] = stock.loads;
         Refresh();
-        if (Start.episode != null) FoundStory();
         if (Adventure == null) return;
         CampaignCatalogue.Require(data.sites.All(s => s.net == data.sites[0].net), Adventure.id + " road access");
         string[] essential=Adventure.id=="broken-route" ?
@@ -612,7 +245,9 @@ public partial class CitySimulation {
         }
     }
     Site PlaceFoundingSite(string key, int x, int z, bool rotated = false) {
-        CampaignCatalogue.Require(CanPlace(key,x,z,rotated,out var why), Start.id + " " + key + " " + why);
+        if (rules[key].episodeOnly && Start.episode!=null) {
+            CampaignCatalogue.Require(Start.layout.sites.Any(p=>p.key==key && p.x==x && p.z==z), "Campaign landmark");
+        } else CampaignCatalogue.Require(CanPlace(key,x,z,rotated,out var why), Start.id + " " + key + " " + why);
         return Add(key,x,z,rotated);
     }
 

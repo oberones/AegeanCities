@@ -1,0 +1,215 @@
+{
+  "id": "Tiryns",
+  "landscapeId": "Tiryns",
+  "landscapeRevision": 1,
+  "year": 1312,
+  "month": 0,
+  "funds": 5250,
+  "cameraX": 27,
+  "cameraZ": 23,
+  "roads": [
+    {
+      "x": 14,
+      "z": 26,
+      "dx": 1,
+      "dz": 0,
+      "length": 31
+    },
+    {
+      "x": 42,
+      "z": 25,
+      "dx": 0,
+      "dz": -1,
+      "length": 6
+    },
+    {
+      "x": 33,
+      "z": 25,
+      "dx": 0,
+      "dz": -1,
+      "length": 7
+    },
+    {
+      "x": 32,
+      "z": 19,
+      "dx": -1,
+      "dz": 0,
+      "length": 19
+    }
+  ],
+  "sites": [
+    {
+      "id": "house0",
+      "key": "house",
+      "x": 31,
+      "z": 20,
+      "people": 10
+    },
+    {
+      "id": "house1",
+      "key": "house",
+      "x": 29,
+      "z": 20,
+      "people": 10
+    },
+    {
+      "id": "house2",
+      "key": "house",
+      "x": 27,
+      "z": 20,
+      "people": 10
+    },
+    {
+      "id": "house3",
+      "key": "house",
+      "x": 25,
+      "z": 20,
+      "people": 10
+    },
+    {
+      "id": "house4",
+      "key": "house",
+      "x": 25,
+      "z": 24,
+      "people": 10
+    },
+    {
+      "id": "house5",
+      "key": "house",
+      "x": 27,
+      "z": 24,
+      "people": 10,
+      "level": 1
+    },
+    {
+      "id": "house6",
+      "key": "house",
+      "x": 29,
+      "z": 24,
+      "people": 10,
+      "level": 2
+    },
+    {
+      "id": "granary7",
+      "key": "granary",
+      "x": 17,
+      "z": 27
+    },
+    {
+      "id": "market8",
+      "key": "market",
+      "x": 20,
+      "z": 27,
+      "vendors": 1
+    },
+    {
+      "id": "store9",
+      "key": "store",
+      "x": 23,
+      "z": 27
+    },
+    {
+      "id": "trade10",
+      "key": "trade",
+      "x": 26,
+      "z": 27
+    },
+    {
+      "id": "well11",
+      "key": "well",
+      "x": 29,
+      "z": 27
+    },
+    {
+      "id": "maintenance12",
+      "key": "maintenance",
+      "x": 31,
+      "z": 27
+    },
+    {
+      "id": "tax13",
+      "key": "tax",
+      "x": 33,
+      "z": 27
+    },
+    {
+      "id": "bronze14",
+      "key": "bronze",
+      "x": 38,
+      "z": 24
+    },
+    {
+      "id": "armor15",
+      "key": "armor",
+      "x": 35,
+      "z": 27
+    },
+    {
+      "id": "district-5",
+      "key": "citadel",
+      "x": 22,
+      "z": 15
+    },
+    {
+      "id": "district-9",
+      "key": "guard",
+      "x": 26,
+      "z": 17
+    },
+    {
+      "id": "district-11",
+      "key": "guard",
+      "x": 28,
+      "z": 17
+    }
+  ],
+  "expansion": [
+    {
+      "id": "extension",
+      "key": "house",
+      "x": 31,
+      "z": 24
+    }
+  ],
+  "places": [
+    {
+      "id": "court",
+      "name": "Bronze Yard",
+      "landmark": true,
+      "gate": {
+        "x": 36,
+        "y": 27
+      }
+    },
+    {
+      "id": "gate",
+      "name": "West road",
+      "gate": {
+        "x": 14,
+        "y": 26
+      }
+    }
+  ],
+  "stock": [
+    {
+      "good": "Wheat",
+      "loads": 28
+    },
+    {
+      "good": "Timber",
+      "loads": 8
+    },
+    {
+      "good": "Bronze",
+      "loads": 5
+    },
+    {
+      "good": "Wine",
+      "loads": 4
+    },
+    {
+      "good": "Olive oil",
+      "loads": 4
+    }
+  ]
+}

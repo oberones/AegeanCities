@@ -67,8 +67,7 @@ public partial class AegeanGame:MonoBehaviour {
         if(!found && city.Adventure!=null)city.ValidateCampaign();
         var cityView=new CityView(city,cam,rail*scale);
         if(view!=null)view.Dispose();chapterSource.Stop();sim=city;sim.sound=Play;view=cityView;
-        atTitle=false;mapFocus=null;storySelection=storyDestination="";fileMessage="";noticeUntil=0;displayedQuotes.Clear();
-        feastHintOrder=null;
+        atTitle=false;mapFocus=null;regionSelection="";fileMessage="";noticeUntil=0;displayedQuotes.Clear();
         sim.blessingShown=(patron,site)=>view.Visit(CitySimulation.Gods[patron].ToLowerInvariant(),site,"Bless",anim);
         page="";selected=null;selectedCharacter=pressedCharacter=null;tool="road";category=0;companyMask=0;palettePage=0;tick=state.monthSeconds;walkDebt=state.stepSeconds;anim=0;rotated=paused=drag=false;rightPressedOnMap=false;
         startNewConfirm=false;
@@ -96,8 +95,11 @@ public partial class AegeanGame:MonoBehaviour {
         }
         MixSound();
     }
+    // A completed departure still owns its reserved cargo until the return or retreat.
+    bool CheckpointLocked => sim.Start.episode!=null && sim.data.run.lifecycle!="ending" &&
+        (sim.data.run.lifecycle!="active" || sim.CurrentGoal==null);
     void AdvanceCityTime(float elapsed) {
-        if(paused || sim.Defeated || sim.Start.episode != null && (sim.data.run.lifecycle == "result" || sim.data.run.lifecycle == "failed") || (page!="" && page!="inspect"))return;
+        if(paused || sim.Defeated || CheckpointLocked || (page!="" && page!="inspect"))return;
         const double step=1.0/30;
         const double epsilon=1e-9;
         double remaining=elapsed;
@@ -136,7 +138,7 @@ public partial class AegeanGame:MonoBehaviour {
         pointer=new Vector2(Input.mousePosition.x/scale,(Screen.height-Input.mousePosition.y)/scale);cell=view.Pick(Input.mousePosition);
         if(page=="adventure" && sim.Start.mode=="tutorial" && Input.GetMouseButtonDown(1)){page="";drag=rightPressedOnMap=false;return;}
         if(Input.GetKeyDown(KeyCode.Escape)){if(page!="")ClosePanel();else if(tool!=""){tool="";selected=null;}else Open("menu");drag=rightPressedOnMap=false;return;}
-        if(page!=""&&page!="inspect"){drag=rightPressedOnMap=false;view.Highlight(0,0,1,1,true,false);return;}
+        if(CheckpointLocked || page!=""&&page!="inspect"){drag=rightPressedOnMap=false;view.Highlight(0,0,1,1,true,false);return;}
         for(int i=0;i<5;i++){if(!Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i)))continue;
             if(Input.GetKey(KeyCode.LeftControl)||Input.GetKey(KeyCode.RightControl))sim.data.bindings[i]=companyMask;
             if(Input.GetKey(KeyCode.LeftAlt)||Input.GetKey(KeyCode.RightAlt)){companyMask=sim.data.bindings[i];tool="";Say("Company group "+(i+1)+" selected.");}}
