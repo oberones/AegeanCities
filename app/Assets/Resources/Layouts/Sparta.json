@@ -1,0 +1,235 @@
+{
+  "id": "Sparta",
+  "landscapeId": "Sparta",
+  "landscapeRevision": 1,
+  "year": 1289,
+  "month": 0,
+  "funds": 5325,
+  "cameraX": 33,
+  "cameraZ": 28,
+  "roads": [
+    {
+      "x": 20,
+      "z": 31,
+      "dx": 1,
+      "dz": 0,
+      "length": 31
+    },
+    {
+      "x": 48,
+      "z": 30,
+      "dx": 0,
+      "dz": -1,
+      "length": 7
+    },
+    {
+      "x": 21,
+      "z": 30,
+      "dx": 0,
+      "dz": -1,
+      "length": 7
+    },
+    {
+      "x": 22,
+      "z": 24,
+      "dx": 1,
+      "dz": 0,
+      "length": 20
+    }
+  ],
+  "sites": [
+    {
+      "id": "house0",
+      "key": "house",
+      "x": 24,
+      "z": 25,
+      "people": 10
+    },
+    {
+      "id": "house1",
+      "key": "house",
+      "x": 26,
+      "z": 25,
+      "people": 10
+    },
+    {
+      "id": "house2",
+      "key": "house",
+      "x": 28,
+      "z": 25,
+      "people": 10
+    },
+    {
+      "id": "house3",
+      "key": "house",
+      "x": 30,
+      "z": 25,
+      "people": 10
+    },
+    {
+      "id": "house4",
+      "key": "house",
+      "x": 32,
+      "z": 25,
+      "people": 10
+    },
+    {
+      "id": "house5",
+      "key": "house",
+      "x": 33,
+      "z": 29,
+      "people": 10
+    },
+    {
+      "id": "house6",
+      "key": "house",
+      "x": 35,
+      "z": 29,
+      "people": 10
+    },
+    {
+      "id": "granary7",
+      "key": "granary",
+      "x": 23,
+      "z": 32
+    },
+    {
+      "id": "market8",
+      "key": "market",
+      "x": 26,
+      "z": 32,
+      "vendors": 1
+    },
+    {
+      "id": "store9",
+      "key": "store",
+      "x": 29,
+      "z": 32
+    },
+    {
+      "id": "trade10",
+      "key": "trade",
+      "x": 32,
+      "z": 32
+    },
+    {
+      "id": "well11",
+      "key": "well",
+      "x": 35,
+      "z": 32
+    },
+    {
+      "id": "maintenance12",
+      "key": "maintenance",
+      "x": 37,
+      "z": 32
+    },
+    {
+      "id": "tax13",
+      "key": "tax",
+      "x": 39,
+      "z": 32
+    },
+    {
+      "id": "bronze14",
+      "key": "bronze",
+      "x": 44,
+      "z": 29
+    },
+    {
+      "id": "gym15",
+      "key": "gym",
+      "x": 41,
+      "z": 32
+    },
+    {
+      "id": "district-2",
+      "key": "palace",
+      "x": 25,
+      "z": 20
+    },
+    {
+      "id": "district-7",
+      "key": "guard",
+      "x": 30,
+      "z": 22
+    },
+    {
+      "id": "district-9",
+      "key": "guard",
+      "x": 32,
+      "z": 22
+    },
+    {
+      "id": "district-11",
+      "key": "wall",
+      "x": 34,
+      "z": 23
+    },
+    {
+      "id": "district-12",
+      "key": "wall",
+      "x": 35,
+      "z": 23
+    },
+    {
+      "id": "district-13",
+      "key": "wall",
+      "x": 36,
+      "z": 23
+    }
+  ],
+  "expansion": [
+    {
+      "id": "extension",
+      "key": "house",
+      "x": 37,
+      "z": 29
+    }
+  ],
+  "places": [
+    {
+      "id": "court",
+      "name": "Eurotas Drill",
+      "landmark": true,
+      "gate": {
+        "x": 42,
+        "y": 32
+      }
+    },
+    {
+      "id": "gate",
+      "name": "West road",
+      "gate": {
+        "x": 20,
+        "y": 31
+      }
+    }
+  ],
+  "stock": [
+    {
+      "good": "Wheat",
+      "loads": 28
+    },
+    {
+      "good": "Timber",
+      "loads": 8
+    },
+    {
+      "good": "Bronze",
+      "loads": 5
+    },
+    {
+      "good": "Armor",
+      "loads": 4
+    },
+    {
+      "good": "Wine",
+      "loads": 4
+    },
+    {
+      "good": "Olive oil",
+      "loads": 4
+    }
+  ]
+}

@@ -44,37 +44,12 @@ public partial class CityView {
             var f=pair.Value;f.Pose(f.design.action,time,pair.Key.x*.28f);
         }
         DrawHouseholds();
-        DrawEpisodeTravelers(time);
         DrawEpisodeSites();
+        DrawLegends(time);
         if(visitor!=null){
             float elapsed=time-visitStart;
             if(elapsed>=5){visitor.Remove();visitor=null;}
             else visitor.Pose(visitAction,time);
-        }
-    }
-    readonly Dictionary<string,CharacterFigure> episodeTravelers = new Dictionary<string,CharacterFigure>();
-    void DrawEpisodeTravelers(float time) {
-        if (sim.Start.episode == null) return;
-        foreach (var order in sim.data.run.active.orders) {
-            int tile=order.Cell, next=order.route[Math.Min(order.index+1,order.route.Count-1)];
-            var a=new Vector3(tile%sim.land.width,sim.land.height[tile]+.06f,tile/sim.land.width);
-            var b=new Vector3(next%sim.land.width,sim.land.height[next]+.06f,next/sim.land.width);
-            var position=Vector3.Lerp(a,b,(float)order.travelTicks/order.ticksPerCell);
-            if (order.mode=="water") {
-                DrawStoryProp("voyage-"+order.id,"boat",order.phase!="delivered",position,b-a);
-                continue;
-            }
-            if (order.phase=="delivered" && order.actor!="millers" && order.actor!="keepers") {
-                if (episodeTravelers.TryGetValue(order.id,out var retired)) { retired.Remove(); episodeTravelers.Remove(order.id); }
-                continue;
-            }
-            if (!episodeTravelers.TryGetValue(order.id,out var figure)) {
-                var design=CityCharacters.Get(order.id=="pack-grain" || order.id=="last-cart" || order.id=="inheritance" ? "moving-household" : "worker");
-                episodeTravelers[order.id]=figure=new CharacterFigure(design,root.transform,.5f);
-            }
-            figure.transform.position=position;
-            figure.Face(new Vector2(b.x-a.x,b.z-a.z));
-            figure.Pose(order.phase=="traveling" ? "Walk" : figure.design.action,time);
         }
     }
     void DrawHouseholds() {
@@ -199,14 +174,7 @@ public partial class CityView {
 
     Material portraitMaterial;Camera previewCamera;CharacterFigure previewFigure;RenderTexture previewImage;
     public RenderTexture ShowCharacter(CharacterDesign design,string motion,float angle,float time,CharacterFigure subject=null){
-        if(previewCamera==null){
-            portraitMaterial=new Material(Resources.Load<Shader>("CharacterPortrait"));
-            previewCamera=new GameObject("Character portrait camera").AddComponent<Camera>();
-            previewCamera.transform.SetParent(root.transform,false);previewCamera.enabled=false;
-            previewCamera.cullingMask=1<<9;previewCamera.orthographic=true;previewCamera.clearFlags=CameraClearFlags.SolidColor;
-            previewCamera.backgroundColor=Paint("e4dbc2");previewCamera.nearClipPlane=.05f;previewCamera.farClipPlane=20;
-            previewImage=new RenderTexture(680,520,16){antiAliasing=4};previewImage.Create();previewCamera.targetTexture=previewImage;
-        }
+        PreparePortrait();
         if(previewFigure==null||previewFigure.design!=design){
             previewFigure?.Remove();previewFigure=new CharacterFigure(design,root.transform,1);
             previewFigure.gameObject.layer=9;previewFigure.transform.position=new Vector3(450,0,450);
@@ -216,7 +184,39 @@ public partial class CityView {
         }
         if(subject==null)previewFigure.Pose(motion,time);else previewFigure.CopyPoseFrom(subject);
         var bounds=previewFigure.modelBounds;
-        var focus=previewFigure.transform.position+bounds.center;
+        return Portrait(bounds,previewFigure.transform.position,angle);
+    }
+    void PreparePortrait() {
+        if(previewCamera==null){
+            portraitMaterial=new Material(Resources.Load<Shader>("CharacterPortrait"));
+            previewCamera=new GameObject("Character portrait camera").AddComponent<Camera>();
+            previewCamera.transform.SetParent(root.transform,false);previewCamera.enabled=false;
+            previewCamera.cullingMask=1<<9;previewCamera.orthographic=true;previewCamera.clearFlags=CameraClearFlags.SolidColor;
+            previewCamera.backgroundColor=Paint("e4dbc2");previewCamera.nearClipPlane=.05f;previewCamera.farClipPlane=20;
+            previewImage=new RenderTexture(680,520,16){antiAliasing=4};previewImage.Create();previewCamera.targetTexture=previewImage;
+        }
+    }
+    public RenderTexture ShowLegend(string name,bool fight,float angle,float time) {
+        PreparePortrait();
+        previewFigure?.Remove();
+        previewFigure=null;
+        var at=new Vector3(450,0,450);
+        bool person=IslandModel(name+"Arm")!=null;
+        if(person)Hero("portrait",name,at,0,time,1,fight);
+        else Beast(name,at,time,1,"portrait");
+        var actor=cast["portrait/"+name];
+        var bounds=new Bounds(at,Vector3.zero);
+        foreach(var renderer in actor.GetComponentsInChildren<MeshRenderer>()) {
+            renderer.gameObject.layer=9;
+            renderer.sharedMaterial=portraitMaterial;
+            bounds.Encapsulate(renderer.bounds);
+        }
+        var result=Portrait(bounds,Vector3.zero,angle);
+        actor.gameObject.SetActive(false);
+        return result;
+    }
+    RenderTexture Portrait(Bounds bounds,Vector3 origin,float angle) {
+        var focus=origin+bounds.center;
         previewCamera.orthographicSize=Mathf.Max(.64f,bounds.extents.y*1.23f,Mathf.Max(bounds.extents.x,bounds.extents.z)*1.1f);
         previewCamera.transform.rotation=Quaternion.Euler(12,angle,0);
         previewCamera.transform.position=focus-previewCamera.transform.forward*5;
@@ -224,7 +224,7 @@ public partial class CityView {
     }
     public void CloseCharacterPreview(){
         if(previewCamera==null)return;
-        previewFigure.Remove();previewFigure=null;previewCamera.targetTexture=null;Object.Destroy(portraitMaterial);
+        previewFigure?.Remove();previewFigure=null;previewCamera.targetTexture=null;Object.Destroy(portraitMaterial);
         previewImage.Release();Object.Destroy(previewImage);Object.Destroy(previewCamera.gameObject);previewCamera=null;
     }
 }

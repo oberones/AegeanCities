@@ -67,12 +67,12 @@ public partial class AegeanGame:MonoBehaviour {
         if(!found && city.Adventure!=null)city.ValidateCampaign();
         var cityView=new CityView(city,cam,rail*scale);
         if(view!=null)view.Dispose();chapterSource.Stop();sim=city;sim.sound=Play;view=cityView;
-        atTitle=false;mapFocus=null;storySelection=storyDestination="";fileMessage="";noticeUntil=0;displayedQuotes.Clear();
-        feastHintOrder=null;
-        sim.blessingShown=(patron,site)=>view.Visit(CitySimulation.Gods[patron].ToLowerInvariant(),site,"Bless",anim);
+        atTitle=false;mapFocus=null;regionSelection="";fileMessage="";noticeUntil=0;displayedQuotes.Clear();
+        sim.blessingShown=(patron,site)=>view.Blessing(patron,site,anim);
         page="";selected=null;selectedCharacter=pressedCharacter=null;tool="road";category=0;companyMask=0;palettePage=0;tick=state.monthSeconds;walkDebt=state.stepSeconds;anim=0;rotated=paused=drag=false;rightPressedOnMap=false;
         startNewConfirm=false;
-        if (city.Start.episode != null && (found || state.run.lifecycle != "active")) page="adventure";
+        if (city.Saga!=null && (city.Saga.failed || city.Saga.ended))page="adventure";
+        else if (city.Start.episode != null && (found || state.run.lifecycle != "active")) page="adventure";
         else if(sim.Defeated){page="defeat";RefreshSaveAvailability();}
         else if(found && sim.Adventure!=null){page="adventure";Say(sim.Chapter.title);Briefing();}
         else if (sim.Lesson!=null) {
@@ -96,8 +96,17 @@ public partial class AegeanGame:MonoBehaviour {
         }
         MixSound();
     }
+    // A completed departure still owns its reserved cargo until the return or retreat.
+    bool CheckpointLocked => sim.Start.episode!=null && sim.data.run.lifecycle!="ending" &&
+        (sim.data.run.lifecycle!="active" || sim.CurrentGoal==null);
     void AdvanceCityTime(float elapsed) {
-        if(paused || sim.Defeated || sim.Start.episode != null && (sim.data.run.lifecycle == "result" || sim.data.run.lifecycle == "failed") || (page!="" && page!="inspect"))return;
+        if(paused || sim.Defeated || CheckpointLocked || (page!="" && page!="inspect"))return;
+        // A failed checkpoint write can leave a completed voyage awaiting settlement on reload.
+        if(sim.IslandComplete) {
+            IslandCommit(c=>c.AdvanceIsland());
+            return;
+        }
+        if(sim.Saga!=null && (sim.Saga.failed || sim.Saga.ended || (sim.Saga.Flood && !sim.IslandBusy)))return;
         const double step=1.0/30;
         const double epsilon=1e-9;
         double remaining=elapsed;
@@ -111,11 +120,16 @@ public partial class AegeanGame:MonoBehaviour {
             }
             if(tick>=8-epsilon){
                 tick=0;
-                sim.TickMonth();
+                if(sim.Saga?.Flood!=true)sim.TickMonth();
             }
             sim.data.monthSeconds=Mathf.Min((float)tick,7.9999995f);
             sim.data.stepSeconds=Mathf.Min((float)walkDebt,.03333333f);
             sim.CheckRaidDeadline();
+            if(sim.Saga!=null && (sim.IslandComplete || sim.Saga.failed)) {
+                if(sim.Saga.failed) { if(SaveGame())page="adventure"; }
+                else IslandCommit(c=>c.AdvanceIsland());
+                break;
+            }
             if (sim.Start.episode != null && sim.data.run.lifecycle!="ending" && (sim.data.run.lifecycle == "failed" ||
                     sim.Start.episode.objectives.All(g => sim.data.run.active.fulfilled.Contains(g.id)))) {
                 if (sim.data.run.lifecycle == "failed") {
@@ -136,15 +150,15 @@ public partial class AegeanGame:MonoBehaviour {
         pointer=new Vector2(Input.mousePosition.x/scale,(Screen.height-Input.mousePosition.y)/scale);cell=view.Pick(Input.mousePosition);
         if(page=="adventure" && sim.Start.mode=="tutorial" && Input.GetMouseButtonDown(1)){page="";drag=rightPressedOnMap=false;return;}
         if(Input.GetKeyDown(KeyCode.Escape)){if(page!="")ClosePanel();else if(tool!=""){tool="";selected=null;}else Open("menu");drag=rightPressedOnMap=false;return;}
-        if(page!=""&&page!="inspect"){drag=rightPressedOnMap=false;view.Highlight(0,0,1,1,true,false);return;}
+        if(CheckpointLocked || page!=""&&page!="inspect"){drag=rightPressedOnMap=false;view.Highlight(0,0,1,1,true,false);return;}
         for(int i=0;i<5;i++){if(!Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i)))continue;
             if(Input.GetKey(KeyCode.LeftControl)||Input.GetKey(KeyCode.RightControl))sim.data.bindings[i]=companyMask;
             if(Input.GetKey(KeyCode.LeftAlt)||Input.GetKey(KeyCode.RightAlt)){companyMask=sim.data.bindings[i];tool="";Say("Company group "+(i+1)+" selected.");}}
         if(Input.GetKeyDown(KeyCode.Space)||Input.GetKeyDown(KeyCode.P))paused=!paused;
         if(Input.GetKeyDown(KeyCode.LeftBracket))ChangeSpeed(-10);
         if(Input.GetKeyDown(KeyCode.RightBracket))ChangeSpeed(10);
-        if(Input.GetKeyDown(KeyCode.R)){if(tool=="")Choose("road");else rotated=!rotated;}
-        if(Input.GetKeyDown(KeyCode.H))Choose("house");
+        if(sim.Saga?.Flood!=true && Input.GetKeyDown(KeyCode.R)){if(tool=="")Choose("road");else rotated=!rotated;}
+        if(sim.Saga?.Flood!=true && Input.GetKeyDown(KeyCode.H))Choose("house");
         if(Input.GetKeyDown(KeyCode.F5))SaveGame();
         if(Input.GetKeyDown(KeyCode.F9)){RequestLoad();return;}
         float h=(Input.GetKey(KeyCode.RightArrow)||Input.GetKey(KeyCode.D)?1:0)-(Input.GetKey(KeyCode.LeftArrow)||Input.GetKey(KeyCode.A)?1:0);
@@ -158,6 +172,7 @@ public partial class AegeanGame:MonoBehaviour {
         float wheel=Input.mouseScrollDelta.y;
         if(wheel!=0&&OnMap(pointer))view.zoom=Mathf.Clamp(view.zoom-wheel*.75f,5,28);
         else if(wheel!=0&&pointer.x>=screenW-rail&&page==""){category=(category+(wheel<0?1:4))%5;tool="";}
+        if(sim.Saga?.Flood==true || sim.Saga?.failed==true){tool="";return;}
         HandleMapGesture(pointer,Input.GetMouseButtonDown(0),Input.GetMouseButton(0),Input.GetMouseButtonUp(0),usingRightMouse);
     }
     void HandleMapGesture(Vector2 at,bool pressed,bool held,bool released,bool usingRightMouse=false){

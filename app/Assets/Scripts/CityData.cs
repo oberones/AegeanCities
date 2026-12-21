@@ -78,9 +78,6 @@ using UnityEngine;
     public int philosophy, athletics, theater;
     public int CulturalServices => (philosophy>0?1:0)+(athletics>0?1:0)+(theater>0?1:0);
     public bool awaitingHousehold;
-    public int feastMutton, feastCups;
-    public int feastFoodMarket; // Last food vendor to supply this home, stored as its tile index plus one.
-    public bool feastMuttonStocked;
     public int displaced;
     public int refusedGoods;
     public int[] stored;
@@ -92,7 +89,12 @@ using UnityEngine;
 }
 [Serializable] public class CitySave {
     public const string Edition = "aegean-standalone";
-    public const int Schema = 4;
+    public const int Schema = 5;
+    public string saveName;
+    public AtlantisRun atlantis;
+    public int[] devotion=new int[14];
+    public int settlers,heirlooms,aresAid;
+    public bool hermesGift;
     public string slotRevision, layoutId;
     public SequenceRun run;
     public string edition, lessonId;
@@ -198,54 +200,19 @@ public class CityLand {
     public bool relief;
 }
 
-[Serializable] public class EpisodeInheritance {
-    public string hera, relief, departure, cart;
-    public List<string> sources = new List<string>();
-}
-[Serializable] public class EpisodeReceipt {
-    public string orderId, recipient, cargo;
-    public int quantity, tick;
-}
 [Serializable] public class EpisodeOutcome {
-    public string episodeId, narrative;
-    public EpisodeInheritance choices;
-    public List<EpisodeReceipt> receipts;
-}
-[Serializable] public class EpisodeOrder {
-    public string id, actor, cargo, source, destination, phase, mode, kitchen;
-    public int quantity, index, travelTicks, ticksPerCell;
-    public List<int> route = new List<int>();
-    public int Cell => route[index];
-}
-[Serializable] public class WinterSite {
-    public string place,key;
-    public int x,z;
-}
-[Serializable] public class EpisodeBatch {
-    public string place, cargo;
-    public int quantity;
+    public string episodeId, choice;
 }
 [Serializable] public class EpisodeState {
-    public bool feastHousingStarted;
-    public int feastHousingTier;
-    public bool feastReserved, beacon, lamps, scouted, ridge, carriers, sown, seedExchange, milling, ground;
-    public int integrity, watchCrew, assignedWorkers, lureUntil;
-    public string neighborhood;
-    public List<WinterSite> assignments = new List<WinterSite>();
-    public List<string> fedCrews = new List<string>();
-    public List<EpisodeBatch> stocks = new List<EpisodeBatch>();
-    public int elapsed;
-    public List<string> events = new List<string>();
-    public List<string> closed = new List<string>();
+    public int elapsed, remaining;
+    public bool reinforced;
+    public string choice, failure;
     public List<string> fulfilled = new List<string>();
-    public List<EpisodeOrder> orders = new List<EpisodeOrder>();
-    public List<EpisodeReceipt> receipts = new List<EpisodeReceipt>();
-    public EpisodeInheritance choices = new EpisodeInheritance();
-    public string vow, creature, failure;
 }
 [Serializable] public class SequenceRun {
-    public string sequenceId, campaignId, episodeId, difficulty, lifecycle, nextEpisode, finalAccount;
-    public EpisodeInheritance entry = new EpisodeInheritance();
+    public string sequenceId, campaignId, episodeId, difficulty, lifecycle, nextEpisode;
+    // Only a landing carries a serialized pre-departure checkpoint. Home cities never nest snapshots.
+    public string departure;
     public EpisodeState active = new EpisodeState();
     public List<EpisodeOutcome> outcomes = new List<EpisodeOutcome>();
 }

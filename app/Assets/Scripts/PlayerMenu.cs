@@ -5,11 +5,13 @@ using UnityEngine;
 
 public partial class AegeanGame {
     void RefreshSaveAvailability() {
-        hasSave = File.Exists(savePath) || File.Exists(savePath + ".bak");
+        hasSave = File.Exists(savePath) || File.Exists(savePath + ".bak") || HasNamedCities();
     }
 
     void ClosePanel() {
-        if (page=="history") { page=noteReturn; return; }
+        if(page=="cities"){page=atTitle?"welcome":"menu";return;}
+        if(page=="voyages" || page=="pantheon" || page=="chronicle" || page=="refuge"){page=sim.Saga!=null?"adventure":"";return;}
+        if (page=="history" || page=="world" && sim.Start.episode!=null) { page="adventure"; return; }
         if (page=="places") { page="adventure"; return; }
         if (sim.Defeated) { page="defeat"; return; }
         if(page=="inspect"){selectedCharacter=null;selected=null;}
@@ -34,12 +36,12 @@ public partial class AegeanGame {
         y += 46;
         bool titleEnabled = GUI.enabled;
         GUI.enabled = titleEnabled && hasSave;
-        if (B(new Rect(left, y, width, 39), "Load Saved Game")) LoadGame();
+        if (B(new Rect(left, y, width, 39), "Load Saved Game")) ChooseSave();
         GUI.enabled = titleEnabled;
         y += 46;
         var tutorial = CampaignCatalogue.Current.starts.FirstOrDefault(start => start.mode == "tutorial");
         if (tutorial != null && B(new Rect(left, y, width, 39), "Tutorial"))
-            StartCity(tutorial.NewCity("Normal"), true);
+            FoundNamed(new CitySimulation(tutorial.NewCity("Normal"),true),tutorial.title);
         y += 46;
         if (fileMessage.Length > 0)
             T(new Rect(left, y, width, 65), fileMessage, 13, Ink, false, false, TextAnchor.UpperLeft, true);
@@ -49,7 +51,7 @@ public partial class AegeanGame {
     void RequestLoad() {
         RefreshSaveAvailability();
         fileMessage = "";
-        if (hasSave) page = "load";
+        if (hasSave) ChooseSave();
         else Say("Save a city first to load it here.");
     }
 
@@ -64,7 +66,6 @@ public partial class AegeanGame {
     }
 
     string observedPath, observedRevision;
-    SequenceRun savedOverview;
 
     CitySimulation ValidGeneration(string path) {
         if (!File.Exists(path)) return null;
@@ -80,7 +81,6 @@ public partial class AegeanGame {
     void ObserveSlot() {
         var valid = ValidGeneration(savePath) ?? ValidGeneration(savePath + ".bak");
         observedRevision = valid?.data.slotRevision;
-        savedOverview = valid?.data.run;
         observedPath = savePath;
     }
 
@@ -119,7 +119,6 @@ public partial class AegeanGame {
             }
             observedPath = savePath;
             observedRevision = candidate.slotRevision;
-            savedOverview = candidate.run;
             hasSave = true;
             fileMessage = "";
             return true;
@@ -134,18 +133,7 @@ public partial class AegeanGame {
     bool CommitEpisodeResult() {
         var catalogue = CampaignCatalogue.Current;
         var state = JsonUtility.FromJson<CitySave>(CaptureCity());
-        var run = state.run;
-        if (run.lifecycle != "active" || sim.Start.episode.objectives.Any(g => !run.active.fulfilled.Contains(g.id))) return false;
-        var ordered = catalogue.EpisodeOrderIds();
-        int index = Array.IndexOf(ordered,run.episodeId);
-        run.outcomes.Add(new EpisodeOutcome { episodeId=run.episodeId, narrative=sim.Start.episode.closing,
-            choices=run.active.choices, receipts=run.active.receipts });
-        run.nextEpisode = index+1 < ordered.Length ? ordered[index+1] : "";
-        run.lifecycle = string.IsNullOrEmpty(run.nextEpisode) ? "ending" : "result";
-        if (run.lifecycle == "ending") {
-            run.finalAccount = sim.HouseholdAccount();
-            run.outcomes.Last().narrative = run.finalAccount;
-        }
+        if (!catalogue.RecordResult(state)) return false;
         if (!InstallCheckpoint(new CitySimulation(state,false))) return false;
         page = "adventure";
         return true;
@@ -155,7 +143,7 @@ public partial class AegeanGame {
         var run = sim.data.run;
         if (run == null || run.lifecycle != "result" && run.lifecycle != "failed") return false;
         string episode = run.lifecycle == "failed" ? run.episodeId : run.nextEpisode;
-        var candidate = CampaignCatalogue.Current.OpenEpisode(episode,run.difficulty,run);
+        var candidate = CampaignCatalogue.Current.OpenEpisode(episode,run.difficulty,sim.data);
         if (!InstallCheckpoint(candidate)) return false;
         page = "adventure";
         return true;
@@ -199,7 +187,6 @@ public partial class AegeanGame {
             InstallCity(candidate,false);
             observedPath = savePath;
             observedRevision = candidate.data.slotRevision;
-            savedOverview = candidate.data.run;
             return LoadOutcome.Opened;
         } catch (UnavailableCityContent e) {
             fileMessage = e.Message;
@@ -244,6 +231,7 @@ public partial class AegeanGame {
     }
 
     void OnDestroy() {
+        if (seaChart!=null) Destroy(seaChart);
         Application.wantsToQuit -= CanQuit;
     }
 

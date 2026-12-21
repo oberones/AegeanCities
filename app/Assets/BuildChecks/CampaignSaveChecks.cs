@@ -17,9 +17,8 @@ public partial class AegeanGame {
                     primary.SequenceEqual(File.ReadAllBytes(savePath)) && backup.SequenceEqual(File.ReadAllBytes(savePath+".bak")),
                     "A failed write changed the result or a generation");
             } finally { Directory.Delete(savePath+".tmp"); }
-            ExpectCampaign(ResumeEpisode() && !ResumeEpisode() && sim.data.run.outcomes.Count==2 &&
-                sim.StoryStock("granary","Relief grain")==sim.EpisodeBalance.foodReserve,"Retry continued exactly once");
-            return "An interrupted transition preserved both generations. Retrying installed one coastal reserve.";
+            ExpectCampaign(ResumeEpisode() && !ResumeEpisode() && sim.data.run.outcomes.Count==1 && sim.Start.episode.id=="perseus","Retry continued exactly once");
+            return "An interrupted transition preserved both generations. Retrying installed the Argos successor once.";
         });
     }
 
@@ -38,6 +37,11 @@ public partial class AegeanGame {
                 int first=sim.data.coins;
                 ExpectCampaign(SaveGame(),"First generation");
                 string firstRevision = observedRevision;
+                var named=Path.Combine(CityDirectory,"city-"+Guid.NewGuid().ToString("N")+".json");
+                File.WriteAllText(named,campaignSaves["victory"]);
+                var overview=SavedCampaignOverview();
+                ExpectCampaign(overview?.lifecycle=="ending" && observedRevision==firstRevision &&
+                    sim.Start.id=="kallipolis","Named chapter progress changed the active slot or was missed");
                 sim.data.coins+=17;
                 ExpectCampaign(SaveGame(),"Second generation");
                 var currentPrimary = File.ReadAllBytes(savePath);

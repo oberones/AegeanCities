@@ -3,12 +3,12 @@
   "starts": [
     {
       "id": "mycenaean",
-      "title": "Mycenaeans",
+      "title": "Mycenae",
       "mode": "campaign",
-      "preview": "Follow Maira and Iasos from the Lion Gate at Mycenae to the households below Tiryns.",
-      "landscapeId": "Mycenae",
+      "preview": "From the spring at Thebes to the shores of Troy, seven rulers inherit the promises of their predecessors.",
+      "landscapeId": "Thebes",
       "landscapeRevision": 1,
-      "layoutId": "PalaceVillage",
+      "layoutId": "Thebes",
       "ruleset": "aegean-coast-1",
       "difficulties": [
         "VeryEasy",

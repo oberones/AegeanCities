@@ -84,7 +84,7 @@ def validate(root, records_only=False):
     if not records_only:
         expected = set(manifest['required']) | {
             'Assets/Scenes/Aegean.unity', 'Assets/Editor/CraftBuild.cs', 'Assets/Resources/Starts.json',
-            'Assets/Resources/Landscapes/Argolid.json', 'Assets/Resources/Layouts/PalaceVillage.json',
+            'Assets/Resources/Landscapes/Argolid.json', 'Assets/Resources/Layouts/Thebes.json',
             'Tools/check_content.py', 'Tools/build.py', 'Tools/qualify.py', 'Tools/build_windows.sh', 'Tools/package_launcher.sh',
             'Tools/QuietLaunch.mm', 'README.md', 'CREDITS.md', 'mechanics.json', *NOTICES.values()
         }
@@ -151,6 +151,7 @@ def reviewed_contributions(root, raw, members):
                 ('globalgamemanagers.assets', 'Built-in Texture2D: Splash Screen Unity Logo', 'UnityEngine.Texture2D', '3'),
                 ('globalgamemanagers.assets.resS', 'Built-in Texture2D: Splash Screen Unity Logo', 'UnityEngine.Texture2D', '0'),
                 ('globalgamemanagers.assets', 'Built-in Sprite: ', 'UnityEngine.Sprite', '26'),
+                ('globalgamemanagers.assets', 'Built-in Sprite: ', 'UnityEngine.Sprite', '30'),
             } and item['guid'] == '0' * 32
             key = UNITY_RECORD if generated_preload or splash else origin(path, item['guid'])
             item['record'] = key

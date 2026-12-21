@@ -42,7 +42,7 @@ internal sealed class HouseholdRoads {
         var parent = side.parent = new int[land.cells.Length];
         var distance = side.distance = new int[parent.Length];
         var approaches = side.approaches;
-        Array.Fill(parent, -2);
+        for (int i=0; i<parent.Length; i++) parent[i]=-2;
         var open = new Queue<int>();
         foreach (int tile in side.boundary) {
             if (!Passable(tile)) continue;
@@ -91,7 +91,6 @@ internal sealed class HouseholdRoads {
     }
 
     bool Passable(int tile) {
-        if (!city.PassableCell(tile)) return false;
         var site = city.grid[tile];
         return site != null ? site.Road : land.Buildable(tile % land.width,tile / land.width);
     }

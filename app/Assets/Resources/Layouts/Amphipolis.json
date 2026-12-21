@@ -1,0 +1,217 @@
+{
+  "id": "Amphipolis",
+  "landscapeId": "Amphipolis",
+  "landscapeRevision": 1,
+  "year": 1358,
+  "month": 0,
+  "funds": 5100,
+  "cameraX": 28,
+  "cameraZ": 25,
+  "roads": [
+    {
+      "x": 15,
+      "z": 28,
+      "dx": 1,
+      "dz": 0,
+      "length": 31
+    },
+    {
+      "x": 43,
+      "z": 27,
+      "dx": 0,
+      "dz": -1,
+      "length": 7
+    },
+    {
+      "x": 34,
+      "z": 27,
+      "dx": 0,
+      "dz": -1,
+      "length": 7
+    },
+    {
+      "x": 33,
+      "z": 21,
+      "dx": -1,
+      "dz": 0,
+      "length": 12
+    }
+  ],
+  "sites": [
+    {
+      "id": "house0",
+      "key": "house",
+      "x": 32,
+      "z": 22,
+      "people": 10
+    },
+    {
+      "id": "house1",
+      "key": "house",
+      "x": 30,
+      "z": 22,
+      "people": 10
+    },
+    {
+      "id": "house2",
+      "key": "house",
+      "x": 22,
+      "z": 26,
+      "people": 10
+    },
+    {
+      "id": "house3",
+      "key": "house",
+      "x": 24,
+      "z": 26,
+      "people": 10
+    },
+    {
+      "id": "house4",
+      "key": "house",
+      "x": 26,
+      "z": 26,
+      "people": 10
+    },
+    {
+      "id": "house5",
+      "key": "house",
+      "x": 28,
+      "z": 26,
+      "people": 10
+    },
+    {
+      "id": "house6",
+      "key": "house",
+      "x": 30,
+      "z": 26,
+      "people": 10
+    },
+    {
+      "id": "granary7",
+      "key": "granary",
+      "x": 18,
+      "z": 29
+    },
+    {
+      "id": "market8",
+      "key": "market",
+      "x": 21,
+      "z": 29,
+      "vendors": 1
+    },
+    {
+      "id": "store9",
+      "key": "store",
+      "x": 24,
+      "z": 29
+    },
+    {
+      "id": "trade10",
+      "key": "trade",
+      "x": 27,
+      "z": 29
+    },
+    {
+      "id": "well11",
+      "key": "well",
+      "x": 30,
+      "z": 29
+    },
+    {
+      "id": "maintenance12",
+      "key": "maintenance",
+      "x": 32,
+      "z": 29
+    },
+    {
+      "id": "tax13",
+      "key": "tax",
+      "x": 34,
+      "z": 29
+    },
+    {
+      "id": "bronze14",
+      "key": "bronze",
+      "x": 39,
+      "z": 26
+    },
+    {
+      "id": "guard15",
+      "key": "guard",
+      "x": 36,
+      "z": 29
+    },
+    {
+      "id": "district-5",
+      "key": "pasture",
+      "x": 23,
+      "z": 20
+    },
+    {
+      "id": "district-6",
+      "key": "pasture",
+      "x": 24,
+      "z": 20
+    },
+    {
+      "id": "district-7",
+      "key": "sheep",
+      "x": 25,
+      "z": 19
+    }
+  ],
+  "expansion": [
+    {
+      "id": "extension",
+      "key": "house",
+      "x": 32,
+      "z": 26
+    }
+  ],
+  "places": [
+    {
+      "id": "court",
+      "name": "River Guard",
+      "landmark": true,
+      "gate": {
+        "x": 37,
+        "y": 29
+      }
+    },
+    {
+      "id": "gate",
+      "name": "West road",
+      "gate": {
+        "x": 15,
+        "y": 28
+      }
+    }
+  ],
+  "stock": [
+    {
+      "good": "Wheat",
+      "loads": 28
+    },
+    {
+      "good": "Timber",
+      "loads": 8
+    },
+    {
+      "good": "Bronze",
+      "loads": 5
+    },
+    {
+      "good": "Armor",
+      "loads": 4
+    },
+    {
+      "good": "Wine",
+      "loads": 4
+    },
+    {
+      "good": "Olive oil",
+      "loads": 4
+    }
+  ]
+}

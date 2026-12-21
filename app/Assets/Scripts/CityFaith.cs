@@ -3,44 +3,6 @@ using System.Linq;
 using UnityEngine;
 
 public partial class CitySimulation {
-    bool HarborVow(string action) {
-        if (action=="pledge") {
-            if (Active.vow!="offered") return false;
-            Active.vow="promised"; return true;
-        }
-        if (action=="sell-oil") {
-            if (StoryStock("customs","Offering oil")<1 || Active.vow=="surge") return false;
-            AddStock("customs","Offering oil",-1); data.coins+=Price(3);
-            if (Active.vow=="promised") {
-                Active.vow="surge"; SetCorridorClosed("inner-channel",true); SetCorridorClosed("quay-ramp",true);
-                News="A surge closes the inner quay. Offer a replacement oil jar or carry the hold to the outer beach.";
-            } else Active.vow="declined";
-            return true;
-        }
-        if (Active.vow!="promised" && Active.vow!="surge" || StoryStock("customs","Offering oil")<1) return false;
-        AddStock("customs","Offering oil",-1);
-        Active.vow=Active.vow=="surge"?"restored":"safe";
-        SetCorridorClosed("inner-channel",false); SetCorridorClosed("quay-ramp",false); return true;
-    }
-
-    public bool OfferFeastVow(bool accept) {
-        var active = data.run?.active;
-        if (Start.episode?.id != "five-cups" || active.vow != "offered") return false;
-        active.vow = accept ? "promised" : "declined";
-        if (!accept) active.choices.hera = "declined";
-        return true;
-    }
-
-    void ResolveFeastDeparture() {
-        var active = data.run.active;
-        if (active.vow == "offered") OfferFeastVow(false);
-        if (active.vow != "promised") return;
-        bool kept = active.feastReserved;
-        active.choices.hera = kept ? "honored" : "broken";
-        active.vow = kept ? "honored" : "cold";
-        if (kept) active.orders.Last().kitchen = "Hera’s shrine bread";
-    }
-
     public Action<int,Site> blessingShown;
     public string PrayerLabel(Site shrine) => "Pray to " + Gods[God(shrine.key)];
 
@@ -74,7 +36,7 @@ public partial class CitySimulation {
                 int landGood = patron == 2 ? 0 : 16;
                 if (Deliver(landGood,6) == 0) return false;
                 effect = "brought " + Goods[landGood].ToLowerInvariant() + " to the granaries."; break;
-            case 3: case 5:
+            case 3:
                 var weary = data.sites.Where(site => site.people > 0 && site.health < 100).ToArray();
                 if (weary.Length == 0) return false;
                 foreach (var home in weary) home.health = Math.Min(100, home.health + 30);
@@ -88,9 +50,34 @@ public partial class CitySimulation {
                 }
                 if (arrivals == 0) return false;
                 Staff(); effect = "found homes for " + arrivals + " residents."; break;
-            case 7: case 8:
-                foreach (var site in data.sites) { site.risk /= 2; site.wear /= 2; }
-                effect = "brought craftspeople to repair the town."; break;
+            case 5:
+                data.aresAid=9;
+                effect="sent warriors to support expeditions for nine months."; break;
+            case 7:
+                if(data.hermesGift)return false;
+                data.hermesGift=true;
+                effect="will cover your next delivery."; break;
+            case 8:
+                if(Deliver(2,3)+Deliver(3,3)==0)return false;
+                effect="brought olives and oil."; break;
+            case 12:
+                var markets=data.sites.Where(s=>s.key=="market" && s.workers>0 && s.vendors!=0).ToList();
+                if(markets.Count==0)return false;
+                foreach(var market in markets) {
+                    if((market.vendors&1)!=0)Deliver(0,4,market.net);
+                    if((market.vendors&2)!=0)Deliver(1,3,market.net);
+                    if((market.vendors&4)!=0)Deliver(3,3,market.net);
+                }
+                effect="restocked the staffed markets."; break;
+            case 13:
+                Site work=data.sites.FirstOrDefault(s=>MonumentKey(s.key) && s.progress<3 && s.workers>0);
+                if(work==null) {
+                    if(Atlantean || Deliver(5,4)==0)return false;
+                    effect="sent construction marble.";break;
+                }
+                work.progress=Math.Min(3,work.progress+2);
+                changed.Add(work);
+                effect="advanced the "+work.rule.label+".";break;
             default:
                 data.coins += 145;
                 effect = "sent 145 drachmas to the treasury."; break;
@@ -104,9 +91,12 @@ public partial class CitySimulation {
     }
 
     internal void MonthOfFaith() {
+        if(data.aresAid>0)data.aresAid--;
+        if(HasTemple(0) && data.raiders>0)News="The oracle warns of raiders. Petition Zeus.";
+        if(Chimera && !HasTemple(3))WithdrawFood(1);
         for (int patron = 0; patron < Gods.Length; patron++) {
             if (data.prayerMonths[patron] > 0) data.prayerMonths[patron]--;
-            if ((data.pendingBlessings & (1 << patron)) != 0) Grant(patron);
+            if ((data.pendingBlessings & (1 << patron)) != 0 && HasTemple(patron)) Grant(patron);
         }
     }
 }

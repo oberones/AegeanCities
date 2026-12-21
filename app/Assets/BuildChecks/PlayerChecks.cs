@@ -57,6 +57,7 @@ public partial class AegeanGame {
             if (yielded is IEnumerator nested) pending.Push(nested);
             else yield return yielded;
         }
+        foreach(var failure in report.steps.Where(step=>!step.passed))Debug.LogWarning(failure.step+" failed: "+failure.detail);
         Write(testPath,System.Text.Encoding.UTF8.GetBytes(JsonUtility.ToJson(report,true)));
         QuitGame(report.steps.Count>0 && report.steps.All(step=>step.passed) ? 0 : 1);
     }
@@ -65,30 +66,17 @@ public partial class AegeanGame {
         using (var sha = System.Security.Cryptography.SHA256.Create())
             report.sheetSha256 = BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(Path.Combine(Application.streamingAssetsPath,"mechanics.json")))).Replace("-","").ToLowerInvariant();
         yield return null;
-        TestEpisodeOpening(report);
         yield return TestFoundingInterface(report);
+        yield return TestAtlantis(report);
         TestPresentationAssets(report);
         TestStandaloneBalance(report);
-        yield return TestFeast(report);
+        yield return TestGrandCampaign(report);
         TestStandaloneSaveProtection(report);
         var catalogue = CampaignCatalogue.Current;
         if (catalogue.starts.Any(s => s.mode == "tutorial")) yield return TestTutorial(report);
         if (catalogue.starts.Any(s => s.id == "kallipolis")) TestKallipolisGrowth(report);
         if (catalogue.starts.Any(s => s.id == "open-play")) TestOpenPlayFood(report);
-        foreach (var relief in new[]{"grain","tools"}) foreach (var cart in new[]{"seed","millstones"})
-        {
-            yield return BeginSweepCity("Normal");
-            PlayInheritance(report,relief,cart,relief=="grain" && cart=="seed");
-        }
-        foreach (var level in RulesFile.Difficulties.Where(d=>d!="Normal")) {
-            yield return BeginSweepCity(level);
-            PlayInheritance(report,"grain","seed",false,level);
-        }
-        TestCoastalEconomy(report);
-        TestTideAndRescue(report);
-        yield return TestEpisodeGeography(report);
-        TestEncounters(report);
-        TestHistoricalNotes(report);
+        yield return TestChapterViews(report);
         yield return TestProcessResume(report);
         yield return TestCompetingContinue(report);
         TestTransitionProtection(report);

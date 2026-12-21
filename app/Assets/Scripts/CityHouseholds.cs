@@ -18,151 +18,11 @@ using UnityEngine;
 }
 
 public partial class CitySimulation {
-    CampaignPlace FindPlace(string id) {
-        var place=Start.episode?.layout.places.FirstOrDefault(p => p.id==id);
-        var binding=data.run?.active?.assignments?.FirstOrDefault(b=>b.place==id);
-        if (place==null) return null;
-        Site site;
-        if (IsFeast && id=="grain") site=FeastGranary;
-        else {
-            if (binding==null) return place;
-            site=At(binding.x,binding.z);
-            if (site?.key!=binding.key) return place;
-        }
-        if (site==null) return place;
-        var gate=Gate(site);
-        if (gate.x<0) return place;
-        return new CampaignPlace { id=id,name=place.name,plot=place.plot,gate=new CampaignPoint { x=gate.x,y=gate.y } };
-    }
-
-    Site PlaceSite(CampaignPlace place) {
-        if (place == null || string.IsNullOrEmpty(place.plot)) return null;
-        if (IsFeast && place.id=="grain") return FeastGranary;
-        var binding=data.run?.active?.assignments?.FirstOrDefault(b=>b.place==place.plot);
-        if (binding!=null) {
-            var assigned=At(binding.x,binding.z);
-            return assigned?.key==binding.key && assigned.x==binding.x && assigned.z==binding.z ? assigned : null;
-        }
-        var plot = Start.layout.sites.Concat(Start.layout.expansion).First(p => p.id == place.plot);
-        var site = At(plot.x,plot.z);
-        return site?.key == plot.key && site.x == plot.x && site.z == plot.z ? site : null;
-    }
-
-    bool IsFixedPlot(Site site) {
-        return site != null && Start.episode != null && Start.layout.places.Any(p => p.landmark && !(IsFeast && p.id=="grain") && PlaceSite(p) == site);
-    }
-
-    List<int> EpisodeRoute(int from,CampaignPlace destination,string mode) {
-        if (destination == null || !string.IsNullOrEmpty(destination.plot) && PlaceSite(destination) == null) return null;
-        int goal = land.Index(destination.gate.x,destination.gate.y);
-        bool Allowed(int tile) => PassableCell(tile) && (mode == "water"
-            ? land.cells[tile] == Land.Water || tile == goal || tile == from
-            : grid[tile]?.Road == true);
-        if (!Allowed(goal)) return null;
-        var previous = new Dictionary<int,int> { [from] = -1 };
-        var queue = new Queue<int>();
-        queue.Enqueue(from);
-        while (queue.Count > 0 && !previous.ContainsKey(goal)) {
-            int current = queue.Dequeue();
-            foreach (var dir in Dirs) {
-                int x = current % land.width + dir.x, z = current / land.width + dir.y;
-                if (!land.Contains(x,z)) continue;
-                int next = land.Index(x,z);
-                if (!Allowed(next) || previous.ContainsKey(next)) continue;
-                previous.Add(next,current);
-                queue.Enqueue(next);
-            }
-        }
-        if (!previous.ContainsKey(goal)) return null;
-        var path = new List<int>();
-        for (int i = goal; i >= 0; i = previous[i]) path.Add(i);
-        path.Reverse();
-        return path;
-    }
-
-    public bool DispatchEpisodeOrder(string id,string actor,string source,string destination,string cargo,int quantity,string mode="road") {
-        return DispatchLoadedOrder(id,actor,source,destination,cargo,quantity,mode,null);
-    }
-
-    bool DispatchLoadedOrder(string id,string actor,string source,string destination,string cargo,int quantity,string mode,Site loadingSite) {
-        if (Start.episode == null || data.run.lifecycle != "active" || string.IsNullOrEmpty(id) ||
-            string.IsNullOrEmpty(actor) || quantity <= 0 || (mode != "road" && mode != "water")) return false;
-        var active = data.run.active;
-        var origin = FindPlace(source);
-        var target = FindPlace(destination);
-        if (origin == null || target == null || active.orders.Any(o => o.id == id ||
-            o.actor == actor && o.phase != "delivered" && o.phase != "staged")) return false;
-        var last = active.orders.LastOrDefault(o => o.actor == actor);
-        if (last != null && last.phase == "staged") return RedirectEpisodeOrder(last.id,destination);
-        var departure=loadingSite==null ? (Vector2Int)origin.gate : Gate(loadingSite);
-        var path = EpisodeRoute(land.Index(departure.x,departure.y),target,mode);
-        if (path == null) { News = "Open the route to " + target.name + " before departure."; return false; }
-        if (!string.IsNullOrEmpty(cargo) && !LoadEpisodeCargo(origin,cargo,quantity,loadingSite)) return false;
-        active.orders.Add(new EpisodeOrder { id=id, actor=actor, cargo=cargo, quantity=quantity,
-            source=source, destination=destination, mode=mode, route=path, phase="traveling", ticksPerCell=CampaignCatalogue.Current.sequence.balance.First(d => d.id==data.difficulty).travelTicks });
-        return true;
-    }
-
-    public bool RedirectEpisodeOrder(string id,string destination) {
-        var order = data.run?.active.orders.FirstOrDefault(o => o.id == id);
-        if (order == null || data.run.lifecycle != "active" || (order.phase != "blocked" && order.phase != "staged")) return false;
-        var path = EpisodeRoute(order.Cell,FindPlace(destination),order.mode);
-        if (path == null) return false;
-        order.destination = destination;
-        order.route = path;
-        order.index = order.travelTicks = 0;
-        order.phase = "traveling";
-        return true;
-    }
-
-    void AdvanceOrder(EpisodeOrder order) {
-        if (order.phase == "delivered" || order.phase == "staged") return;
-        var target = FindPlace(order.destination);
-        int next = order.index+1 < order.route.Count ? order.route[order.index+1] : order.Cell;
-        if (order.phase == "blocked" || !PassableCell(next) || order.mode == "road" && grid[next]?.Road != true ||
-            !string.IsNullOrEmpty(target.plot) && PlaceSite(target) == null) {
-            var path = EpisodeRoute(order.Cell,target,order.mode);
-            if (path == null) { order.phase = "blocked"; return; }
-            order.route = path;
-            order.index = order.travelTicks = 0;
-            order.phase = "traveling";
-        }
-        if (order.index+1 < order.route.Count) {
-            int step = order.route[order.index+1];
-            foreach (var corridor in Start.layout.corridors) {
-                if (corridor.capacity == 0 || !corridor.cells.Any(p => land.Index(p.x,p.y) == step)) continue;
-                int others = data.run.active.orders.Count(o => o != order && (o.phase == "traveling" || o.phase == "blocked") &&
-                    corridor.cells.Any(p => land.Index(p.x,p.y) == o.Cell));
-                if (others >= corridor.capacity) return;
-            }
-            if (++order.travelTicks < order.ticksPerCell) return;
-            order.travelTicks = 0;
-            order.index++;
-        }
-        if (order.index+1 < order.route.Count) return;
-        order.phase = target.staging ? "staged" : "delivered";
-        if (order.phase=="delivered" && Start.episode != null && !string.IsNullOrEmpty(order.cargo)) {
-            string cargo = Start.episode.id=="two-sails" && target.id=="cove" ? "Crew food" : order.cargo;
-            if (Array.IndexOf(Goods,cargo)<0) AddStock(target.id,cargo,order.quantity);
-            if (IsFeast && cargo=="Bronze cups" && target.id=="court") changed.Add(PlaceSite(target));
-        }
-        if (order.phase=="delivered" && PlaceSite(target) is Site shelf && IsStorage(shelf)) {
-            int good = Array.IndexOf(Goods,order.cargo);
-            if (good >= 0) {
-                if (!Accepts(shelf,good) || shelf.stored[good]+order.quantity>StorageLimit) { order.phase="blocked"; return; }
-                shelf.stored[good]+=order.quantity;
-                data.goods[good]+=order.quantity;
-            }
-        }
-        if (!target.staging) data.run.active.receipts.Add(new EpisodeReceipt { orderId=order.id, recipient=target.id,
-            cargo=order.cargo, quantity=order.quantity, tick=data.run.active.elapsed });
-    }
-
     internal const float UnloadSeconds = 1.4f;
     HouseholdRoads arrivalRoads;
     bool arrivalMapDirty = true;
     HouseholdRoads ArrivalRoads => arrivalRoads ?? (arrivalRoads = new HouseholdRoads(this));
-    int ImmigrationRate => Math.Max(1, balance.immigration + TaxSentiment());
+    int ImmigrationRate => Math.Max(1, balance.immigration + (HasTemple(10)?Math.Max(0,TaxSentiment()):TaxSentiment()) + (HasTemple(12)?2:0));
 
     bool ForHome(HouseholdJourney trip, Site home) => trip.homeX == home.x && trip.homeZ == home.z;
     internal int ReservedPlaces(Site home) => data.households.Where(t => ForHome(t,home)).Sum(t => t.members);
@@ -209,7 +69,8 @@ public partial class CitySimulation {
         var route = ArrivalRoads.FromBoundary(home);
         if (route == null) return 0;
         int displaced = Math.Min(available,UnreservedDisplaced);
-        int count = displaced + Math.Min(available - displaced,rate);
+        int waiting=Math.Max(0,data.settlers-data.households.Sum(t=>t.members));
+        int count = displaced + Math.Min(available - displaced,rate+Math.Min(6,waiting));
         var trip = new HouseholdJourney { homeX=home.x, homeZ=home.z, members=count,
             displaced=displaced, tiles=route, onRoad=grid[route[0]]?.Road == true };
         SetArrivalFacing(trip);
@@ -317,6 +178,7 @@ public partial class CitySimulation {
                 ProgressRecord.waiting -= displaced;
                 home.displaced += displaced;
             }
+            data.settlers=Math.Max(0,data.settlers-others);
             home.people += displaced + others;
             ObserveTutorialArrival(home);
             if (home.awaitingHousehold) { home.awaitingHousehold = false; changed.Add(home); }
@@ -324,7 +186,6 @@ public partial class CitySimulation {
         }
         if (settled) {
             Staff();
-            if (IsFeast) UpdateFeastHousing();
         }
     }
 }

@@ -8,7 +8,7 @@ public partial class CitySimulation {
     public void Muster(){
         var palace=data.sites.FirstOrDefault(s=>s.key=="palace");if(palace==null){News="Build a palace to muster defenders.";return;}
         if(data.companies.Any(c=>c.affiliation!="arcadian" && !c.home) || (CoastalBattle && ProgressRecord.engaged)){News="Your companies are already in the field.";return;}
-        data.companies.RemoveAll(c=>c.affiliation!="arcadian");int nextId=0;int elite=Recruitable(true),rabble=Recruitable(false);int horse=Math.Min(elite,Math.Min(data.goods[7],data.goods[11]));int hop=Math.Min(elite-horse,Math.Max(0,data.goods[7]-horse));int remaining=horse+hop+rabble;
+        data.companies.RemoveAll(c=>c.affiliation!="arcadian");int nextId=0;int elite=Recruitable(true),rabble=Recruitable(false);if(HasTemple(4))rabble+=16;if(HasTemple(5))elite+=16;int horse=Math.Min(elite,Math.Min(data.goods[7],data.goods[11]));int hop=Math.Min(elite-horse,Math.Max(0,data.goods[7]-horse));int remaining=horse+hop+rabble;
         foreach(var type in new[]{("Horseman",horse),("Hoplite",hop),("Rabble",remaining-hop-horse)}){
             for(int n=0;n<type.Item2;n+=8){
                 if(nextId >= (Adventure == null ? 30 : 29))break;
@@ -68,6 +68,8 @@ public partial class CitySimulation {
         data.combatTime+=dt;if(data.combatTime<1)return;data.combatTime-=1;
         if(!CoastalBattle || engaged)
             damage+=data.sites.Count(s=>s.key=="tower"&&s.workers>0&&Vector2.Distance(enemies,new Vector2(s.x,s.z))<=7)*12;
+        if(HasTemple(8))damage+=damage/3;
+        if(!CoastalBattle && (HasTemple(1)||HasTemple(11)||HasTemple(5)))damage+=24;
         data.enemyHp-=damage;if(data.enemyHp<=0){data.enemyHp=0;data.raiders=0;data.invaderPlaced=false;News="Your defenders drove the invaders from the city.";if(CoastalBattle)FinishRaid("repelled");return;}
         if(engaged){var closest=data.companies.Where(c=>!c.home).OrderBy(c=>Vector2.Distance(enemies,new Vector2(c.x,c.z))).FirstOrDefault();
             if(closest!=null&&Vector2.Distance(enemies,new Vector2(closest.x,closest.z))<=2){closest.hp-=Math.Max(1,enemyRating.attack-figures[closest.kind].armor)*Math.Max(1,data.enemyHp/enemyRating.hp);data.companies.RemoveAll(c=>c.hp<=0);}}

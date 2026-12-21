@@ -1,0 +1,505 @@
+{
+  "campaigns": [
+    "Atalanta’s Boon",
+    "Jason Goes West",
+    "A Bronze Tide",
+    "Atlantis Reborn",
+    "Old Man of the Sea",
+    "Destruction of Atlantis"
+  ],
+  "districts": [
+    "Founding quay",
+    "Western market",
+    "Eastern shipyards",
+    "Outer harbor",
+    "Upland sanctuary",
+    "Embarkation district"
+  ],
+  "maps": [
+    "Atlantis",
+    "Leucippium",
+    "Evenestus",
+    "Straits",
+    "Malaca",
+    "Thera",
+    "Lycia",
+    "Knossos",
+    "NewAtlantis"
+  ],
+  "episodes": [
+    {
+      "era": 0,
+      "title": "The first quay",
+      "brief": "The deep water belongs to Poseidon. Atlas asks for the first stone. Choose whose aid you need before your crews sail.",
+      "goals": [
+        {
+          "type": "population",
+          "label": "House 80 residents beside the quay",
+          "target": "",
+          "quantity": 80
+        },
+        {
+          "type": "dedicate",
+          "label": "Staff the sanctuary of your chosen patron",
+          "target": "",
+          "quantity": 1
+        },
+        {
+          "type": "sail",
+          "label": "Choose the first harbor",
+          "target": "",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "era": 0,
+      "title": "The white ledge",
+      "brief": "On Leucippium, a road from the quarry to the quay will buy bread for the winter.",
+      "goals": [
+        {
+          "type": "building",
+          "label": "Connect and staff a stone quarry",
+          "target": "quarry",
+          "quantity": 1
+        },
+        {
+          "type": "cargo",
+          "label": "Ship marble to the capital",
+          "target": "Marble",
+          "quantity": 8
+        }
+      ]
+    },
+    {
+      "era": 0,
+      "title": "Nets at dusk",
+      "brief": "Stock the granary before the wind turns. Decide which coast needs the escort.",
+      "goals": [
+        {
+          "type": "building",
+          "label": "Staff three fishing wharves",
+          "target": "fish",
+          "quantity": 3
+        },
+        {
+          "type": "cargo",
+          "label": "Set aside a winter catch",
+          "target": "Fish",
+          "quantity": 4
+        },
+        {
+          "type": "escort",
+          "label": "Assign the island escort",
+          "target": "",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "era": 0,
+      "title": "The race for ambrosia",
+      "brief": "Equip Atalanta. Build the pyramid and the hippodrome while she races for the gods.",
+      "goals": [
+        {
+          "type": "hero",
+          "label": "Provision Atalanta",
+          "target": "Atalanta",
+          "quantity": 2
+        },
+        {
+          "type": "monuments",
+          "label": "Raise the pyramid and hippodrome",
+          "target": "",
+          "quantity": 2
+        },
+        {
+          "type": "return",
+          "label": "Welcome Atalanta with ambrosia",
+          "target": "",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "era": 1,
+      "title": "Four harbors",
+      "brief": "The western market opens. New families seek work. Send Jason for Argent Maize and supply three of the four ports.",
+      "goals": [
+        {
+          "type": "population",
+          "label": "House the western market families",
+          "target": "",
+          "quantity": 110
+        },
+        {
+          "type": "hero",
+          "label": "Commission Jason",
+          "target": "Jason",
+          "quantity": 2
+        },
+        {
+          "type": "ports",
+          "label": "Supply three western ports",
+          "target": "",
+          "quantity": 3
+        },
+        {
+          "type": "return",
+          "label": "Receive the Argent Maize",
+          "target": "",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "era": 1,
+      "title": "A seat on Olympus",
+      "brief": "The traders of Diapraea and Azium will recognize a city that honors the gods. Poseidon asks for a future escort.",
+      "goals": [
+        {
+          "type": "olympus",
+          "label": "Complete the Temple of Olympus",
+          "target": "olympus",
+          "quantity": 1
+        },
+        {
+          "type": "cargo",
+          "label": "Win Diapraea with a feast",
+          "target": "Wine",
+          "quantity": 3
+        },
+        {
+          "type": "cargo",
+          "label": "Secure Azium with tribute",
+          "target": "Sculpture",
+          "quantity": 2
+        },
+        {
+          "type": "pledge",
+          "label": "Answer the fishing fleet",
+          "target": "",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "era": 2,
+      "title": "Teeth in the straits",
+      "brief": "Crews from the eastern shipyard face Scylla. Her heads close the narrows. Local timber and bronze can supply the fleet.",
+      "goals": [
+        {
+          "type": "hero",
+          "label": "Send Jason against Scylla",
+          "target": "Jason",
+          "quantity": 2
+        },
+        {
+          "type": "return",
+          "label": "Defeat Scylla",
+          "target": "",
+          "quantity": 1
+        },
+        {
+          "type": "cargo",
+          "label": "Widen the straits with bronze tools",
+          "target": "Bronze",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "era": 2,
+      "title": "The bronze convoy",
+      "brief": "A new passage has opened. Merchants need a second trading post. Carthage commands the far coast.",
+      "goals": [
+        {
+          "type": "building",
+          "label": "Connect two trading posts",
+          "target": "trade",
+          "quantity": 2
+        },
+        {
+          "type": "cargo",
+          "label": "Take Carthage",
+          "target": "Armor",
+          "quantity": 4
+        },
+        {
+          "type": "fishers",
+          "label": "Choose an escort for the fishing boats",
+          "target": "",
+          "quantity": 1
+        },
+        {
+          "type": "cargo",
+          "label": "Exchange timber for Syracuse bronze",
+          "target": "Timber",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "era": 3,
+      "title": "A fleet from the ruins",
+      "brief": "Storms have shattered the outer fleet. Returning sailors need jobs. Launch new hulls and take Argos.",
+      "goals": [
+        {
+          "type": "population",
+          "label": "Resettle the shipwrights and their families",
+          "target": "",
+          "quantity": 140
+        },
+        {
+          "type": "building",
+          "label": "Staff a naval wharf",
+          "target": "wharf",
+          "quantity": 1
+        },
+        {
+          "type": "cargo",
+          "label": "Repair the fleet",
+          "target": "Timber",
+          "quantity": 5
+        },
+        {
+          "type": "cargo",
+          "label": "Take Argos",
+          "target": "Armor",
+          "quantity": 3
+        },
+        {
+          "type": "sail",
+          "label": "Choose the next colony",
+          "target": "",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "era": 3,
+      "title": "Salt and timber",
+      "brief": "Malaca needs a working dock. Fit a new hull and send it home.",
+      "goals": [
+        {
+          "type": "building",
+          "label": "Launch a ship from a staffed naval wharf",
+          "target": "wharf",
+          "quantity": 1
+        },
+        {
+          "type": "cargo",
+          "label": "Deliver the repaired vessel",
+          "target": "Timber",
+          "quantity": 6
+        }
+      ]
+    },
+    {
+      "era": 3,
+      "title": "Ash terraces",
+      "brief": "A settlement above the bay can shelter families displaced by the sea.",
+      "goals": [
+        {
+          "type": "population",
+          "label": "Settle a refuge for 100 people",
+          "target": "",
+          "quantity": 100
+        },
+        {
+          "type": "cargo",
+          "label": "Store grain for the refugees",
+          "target": "Wheat",
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "era": 3,
+      "title": "The claims of two gods",
+      "brief": "Ares demands an armed guard. Hera asks safe passage for the families left behind. Both must be heard.",
+      "goals": [
+        {
+          "type": "hero",
+          "label": "Equip Atalanta for Ares",
+          "target": "Atalanta",
+          "quantity": 2
+        },
+        {
+          "type": "return",
+          "label": "Complete the watch for Ares",
+          "target": "",
+          "quantity": 1
+        },
+        {
+          "type": "hero",
+          "label": "Send Jason to Hera",
+          "target": "Jason",
+          "quantity": 2
+        },
+        {
+          "type": "return",
+          "label": "Bring the families home",
+          "target": "",
+          "quantity": 1
+        },
+        {
+          "type": "cargo",
+          "label": "Conquer Mycenae",
+          "target": "Armor",
+          "quantity": 5
+        },
+        {
+          "type": "sail",
+          "label": "Take the relief fleet to Lycia",
+          "target": "",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "era": 4,
+      "title": "Smoke above Lycia",
+      "brief": "A Chimera stalks the farms of Lycia. Establish a healer and dispatch Perseus before the grain runs out.",
+      "goals": [
+        {
+          "type": "building",
+          "label": "Staff an infirmary",
+          "target": "healer",
+          "quantity": 1
+        },
+        {
+          "type": "hero",
+          "label": "Equip Perseus for the hunt",
+          "target": "Perseus",
+          "quantity": 2
+        },
+        {
+          "type": "return",
+          "label": "Defeat the Chimera",
+          "target": "",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "era": 4,
+      "title": "The god of the clear sky",
+      "brief": "Coastal families seek the uplands. Protect the new district and bring food to the Golden Gardens.",
+      "goals": [
+        {
+          "type": "cargo",
+          "label": "Subdue the remaining rivals",
+          "target": "Armor",
+          "quantity": 4
+        },
+        {
+          "type": "building",
+          "label": "Staff the sanctuary of Apollo",
+          "target": "god3",
+          "quantity": 1
+        },
+        {
+          "type": "cargo",
+          "label": "Complete Hera’s harvest quest",
+          "target": "Wheat",
+          "quantity": 6
+        }
+      ]
+    },
+    {
+      "era": 5,
+      "title": "The messenger’s seal",
+      "brief": "The embarkation district opens. Hermes knows the way to Knossos. Hire a crew and carry his seal.",
+      "goals": [
+        {
+          "type": "population",
+          "label": "Open homes for the embarkation crews",
+          "target": "",
+          "quantity": 170
+        },
+        {
+          "type": "building",
+          "label": "Staff the Crossroads of Hermes",
+          "target": "god7",
+          "quantity": 1
+        },
+        {
+          "type": "cargo",
+          "label": "Carry the seal to Knossos",
+          "target": "Wine",
+          "quantity": 3
+        },
+        {
+          "type": "sail",
+          "label": "Set out for Knossos",
+          "target": "",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "era": 5,
+      "title": "The harbor of Knossos",
+      "brief": "More people will come here than the fishermen can feed. Open another granary and house their keepers.",
+      "goals": [
+        {
+          "type": "building",
+          "label": "Staff two granaries",
+          "target": "granary",
+          "quantity": 2
+        },
+        {
+          "type": "population",
+          "label": "House 100 residents",
+          "target": "",
+          "quantity": 100
+        }
+      ]
+    },
+    {
+      "era": 5,
+      "title": "The last preparations",
+      "brief": "Supply Salamis. Perseus must return before the final council. Expand housing and fit out rescue ships.",
+      "goals": [
+        {
+          "type": "cargo",
+          "label": "Establish Salamis",
+          "target": "Timber",
+          "quantity": 4
+        },
+        {
+          "type": "hero",
+          "label": "Commission Perseus",
+          "target": "Perseus",
+          "quantity": 2
+        },
+        {
+          "type": "return",
+          "label": "Receive the final warning",
+          "target": "",
+          "quantity": 1
+        },
+        {
+          "type": "prepare",
+          "label": "Prepare the rescue fleet",
+          "target": "",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "era": 5,
+      "title": "The last sailing",
+      "brief": "Zeus has sent Odysseus. The island will fall. Rescue enough people to carry the city’s memory beyond the waves.",
+      "goals": [
+        {
+          "type": "rescue",
+          "label": "Organize the evacuation",
+          "target": "",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}

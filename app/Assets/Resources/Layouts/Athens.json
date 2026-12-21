@@ -1,0 +1,358 @@
+{
+  "id": "Athens",
+  "landscapeId": "Athens",
+  "landscapeRevision": 1,
+  "year": 1404,
+  "month": 0,
+  "funds": 45000,
+  "cameraX": 39,
+  "cameraZ": 15,
+  "roads": [
+    {
+      "x": 26,
+      "z": 18,
+      "dx": 1,
+      "dz": 0,
+      "length": 31
+    },
+    {
+      "x": 54,
+      "z": 17,
+      "dx": 0,
+      "dz": -1,
+      "length": 7
+    },
+    {
+      "x": 54,
+      "z": 19,
+      "dx": 0,
+      "dz": 1,
+      "length": 65
+    },
+    {
+      "x": 5,
+      "z": 28,
+      "dx": 1,
+      "dz": 0,
+      "length": 49
+    },
+    {
+      "x": 55,
+      "z": 28,
+      "dx": 1,
+      "dz": 0,
+      "length": 51
+    },
+    {
+      "x": 5,
+      "z": 34,
+      "dx": 1,
+      "dz": 0,
+      "length": 49
+    },
+    {
+      "x": 55,
+      "z": 34,
+      "dx": 1,
+      "dz": 0,
+      "length": 51
+    },
+    {
+      "x": 5,
+      "z": 40,
+      "dx": 1,
+      "dz": 0,
+      "length": 49
+    },
+    {
+      "x": 55,
+      "z": 40,
+      "dx": 1,
+      "dz": 0,
+      "length": 51
+    },
+    {
+      "x": 5,
+      "z": 46,
+      "dx": 1,
+      "dz": 0,
+      "length": 49
+    },
+    {
+      "x": 55,
+      "z": 46,
+      "dx": 1,
+      "dz": 0,
+      "length": 51
+    },
+    {
+      "x": 5,
+      "z": 52,
+      "dx": 1,
+      "dz": 0,
+      "length": 49
+    },
+    {
+      "x": 55,
+      "z": 52,
+      "dx": 1,
+      "dz": 0,
+      "length": 51
+    },
+    {
+      "x": 5,
+      "z": 58,
+      "dx": 1,
+      "dz": 0,
+      "length": 49
+    },
+    {
+      "x": 55,
+      "z": 58,
+      "dx": 1,
+      "dz": 0,
+      "length": 51
+    },
+    {
+      "x": 5,
+      "z": 64,
+      "dx": 1,
+      "dz": 0,
+      "length": 49
+    },
+    {
+      "x": 55,
+      "z": 64,
+      "dx": 1,
+      "dz": 0,
+      "length": 51
+    },
+    {
+      "x": 5,
+      "z": 70,
+      "dx": 1,
+      "dz": 0,
+      "length": 49
+    },
+    {
+      "x": 55,
+      "z": 70,
+      "dx": 1,
+      "dz": 0,
+      "length": 51
+    },
+    {
+      "x": 5,
+      "z": 76,
+      "dx": 1,
+      "dz": 0,
+      "length": 49
+    },
+    {
+      "x": 55,
+      "z": 76,
+      "dx": 1,
+      "dz": 0,
+      "length": 51
+    },
+    {
+      "x": 45,
+      "z": 17,
+      "dx": 0,
+      "dz": -1,
+      "length": 7
+    },
+    {
+      "x": 44,
+      "z": 11,
+      "dx": -1,
+      "dz": 0,
+      "length": 19
+    }
+  ],
+  "sites": [
+    {
+      "id": "house0",
+      "key": "house",
+      "x": 43,
+      "z": 12,
+      "people": 10
+    },
+    {
+      "id": "house1",
+      "key": "house",
+      "x": 41,
+      "z": 12,
+      "people": 10
+    },
+    {
+      "id": "house2",
+      "key": "house",
+      "x": 39,
+      "z": 12,
+      "people": 10
+    },
+    {
+      "id": "house3",
+      "key": "house",
+      "x": 37,
+      "z": 12,
+      "people": 10
+    },
+    {
+      "id": "house4",
+      "key": "house",
+      "x": 37,
+      "z": 16,
+      "people": 10
+    },
+    {
+      "id": "house5",
+      "key": "house",
+      "x": 39,
+      "z": 16,
+      "people": 10,
+      "level": 1
+    },
+    {
+      "id": "house6",
+      "key": "house",
+      "x": 41,
+      "z": 16,
+      "people": 10,
+      "level": 2
+    },
+    {
+      "id": "granary7",
+      "key": "granary",
+      "x": 29,
+      "z": 19
+    },
+    {
+      "id": "market8",
+      "key": "market",
+      "x": 32,
+      "z": 19,
+      "vendors": 1
+    },
+    {
+      "id": "store9",
+      "key": "store",
+      "x": 35,
+      "z": 19
+    },
+    {
+      "id": "trade10",
+      "key": "trade",
+      "x": 38,
+      "z": 19
+    },
+    {
+      "id": "well11",
+      "key": "well",
+      "x": 41,
+      "z": 19
+    },
+    {
+      "id": "maintenance12",
+      "key": "maintenance",
+      "x": 43,
+      "z": 19
+    },
+    {
+      "id": "tax13",
+      "key": "tax",
+      "x": 45,
+      "z": 19
+    },
+    {
+      "id": "bronze14",
+      "key": "bronze",
+      "x": 50,
+      "z": 16
+    },
+    {
+      "id": "college15",
+      "key": "college",
+      "x": 47,
+      "z": 19
+    },
+    {
+      "id": "district-2",
+      "key": "hall",
+      "x": 31,
+      "z": 8
+    },
+    {
+      "id": "district-7",
+      "key": "gym",
+      "x": 36,
+      "z": 8
+    },
+    {
+      "id": "district-10",
+      "key": "podium",
+      "x": 39,
+      "z": 9
+    },
+    {
+      "id": "district-12",
+      "key": "garden",
+      "x": 41,
+      "z": 10
+    }
+  ],
+  "expansion": [
+    {
+      "id": "extension",
+      "key": "house",
+      "x": 43,
+      "z": 16
+    }
+  ],
+  "places": [
+    {
+      "id": "court",
+      "name": "Pnyx",
+      "landmark": true,
+      "gate": {
+        "x": 48,
+        "y": 19
+      }
+    },
+    {
+      "id": "gate",
+      "name": "West road",
+      "gate": {
+        "x": 26,
+        "y": 18
+      }
+    }
+  ],
+  "stock": [
+    {
+      "good": "Wheat",
+      "loads": 28
+    },
+    {
+      "good": "Timber",
+      "loads": 8
+    },
+    {
+      "good": "Bronze",
+      "loads": 5
+    },
+    {
+      "good": "Armor",
+      "loads": 4
+    },
+    {
+      "good": "Wine",
+      "loads": 4
+    },
+    {
+      "good": "Olive oil",
+      "loads": 4
+    }
+  ]
+}
