@@ -72,7 +72,7 @@ public partial class CitySimulation {
     public int IslandLimit => 30*(360-40*IslandDifficulty+(Saga.taskChoice==2?60:0));
     public bool IslandBusy => Saga!=null && Saga.mission>0;
     public string IslandObjective => Saga.ended?"Read the final Chronicle":Saga.failed?"Retry or prepare again":Saga.Goal.label;
-    public int StaffedCount(string key) => data.sites.Count(s=>s.key==key && s.net>=0 && (JobsNeeded(s)==0 || s.workers>0));
+    public int StaffedCount(string key) => data.sites.Count(s=>s.key==key && Staffed(s));
     public static CitySimulation BeginAtlantis(string difficulty) {
         var start=AtlantisBook.Current.Start(0);
         var state=start.NewCity(difficulty);

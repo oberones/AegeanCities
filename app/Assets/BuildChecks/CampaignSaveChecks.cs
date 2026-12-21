@@ -37,6 +37,11 @@ public partial class AegeanGame {
                 int first=sim.data.coins;
                 ExpectCampaign(SaveGame(),"First generation");
                 string firstRevision = observedRevision;
+                var named=Path.Combine(CityDirectory,"city-"+Guid.NewGuid().ToString("N")+".json");
+                File.WriteAllText(named,campaignSaves["victory"]);
+                var overview=SavedCampaignOverview();
+                ExpectCampaign(overview?.lifecycle=="ending" && observedRevision==firstRevision &&
+                    sim.Start.id=="kallipolis","Named chapter progress changed the active slot or was missed");
                 sim.data.coins+=17;
                 ExpectCampaign(SaveGame(),"Second generation");
                 var currentPrimary = File.ReadAllBytes(savePath);

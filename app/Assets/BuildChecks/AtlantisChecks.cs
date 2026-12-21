@@ -8,6 +8,7 @@ using UnityEngine;
 
 public partial class AegeanGame {
     readonly Dictionary<string,string> islandShots=new Dictionary<string,string>();
+    string pendingRescue;
     static CitySimulation ReloadIsland(CitySimulation city) =>
         new CitySimulation(JsonUtility.FromJson<CitySave>(JsonUtility.ToJson(city.data)),false);
     static void ImportLoads(CitySimulation city,int good,int amount) {
@@ -111,7 +112,14 @@ public partial class AegeanGame {
                         foreach(string item in g.type=="olympus"?new[]{"olympus"}:new[]{"pyramid","hippodrome"}) {
                             BuildConnected(c,item);
                             ImportLoads(c,item=="hippodrome"?4:5,6);
-                            for(int k=0;k<3;k++)ExpectCampaign(c.DeliverStone(item),"stone "+item);
+                            if(item=="pyramid" && difficulty=="Normal") {
+                                var duplicate=ReloadIsland(c);
+                                BuildConnected(duplicate,item);
+                                var sites=duplicate.data.sites.Where(s=>s.key==item).ToArray();
+                                ExpectCampaign(duplicate.DeliverStone(sites[1]) && sites[0].progress==0 &&
+                                    sites[1].progress==1,"deliver to inspected pyramid");
+                            }
+                            for(int k=0;k<3;k++)ExpectCampaign(c.DeliverStone(c.MonumentForDelivery(item)),"stone "+item);
                         }
                         break;
                     case "ports":
@@ -133,6 +141,9 @@ public partial class AegeanGame {
                             }
                         }
                         ImportLoads(c,4,6);
+                        var idle=ReloadIsland(c);
+                        foreach(var yard in idle.data.sites.Where(s=>s.key=="wharf"))idle.SetWharfCrew(yard,false);
+                        ExpectCampaign(idle.StaffedCount("wharf")==0 && !idle.BuildHull(),"off-duty shipwrights");
                         ImportLoads(c,0,9);
                         ImportLoads(c,10,1);
                         while(c.Seats<(d==4?60:50))ExpectCampaign(c.BuildHull(),"fleet");
@@ -163,6 +174,7 @@ public partial class AegeanGame {
                         }
                         break;
                 }
+                if(g.type=="rescue" && a.stage==0 && difficulty=="Normal")pendingRescue=JsonUtility.ToJson(c.data);
                 if(!c.IslandReady && g.type!="rescue")ExpectCampaign(c.IslandAction(choice),"order");
                 while(c.IslandBusy)c.StepIsland();
                 if(g.type=="ports" && !c.IslandReady)continue;
@@ -204,6 +216,7 @@ public partial class AegeanGame {
         foreach(string d in RulesFile.Difficulties)CampaignCheck(report,"Atlantis on "+d,()=>SailChronicle(report,d));
         CampaignCheck(report,"Atlantean workshop",()=>{
             var city=CitySimulation.BeginAtlantis("Normal");
+            ExpectCampaign(!city.CanPlace("house",44,15,false,out var why) && why.Contains("district"),"locked northeast corner");
             foreach(var r in city.rules.Values.Where(r=>city.Available(r.key) && r.key!="clear")) {
                 int first=r.key=="house"?-1:0,top=r.key=="house"?6:r.key=="elite"?4:0;
                 for(int level=first;level<=top;level++) {
@@ -215,6 +228,24 @@ public partial class AegeanGame {
             return "Painted models for all available construction and housing levels.";
         });
         var previous=savePath;
+        CampaignCheck(report,"Resume a pending rescue",()=>{
+            savePath=Path.Combine(CheckEvidenceDirectory,"atlantis",Guid.NewGuid().ToString("N"),"city.json");
+            var pending=new CitySimulation(ReadCandidate(pendingRescue),false);
+            int aboard=pending.Saga.aboard;
+            ExpectCampaign(aboard>0 && InstallCheckpoint(pending),"save pending crossing");
+            Directory.CreateDirectory(savePath+".tmp");
+            try {
+                AdvanceCityTime(1f/30);
+                ExpectCampaign(page=="saveError" && sim==pending && sim.Saga.rescued==0,"interrupted arrival");
+            } finally { Directory.Delete(savePath+".tmp"); }
+            ExpectCampaign(SaveGame() && LoadGame(),"retry save and reload pending crossing");
+            AdvanceCityTime(1f/30);
+            ExpectCampaign(sim.Saga.stage==1 && sim.Saga.rescued==aboard && sim.Saga.aboard==0,"settle crossing");
+            ExpectCampaign(LoadGame(),"reload arrivals");
+            AdvanceCityTime(1f/30);
+            ExpectCampaign(sim.Saga.stage==1 && sim.Saga.rescued==aboard,"duplicate arrivals");
+            return "Recovered the completed voyage exactly once.";
+        });
         savePath=Path.Combine(CheckEvidenceDirectory,"atlantis",Guid.NewGuid().ToString("N"),"city.json");
         atTitle=true;page="welcome";
         foreach(string label in new[]{"New Game","Campaigns","Atlantis","Found Atlantis"})yield return ClickCampaignButton(label);

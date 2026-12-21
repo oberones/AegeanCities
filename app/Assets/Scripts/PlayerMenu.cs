@@ -66,7 +66,6 @@ public partial class AegeanGame {
     }
 
     string observedPath, observedRevision;
-    SequenceRun savedOverview;
 
     CitySimulation ValidGeneration(string path) {
         if (!File.Exists(path)) return null;
@@ -82,7 +81,6 @@ public partial class AegeanGame {
     void ObserveSlot() {
         var valid = ValidGeneration(savePath) ?? ValidGeneration(savePath + ".bak");
         observedRevision = valid?.data.slotRevision;
-        savedOverview = valid?.data.run;
         observedPath = savePath;
     }
 
@@ -121,7 +119,6 @@ public partial class AegeanGame {
             }
             observedPath = savePath;
             observedRevision = candidate.slotRevision;
-            savedOverview = candidate.run;
             hasSave = true;
             fileMessage = "";
             return true;
@@ -190,7 +187,6 @@ public partial class AegeanGame {
             InstallCity(candidate,false);
             observedPath = savePath;
             observedRevision = candidate.data.slotRevision;
-            savedOverview = candidate.data.run;
             return LoadOutcome.Opened;
         } catch (UnavailableCityContent e) {
             fileMessage = e.Message;

@@ -26,8 +26,9 @@ public partial class CitySimulation {
         (site.rule.episodeOnly || site.key=="trade" || site.key=="granary" || site.key=="store") &&
         Start.layout.sites.Any(p=>p.x==site.x && p.z==site.z && p.key==site.key));
 
+    static bool Staffed(Site site) => site.net>=0 && !site.crewOffDuty && (JobsNeeded(site)==0 || site.workers>0);
+
     public int ProgressFor(EpisodeObjective goal) {
-        bool Staffed(Site s) => s.net>=0 && (JobsNeeded(s)==0 || s.workers>0);
         switch (goal.condition) {
             case "population": return Population;
             case "building": return data.sites.Count(s=>s.key==goal.target && Staffed(s));

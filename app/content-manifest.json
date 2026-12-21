@@ -1158,12 +1158,12 @@
         },
         {
           "path": "Assets/Scripts/CityInterface.cs",
-          "sha256": "e32d92cf07fbc5a627f319bfce447709153aae2e2d720ca17de43eb57338d4e6",
+          "sha256": "fbbd7e6026eb2debda28fda68a6fe2b792b7eff8c8a2b5caa85e5b59b21edc29",
           "guid": "76ea26ae9ba884983a388b5a21d4eff7",
           "metaSha256": "2194eb95cb3cc0de8186dc2052e87f77ea8413337e0ffe1d1dfedbf186018ba0",
           "lines": [
             1,
-            592
+            595
           ]
         },
         {
@@ -1209,12 +1209,12 @@
       "members": [
         {
           "path": "Assets/Scripts/AegeanGame.cs",
-          "sha256": "c0dba8c765e2288ed7a168de4e89fc59115f187a305598b03456da5569187da0",
+          "sha256": "930f988fe4c2aa6ead0d93fd79f17b0735b4b37b26e7a14815a4e97309ad2e77",
           "guid": "fc833a918a1a64b3e8f7bc6fd478f3f7",
           "metaSha256": "143655c1434f5bc90da43d016988dd37a8c51d5a887721b4d5ac9e588be8d163",
           "lines": [
             1,
-            323
+            328
           ]
         },
         {
@@ -1229,12 +1229,12 @@
         },
         {
           "path": "Assets/Scripts/CityCampaign.cs",
-          "sha256": "9daec8bac43a29704c7139ce70531c54845020faba8b0f0d96841e1401990bc8",
+          "sha256": "9b8f8bcd2816d9f33071b9637d31fa05c871439cfa3d037ef52f5dc2374fa7a0",
           "guid": "0d49d14e9e1904f2082f1589937a4ca3",
           "metaSha256": "bcc58b60d16453c22055a71bd44572422d7af1af1f0356a132826c0677d24c33",
           "lines": [
             1,
-            357
+            358
           ]
         },
         {
@@ -1269,12 +1269,12 @@
         },
         {
           "path": "Assets/Scripts/PlayerMenu.cs",
-          "sha256": "97828c846552fe49efe3123e074ca05bba3595e395be50eab36b0b5346a801bb",
+          "sha256": "99835d606fe4ae7f7245bc81fba41a4e302d3fafd4079a8b8c39d6fcf2cddfa4",
           "guid": "6a4771acb32e473cab532d73d4bf021f",
           "metaSha256": "02f45b11d4ea3ab1470bc766a2a4c341334b49152ce5a32e7760220c82c6f048",
           "lines": [
             1,
-            262
+            258
           ]
         },
         {
@@ -1360,12 +1360,12 @@
         },
         {
           "path": "Assets/Scripts/CitySimulation.cs",
-          "sha256": "85a3d32ab4f217d69bd32a25d6cb26e36a48013685a40ce0f9809ba030443833",
+          "sha256": "5d9c8a43e5da7233cda54c6a707e0b0c7ff8fc2a35176f2b947773957c304d3f",
           "guid": "59d95e745bd2d4e8c94cffcffa2259aa",
           "metaSha256": "025828ccb3781ff3586040da49ecb2845311847957f72f9856e8b56ac560bbea",
           "lines": [
             1,
-            504
+            505
           ]
         },
         {
@@ -1685,12 +1685,12 @@
         },
         {
           "path": "Assets/BuildChecks/CampaignSaveChecks.cs",
-          "sha256": "ca864b729daf2a29a94f4b263afe00aa5444ff598a786322b4490e89d84ad124",
+          "sha256": "bcbe6dd6d3b23b11c8ced3a76e891a940baa69b9817f4f85845a68ec926d8884",
           "guid": "10bfd9ae07aa54de8bd726866f7b5e42",
           "metaSha256": "5248c5ae5a6aeaa50ff79c14818648f7ae852a8b3ec4310e9d82f7e10159926b",
           "lines": [
             1,
-            100
+            105
           ]
         },
         {
@@ -2090,7 +2090,7 @@
         },
         {
           "path": "Assets/Scripts/Atlantis.cs",
-          "sha256": "e3dce9106d0c4e2ee6585b1422938b0d7a568761fcea5d0630a3b28fd84181e1",
+          "sha256": "f1a4d436f03f7984a01d61189d08df69473c33cd4df70a9e6c15b226a5352262",
           "metaSha256": "a4cd1d45aa571af5a578a13b9e928725b75898bd13538ebc3f566918079d3afc",
           "guid": "8d4baff08f994c399c7a4c93e1dd4ded",
           "lines": [
@@ -2100,7 +2100,7 @@
         },
         {
           "path": "Assets/Scripts/AtlantisPanels.cs",
-          "sha256": "53bb912dea899537e0e8f4d2e318a5ef9070b2734d348db3c6ef6ba8fc68f6f7",
+          "sha256": "be3e1fff2cfbd5e1bbdb720d60962a54a3af52e942abdc33a1fb2d1a1341f29d",
           "metaSha256": "373940f709956cef6a5eff2d3d050494eb03ba9c258f228a3f070157997aa762",
           "guid": "b1b34e7885a34337af56ae57709dc49f",
           "lines": [
@@ -2130,22 +2130,22 @@
         },
         {
           "path": "Assets/Scripts/NamedCities.cs",
-          "sha256": "d27bfda9f15845137d29f5b4a06402115a399e5933399edd4f0cdf3338742879",
+          "sha256": "ccf93df8b5caf7a64390264007c3cc2410b24820e1095a23ac5c4db58060ef3c",
           "metaSha256": "86cce5086f243352cfd18bc287f6c963ef4b8167da52b366f52fd986f15bfd54",
           "guid": "ef986ee4088e453892c1bb1bb07866e2",
           "lines": [
             1,
-            88
+            103
           ]
         },
         {
           "path": "Assets/Scripts/Pantheon.cs",
-          "sha256": "a6951177daf5c4645e692757edf600ad3adbd4d73671cb1c5c400ce6afe7385f",
+          "sha256": "853a4d9669332e25bc954624fe0aa9197d73103143a942d2293c059cd8a96829",
           "metaSha256": "14a29c92af4288b21fc71d107e9972c2c3df05d001690f041271ed18722f341a",
           "guid": "81fe582c23fc4e53b3866e5ef5b1efa7",
           "lines": [
             1,
-            78
+            79
           ]
         },
         {
@@ -2154,12 +2154,12 @@
         },
         {
           "path": "Assets/BuildChecks/AtlantisChecks.cs",
-          "sha256": "cc3f7cceccf64415ad92dbd762494c79abddb6aca17f8f987806468a429e9169",
+          "sha256": "a146f5df416eee2353fe4d0607ca38d8dc2e3c0f8697a362c05faaa8b7ede6b1",
           "metaSha256": "f5c2f22a9b0a489bd54d2c6457be31c041a7999dc37e1cf7b89e58d02cdae72e",
           "guid": "a6663ebc7a9d4e2c8d66a3fa5dfeddac",
           "lines": [
             1,
-            268
+            299
           ]
         }
       ],

@@ -100,8 +100,13 @@ public partial class AegeanGame:MonoBehaviour {
     bool CheckpointLocked => sim.Start.episode!=null && sim.data.run.lifecycle!="ending" &&
         (sim.data.run.lifecycle!="active" || sim.CurrentGoal==null);
     void AdvanceCityTime(float elapsed) {
-        if(sim.Saga!=null && (sim.Saga.failed || sim.Saga.ended || (sim.Saga.Flood && !sim.IslandBusy)))return;
         if(paused || sim.Defeated || CheckpointLocked || (page!="" && page!="inspect"))return;
+        // A failed checkpoint write can leave a completed voyage awaiting settlement on reload.
+        if(sim.IslandComplete) {
+            IslandCommit(c=>c.AdvanceIsland());
+            return;
+        }
+        if(sim.Saga!=null && (sim.Saga.failed || sim.Saga.ended || (sim.Saga.Flood && !sim.IslandBusy)))return;
         const double step=1.0/30;
         const double epsilon=1e-9;
         double remaining=elapsed;

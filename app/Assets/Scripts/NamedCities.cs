@@ -36,14 +36,29 @@ public partial class AegeanGame {
         if(sim.Saga!=null || sim.Start.episode!=null || sim.Start.mode=="tutorial")page="adventure";
         return true;
     }
+    IEnumerable<string> CitySlots() {
+        if(!Directory.Exists(CityDirectory))return Enumerable.Empty<string>();
+        return Directory.EnumerateFiles(CityDirectory,"city*.json*").Where(IsNamedCity)
+            .Select(p=>p.EndsWith(".bak",StringComparison.Ordinal)?p.Substring(0,p.Length-4):p).Distinct();
+    }
+    SequenceRun SavedCampaignOverview() {
+        // Chapter unlocks are cumulative. Keep each run's choices and cargo in its own slot.
+        SequenceRun furthest=null;
+        foreach(var path in CitySlots()) {
+            var city=ValidGeneration(path)??ValidGeneration(path+".bak");
+            if(city?.Start.episode==null)continue;
+            var run=city.data.run;
+            if(furthest==null || run.outcomes.Count>furthest.outcomes.Count)furthest=run;
+        }
+        return furthest;
+    }
     void ChooseSave() {
         if(!IsNamedCity(savePath) || !HasNamedCities()) {
             if(atTitle)LoadGame(); else page="load";
             return;
         }
         namedCities.Clear();
-        foreach(var path in Directory.EnumerateFiles(CityDirectory,"city*.json*").Where(IsNamedCity)
-            .Select(p=>p.EndsWith(".bak",StringComparison.Ordinal)?p.Substring(0,p.Length-4):p).Distinct()) {
+        foreach(var path in CitySlots()) {
             var city=ValidGeneration(path)??ValidGeneration(path+".bak");
             var state=city?.data;
             string info=city==null?"Could not read this save":city.Saga!=null?

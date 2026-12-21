@@ -358,7 +358,7 @@ public partial class AegeanGame {
             if(sim.Saga!=null && B(new Rect(x,y+34,w,30),"Worship and vows")){godIndex=i;page="pantheon";}
         }
         if(CitySimulation.MonumentKey(s.key) && B(new Rect(x,y,w,30),"Deliver materials  ·  "+(int)s.progress+"/3"))
-            Say(sim.DeliverStone(s.key)?"Materials delivered.":"Needs staff and timber for a hippodrome or marble for a temple or pyramid.");
+            Say(sim.DeliverStone(s)?"Materials delivered.":"Needs staff and timber for a hippodrome or marble for a temple or pyramid.");
         if(s.key=="palace"&&B(new Rect(x,y,w,30),"Muster defenders")){sim.Muster();Say(sim.News);companyMask=sim.data.companies.Count>0?1:0;page="";tool="";}
         if(s.key=="palace"&&sim.data.companies.Count>0&&B(new Rect(x,y+35,w,30),"Send companies home")){sim.Order(-1,new Vector2Int(s.x,s.z),true);Say(sim.News);}
     }
@@ -489,11 +489,11 @@ public partial class AegeanGame {
         startNewConfirm=false;
     }
 
-    SequenceRun BrowsedRun => !atTitle && sim.Start.episode != null ? sim.data.run : savedOverview;
+    SequenceRun browsedRun;
     string LockReason(SequenceCampaign story) {
         if (string.IsNullOrEmpty(story.preceding)) return "";
         var previous = CampaignCatalogue.Current.Campaign(story.preceding);
-        return BrowsedRun?.outcomes.Any(o => o.episodeId == previous.episodes.Last()) == true ? "" : "Complete " + previous.title + " first.";
+        return browsedRun?.outcomes.Any(o => o.episodeId == previous.episodes.Last()) == true ? "" : "Complete " + previous.title + " first.";
     }
 
     void NewPanel(Rect area) {
@@ -519,7 +519,10 @@ public partial class AegeanGame {
         }
         if (foundingStep=="civilizations") {
             Text("Choose a civilization",35,21);
-            if (Button(sequence.name,true)) foundingStep="campaigns";
+            if (Button(sequence.name,true)) {
+                browsedRun=SavedCampaignOverview();
+                foundingStep="campaigns";
+            }
             Text(sequence.premise,60);
             if(Button("Atlantis",true))foundingStep="atlantis";
             Text("Six eras, one capital. Honor the gods, sail west and carry your people through the last flood.",62);

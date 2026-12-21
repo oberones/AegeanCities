@@ -226,7 +226,7 @@ public partial class CitySimulation {
         for (int z = min.y; z <= max.y; z++) {
             for (int x = min.x; x <= max.x; x++) {
                 var site = At(x, z);
-                if (IsFixedPlot(site)) continue;
+                if (!InDistrict(x,z) || IsFixedPlot(site)) continue;
                 if (site != null) clearance.sites.Add(site);
                 else if (land.Get(x, z) == Land.Wood) clearance.woods.Add(new Vector2Int(x, z));
             }
@@ -256,7 +256,8 @@ public partial class CitySimulation {
     public bool CanPlace(string key,int x,int z,bool rot,out string why){
         var r=rules[key];why="";int w=rot?r.h:r.w,h=rot?r.w:r.h;
         if(x<0||z<0||x+w>land.width||z+h>land.depth){why="Outside the city boundary";return false;}
-        if(Saga!=null && (!InDistrict(x,z) || !InDistrict(x+w-1,z+h-1))) {
+        if(Saga!=null && (!InDistrict(x,z) || !InDistrict(x+w-1,z) ||
+            !InDistrict(x,z+h-1) || !InDistrict(x+w-1,z+h-1))) {
             why="This district opens in a later era.";return false;
         }
         if (Start.episode?.id=="horse") {

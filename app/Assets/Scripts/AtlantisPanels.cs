@@ -219,9 +219,9 @@ public partial class AegeanGame {
                     Row("Build under Culture and staff each site. Each delivery needs "+(sim.HasTemple(13)||a.firstPatron==13?1:2)+" loads.",205,50);
                     int pos=0;
                     foreach(var key in g.type=="olympus"?new[]{"olympus"}:new[]{"pyramid","hippodrome"}) {
-                        var site=sim.data.sites.FirstOrDefault(s=>s.key==key);
+                        var site=sim.MonumentForDelivery(key)??sim.data.sites.FirstOrDefault(s=>s.key==key);
                         if(Button(sim.rules[key].label+"    ·    "+(site==null?"Build first":(int)site.progress+" / 3   ·   Deliver "+(key=="hippodrome"?"timber":"marble")),260+pos++*40))
-                            islandMessage=sim.DeliverStone(key)?"Materials delivered.":"Check staff, supplies and road access.";
+                            islandMessage=sim.DeliverStone(site)?"Materials delivered.":"Check staff, supplies and road access.";
                     }
                     break;
                 case "return":Row(a.heroTime>0?"Return to the city to let the hero finish the journey.":"The hero has returned.",210);break;

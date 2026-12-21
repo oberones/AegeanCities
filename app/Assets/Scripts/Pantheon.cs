@@ -27,11 +27,12 @@ public partial class CitySimulation {
     public bool HasTemple(int i) => (temples & (1<<i))!=0;
     public static bool MonumentKey(string k) => k=="pyramid" || k=="hippodrome" || k=="olympus";
     public int Finished(string k) => data.sites.Any(s=>s.key==k && s.progress>=3 && s.workers>0)?1:0;
-    public bool DeliverStone(string key) {
-        Site site=data.sites.FirstOrDefault(s=>s.key==key && MonumentKey(key) && s.workers>0 && s.progress<3);
-        int good=key=="hippodrome"?4:5;
+    public Site MonumentForDelivery(string key) => data.sites.FirstOrDefault(s=>s.key==key && s.workers>0 && s.progress<3);
+    public bool DeliverStone(Site site) {
+        if(site==null || !MonumentKey(site.key) || !data.sites.Contains(site) || site.workers==0 || site.progress>=3)return false;
+        int good=site.key=="hippodrome"?4:5;
         int count=HasTemple(13) || Saga?.firstPatron==13?1:2;
-        if(site==null || data.goods[good]<count)return false;
+        if(data.goods[good]<count)return false;
         Withdraw(good,count);
         site.progress++;
         changed.Add(site);
