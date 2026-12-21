@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
+import bump_unity
 import release
 
 
@@ -35,6 +36,28 @@ class ReleaseTests(unittest.TestCase):
     def test_version_must_match_settings(self):
         with self.assertRaisesRegex(ValueError, 'Unity version'):
             release.identity('v123456.789.999')
+
+    def test_commitizen_version_matches_unity(self):
+        config = (release.ROOT / '.cz.toml').read_text(encoding='utf-8')
+        version, = [line.split('"')[1] for line in config.splitlines() if line.startswith('version = ')]
+        self.assertEqual(release.identity('v' + version)['version'], version)
+
+    def test_unity_bump_only_reviews_version_and_build(self):
+        path = self.folder / bump_unity.SETTINGS
+        path.parent.mkdir()
+        original = '  bundleVersion: 1.2.2\n  buildNumber:\n    Standalone: 9\n  switchDisplayVersion: 1.2.2\n'
+        member = dict(path=bump_unity.SETTINGS, sha256=hashlib.sha256(original.encode()).hexdigest())
+        manifest = self.folder / 'content-manifest.json'
+        manifest.write_bytes(json.dumps(dict(records=[dict(members=[member])])).encode())
+        bumped = original.replace('1.2.2', '1.2.3', 1)
+        path.write_bytes((bumped + '  other: changed\n').encode())
+        with self.assertRaisesRegex(ValueError, 'Review existing'):
+            bump_unity.update_build(self.folder, '1.2.2', self.tag)
+        path.write_bytes(bumped.encode())
+        bump_unity.update_build(self.folder, '1.2.2', self.tag)
+        self.assertEqual(path.read_text(), bumped.replace('Standalone: 9', 'Standalone: 10'))
+        self.assertEqual(json.loads(manifest.read_bytes())['records'][0]['members'][0]['sha256'],
+                         release.content.digest(path))
 
     def test_only_two_packages_and_public_metadata(self):
         (self.folder / 'checks.zip').write_bytes(b'never ship')

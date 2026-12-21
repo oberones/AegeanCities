@@ -17,8 +17,10 @@ The default configuration needs no Unity credentials on GitHub. It creates an em
 
 ## Prepare a version
 
-1. Set `bundleVersion` and increment the standalone build number in `app/ProjectSettings/ProjectSettings.asset`. Review the change, update that file's SHA-256 in `app/content-manifest.json` and run the content check. Preserve Coastal Workshop, Aegean Cities and `local.coastal.aegeancities` for continuity with existing installations. The current slot remains `standalone/city.json` within the Unity profile. A future identity change requires save migration testing.
-2. Merge the reviewed PR, check out the intended main commit and confirm the checkout is clean. Run local validation before pushing a version tag. Use clean, separate build directories on each host. Do not use the Phase 6 inventories for a new build.
+Keep Coastal Workshop, Aegean Cities and `local.coastal.aegeancities` unchanged for save continuity. A future identity change requires migration testing for both named cities and the original `standalone/city.json` slot. Use fresh inventories for every build.
+
+1. Merge the reviewed changes and start from a clean, up-to-date `main`. With Commitizen 4 and `python3` on PATH, preview the stable release with `cz bump --dry-run`. Run `cz bump --check-consistency --annotated-tag` to create the local bump commit and tag. To choose a patch release explicitly, add `--increment PATCH` to both commands.
+2. Review the bump with `git show --stat HEAD`. Commitizen updates `.cz.toml`, `CHANGELOG.md` and Unity’s `bundleVersion`. The [bump hook](app/Tools/bump_unity.py) increments the standalone build number and updates the settings hash in `app/content-manifest.json`. Review any unrelated settings changes separately before bumping. Run `python3 app/Tools/release.py check-tag "$(git describe --tags --exact-match HEAD)"` and `make content-review`. Validate the same commit in clean, separate build directories on both hosts before pushing the tag.
 3. Run `make release TAG=v1.0.0` on Mac and `.\build.ps1 release -Tag v1.0.0` in Windows PowerShell. Both commands run unit tests, Editor Play, native validation, packaging and installation verification. They do not create tags, upload packages or change credentials. For tests alone use `make unit` or `.\build.ps1 unit`.
 4. After native validation use `make package TAG=v1.0.0` or `.\build.ps1 package -Tag v1.0.0` for packaging only. Use `verify-release` with the same arguments to repeat installation checks. Existing outputs are protected against accidental replacement. For a new trial use a fresh checkout or the Python command's `--out` option.
 5. Collect the DMG and `macos.json` from the Mac, and the ZIP and `windows.json` from Windows, in one `dist/v1.0.0/` directory. Run `python3 app/Tools/release.py assemble v1.0.0` from that exact source revision, then `(cd dist/v1.0.0 && shasum -a 256 -c SHA256SUMS)`. The two platform records are local inputs. The four files for GitHub are the DMG, ZIP, release.json and SHA256SUMS. Keep all players, credentials and generated assets out of Git.
@@ -27,10 +29,10 @@ The Mac DMG carries the universal release and three documents. Installation veri
 
 ## Tag and attach
 
-Only a release owner should run these commands, from a checkout containing the workflows and the exact approved sources. The tag example is illustrative. Use the real new version only once.
+Only a release owner should run these commands, from a checkout containing the workflows and the exact approved sources. Commitizen already created the local tag. Push the bump commit to main before pushing its tag. Substitute the actual new tag in the example. If a pushed tag fails validation, fix the cause and bump to a fresh version.
 
 ```sh
-git tag -a v1.0.0 -m "Aegean Cities 1.0.0"
+git push origin main
 git push origin refs/tags/v1.0.0
 ```
 
