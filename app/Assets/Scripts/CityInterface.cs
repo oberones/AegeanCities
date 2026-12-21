@@ -138,6 +138,23 @@ public partial class AegeanGame {
     void Sidebar(float x){
         float w=rail;Fill(new Rect(x,52,w,screenH-52),Paper);Fill(new Rect(x,52,3,screenH-52),Brass);
         float left=x+15,inner=w-30;
+        if(sim.Saga?.Flood==true) {
+            var a=sim.Saga;
+            Fill(new Rect(x+3,52,w-3,74),Ink);
+            T(new Rect(left,59,inner,18),"ATLANTIS    /    VI",10,Brass,false,true);
+            T(new Rect(left,77,inner,39),a.ended?"The Chronicle":"Evacuation",24,Bone,true);
+            T(new Rect(left,144,inner,76),a.ended?"The last fleet has sailed.":a.failed?"The fleet failed to reach safety.":sim.WaveWarning,16,Ink,true,false,TextAnchor.UpperLeft,true);
+            int rescueRow=0;
+            foreach(var item in new[]{("Safe arrivals",a.rescued),("Required",sim.RescueTarget),("Aboard",a.aboard),("Reachable",sim.ReachableResidents),("Lost",a.lost)}) {
+                float y=228+rescueRow++*33;
+                Line(left,y,inner,Rule);
+                T(new Rect(left,y,inner,32),item.Item1,15,Ink);
+                T(new Rect(left,y,inner,32),item.Item2.ToString(),16,TealInk,false,true,TextAnchor.MiddleRight);
+            }
+            if(B(new Rect(left,416,inner,35),a.ended?"Read the ending":a.failed?"Review rescue":"Organize the fleet",true))Open("adventure");
+            Atlas(left,inner);
+            return;
+        }
         if(page=="inspect"&&selectedCharacter!=null){CharacterPanel(left,inner,selectedCharacter);Atlas(left,inner);return;}
         if(page=="inspect"&&selected!=null){InspectPanel(left,inner);Atlas(left,inner);return;}
         Fill(new Rect(x+3,52,w-3,74),Ink);T(new Rect(left,59,inner,18),"CONSTRUCTION",10,Brass,false,true);
@@ -181,7 +198,7 @@ public partial class AegeanGame {
         float y=screenH-186;Line(x,y-6,w,Rule);
         T(new Rect(x,y,77,23),"Overview",17,Ink,true);
         T(new Rect(x+77,y,29,23),"N  ↑",11,Muted,false,true);
-        if(B(new Rect(x+w-107,y-2,107,26),"Clear Land",false,tool=="clear"))Choose("clear");
+        if(sim.Saga?.Flood!=true && B(new Rect(x+w-107,y-2,107,26),"Clear Land",false,tool=="clear"))Choose("clear");
         var r=new Rect(x,y+27,w,108);Fill(r,Navy);
         GUI.DrawTexture(r,view.minimap,ScaleMode.StretchToFill);Edge(r,Brass);
         float nx=view.center.x/sim.land.width,nz=view.center.y/sim.land.depth;float vw=Mathf.Clamp(view.zoom/sim.land.width,.035f,.27f);
@@ -220,14 +237,19 @@ public partial class AegeanGame {
     void MapHud(float side){
         DrawMapPlaces(side);
         var r=new Rect(16,70,235,69);Fill(r,new Color(.96f,.93f,.81f,.96f));Edge(r,Rule);Fill(new Rect(r.x,r.y,4,r.height),Brass);
-        T(new Rect(31,76,204,17),sim.Start.episode!=null?"MYCENAEAN SETTLEMENT":"AEGEAN COAST",10,Muted,false,true);
+        T(new Rect(31,76,204,17),sim.Atlantean?"ATLANTEAN SETTLEMENT":sim.Start.episode!=null?"MYCENAEAN SETTLEMENT":"AEGEAN COAST",10,Muted,false,true);
         CoastalStandards(side);
         if(PlaceName.Length<14)Glyphs(31,99,PlaceName,.73f,244);else T(new Rect(31,92,207,41),PlaceName,20,Ink,true);
-        if (sim.Start.episode != null || sim.Start.mode == "tutorial") {
+        if (sim.Saga!=null || sim.Start.episode != null || sim.Start.mode == "tutorial") {
             var goal = new Rect(16,screenH-111,265,67);
             Fill(goal,DeepInk);
             Edge(goal,Brass);
-            if (sim.Start.mode == "tutorial") DrawLessonStatus(goal);
+            if(sim.Saga!=null) {
+                var a=sim.Saga;
+                string note=a.Landing?"LANDING  ·  "+Math.Max(0,(sim.IslandLimit-a.elapsed)/30)+" s":a.Flood?"THE FALL  ·  "+a.rescued+" / "+sim.RescueTarget:"ATLANTIS  ·  "+a.Episode.title.ToUpperInvariant();
+                T(new Rect(28,goal.y+4,238,18),note,11,Brass,false,true);
+                T(new Rect(28,goal.y+24,240,38),sim.IslandBusy?"Voyage under way":sim.IslandObjective,15,Bone,true,false,TextAnchor.MiddleLeft,true);
+            } else if (sim.Start.mode == "tutorial") DrawLessonStatus(goal);
             else {
                 T(new Rect(28,goal.y+4,238,18),sim.data.run.lifecycle=="ending" ? "VICTORY AT TROY" : sim.Start.episode.landing ? "FLEET DEPARTS IN "+Math.Max(0,(sim.LandingLimit-sim.data.run.active.elapsed+29)/30)+" SECONDS" : "CURRENT OBJECTIVE",10,Brass,false,true);
                 T(new Rect(28,goal.y+24,240,38),sim.GoalName,16,Bone,true,false,TextAnchor.MiddleLeft,true);
@@ -238,7 +260,7 @@ public partial class AegeanGame {
         if(B(new Rect(5,by+3,69,25),paused?"Resume":"Pause",true))paused=!paused;
         if(B(new Rect(80,by+3,23,25),"−",true))ChangeSpeed(-10);T(new Rect(105,by,45,31),sim.data.speed+"%",12,Bone,false,true,TextAnchor.MiddleCenter);
         if(B(new Rect(151,by+3,23,25),"+",true))ChangeSpeed(10);
-        string hint=noticeUntil>Time.realtimeSinceStartup?notice:tool=="road"||tool=="avenue"?"Drag to build   ·   Right-click to cancel or inspect a character   ·   Right-drag to pan":tool!=""?"Click to place   ·   R rotates   ·   Right-click to cancel or inspect a character":"Click a character or building to inspect   ·   Right-drag to pan   ·   Scroll to zoom";
+        string hint=sim.Saga?.Flood==true?"Open the campaign panel to review the fleet. Right-drag to pan.":noticeUntil>Time.realtimeSinceStartup?notice:tool=="road"||tool=="avenue"?"Drag to build   ·   Right-click to cancel or inspect a character   ·   Right-drag to pan":tool!=""?"Click to place   ·   R rotates   ·   Right-click to cancel or inspect a character":"Click a character or building to inspect   ·   Right-drag to pan   ·   Scroll to zoom";
         if(tool=="clear" && (clearHint!=null || noticeUntil<=Time.realtimeSinceStartup))
             hint=(clearHint??"Click a building or drag an area to clear")+"   ·   Right-click to cancel";
         T(new Rect(190,by,side-207,30),hint,12,Bone);
@@ -329,7 +351,14 @@ public partial class AegeanGame {
         }
         if(s.key=="market"){foreach(var pair in new[]{("Food",1),("Fleece",2),("Olive oil",4)}){bool exists=(s.vendors&pair.Item2)!=0;if(B(new Rect(x,y,w,29),pair.Item1+(exists?" vendor open":" vendor  ·  "+sim.VendorCost+" dr"))&&!exists){if(!sim.InstallVendor(s,pair.Item2))Say("Insufficient drachmas.");}y+=34;}}
         if(s.key=="trade"&&B(new Rect(x,y,w,30),"Open trade ledger"))page="trade";
-        if(CitySimulation.IsSanctuary(s.key)&&B(new Rect(x,y,w,30),sim.PrayerLabel(s))){sim.Pray(s);Say(sim.News);}
+        if(CitySimulation.IsSanctuary(s.key)) {
+            int i=CitySimulation.God(s.key);
+            T(new Rect(x,y,w,54),CitySimulation.Powers[i],13,Ink,false,false,TextAnchor.UpperLeft,true);y+=58;
+            if(B(new Rect(x,y,w,30),sim.PrayerLabel(s))){sim.Pray(s);Say(sim.News);}
+            if(sim.Saga!=null && B(new Rect(x,y+34,w,30),"Worship and vows")){godIndex=i;page="pantheon";}
+        }
+        if(CitySimulation.MonumentKey(s.key) && B(new Rect(x,y,w,30),"Deliver materials  ·  "+(int)s.progress+"/3"))
+            Say(sim.DeliverStone(s.key)?"Materials delivered.":"Needs staff and timber for a hippodrome or marble for a temple or pyramid.");
         if(s.key=="palace"&&B(new Rect(x,y,w,30),"Muster defenders")){sim.Muster();Say(sim.News);companyMask=sim.data.companies.Count>0?1:0;page="";tool="";}
         if(s.key=="palace"&&sim.data.companies.Count>0&&B(new Rect(x,y+35,w,30),"Send companies home")){sim.Order(-1,new Vector2Int(s.x,s.z),true);Say(sim.News);}
     }
@@ -337,12 +366,25 @@ public partial class AegeanGame {
         float top = atTitle ? 0 : 52;
         Fill(new Rect(0,top,screenW,screenH-top),new Color(.04f,.10f,.11f,.5f));float w=page=="characters"?740:page=="history"||page=="places"||page=="new"||page=="world"||page=="diplomacy"||page=="adventure"?725:page=="ledger"||page=="trade"||page=="workforce"?596:420;
         float h=page=="characters"?552:page=="menu"?443:page=="history"||page=="places"?540:page=="new"?490:page=="world"||page=="diplomacy"||page=="adventure"||page=="workforce"?578:page=="ledger"||page=="trade"?510:page=="settings"?410:378;
+        if(page=="voyages" || page=="cities" || page=="pantheon" || page=="chronicle" || page=="refuge" || page=="adventure" && sim.Saga!=null){w=760;h=604;}
         Rect box=new Rect((screenW-w)/2,(screenH-h)/2,w,h);Fill(box,Paper);Edge(box,Brass);float x=box.x+23,y=box.y+16,inside=w-46;
         string title=page=="characters"?"Characters":page=="new"?"Found a New City":page=="menu"?"City menu":page=="ledger"?"City ledger":page=="trade"?"Trade ledger":page=="adventure"?(sim.Start.mode=="tutorial"?"Tutorial guide":"Adventure ledger"):page=="world"?"Aegean Sea":page=="diplomacy"?sim.NameOf(diplomaticCity):page=="help"?"Governor’s guide":page=="workforce"?"Workforce":"Settings";
         if(page=="history")title="Campaign chronicle";else if(page=="places")title="Find a place";else if(page=="quit")title="Leave the city";else if(page=="load")title="Load saved city";else if(page=="saveError")title="Couldn’t save city";
+        if(page=="voyages")title="Routes of Atlantis";
+        if(page=="cities")title="Saved cities";
+        if(page=="pantheon")title="Pantheon";
+        if(page=="chronicle")title="The Atlantean Chronicle";
+        if(page=="refuge")title="Found a new homeland";
+        if(page=="adventure" && sim.Saga!=null)title=AtlantisBook.Current.campaigns[sim.Saga.era];
         T(new Rect(x,y,inside-68,42),title,29,Ink,true);if(B(new Rect(box.xMax-85,y+6,62,27),"Close")){ClosePanel();return;}
         y+=51;Line(x,y,inside,Rule);y+=13;
-        if(page=="quit"||page=="load"||page=="saveError"){FilePanel(x,y,inside);
+        if(page=="voyages")IslandChart(x,y,inside);
+        else if(page=="cities")CityList(x,y,inside);
+        else if(page=="pantheon")PantheonPanel(x,y,inside);
+        else if(page=="chronicle")IslandHistory(x,y,inside);
+        else if(page=="refuge")RefugePanel(x,y,inside);
+        else if(page=="adventure" && sim.Saga!=null)IslandPanel(x,y,inside);
+        else if(page=="quit"||page=="load"||page=="saveError"){FilePanel(x,y,inside);
         }else if(page=="menu"){
             foreach(var entry in new[]{("Resume city",""),("Save city","save"),("Load saved city","load"),("Found a city","new"),("Characters","characters"),("Settings","settings"),("Governor’s guide","help"),("Quit game","quit")}){
                 GUI.enabled=entry.Item2!="load"||hasSave;
@@ -384,6 +426,11 @@ public partial class AegeanGame {
             if(B(new Rect(x,y+2,inside*.48f,29),"Lower taxes"))sim.data.tax=Mathf.Max(0,sim.data.tax-1);if(B(new Rect(x+inside*.52f,y+2,inside*.48f,29),"Raise taxes"))sim.data.tax=Mathf.Min(6,sim.data.tax+1);y+=40;
             if(B(new Rect(x,y,inside*.48f,30),"Open trade ledger"))page="trade";
             if(B(new Rect(x+inside*.52f,y,inside*.48f,30),"Manage workforce"))page="workforce";y+=36;
+            if(sim.Saga!=null) {
+                if(B(new Rect(x,y,inside*.48f,29),"Campaign"))page="adventure";
+                if(B(new Rect(x+inside*.52f,y,inside*.48f,29),"Pantheon"))page="pantheon";
+                y+=34;
+            }
             if (sim.Start.episode!=null || sim.Start.mode=="tutorial") {
                 if(B(new Rect(x,y,inside*.48f,29),sim.Start.mode=="tutorial"?"Tutorial guide":"Adventure objectives"))page="adventure";
                 if(sim.Start.episode!=null && B(new Rect(x+inside*.52f,y,inside*.48f,29),"Aegean map")) { regionSelection=""; page="world"; }
@@ -430,7 +477,7 @@ public partial class AegeanGame {
     string foundingStep, previewCampaign;
     void OpenFounding() {
         foundingStep="modes";
-        previewCampaign="";
+        previewCampaign="";foundingName="";
         difficulty=atTitle ? "Normal" : sim.data.difficulty;
         startNewConfirm=false;
         page="new";
@@ -473,7 +520,20 @@ public partial class AegeanGame {
         if (foundingStep=="civilizations") {
             Text("Choose a civilization",35,21);
             if (Button(sequence.name,true)) foundingStep="campaigns";
-            Text(sequence.premise,60); Back("modes"); return;
+            Text(sequence.premise,60);
+            if(Button("Atlantis",true))foundingStep="atlantis";
+            Text("Six eras, one capital. Honor the gods, sail west and carry your people through the last flood.",62);
+            Back("modes"); return;
+        }
+        if(foundingStep=="atlantis") {
+            Text("Atlantis    ·    Six campaigns",38,22);
+            foreach(var name in AtlantisBook.Current.campaigns)Text(name,20);
+            IslandDifficultyPicker(x,y,w);
+            y+=42;
+            NameField(x,y,w,"Atlantis");
+            y+=39;
+            if(Button("Found Atlantis",true))FoundNamed(CitySimulation.BeginAtlantis(difficulty),foundingName);
+            Back("civilizations");return;
         }
         if (foundingStep=="free") {
             foreach (var start in catalogue.starts.Where(s => s.mode=="open" || s.mode=="town"))
@@ -516,14 +576,15 @@ public partial class AegeanGame {
         if (continueRun && reason.Length==0) Text("Load your saved campaign to resume earned progress.",36);
         bool enabled=GUI.enabled;
         GUI.enabled=enabled && reason.Length==0 && (!continueRun || hasSave);
+        if(!continueRun){NameField(x,y,w,campaign?sequence.name:selected.title);y+=38;}
         string label=continueRun && reason.Length==0 ? "Load saved campaign" :
-            startNewConfirm ? "Replace current city" : campaign ? "Start episode" : "Found City";
+            startNewConfirm ? "Start in a new slot" : campaign ? "Start episode" : "Found City";
         if (Button(label,true)) {
-            if (continueRun) LoadGame();
+            if (continueRun) ChooseSave();
             else if (!startNewConfirm && (!atTitle || campaign && hasSave)) startNewConfirm=true;
             else if (campaign) {
-                if (InstallCheckpoint(catalogue.OpenEpisode(episode.id,difficulty))) page="adventure";
-            } else StartCity(selected.NewCity(difficulty),true);
+                FoundNamed(catalogue.OpenEpisode(episode.id,difficulty),foundingName);
+            } else FoundNamed(new CitySimulation(selected.NewCity(difficulty),true),foundingName);
         }
         GUI.enabled=enabled;
         Back(campaign ? "campaigns" : "free");

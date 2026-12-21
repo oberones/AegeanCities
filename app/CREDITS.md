@@ -15,3 +15,5 @@ Each desktop package includes Unity’s platform-specific third-party notices fo
 The Mycenae campaign follows the milestones in the project’s `reference/campaigns.md`. Its eleven landscapes, settlement plans, dialogue, choices, expedition rules, regional chart and spring serpent were created for Aegean Cities. The chart is schematic. The story links Greek legends and events from different periods into a fictional sequence.
 
 The project’s Blender workshop also created the Tiryns citadel, the sea creature and the Nemean Lion.
+
+The Aegean Cities project created the Atlantis campaign writing, landscapes, city layouts and divine encounters. The campaign milestones and temple roles draw on the project references. Tools/atlantis_art.py builds the original vertex-painted city, heroes and creatures in Blender. The editable workshop scene is Art/Buildings/Atlantis.blend. Motion and staging use the city simulation.

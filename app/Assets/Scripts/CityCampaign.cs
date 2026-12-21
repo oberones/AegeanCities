@@ -7,7 +7,8 @@ public partial class CitySimulation {
     EpisodeState Active => data.run.active;
     CivilizationSequence Sequence => CampaignCatalogue.Current.sequence;
     int DifficultyIndex => Array.IndexOf(Sequence.difficulties,data.difficulty);
-    public int MissionFare => Sequence.fares[DifficultyIndex];
+    public int MissionFare => data.hermesGift?0:Math.Max(0,Sequence.fares[DifficultyIndex]-
+        ((HasTemple(5) || data.aresAid>0) && CurrentGoal!=null && OrderGood(CurrentGoal)=="Armor"?10:0));
     public int TravelTicks => Sequence.travelTicks[DifficultyIndex];
     public const int ReserveCargo = 2;
     public const int ReserveSteps = 900;
@@ -19,9 +20,11 @@ public partial class CitySimulation {
     public string OrderLabel(EpisodeObjective goal) => Alternate(goal) ? goal.alternateLabel : goal.label;
     public string OrderGood(EpisodeObjective goal) => Alternate(goal) ? goal.alternateGood : goal.good;
     public string OrderHint(EpisodeObjective goal) => Alternate(goal) ? goal.alternateRemedy : goal.remedy;
-    bool IsFixedPlot(Site site) => site!=null && Start.episode!=null &&
+    bool IsFixedPlot(Site site) => site!=null && (Saga!=null && (MonumentKey(site.key) ||
+        Start.layout.sites.Any(p=>p.key==site.key && p.x==site.x && p.z==site.z && (site.key=="store" || site.key=="granary" || site.key=="trade")) ||
+        site.Road && site.x==35 && site.z>=12 && site.z<=34) || Start.episode!=null &&
         (site.rule.episodeOnly || site.key=="trade" || site.key=="granary" || site.key=="store") &&
-        Start.layout.sites.Any(p=>p.x==site.x && p.z==site.z && p.key==site.key);
+        Start.layout.sites.Any(p=>p.x==site.x && p.z==site.z && p.key==site.key));
 
     public int ProgressFor(EpisodeObjective goal) {
         bool Staffed(Site s) => s.net>=0 && (JobsNeeded(s)==0 || s.workers>0);
@@ -61,7 +64,8 @@ public partial class CitySimulation {
         } else {
             Withdraw(Array.IndexOf(Goods,OrderGood(goal)),goal.quantity);
             data.coins-=MissionFare;
-            Active.remaining=TravelTicks;
+            data.hermesGift=false;
+            Active.remaining=HasTemple(7)?Math.Max(1,TravelTicks*2/3):TravelTicks;
         }
         return true;
     }
@@ -143,6 +147,7 @@ public partial class CitySimulation {
     public double CityMonths => -(double)data.year * 12 + data.month + data.monthSeconds / 8.0;
 
     internal int MoveResidents(Site house, int capacity, int rate) {
+        if(HasTemple(6) && capacity<house.people && house.net>=0)return 0;
         if (BargainDue) {
             int lost = Math.Min(house.displaced, Math.Max(0, house.people - capacity));
             house.displaced -= lost;

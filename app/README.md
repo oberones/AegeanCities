@@ -1,5 +1,30 @@
 # Aegean Cities
 
+Under **New Game → Campaigns**, choose **Atlantis** or **Mycenae**. Choose **Free Play** from New Game for an independent settlement.
+
+## Atlantis
+
+Choose a difficulty, enter a save name and select **Found Atlantis**. Open the current order at the lower left to see progress, the sea chart, the Chronicle and the Pantheon. The council pauses time. Return to the city to let households move in, heroes travel and ships reach their ports.
+
+| Campaign | What changes |
+| --- | --- |
+| Atalanta’s Boon | Grow to 80 residents. Staff Poseidon’s or Atlas’s sanctuary under Culture. Land on Leucippium and Evenestus in either order. Deliver materials to the pyramid and hippodrome while Atalanta seeks ambrosia. |
+| Jason Goes West | Welcome new households. Choose three of four ports, raise the Temple of Olympus and decide whether to promise an escort. |
+| A Bronze Tide | Jason faces Scylla. Equip him from local stocks while trade is blocked. Widen the straits and decide whether to protect the fishers. |
+| Atlantis Reborn | Expand housing, repair the fleet and settle Malaca and Thera in either order. Equip Atalanta and Jason for Ares and Hera. |
+| Old Man of the Sea | Protect Lycia’s farms while Perseus confronts the Chimera. Staff Apollo’s sanctuary and supply the uplands. |
+| Destruction of Atlantis | Found Knossos and provision Salamis. When Perseus returns, prepare ships and road connections before committing to the evacuation. |
+
+**Keep the founding road connected.** Each landing pauses the capital. You return to the same streets and monuments as new districts open. Bring two extra timber for another minute on a landing. For a third fishery, extend a road behind the existing waterfront stalls. For a naval wharf, leave three tiles between the road and the shore. Buy missing goods through a staffed trading post.
+
+**Worship and promises.** Inspect a staffed sanctuary to pray in any game. In Atlantis, offerings and festivals build local devotion. Devoted cities pass a small blessing to new settlements. A broken escort vow follows the campaign until you send four timber through a staffed trading post using **Pantheon → Poseidon → Atone**.
+
+**The last sailing.** Atlantis always sinks. Give vulnerable neighborhoods a second road to the central quay before the earthquake. Choose the pickup order and destination each time. Grain and sacred bronzes each cost ten seats per voyage. Only people who reach a safe harbor count. The minimum ranges from 60 on Very easy to 100 on Impossible. If too few escape, retry the flood or return to preparations.
+
+A successful rescue closes the Chronicle. Choose **Found a new homeland** to start a separate Free Play city now, or load the Chronicle later. Build homes to receive the refugees. The rescued supplies, heirlooms and Atlantean architecture travel with them. The campaign’s vows end on the island.
+
+## Mycenae
+
 Choose **New Game → Campaigns → Mycenae → Meet the Gods**. Pick a difficulty and select **Start episode**. All seven chapters belong to one campaign. Later chapters open as you finish earlier ones.
 
 ## From Thebes to Troy
@@ -32,4 +57,4 @@ Choose a building card and click a clear site. Drag to extend a road. Use **R** 
 
 On macOS, copy the Aegean Cities application and its accompanying documents to a local folder, then open the application. On Windows, extract the complete ZIP into its own folder and run **Aegean Cities.exe** there. Keep the executable and data folders together.
 
-Choose **Save city** from the city menu or press **F5**. On the next launch select **Load Saved Game**. The button is grayed out until a saved city or its backup is available. The standalone edition keeps a separate city slot and its previous generation. Campaign saves resume in the build that created them. Completing an episode records the result before you continue.
+Choose **Save city** from the city menu or press **F5**. On the next launch select **Load Saved Game**. The button is grayed out until a saved city or its backup is available. Each new game has a separate save and backup. The list shows the city name, mode, progress and save time. Older standalone saves remain available. Saving updates only the current slot. Completing an episode records the result before you continue.

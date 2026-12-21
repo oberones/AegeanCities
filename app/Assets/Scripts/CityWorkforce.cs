@@ -78,5 +78,6 @@ public partial class CitySimulation {
             }
             Employed += workers;
         }
+        CountTemples();
     }
 }

@@ -90,6 +90,11 @@ using UnityEngine;
 [Serializable] public class CitySave {
     public const string Edition = "aegean-standalone";
     public const int Schema = 5;
+    public string saveName;
+    public AtlantisRun atlantis;
+    public int[] devotion=new int[14];
+    public int settlers,heirlooms,aresAid;
+    public bool hermesGift;
     public string slotRevision, layoutId;
     public SequenceRun run;
     public string edition, lessonId;

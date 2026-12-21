@@ -103,7 +103,7 @@ using UnityEngine;
         CampaignCatalogue.Require(difficulties.Contains(difficulty), "Unsupported difficulty " + difficulty);
         return new CitySave {
             edition = CitySave.Edition, version = CitySave.Schema, startId = id, landscapeId = landscapeId,
-            landscapeRevision = landscapeRevision, difficulty = difficulty, civilizationId = episode != null ? "mycenaean" : "aegean",
+            landscapeRevision = landscapeRevision, difficulty = difficulty, civilizationId = mode=="saga" || mode=="refuge" ? "atlantean" : episode != null ? "mycenaean" : "aegean",
             adventureId = adventureId, lessonId = lessonId, layoutId = layoutId,
             run = episode == null ? null : new SequenceRun { sequenceId = id, episodeId = episode.id,
                 campaignId = episode.campaignId, difficulty = difficulty, lifecycle = "active" }
@@ -178,9 +178,17 @@ public sealed class UnavailableCityContent : Exception {
             return current;
         }
     }
-    public StartDefinition Start(string id) => starts.FirstOrDefault(s => s.id == id) ?? throw new UnavailableCityContent(id);
+    public StartDefinition Start(string id) {
+        if(id!=null && id.StartsWith("isle-",StringComparison.Ordinal)) {
+            int index=Array.IndexOf(AtlantisBook.Current.maps,id.Substring(5));
+            if(index>=0)return AtlantisBook.Current.Start(index);
+        }
+        return starts.FirstOrDefault(s => s.id == id) ?? throw new UnavailableCityContent(id);
+    }
     public StartDefinition Resolve(CitySave city) {
         var start = Start(city.startId);
+        if(city.prayerMonths?.Length==12)Array.Resize(ref city.prayerMonths,14);
+        if(city.devotion==null || city.devotion.Length==0)city.devotion=new int[14];
         if (sequence != null && !string.IsNullOrEmpty(sequence.id) && start.id == sequence.startId) {
             ValidateRun(city);
             var episode=Episode(city.run.episodeId);
@@ -191,7 +199,7 @@ public sealed class UnavailableCityContent : Exception {
             throw new UnavailableCityContent(city.startId + " / " + city.landscapeId + " rev " + city.landscapeRevision);
         Require(start.difficulties.Contains(city.difficulty) &&
             (city.adventureId ?? "") == (start.adventureId ?? "") && (city.lessonId ?? "") == (start.lessonId ?? "") &&
-            city.civilizationId == (start.episode != null ? "mycenaean" : "aegean"), start.id + " save mode");
+            city.civilizationId == (start.mode=="saga" || start.mode=="refuge" ? "atlantean" : start.episode != null ? "mycenaean" : "aegean"), start.id + " save mode");
         return start;
     }
     internal static void Require(bool condition, string message) {
@@ -328,6 +336,7 @@ public sealed class UnavailableCityContent : Exception {
         var run = state.run;
         run.sequenceId = sequence.id;
         if (previous != null) {
+            state.saveName=previous.saveName;
             var prior = previous.run;
             bool retry = prior.lifecycle == "failed";
             Require(previous.difficulty == difficulty && (retry ? prior.episodeId == episodeId :
@@ -413,6 +422,9 @@ public sealed class UnavailableCityContent : Exception {
         var rules = RulesFile.Current;
         rules.Validate();
         var normal=rules.buildings.ToDictionary(r=>r.key);
+        var atlantis=AtlantisBook.Current;
+        atlantis.Validate();
+        for(int i=0;i<atlantis.maps.Length;i++)ValidateTerrain(atlantis.Start(i),normal);
         foreach (var start in starts.Where(s => s.mode != "campaign")) ValidateTerrain(start,normal);
         ValidateSequence();
     }

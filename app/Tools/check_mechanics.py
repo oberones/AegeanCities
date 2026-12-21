@@ -24,6 +24,8 @@ def check(report, sheet, sheet_hash, inventory, catalogue):
                       'TestSimulationRateAcrossRenderTargets', 'Standalone balance comparison'}
     required_steps.update({'competing campaign Continue','interrupted and repeated episode transition'})
     scopes = ('VeryEasy','Easy','Normal','Hard','Impossible')
+    required_steps.update("Atlantis on "+level for level in scopes)
+    required_steps.update({"Atlantis named saves","Fourteen sanctuaries"})
     required_steps.update("Road to Troy on "+level for level in scopes)
     required_steps.update({'Alternative treaties', 'Chapter views', 'Workshop models and footprints'})
     required_steps.update('Standalone balance on ' + scope for scope in scopes)
@@ -43,7 +45,7 @@ def check(report, sheet, sheet_hash, inventory, catalogue):
     require(len(targets) == len(sheet['values']), 'duplicate target')
     for scope in scopes:
         require({k[0] for k in targets if k[1] == scope} >=
-                {'housing','workforce','production','trade','hazards','defense','voyage','travel','landing'}, 'incomplete target scope ' + scope)
+                {'housing','workforce','production','trade','hazards','defense','voyage','travel','landing','evacuation'}, 'incomplete target scope ' + scope)
     seen = set()
     for sample in report['measurements']:
         k = key(sample)

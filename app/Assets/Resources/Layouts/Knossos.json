@@ -1,0 +1,155 @@
+{
+  "id": "Knossos",
+  "landscapeId": "Knossos",
+  "landscapeRevision": 1,
+  "year": 1680,
+  "month": 0,
+  "funds": 2900,
+  "cameraX": 35,
+  "cameraZ": 20,
+  "roads": [
+    {
+      "x": 35,
+      "z": 12,
+      "dx": 0,
+      "dz": 1,
+      "length": 23
+    },
+    {
+      "x": 24,
+      "z": 20,
+      "dx": 1,
+      "dz": 0,
+      "length": 11
+    },
+    {
+      "x": 36,
+      "z": 20,
+      "dx": 1,
+      "dz": 0,
+      "length": 13
+    }
+  ],
+  "sites": [
+    {
+      "key": "granary",
+      "x": 32,
+      "z": 17
+    },
+    {
+      "key": "market",
+      "x": 36,
+      "z": 17,
+      "vendors": 1
+    },
+    {
+      "key": "well",
+      "x": 33,
+      "z": 21
+    },
+    {
+      "key": "trade",
+      "x": 36,
+      "z": 21
+    },
+    {
+      "key": "store",
+      "x": 29,
+      "z": 17
+    },
+    {
+      "key": "maintenance",
+      "x": 39,
+      "z": 21
+    },
+    {
+      "key": "fish",
+      "x": 33,
+      "z": 12
+    },
+    {
+      "key": "fish",
+      "x": 36,
+      "z": 12
+    },
+    {
+      "key": "house",
+      "x": 26,
+      "z": 21,
+      "people": 10
+    },
+    {
+      "key": "house",
+      "x": 28,
+      "z": 21,
+      "people": 10
+    },
+    {
+      "key": "house",
+      "x": 30,
+      "z": 21,
+      "people": 10
+    },
+    {
+      "key": "house",
+      "x": 41,
+      "z": 21,
+      "people": 10
+    },
+    {
+      "key": "house",
+      "x": 43,
+      "z": 21,
+      "people": 10
+    },
+    {
+      "key": "house",
+      "x": 45,
+      "z": 21,
+      "people": 10
+    },
+    {
+      "key": "store",
+      "x": 36,
+      "z": 26
+    }
+  ],
+  "places": [],
+  "expansion": [
+    {
+      "key": "house",
+      "x": 33,
+      "z": 25
+    }
+  ],
+  "stock": [
+    {
+      "good": "Wheat",
+      "loads": 18
+    },
+    {
+      "good": "Timber",
+      "loads": 9
+    },
+    {
+      "good": "Marble",
+      "loads": 6
+    },
+    {
+      "good": "Bronze",
+      "loads": 5
+    },
+    {
+      "good": "Armor",
+      "loads": 3
+    },
+    {
+      "good": "Wine",
+      "loads": 3
+    },
+    {
+      "good": "Sculpture",
+      "loads": 2
+    }
+  ]
+}

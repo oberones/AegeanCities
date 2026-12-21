@@ -5,10 +5,12 @@ using UnityEngine;
 
 public partial class AegeanGame {
     void RefreshSaveAvailability() {
-        hasSave = File.Exists(savePath) || File.Exists(savePath + ".bak");
+        hasSave = File.Exists(savePath) || File.Exists(savePath + ".bak") || HasNamedCities();
     }
 
     void ClosePanel() {
+        if(page=="cities"){page=atTitle?"welcome":"menu";return;}
+        if(page=="voyages" || page=="pantheon" || page=="chronicle" || page=="refuge"){page=sim.Saga!=null?"adventure":"";return;}
         if (page=="history" || page=="world" && sim.Start.episode!=null) { page="adventure"; return; }
         if (page=="places") { page="adventure"; return; }
         if (sim.Defeated) { page="defeat"; return; }
@@ -34,12 +36,12 @@ public partial class AegeanGame {
         y += 46;
         bool titleEnabled = GUI.enabled;
         GUI.enabled = titleEnabled && hasSave;
-        if (B(new Rect(left, y, width, 39), "Load Saved Game")) LoadGame();
+        if (B(new Rect(left, y, width, 39), "Load Saved Game")) ChooseSave();
         GUI.enabled = titleEnabled;
         y += 46;
         var tutorial = CampaignCatalogue.Current.starts.FirstOrDefault(start => start.mode == "tutorial");
         if (tutorial != null && B(new Rect(left, y, width, 39), "Tutorial"))
-            StartCity(tutorial.NewCity("Normal"), true);
+            FoundNamed(new CitySimulation(tutorial.NewCity("Normal"),true),tutorial.title);
         y += 46;
         if (fileMessage.Length > 0)
             T(new Rect(left, y, width, 65), fileMessage, 13, Ink, false, false, TextAnchor.UpperLeft, true);
@@ -49,7 +51,7 @@ public partial class AegeanGame {
     void RequestLoad() {
         RefreshSaveAvailability();
         fileMessage = "";
-        if (hasSave) page = "load";
+        if (hasSave) ChooseSave();
         else Say("Save a city first to load it here.");
     }
 

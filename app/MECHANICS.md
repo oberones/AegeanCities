@@ -37,3 +37,19 @@ Higher difficulties leave less time to settle and make dispatches more expensive
 Thebes must clear its spring to enable quarry production. Its harbor policy determines whether Athens can buy its release from Knossos or must break a blockade. The Eretrian charter later determines whether Sparta sends wine to the council or armor to the garrison. Both histories end at Troy.
 
 The verification player measures the fee, actual travel time and missed landing deadline on each difficulty. It uses connected homes and household arrivals for the 5,000 population check.
+
+## Atlantis
+
+| Difficulty | Timber per landing | Landing seconds | Minimum safe arrivals |
+| --- | ---: | ---: | ---: |
+| Very easy | 2 | 360 | 60 |
+| Easy | 2 | 320 | 70 |
+| Normal | 3 | 280 | 80 |
+| Hard | 3 | 240 | 90 |
+| Impossible | 4 | 200 | 100 |
+
+Reinforcement costs two extra timber for 60 seconds. The capital pauses while a landing runs. Its roads, buildings, stocks and worship return on homecoming. Each new era adds households once. Worship is local. A staffed sanctuary plus two offerings or one festival seeds one point of devotion in a new city.
+
+Each hull carries ten people per crossing. A cargo of three wheat or one sculpture replaces ten passengers. Knossos, Salamis and Thera have 50, 45 and 35 berths respectively. Evenestus has 20, or 40 with an escort. Each crossing takes 270 simulation steps. Boarding removes residents from connected homes. A crossing only counts after arrival. The ending records all destinations and losses.
+
+Free Play receives one founding settler per three survivors, rounded down and bounded to 16–45. Each rescued sculpture grants an heirloom and 100 drachmas. The terraced fields add three wheat to rescued grain, with a twelve-load cap. The new save tracks pending arrivals and keeps its own prayer timers.

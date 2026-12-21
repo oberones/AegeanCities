@@ -76,6 +76,10 @@ public partial class CityView {
     }
     Mesh Model(string key,int level,int seed){
         string id=key+level+"."+seed; if(models.TryGetValue(id,out var result))return result;
+        if(sim.Atlantean || key=="god12" || key=="god13") {
+            var asset=IslandModel(key+(key=="house" || key=="elite"?level.ToString():""));
+            if(asset!=null)return asset;
+        }
         var m=new CityMesh();var rule=sim.rules[key];m.Building(key,rule.w,rule.h,level,seed);result=m.Finish(key);models[id]=result;own.Add(result);return result;
     }
     GameObject Shape(string name,Mesh mesh,Material mat,Transform parent){
@@ -208,6 +212,7 @@ public partial class CityView {
                 if(v>.42f){float s=CityLand.Hash(x,z,7);m.Box(s*.42f-.21f,.009f,v*.4f-.2f,.08f+v*.51f,.006f,.018f,Color.Lerp(c,CityMesh.Cream,.14f+v*.16f));}
                 foreach(var dir in CitySimulation.Dirs){var beside=sim.land.Get(x+dir.x,z+dir.y);if(beside!=Land.Water&&beside!=Land.Outside){m.Box(dir.x*.44f,.022f,dir.y*.44f,dir.x==0?.96f:.115f,.018f,dir.y==0?.96f:.115f,Paint("b7d6bb"));}}
             }else{
+                if(!sim.InDistrict(x,z))m.Box(0,.009f,0,1,.015f,1,Paint("907f60"));
                 for(int j=0;j<4;j++){var dir=CitySimulation.Dirs[j];float other=sim.land.Y(x+dir.x,z+dir.y);if(y-other>.02f){
                     Vector3 side=new Vector3(dir.x,0,dir.y)*.5f, edge=new Vector3(-dir.y,0,dir.x)*.5f;var down=Vector3.down*(y-other);
                     m.Face(side-edge,side+edge,side+edge+down,Color.Lerp(CityMesh.Sand,Cliff,.52f),side-edge+down);}}
@@ -230,7 +235,8 @@ public partial class CityView {
             }else go.GetComponent<MeshFilter>().sharedMesh=mesh;
             if(!s.Road)go.GetComponent<MeshCollider>().sharedMesh=mesh;
             var midpoint=s.Center;
-            go.transform.position=new Vector3(midpoint.x,sim.land.Y(s.x,s.z)+.012f,midpoint.y);go.transform.rotation=Quaternion.Euler(0,s.rotated?90:0,0);go.transform.localScale=Vector3.one;
+            go.transform.position=new Vector3(midpoint.x,sim.land.Y(s.x,s.z)+.012f,midpoint.y);go.transform.rotation=Quaternion.Euler(0,s.rotated?90:0,0);go.transform.localScale=CitySimulation.MonumentKey(s.key)?
+                new Vector3(1,.28f+.24f*s.progress,1):Vector3.one;
         }
         sim.changed.Clear();SyncLivestock();MakeAtlas();
     }

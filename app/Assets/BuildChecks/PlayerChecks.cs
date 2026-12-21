@@ -57,6 +57,7 @@ public partial class AegeanGame {
             if (yielded is IEnumerator nested) pending.Push(nested);
             else yield return yielded;
         }
+        foreach(var failure in report.steps.Where(step=>!step.passed))Debug.LogWarning(failure.step+" failed: "+failure.detail);
         Write(testPath,System.Text.Encoding.UTF8.GetBytes(JsonUtility.ToJson(report,true)));
         QuitGame(report.steps.Count>0 && report.steps.All(step=>step.passed) ? 0 : 1);
     }
@@ -66,6 +67,7 @@ public partial class AegeanGame {
             report.sheetSha256 = BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(Path.Combine(Application.streamingAssetsPath,"mechanics.json")))).Replace("-","").ToLowerInvariant();
         yield return null;
         yield return TestFoundingInterface(report);
+        yield return TestAtlantis(report);
         TestPresentationAssets(report);
         TestStandaloneBalance(report);
         yield return TestGrandCampaign(report);

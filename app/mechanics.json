@@ -316,6 +316,41 @@
       "name": "Supply fleet departure",
       "value": 4800,
       "unit": "steps"
+    },
+    {
+      "group": "evacuation",
+      "scope": "VeryEasy",
+      "name": "Minimum safe arrivals",
+      "value": 60,
+      "unit": "people"
+    },
+    {
+      "group": "evacuation",
+      "scope": "Easy",
+      "name": "Minimum safe arrivals",
+      "value": 70,
+      "unit": "people"
+    },
+    {
+      "group": "evacuation",
+      "scope": "Normal",
+      "name": "Minimum safe arrivals",
+      "value": 80,
+      "unit": "people"
+    },
+    {
+      "group": "evacuation",
+      "scope": "Hard",
+      "name": "Minimum safe arrivals",
+      "value": 90,
+      "unit": "people"
+    },
+    {
+      "group": "evacuation",
+      "scope": "Impossible",
+      "name": "Minimum safe arrivals",
+      "value": 100,
+      "unit": "people"
     }
   ]
 }

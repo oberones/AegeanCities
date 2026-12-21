@@ -45,6 +45,7 @@ public partial class CityView {
         }
         DrawHouseholds();
         DrawEpisodeSites();
+        DrawLegends(time);
         if(visitor!=null){
             float elapsed=time-visitStart;
             if(elapsed>=5){visitor.Remove();visitor=null;}
@@ -173,14 +174,7 @@ public partial class CityView {
 
     Material portraitMaterial;Camera previewCamera;CharacterFigure previewFigure;RenderTexture previewImage;
     public RenderTexture ShowCharacter(CharacterDesign design,string motion,float angle,float time,CharacterFigure subject=null){
-        if(previewCamera==null){
-            portraitMaterial=new Material(Resources.Load<Shader>("CharacterPortrait"));
-            previewCamera=new GameObject("Character portrait camera").AddComponent<Camera>();
-            previewCamera.transform.SetParent(root.transform,false);previewCamera.enabled=false;
-            previewCamera.cullingMask=1<<9;previewCamera.orthographic=true;previewCamera.clearFlags=CameraClearFlags.SolidColor;
-            previewCamera.backgroundColor=Paint("e4dbc2");previewCamera.nearClipPlane=.05f;previewCamera.farClipPlane=20;
-            previewImage=new RenderTexture(680,520,16){antiAliasing=4};previewImage.Create();previewCamera.targetTexture=previewImage;
-        }
+        PreparePortrait();
         if(previewFigure==null||previewFigure.design!=design){
             previewFigure?.Remove();previewFigure=new CharacterFigure(design,root.transform,1);
             previewFigure.gameObject.layer=9;previewFigure.transform.position=new Vector3(450,0,450);
@@ -190,7 +184,39 @@ public partial class CityView {
         }
         if(subject==null)previewFigure.Pose(motion,time);else previewFigure.CopyPoseFrom(subject);
         var bounds=previewFigure.modelBounds;
-        var focus=previewFigure.transform.position+bounds.center;
+        return Portrait(bounds,previewFigure.transform.position,angle);
+    }
+    void PreparePortrait() {
+        if(previewCamera==null){
+            portraitMaterial=new Material(Resources.Load<Shader>("CharacterPortrait"));
+            previewCamera=new GameObject("Character portrait camera").AddComponent<Camera>();
+            previewCamera.transform.SetParent(root.transform,false);previewCamera.enabled=false;
+            previewCamera.cullingMask=1<<9;previewCamera.orthographic=true;previewCamera.clearFlags=CameraClearFlags.SolidColor;
+            previewCamera.backgroundColor=Paint("e4dbc2");previewCamera.nearClipPlane=.05f;previewCamera.farClipPlane=20;
+            previewImage=new RenderTexture(680,520,16){antiAliasing=4};previewImage.Create();previewCamera.targetTexture=previewImage;
+        }
+    }
+    public RenderTexture ShowLegend(string name,bool fight,float angle,float time) {
+        PreparePortrait();
+        previewFigure?.Remove();
+        previewFigure=null;
+        var at=new Vector3(450,0,450);
+        bool person=IslandModel(name+"Arm")!=null;
+        if(person)Hero("portrait",name,at,0,time,1,fight);
+        else Beast(name,at,time,1,"portrait");
+        var actor=cast["portrait/"+name];
+        var bounds=new Bounds(at,Vector3.zero);
+        foreach(var renderer in actor.GetComponentsInChildren<MeshRenderer>()) {
+            renderer.gameObject.layer=9;
+            renderer.sharedMaterial=portraitMaterial;
+            bounds.Encapsulate(renderer.bounds);
+        }
+        var result=Portrait(bounds,Vector3.zero,angle);
+        actor.gameObject.SetActive(false);
+        return result;
+    }
+    RenderTexture Portrait(Bounds bounds,Vector3 origin,float angle) {
+        var focus=origin+bounds.center;
         previewCamera.orthographicSize=Mathf.Max(.64f,bounds.extents.y*1.23f,Mathf.Max(bounds.extents.x,bounds.extents.z)*1.1f);
         previewCamera.transform.rotation=Quaternion.Euler(12,angle,0);
         previewCamera.transform.position=focus-previewCamera.transform.forward*5;
@@ -198,7 +224,7 @@ public partial class CityView {
     }
     public void CloseCharacterPreview(){
         if(previewCamera==null)return;
-        previewFigure.Remove();previewFigure=null;previewCamera.targetTexture=null;Object.Destroy(portraitMaterial);
+        previewFigure?.Remove();previewFigure=null;previewCamera.targetTexture=null;Object.Destroy(portraitMaterial);
         previewImage.Release();Object.Destroy(previewImage);Object.Destroy(previewCamera.gameObject);previewCamera=null;
     }
 }

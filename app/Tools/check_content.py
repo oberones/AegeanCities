@@ -151,6 +151,7 @@ def reviewed_contributions(root, raw, members):
                 ('globalgamemanagers.assets', 'Built-in Texture2D: Splash Screen Unity Logo', 'UnityEngine.Texture2D', '3'),
                 ('globalgamemanagers.assets.resS', 'Built-in Texture2D: Splash Screen Unity Logo', 'UnityEngine.Texture2D', '0'),
                 ('globalgamemanagers.assets', 'Built-in Sprite: ', 'UnityEngine.Sprite', '26'),
+                ('globalgamemanagers.assets', 'Built-in Sprite: ', 'UnityEngine.Sprite', '30'),
             } and item['guid'] == '0' * 32
             key = UNITY_RECORD if generated_preload or splash else origin(path, item['guid'])
             item['record'] = key

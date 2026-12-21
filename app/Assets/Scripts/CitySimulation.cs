@@ -72,10 +72,17 @@ public partial class CitySimulation {
     internal CitySimulation(CitySave state,bool found,StartDefinition start) {
         Start = start;
         Adventure = Start.adventure;
-        data=state;land=new CityLand(state.landscapeId,state.landscapeRevision);grid=new Site[land.cells.Length];
+        data=state;
+        if(Start.mode=="saga") {
+            CampaignCatalogue.Require(data.atlantis!=null,"Missing Atlantis progress");
+            CheckAtlantis();
+        } else data.atlantis=null;
+        land=new CityLand(state.landscapeId,state.landscapeRevision);grid=new Site[land.cells.Length];
+        RestoreCoast();
         var file = RulesFile.Current;
         balance = file.difficulties.Single(d => d.id == state.difficulty);
         foreach (var r in file.buildings) rules.Add(r.key,r.AtCost(balance.constructionPercent));
+        if(Atlantean)rules["god1"].label="Poseidon’s Palace";
         figures = file.figures.ToDictionary(f => f.label);
         housing = file.houses;
         if (found) {
@@ -249,6 +256,9 @@ public partial class CitySimulation {
     public bool CanPlace(string key,int x,int z,bool rot,out string why){
         var r=rules[key];why="";int w=rot?r.h:r.w,h=rot?r.w:r.h;
         if(x<0||z<0||x+w>land.width||z+h>land.depth){why="Outside the city boundary";return false;}
+        if(Saga!=null && (!InDistrict(x,z) || !InDistrict(x+w-1,z+h-1))) {
+            why="This district opens in a later era.";return false;
+        }
         if (Start.episode?.id=="horse") {
             var yard=Start.layout.places.First(p=>p.id=="horse").gate;
             if (x<=yard.x+3 && x+w>yard.x-2 && z<=yard.y+1 && z+h>yard.y-1) {
@@ -297,7 +307,7 @@ public partial class CitySimulation {
         }return result;
     }
     public void TickMonth(){
-        if(Defeated)return;
+        if(Defeated || Saga?.Flood==true)return;
         MonthSerial++;data.month++;if(data.month>=12){data.month=0;data.year--;}
         foreach(var s in data.sites.ToArray()){
             if (s.awaitingHousehold) {
@@ -314,7 +324,7 @@ public partial class CitySimulation {
                 int cap=s.net<0?0:housing[s.level].capacity;
                 MonthlyResidents(s,cap,ImmigrationRate);
                 s.health=Mathf.Clamp(s.health+(s.water>0&&s.food>0?2:-3),0,100);s.water=Math.Max(0,s.water-1);s.food=Math.Max(0,s.food-1);s.fleece=Math.Max(0,s.fleece-1);s.oil=Math.Max(0,s.oil-1);s.culture=Math.Max(0,s.culture-3);
-                if(Has(s,"tax"))data.coins+=s.people*TaxRates[data.tax]*housing[s.level].tax/100;
+                if(Has(s,"tax"))data.coins+=s.people*TaxRates[data.tax]*housing[s.level].tax*(HasTemple(11)?125:100)/10000;
             }
             if(s.key=="house"||s.key=="elite"){
                 s.philosophy=Math.Max(0,s.philosophy-1);
@@ -333,12 +343,12 @@ public partial class CitySimulation {
                 if(e!=s.level)changed.Add(s);if(s.level>0&&Has(s,"tax"))data.coins+=s.people*TaxRates[data.tax]*housing[6+s.level].tax/100;int cap=s.level>0?housing[6+s.level].capacity:0;MonthlyResidents(s,s.net<0?0:cap,4);
                 s.food=Math.Max(0,s.food-1);s.water=Math.Max(0,s.water-1);s.fleece=Math.Max(0,s.fleece-1);s.oil=Math.Max(0,s.oil-1);
             }
-            if(s.workers>0){
+            if(s.workers>0 && !MonumentKey(s.key)){
                 float labor=(float)s.workers/Math.Max(1,JobsNeeded(s));
                 ProduceGoods(s,labor);
             }
             if (IsFixedPlot(s)) continue;
-            s.risk+=s.rule.fire;s.wear+=s.rule.damage;
+            if(!HasTemple(9))s.risk+=s.rule.fire;s.wear+=s.rule.damage;
             if(s.risk >= balance.riskLimit||s.wear >= balance.riskLimit){News=s.rule.label+" was lost to "+(s.risk >= balance.riskLimit?"fire.":"collapse.");RemoveSite(s);sound?.Invoke(CityCue.Clear);}
         }
         Refresh();
@@ -347,6 +357,7 @@ public partial class CitySimulation {
     }
 
     void ProduceGoods(Site s,float labor) {
+        if(Chimera && !HasTemple(3) && (s.key=="wheat" || s.key=="onion" || s.key=="carrot"))return;
         s.progress+=labor;
         int good=-1,amount=0;
         switch(s.key){
@@ -362,7 +373,7 @@ public partial class CitySimulation {
             case "dairy":if(Nearby(s,"goat",8)){good=13;amount=RulesFile.Current.materialYield;}break;
             case "hunt":if(NearLand(s,Land.Wood)){good=16;amount=RulesFile.Current.materialYield;}break;
             case "urchin":good=17;amount=RulesFile.Current.materialYield;break;
-            case "mint":if(NearLand(s,Land.Rock))data.coins+=Mathf.RoundToInt(50*labor);break;
+            case "mint":if(NearLand(s,Land.Rock))data.coins+=Mathf.RoundToInt((HasTemple(11)?65:50)*labor);break;
             case "press":if(AvailableLoads(2,s.net)>0){good=3;amount=1;}break;
             case "timber":if(NearLand(s,Land.Wood)){good=4;amount=RulesFile.Current.materialYield;}break;
             case "quarry":if(!QuarryBlocked && (NearLand(s,Land.Rock)||NearLand(s,Land.Cliff))){good=5;amount=RulesFile.Current.materialYield;}break;
@@ -370,7 +381,7 @@ public partial class CitySimulation {
             case "armor":if(AvailableLoads(6,s.net)>0){good=7;amount=1;}break;
         }
         if(good>=0&&s.progress>=1){
-            int added=Deliver(good,amount,s.net, Adventure == null ? (Action<Site,int>)null :
+            int added=Deliver(good,amount+TempleYield(s.key),s.net, Adventure == null ? (Action<Site,int>)null :
                 (shelf,loads) => RecordTransfer(s, shelf, good, loads, s.rule.label, true));
             if(added>0){
                 if (Adventure?.id=="coastal-watch" && good==12) ProgressRecord.fishLanded+=added;
@@ -390,22 +401,27 @@ public partial class CitySimulation {
     bool Needs(int value)=>value>0;
     public int GoalTarget => Adventure == null ? 0 : Outstanding?.target ?? 1;
     public int GoalValue => Adventure == null ? 0 : Outstanding == null ? 1 : GoalAmount(Outstanding);
-    public string GoalName => Start.episode != null ? (CurrentGoal == null ?
+    public string GoalName => Saga!=null?IslandObjective:Start.episode != null ? (CurrentGoal == null ?
         "Review the episode result" : OrderLabel(CurrentGoal)) : Lesson!=null ? TutorialObjective : Adventure == null ? "Open play" : data.won ? "Adventure complete" :
         Defeated ? "Town lost" : Outstanding?.label ?? "Episode complete";
     public bool Trade(int good,bool buy){
         var networks=data.sites.Where(s=>s.key=="trade"&&s.net>=0&&s.workers>0).Select(s=>s.net).Distinct().ToArray();
         if(networks.Length==0){News="Build and staff a connected trading post.";return false;}
-        int price=buy?BuyPrice(good):Price(good);
+        int price=buy?(data.hermesGift?0:BuyPrice(good)):Price(good);
         if(!CanTrade(good,buy)){News="Open a route to a city trading this good.";return false;}
         if(buy&&data.coins<price){News="Insufficient drachmas.";return false;}
         if(!networks.Any(net=>(buy?Deliver(good,1,net):Withdraw(good,1,net))==1)){
             News=buy?"No staffed storage on the trade route can accept this load.":"No stock on the trade route to export.";return false;
         }
+        if(buy)data.hermesGift=false;
         int payment=buy?-price:price;
         data.coins+=payment;
         News=(buy?"Bought":"Sold")+" one load of "+Goods[good].ToLowerInvariant()+".";return true;}
     public void Walk(float dt){
+        if(Saga!=null) {
+            StepIsland();
+            if(Saga.Flood || Saga.failed)return;
+        }
         if(Defeated)return;
         if (Start.episode != null) { StepEpisode(); if (data.run.lifecycle=="failed") return; }
         StepHouseholds(dt);StepCompanies(dt);clock++;if(++nextSpawn>=12){nextSpawn=0;Spawn();}

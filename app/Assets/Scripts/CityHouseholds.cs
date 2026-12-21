@@ -22,7 +22,7 @@ public partial class CitySimulation {
     HouseholdRoads arrivalRoads;
     bool arrivalMapDirty = true;
     HouseholdRoads ArrivalRoads => arrivalRoads ?? (arrivalRoads = new HouseholdRoads(this));
-    int ImmigrationRate => Math.Max(1, balance.immigration + TaxSentiment());
+    int ImmigrationRate => Math.Max(1, balance.immigration + (HasTemple(10)?Math.Max(0,TaxSentiment()):TaxSentiment()) + (HasTemple(12)?2:0));
 
     bool ForHome(HouseholdJourney trip, Site home) => trip.homeX == home.x && trip.homeZ == home.z;
     internal int ReservedPlaces(Site home) => data.households.Where(t => ForHome(t,home)).Sum(t => t.members);
@@ -69,7 +69,8 @@ public partial class CitySimulation {
         var route = ArrivalRoads.FromBoundary(home);
         if (route == null) return 0;
         int displaced = Math.Min(available,UnreservedDisplaced);
-        int count = displaced + Math.Min(available - displaced,rate);
+        int waiting=Math.Max(0,data.settlers-data.households.Sum(t=>t.members));
+        int count = displaced + Math.Min(available - displaced,rate+Math.Min(6,waiting));
         var trip = new HouseholdJourney { homeX=home.x, homeZ=home.z, members=count,
             displaced=displaced, tiles=route, onRoad=grid[route[0]]?.Road == true };
         SetArrivalFacing(trip);
@@ -177,6 +178,7 @@ public partial class CitySimulation {
                 ProgressRecord.waiting -= displaced;
                 home.displaced += displaced;
             }
+            data.settlers=Math.Max(0,data.settlers-others);
             home.people += displaced + others;
             ObserveTutorialArrival(home);
             if (home.awaitingHousehold) { home.awaitingHousehold = false; changed.Add(home); }

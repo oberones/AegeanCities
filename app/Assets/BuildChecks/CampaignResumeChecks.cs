@@ -80,7 +80,22 @@ public partial class AegeanGame {
             }
             report.steps.Add(new TestStep("competing campaign Continue",success,
                 success?"The stale process offered the newer city. Both generations were byte-identical and the saved successor reopened once.":dir));
-            if (success) Directory.Delete(dir,true);
+            if (success) yield return CleanReplayFolder(dir);
+        }
+    }
+
+    static IEnumerator CleanReplayFolder(string dir) {
+        // On Windows the player may exit before its log handle is released.
+        float until=Time.realtimeSinceStartup+5;
+        while(Directory.Exists(dir)) {
+            try { Directory.Delete(dir,true); }
+            catch(IOException e) {
+                if(Time.realtimeSinceStartup>=until) {
+                    Debug.LogWarning("Retained replay logs at "+dir+" after cleanup retries. "+e.Message);
+                    break;
+                }
+            }
+            if(Directory.Exists(dir))yield return new WaitForSecondsRealtime(.2f);
         }
     }
 
@@ -205,7 +220,7 @@ public partial class AegeanGame {
         }
         report.steps.Add(new TestStep("save and quit, relaunch and continue",failures.Count==0,
             failures.Count==0?requiredSaves.Count()+" checkpoints opened in separate verification players through the title and quit menus.":string.Join(", ",failures)));
-        if(failures.Count==0)Directory.Delete(dir,true);
+        if(failures.Count==0)yield return CleanReplayFolder(dir);
         else Debug.LogWarning("Relaunch evidence: "+dir);
     }
 }

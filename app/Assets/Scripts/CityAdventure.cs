@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 
 public partial class CitySimulation {
-    public static readonly string[] Gods={"Zeus","Poseidon","Demeter","Apollo","Artemis","Ares","Aphrodite","Hermes","Athena","Hephaestus","Dionysus","Hades"};
+    public static readonly string[] Gods={"Zeus","Poseidon","Demeter","Apollo","Artemis","Ares","Aphrodite","Hermes","Athena","Hephaestus","Dionysus","Hades","Hera","Atlas"};
     public static readonly string[] TaxLabels={"None","Very low","Low","Normal","High","Very high","Outrageous"};
     public static int[] TaxRates => RulesFile.Current.taxRates;
     public int TaxSentiment() => 3 - data.tax;
@@ -11,9 +11,9 @@ public partial class CitySimulation {
     public static bool IsSanctuary(string key) => key == "temple" || key.StartsWith("god",StringComparison.Ordinal);
     public static int God(string key) => key == "temple" ? 2 : int.Parse(key.Substring(3));
     public int Price(int good) => RulesFile.Current.marketPrices[good];
-    public int BuyPrice(int good) => Price(good) + Math.Max(2,Price(good) / 5);
-    public bool CanTrade(int good,bool buy) => Adventure == null && good >= 0 && good < Goods.Length;
-    public bool Available(string key) => rules.ContainsKey(key) && (key == "clear" || (!rules[key].episodeOnly && (Adventure == null || Chapter.buildings.Contains(key))));
+    public int BuyPrice(int good) => Price(good) + (HasTemple(7)?1:Math.Max(2,Price(good) / 5));
+    public bool CanTrade(int good,bool buy) => Saga?.Flood!=true && !SeaBlocked && Adventure == null && good >= 0 && good < Goods.Length;
+    public bool Available(string key) => rules.ContainsKey(key) && (Atlantean || !MonumentKey(key)) && (key == "clear" || (!rules[key].episodeOnly && (Adventure == null || Chapter.buildings.Contains(key))));
     public string NameOf(int partner) => Adventure.partners[partner].name;
     public bool EpisodeReady => Adventure != null && CampaignReady;
 }
