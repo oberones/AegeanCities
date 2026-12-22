@@ -1,3 +1,0 @@
-# Handoff
-
-The rebuilt Mac game is app/Release/Aegean Cities.app. On a character's sheet the location under From centers the city view on that building's footprint and preserves the character selection and zoom. Residents point to their home, workers to their workplace. The November 29 rebuild_check built and launched the player. All 37 steps in checks/round-0/self-test.json passed, including a click on a resident's home during a fountain errand. The standalone comparison matched all 1,247 measured values against the 4,040-entry mechanics sheet. Full original mechanics and tutorial parity remain unverified.
