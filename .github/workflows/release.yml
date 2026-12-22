@@ -37,13 +37,14 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REVISION: ${{ needs.validate.outputs.revision }}
+      BUILD_MODE: ${{ vars.AEGEAN_NATIVE_RUNNERS == 'true' && 'runners' || 'desktop' }}
     steps:
       - name: Create a private draft for this existing tag
         run: |
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)" = "$REVISION"
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
             --draft --verify-tag --target "$REVISION" --title "Aegean Cities $GITHUB_REF_NAME" \
-            --notes "Candidate $REVISION. Hold for both packages, code signing, Mac notarization and final installation review. See DISTRIBUTION.md."
+            --notes "Waiting for verified macOS and Windows playtest packages. <!-- aegean-$BUILD_MODE:$REVISION -->"
 
   native:
     needs: [validate, draft]
@@ -75,6 +76,7 @@ jobs:
           ${{ matrix.python }} -X utf8 app/Tools/build.py play-check
           ${{ matrix.python }} -X utf8 app/Tools/build.py validate
           ${{ matrix.python }} -X utf8 app/Tools/release.py package "$TAG"
+          ${{ matrix.python }} -X utf8 app/Tools/release.py verify "$TAG"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: candidate-${{ matrix.os }}
@@ -82,7 +84,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  attach:
+  publish:
     needs: [validate, native]
     runs-on: ubuntu-latest
     permissions:
@@ -97,7 +99,7 @@ jobs:
           pattern: candidate-*
           merge-multiple: true
           path: dist/${{ github.ref_name }}
-      - name: Verify both packages and attach to the draft
+      - name: Verify both packages and publish the playtest prerelease
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 app/Tools/release.py upload "$GITHUB_REF_NAME"
+        run: python3 app/Tools/playtest.py "$GITHUB_REF_NAME"

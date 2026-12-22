@@ -2,7 +2,7 @@
 
 Use the same checkout for development on either host. Each host builds, runs and tests its own player. The Mac can also produce the two Windows ZIPs.
 
-See [Phase 7 distribution](DISTRIBUTION.md) for PR unit tests, native packaging, version tags and GitHub Release drafts.
+See [distribution](DISTRIBUTION.md) for version tags and the on-demand Mac and Zeus playtest command, `make prerelease TAG=vX.Y.Z`.
 
 ## Set up
 

@@ -8,6 +8,8 @@ from unittest.mock import patch
 import zipfile
 
 import bump_unity
+import desktop_playtest
+import playtest
 import release
 
 
@@ -100,6 +102,67 @@ class ReleaseTests(unittest.TestCase):
             z.writestr('extra', b'extra')
         with self.assertRaisesRegex(ValueError, 'ZIP changed'):
             release.windows_zip(path, inv, False)
+
+    def test_campaign_coverage(self):
+        rows = [dict(step=name, passed=True) for name in (
+            'Atlantean workshop', 'Resume a pending rescue', 'Departure checkpoint',
+            'save and quit, relaunch and continue')]
+        rows[-1]['detail'] = '13 checkpoints opened in separate verification players'
+        release.check_campaign_coverage(dict(steps=rows))
+        for i in range(len(rows)):
+            with self.subTest(i=i), self.assertRaises(ValueError):
+                release.check_campaign_coverage(dict(steps=rows[:i]+rows[i+1:]))
+        rows[-1]['detail'] = '12 checkpoints opened in separate verification players'
+        with self.assertRaises(ValueError):
+            release.check_campaign_coverage(dict(steps=rows))
+
+    def test_desktop_requires_matching_workflow_draft(self):
+        revision = self.info['sourceRevision']
+        draft = dict(isDraft=True, targetCommitish=revision, assets=[],
+                     body=f'<!-- aegean-desktop:{revision} -->')
+        for change in ({}, dict(body='runners'), dict(isDraft=False), dict(assets=['partial']),
+                       dict(targetCommitish='different')):
+            replies = ['', revision, revision, json.dumps(dict(draft, **change))]
+            with self.subTest(change=change), patch.object(release, 'ROOT', self.folder), \
+                    patch.object(release, 'identity', return_value=self.info), \
+                    patch.object(release, 'output', side_effect=replies), patch('sys.platform', 'darwin'):
+                if change:
+                    with self.assertRaises(ValueError):
+                        desktop_playtest.preflight(self.tag)
+                else:
+                    self.assertEqual(desktop_playtest.preflight(self.tag), revision)
+
+    def test_failed_native_build_cannot_publish(self):
+        for failure in ('macos', 'windows'):
+            with self.subTest(failure=failure), patch.object(desktop_playtest, 'preflight', return_value='a'*40), \
+                    patch.object(desktop_playtest, 'windows', side_effect=ValueError if failure=='windows' else None), \
+                    patch('subprocess.run', side_effect=ValueError if failure=='macos' else None), \
+                    patch.object(playtest, 'publish') as publish, patch('builtins.print'):
+                with self.assertRaises(ValueError):
+                    desktop_playtest.main(self.tag)
+                publish.assert_not_called()
+
+    def test_playtest_publication(self):
+        revision = self.info['sourceRevision']
+        files = release.assemble(self.tag, self.folder, self.info, prerelease=True)
+        manifest = json.loads((self.folder / 'release.json').read_bytes())
+        self.assertFalse(manifest['draft'])
+        self.assertTrue(manifest['prerelease'])
+        assets = [dict(name=p.name, state='uploaded', digest='sha256:' + release.content.digest(p)) for p in files]
+        draft = dict(tag_name=self.tag, target_commitish=revision, draft=True, assets=assets)
+        public = dict(draft, draft=False, prerelease=True, html_url='fixture')
+        for change in (dict(assets=assets[:-1]), dict(target_commitish='other'), dict(draft=False),
+                       dict(assets=[dict(assets[0], digest='wrong'), *assets[1:]])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                playtest.check_release(dict(draft, **change), self.tag, revision, files, True)
+        answers = [json.dumps(dict(databaseId=5)), json.dumps(draft), revision, '', json.dumps(public)]
+        with patch.object(release, 'identity', return_value=self.info), patch.object(release, 'upload'), \
+                patch.object(release, 'assemble', return_value=files), patch('builtins.print'), \
+                patch.object(release, 'output', side_effect=answers) as call:
+            playtest.publish(self.tag)
+        edit = call.call_args_list[3].args
+        for flag in ('PATCH', 'draft=false', 'prerelease=true', 'make_latest=false'):
+            self.assertIn(flag, edit)
 
     def test_no_upload_to_public_release_or_moved_tag(self):
         revision = self.info['sourceRevision']

@@ -103,3 +103,7 @@ release: ## Validate, package and verify locally without publishing (TAG=v1.0.0)
 	@$(MAKE) unit
 	@"$$PYTHON" -X utf8 app/Tools/build.py play-check
 	@$(MAKE) validate package verify-release
+
+.PHONY: prerelease
+prerelease: ## Build on Mac and Zeus, verify and publish the pushed tag as a playtest (TAG=vX.Y.Z)
+	@"$$PYTHON" -X utf8 app/Tools/desktop_playtest.py "$$TAG"

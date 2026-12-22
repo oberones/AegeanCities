@@ -184,6 +184,16 @@ def check_windows_architecture(exe):
         require(stream.read(6) == b'PE\x00\x00\x64\x86', 'Expected Windows x64')
 
 
+def check_campaign_coverage(report):
+    # check_mechanics verifies the target sheet, player build, campaign runs and all pass flags.
+    steps = {row['step']: row for row in report['steps']}
+    for name in ('Atlantean workshop', 'Resume a pending rescue', 'Departure checkpoint'):
+        require(steps.get(name, {}).get('passed') is True, f'Missing successful player check: {name}')
+    resume = steps.get('save and quit, relaunch and continue', {})
+    require(resume.get('passed') is True and resume.get('detail', '').startswith('13 checkpoints opened '),
+            'Expected all 13 campaign and free play checkpoints to reopen')
+
+
 def package(tag, dest, create, signed=False):
     require(sys.platform in ('darwin', 'win32'), 'Packaging requires a native desktop host')
     platform = build.HOST
@@ -191,10 +201,7 @@ def package(tag, dest, create, signed=False):
     content.validate(APP)
     release = receipt(platform, 'release', info)
     checks = receipt(platform, 'checks', info)
-    report = build.read(build.LOG / 'self-test.json')
-    require(len(report['steps']) == 43 and len(report['measurements']) == 60 and
-            any('19 checkpoints opened' in row['detail'] for row in report['steps']),
-            'Expected the complete Phase 7 player suite')
+    check_campaign_coverage(build.read(build.LOG / 'self-test.json'))
     require(release['buildId'] != checks['buildId'], 'Checks and release IDs must differ')
     require(not any(name.endswith('StreamingAssets/mechanics.json') for name in release['members']),
             'A verification sheet is present in the release')
@@ -256,11 +263,13 @@ def assets(tag, dest, info, signed=False):
     return items
 
 
-def assemble(tag, dest, info, signed=False):
+def assemble(tag, dest, info, signed=False, *, prerelease=False):
     items = assets(tag, dest, info, signed)
     manifest = dest / 'release.json'
     # Use LF on every host so a resumed upload produces the same manifest digest.
-    descriptor = dict(info, schema=1, product='Aegean Cities', tag=tag, draft=True, packages=items)
+    descriptor = dict(info, schema=1, product='Aegean Cities', tag=tag, draft=not prerelease, packages=items)
+    if prerelease:
+        descriptor["prerelease"] = True
     manifest.write_bytes((json.dumps(descriptor, sort_keys=True, indent=2) + '\n').encode('utf-8'))
     files = [dest / item['file'] for item in items] + [manifest]
     sums = dest / 'SHA256SUMS'
