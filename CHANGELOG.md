@@ -1,3 +1,9 @@
+## v1.1.2 (2026-12-21)
+
+### Fix
+
+- package the root README and Unity notices without project credits
+
 ## v1.1.1 (2026-12-21)
 
 ### Fix
