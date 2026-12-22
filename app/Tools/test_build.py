@@ -46,6 +46,17 @@ class WorkflowTests(unittest.TestCase):
                     compare.assert_not_called()
                     self.assertEqual(report.read_text(), 'failed' if code else 'previous')
 
+    def test_platform_documents(self):
+        for platform, notice in check_content.NOTICES.items():
+            with self.subTest(platform=platform), tempfile.TemporaryDirectory() as folder:
+                dest = Path(folder)
+                check_content.install_documents(build.APP, platform, dest)
+                self.assertEqual({p.name for p in dest.iterdir()}, {'Player Guide.md', Path(notice).name})
+                self.assertEqual((dest / 'Player Guide.md').read_bytes(), (build.ROOT / 'README.md').read_bytes())
+                self.assertEqual((dest / Path(notice).name).read_bytes(), (build.APP / notice).read_bytes())
+        with self.assertRaises(ValueError):
+            check_content.member_name('../README.md')
+
     def test_unknown_zip_member(self):
         with tempfile.TemporaryDirectory() as directory:
             archive = Path(directory) / 'player.zip'

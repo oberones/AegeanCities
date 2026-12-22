@@ -99,8 +99,7 @@ def package(stage):
         folder = stage / directory
         expected = receipt(flavor, 'windows')
         content.load_receipt(APP, expected)
-        for name, source in content.document_sources('windows').items():
-            shutil.copyfile(APP / source, folder / name)
+        content.install_documents(APP, 'windows', folder)
         for name in (EXE, 'UnityPlayer.dll', 'MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll'):
             if not (folder / name).is_file():
                 raise ValueError(f'Missing {folder / name}')

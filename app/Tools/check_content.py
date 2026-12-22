@@ -37,6 +37,10 @@ def write_json(path, data):
 
 
 
+# The guide is the only reviewed input outside the Unity project.
+GUIDE = '../README.md'
+
+
 def validate(root, records_only=False):
     root = root.resolve()
     manifest = json.loads((root / 'content-manifest.json').read_text(encoding='utf-8-sig'))
@@ -54,10 +58,13 @@ def validate(root, records_only=False):
             raise ValueError(f'{key}: duplicate or empty record')
         records[key] = record
         for member in record['members']:
-            name = member_name(member['path'])
-            path = root / name
-            if PurePosixPath(name).as_posix() != name or '..' in path.parts or not path.resolve().is_relative_to(root):
-                raise ValueError(f'{name}: invalid member path')
+            name = member['path']
+            if name == GUIDE:
+                path = root.parent / 'README.md'
+            else:
+                path = root / member_name(name)
+                if not path.resolve().is_relative_to(root):
+                    raise ValueError(f'{name}: invalid member path')
             if name in members or not path.is_file() or path.is_symlink():
                 raise ValueError(f'{name}: duplicate, missing or linked member')
             if digest(path) != member.get('sha256'):
@@ -86,7 +93,7 @@ def validate(root, records_only=False):
             'Assets/Scenes/Aegean.unity', 'Assets/Editor/CraftBuild.cs', 'Assets/Resources/Starts.json',
             'Assets/Resources/Landscapes/Argolid.json', 'Assets/Resources/Layouts/Thebes.json',
             'Tools/check_content.py', 'Tools/build.py', 'Tools/qualify.py', 'Tools/build_windows.sh', 'Tools/package_launcher.sh',
-            'Tools/QuietLaunch.mm', 'README.md', 'CREDITS.md', 'mechanics.json', *NOTICES.values()
+            'Tools/QuietLaunch.mm', GUIDE, 'mechanics.json', *NOTICES.values()
         }
         for folder in ('Assets', 'Packages', 'ProjectSettings'):
             for path in (root / folder).rglob('*'):
@@ -168,7 +175,18 @@ def reviewed_contributions(root, raw, members):
 
 def document_sources(platform):
     notice = NOTICES[platform]
-    return {'Player Guide.md': 'README.md', 'Credits.md': 'CREDITS.md', Path(notice).name: notice}
+    return {'Player Guide.md': GUIDE, Path(notice).name: notice}
+
+
+def install_documents(root, platform, destination):
+    # Mac rebuilds reuse the output folder. Retire only the previous generated copy.
+    root = root.resolve()
+    old = destination / 'Credits.md'
+    if (destination.resolve() in (root / 'Build', root / 'Release') and old.is_file()
+            and not old.is_symlink() and digest(old) == 'df7e44f0bd05b9e499c5de42e0679bc16c2862ea16ab7adc53b5da0182902ada'):
+        old.unlink()
+    for name, source in document_sources(platform).items():
+        shutil.copyfile(root / source, destination / name)
 
 
 def unity_home(executable):
@@ -393,8 +411,7 @@ def main():
             if not args.destination or not args.destination.is_dir():
                 parser.error('--install-docs requires an existing --destination')
             receipt = load_receipt(root, args.install_docs)
-            for name, source in document_sources(receipt['platform']).items():
-                shutil.copyfile(root / source, args.destination / name)
+            install_documents(root, receipt['platform'], args.destination)
         elif args.reconcile:
             if not args.artifact:
                 parser.error('--reconcile requires --artifact')

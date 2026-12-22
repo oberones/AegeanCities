@@ -10,8 +10,7 @@
     "Assets/Resources/CityType.png",
     "Assets/Resources/MonumentPlans.json",
     "Assets/Resources/AmbientGroups.json",
-    "CREDITS.md",
-    "README.md",
+    "../README.md",
     "mechanics.json",
     "Tools/QuietLaunch.mm",
     "Assets/Resources/Tutorials.json",
@@ -1430,7 +1429,7 @@
         },
         {
           "path": "Tools/check_content.py",
-          "sha256": "4d441557bab3734b87d9631685474f4e5ec78ada7d7274686636258b636f6d30"
+          "sha256": "688b6c235aec8defba1b5b4afa8ecf726fb3474306e9bfa524c721ef279eebeb"
         },
         {
           "path": "Tools/check_mechanics.py",
@@ -1442,7 +1441,7 @@
         },
         {
           "path": "Tools/build.py",
-          "sha256": "a0e81c4d339d6198d96c057bb0935a8a1190de234235902f60a81f29d23a330d"
+          "sha256": "bfd6b86da65e9c13d0fb9fad1bf716aa65cb48ddc06b7d74440189ee09eb6436"
         },
         {
           "path": "Tools/qualify.py",
@@ -1619,22 +1618,18 @@
       ]
     },
     {
-      "id": "credits",
+      "id": "player-guide",
       "creator": "Coastal Workshop",
-      "source": "Standalone attribution and player guide for four starts.",
+      "source": "Repository README for Mycenae, Atlantis and Free Play.",
       "permission": "Project documentation written against the founding, tutorial, trade, defense and save controls released in this build.",
       "revision": "standalone-1",
-      "credit": "Aegean Cities credits",
+      "credit": "Aegean Cities player guide",
       "transformation": "Direct project source",
       "dependencies": [],
       "derivedOutputs": [],
       "members": [
         {
-          "path": "CREDITS.md",
-          "sha256": "df7e44f0bd05b9e499c5de42e0679bc16c2862ea16ab7adc53b5da0182902ada"
-        },
-        {
-          "path": "README.md",
+          "path": "../README.md",
           "sha256": "3ef1d4dc3ae9e55385b2db5d59fe34c9f6f90e6a2e19df788550515f4e82341c"
         }
       ]

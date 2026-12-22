@@ -188,11 +188,11 @@ class ReleaseTests(unittest.TestCase):
 class SigningTests(unittest.TestCase):
     def test_only_allowed_binary_changes(self):
         exe = 'Aegean Cities.exe'
-        inv = dict(members={exe: dict(sha256='old'), 'Credits.md': dict(sha256='original')})
-        members = {exe: 'new', 'Credits.md': 'original'}
+        inv = dict(members={exe: dict(sha256='old'), 'Player Guide.md': dict(sha256='original')})
+        members = {exe: 'new', 'Player Guide.md': 'original'}
         compare = release.signing.signed_members
         self.assertEqual(compare('windows', inv, members), {exe: 'new'})
-        for bad in [{**members, exe: 'old'}, {**members, 'Credits.md': 'tamper'}, {exe: 'new'},
+        for bad in [{**members, exe: 'old'}, {**members, 'Player Guide.md': 'tamper'}, {exe: 'new'},
                     {**members, 'payload': 'extra'}]:
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 compare('windows', inv, bad)
