@@ -1,13 +1,27 @@
 #if AEGEAN_BUILD_CHECK
 using System;
 using System.Linq;
+using UnityEngine;
 
 public partial class AegeanGame {
+    // Keep the balance probes independent of the playable city's industries and bonuses.
+    static StartDefinition BalanceTown() {
+        var town = JsonUtility.FromJson<StartDefinition>(JsonUtility.ToJson(CampaignCatalogue.Current.Start("kallipolis")));
+        town.layout = new CampaignLayout {
+            year=1196, funds=2450, cameraX=26, cameraZ=25,
+            roads=new[]{new CampaignRoad { x=16, z=25, dx=1, length=18 }},
+            sites=new[]{16,18,26,28}.Select(x => new CampaignPlot { key="house", x=x, z=23, level=1, people=12 }).ToArray(),
+            expansion=new[]{new CampaignPlot { key="house", x=30, z=23 }},
+            stock=Array.Empty<CampaignStock>()
+        };
+        return town;
+    }
+
     static void TestStandaloneBalance(Report report) {
-        var start = CampaignCatalogue.Current.Start("kallipolis");
+        var start = BalanceTown();
         foreach (string difficulty in start.difficulties) {
             try {
-                var city = new CitySimulation(start.NewCity(difficulty),true);
+                var city = new CitySimulation(start.NewCity(difficulty),true,start);
                 void Observe(string group,string name,int value,string unit) {
                     report.Measure(group,name,value,unit,difficulty);
                 }
@@ -38,7 +52,7 @@ public partial class AegeanGame {
                 Observe("production","First bronze conversion",city.data.goods[7]-armor,"loads");
                 if (city.data.goods[bronze] != 0) throw new InvalidOperationException("Armory retained its input.");
 
-                // Replace the port's mixed housing with a measured district of ordinary, unserviced huts.
+                // Replace the test district with a measured district of ordinary, unserviced huts.
                 // Keep the original roads and immigration entries. Reserve palace access before filling the lots.
                 foreach (var site in city.data.sites.Where(s => !s.Road).ToArray())
                     if (!city.Place("clear",site.x,site.z,false,out problem)) throw new InvalidOperationException(problem);

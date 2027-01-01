@@ -70,6 +70,8 @@ public partial class AegeanGame:MonoBehaviour {
         atTitle=false;mapFocus=null;regionSelection="";fileMessage="";noticeUntil=0;displayedQuotes.Clear();
         sim.blessingShown=(patron,site)=>view.Blessing(patron,site,anim);
         page="";selected=null;selectedCharacter=pressedCharacter=null;tool="road";category=0;companyMask=0;palettePage=0;tick=state.monthSeconds;walkDebt=state.stepSeconds;anim=0;rotated=paused=drag=false;rightPressedOnMap=false;
+        guideDistrict=0;guideSelection=null;
+        if (sim.Start.id=="kallipolis") tool="";
         startNewConfirm=false;
         if (city.Saga!=null && (city.Saga.failed || city.Saga.ended))page="adventure";
         else if (city.Start.episode != null && (found || state.run.lifecycle != "active")) page="adventure";
@@ -310,6 +312,7 @@ public partial class AegeanGame:MonoBehaviour {
         if(selectedCharacter==null&&page!="characters")view.CloseCharacterPreview();
     }
     void Inspect(Vector2Int p){
+        guideSelection=null;
         selectedCharacter=null;
         var site=sim.At(p.x,p.y);
         if(site!=null){selected=site;page="inspect";tool="";SoundAt(p,true);return;}

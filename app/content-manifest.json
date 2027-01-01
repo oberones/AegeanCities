@@ -1157,12 +1157,12 @@
         },
         {
           "path": "Assets/Scripts/CityInterface.cs",
-          "sha256": "fbbd7e6026eb2debda28fda68a6fe2b792b7eff8c8a2b5caa85e5b59b21edc29",
+          "sha256": "5e8ed0d2644737a3b5910b8b595f958095cb51508ab616ecf5f2b1d1bb36820e",
           "guid": "76ea26ae9ba884983a388b5a21d4eff7",
           "metaSha256": "2194eb95cb3cc0de8186dc2052e87f77ea8413337e0ffe1d1dfedbf186018ba0",
           "lines": [
             1,
-            595
+            604
           ]
         },
         {
@@ -1183,6 +1183,16 @@
           "lines": [
             1,
             266
+          ]
+        },
+        {
+          "path": "Assets/Scripts/KallipolisGuide.cs",
+          "sha256": "0dad2a4da1734a4c89be9cc2970ac62956adc95e5c30f9fa45dc03dd152a5dbc",
+          "guid": "73f3d27beb1a45fa916a1b13d871a283",
+          "metaSha256": "71644da5367e56aea88c410322e7cf537b0b7c46b13f0141250a9e0f237a5471",
+          "lines": [
+            1,
+            90
           ]
         }
       ]
@@ -1208,32 +1218,32 @@
       "members": [
         {
           "path": "Assets/Scripts/AegeanGame.cs",
-          "sha256": "930f988fe4c2aa6ead0d93fd79f17b0735b4b37b26e7a14815a4e97309ad2e77",
+          "sha256": "73effe1c059b1a4578a3f54f7672dbc286e41df6e75b99d5d4765af75b07edf4",
           "guid": "fc833a918a1a64b3e8f7bc6fd478f3f7",
           "metaSha256": "143655c1434f5bc90da43d016988dd37a8c51d5a887721b4d5ac9e588be8d163",
           "lines": [
             1,
-            328
+            331
           ]
         },
         {
           "path": "Assets/Scripts/CampaignCatalogue.cs",
-          "sha256": "2c2caad09e190deda8162efd3d086a036cc69d0cc3129f0eb1086f0283afd785",
+          "sha256": "83e44055fe12cd5c1f4532b4ce1d0fba475a4aa6a5f46dad29206c048e43c775",
           "guid": "a3bf87ec009b748c981b28ca48a521eb",
           "metaSha256": "803a5904ad469e67fddc54e31bb11c05d67405db5a850af5b176e75208aadf22",
           "lines": [
             1,
-            431
+            436
           ]
         },
         {
           "path": "Assets/Scripts/CityCampaign.cs",
-          "sha256": "9b8f8bcd2816d9f33071b9637d31fa05c871439cfa3d037ef52f5dc2374fa7a0",
+          "sha256": "42e7e337b81e7d6ba1bcab970b531d2e083ffe321a5df2037e382e8769e106a4",
           "guid": "0d49d14e9e1904f2082f1589937a4ca3",
           "metaSha256": "bcc58b60d16453c22055a71bd44572422d7af1af1f0356a132826c0677d24c33",
           "lines": [
             1,
-            358
+            376
           ]
         },
         {
@@ -1359,12 +1369,12 @@
         },
         {
           "path": "Assets/Scripts/CitySimulation.cs",
-          "sha256": "5d9c8a43e5da7233cda54c6a707e0b0c7ff8fc2a35176f2b947773957c304d3f",
+          "sha256": "bb00acb76b798ed9507ee08961246044befb920081039e8a0dcab115389fdb2c",
           "guid": "59d95e745bd2d4e8c94cffcffa2259aa",
           "metaSha256": "025828ccb3781ff3586040da49ecb2845311847957f72f9856e8b56ac560bbea",
           "lines": [
             1,
-            505
+            531
           ]
         },
         {
@@ -1511,7 +1521,7 @@
     {
       "id": "kallipolis-coast",
       "creator": "Coastal Workshop",
-      "source": "Original 58 by 48 Kallipolis grid, staffed fishing settlement, ready housing expansions and street design.",
+      "source": "Original 58 by 48 Kallipolis grid and six-district city with a paved harbor avenue, staffed production chains and established households.",
       "permission": "The hand-authored resource files specify the coastline, elevations, entries, roads, homes, food sources, workers and founding stocks.",
       "revision": "standalone-1",
       "credit": "Aegean Cities credits",
@@ -1527,7 +1537,7 @@
         },
         {
           "path": "Assets/Resources/Layouts/Kallipolis.json",
-          "sha256": "d29e284818bbcfb3e3a20b9dd53a541f1bcb792fafd046dd8d3edfb77d2072ae",
+          "sha256": "d2f987f7ea3a8607ab48cbeee1b5152e23db7751f7cc7c11fd826f9d85a25058",
           "guid": "20884ef0445751e8ac4c5dff773f462d",
           "metaSha256": "231dc36b3c9889932c3881c76427990423cf6feb1866715a153d16a8f975c0d1"
         }
@@ -1611,7 +1621,7 @@
         },
         {
           "path": "Assets/Resources/Starts.json",
-          "sha256": "c17637f3e46c6fc634799b3ac390dbc51a28582eed580519ce80924a6ca6bb89",
+          "sha256": "20f223c87ab0163a91bb0a5b6ae015a177e34d00363ef97ee29c949825d96128",
           "guid": "fbaf71bfe52f4c18b4e467ec9bd91bf7",
           "metaSha256": "d3e03f26ff7894cf22c6112407db9ec86039846f7f7e01fb65e1328ca7f7ab83"
         }
@@ -1630,7 +1640,7 @@
       "members": [
         {
           "path": "../README.md",
-          "sha256": "963015221c3c65b3d79e18572989c51fd7871df61cff596a54dc917c4073e109"
+          "sha256": "7ed810fcb4a3851229c5aa1647dace9ebc9e8a68a8a0518f06b6d9d8a322e323"
         }
       ]
     },
@@ -1660,12 +1670,12 @@
         },
         {
           "path": "Assets/BuildChecks/CampaignFoundingChecks.cs",
-          "sha256": "0b00d21ba2594e1cf21a60face51a2c84b46a19a6ce7af7c8295c0b28ac5fefe",
+          "sha256": "69ddf02e1f9c2396651cea74605ed397411ccefb9085746a65414219c4daf2cc",
           "guid": "3cd3302c18e1b4849ac3a68893bb2dd9",
           "metaSha256": "2622babecfd78edb0b230ffafb9724e99497a34cfa69ec32163384bed6c50cb6",
           "lines": [
             1,
-            250
+            302
           ]
         },
         {
@@ -1700,22 +1710,22 @@
         },
         {
           "path": "Assets/BuildChecks/CityEconomyChecks.cs",
-          "sha256": "77db7f6fce98634d21ce78c77724a381546686701788c594b070843227713483",
+          "sha256": "15aaa7f8b71682c0fdfc4148c10bde75c9438b1548734961bd8fb1d2b1bad8cc",
           "guid": "e2759056e1f94caca1ab1076ee797e71",
           "metaSha256": "7e7b825ae43e16ecaec60f9ccfad87cd4d96fc921295490537e3e216f987e20a",
           "lines": [
             1,
-            78
+            92
           ]
         },
         {
           "path": "Assets/BuildChecks/HouseholdChecks.cs",
-          "sha256": "8d383fb642cba37c390941143a4e3c8dce803da2d0db11ce1dd471d32b533f94",
+          "sha256": "23e299695fe4ed677b1ac84b714db25a4ccffda0212bb73df97cf383a8837d1c",
           "guid": "460cb9046cab489eb96e428818a4d24a",
           "metaSha256": "8891987add1ca3b9191e52b1983ff5005f3e5915b39ed95911dc7fca9bf2e20c",
           "lines": [
             1,
-            107
+            172
           ]
         },
         {
@@ -2149,7 +2159,7 @@
         },
         {
           "path": "Assets/BuildChecks/AtlantisChecks.cs",
-          "sha256": "a146f5df416eee2353fe4d0607ca38d8dc2e3c0f8697a362c05faaa8b7ede6b1",
+          "sha256": "a318cd8caa68d32e48cec2825aa1a7e03a602ee4dcf068c74f4048b36372910a",
           "metaSha256": "f5c2f22a9b0a489bd54d2c6457be31c041a7999dc37e1cf7b89e58d02cdae72e",
           "guid": "a6663ebc7a9d4e2c8d66a3fa5dfeddac",
           "lines": [

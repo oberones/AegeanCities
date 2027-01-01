@@ -200,7 +200,7 @@ public partial class AegeanGame {
     IEnumerator TestAtlantis(Report report) {
         CampaignCheck(report,"Fourteen sanctuaries",()=>{
             for(int god=0;god<14;god++) {
-                var start=CampaignCatalogue.Current.Start("kallipolis");
+                var start=BalanceTown();
                 var test=new CitySimulation(start.NewCity("Normal"),true,start);
                 for(int z=24;z>=18;z--)test.Place("road",31,z,false,out _);
                 string key=god==2?"temple":"god"+god;

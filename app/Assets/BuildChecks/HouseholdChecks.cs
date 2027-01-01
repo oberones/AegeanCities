@@ -10,36 +10,101 @@ public partial class AegeanGame {
             sim.data.tutorialStep == 0 && !sim.data.won && !sim.Defeated && page != "adventure", id + " showed an objective or ended");
     }
 
+    static string TrialKallipolis(string difficulty, int seed, bool reload) {
+        var start = CampaignCatalogue.Current.Start("kallipolis");
+        Random.InitState(seed);
+        var city = new CitySimulation(start.NewCity(difficulty),true);
+        int initial = city.Population, count = city.data.sites.Count, funds = city.data.coins;
+        ExpectCampaign(initial >= 500 && initial <= 600 && city.HasTemple(1) &&
+            city.data.sites.All(s => s.net >= 0 && s.workers == CitySimulation.JobsNeeded(s)), "Opening population or staffing");
+        var homes = city.data.sites.Where(s => s.people > 0).Select(s => new Vector2Int(s.x,s.z)).ToArray();
+        var openingStock = city.data.goods.ToArray();
+        var served = new HashSet<Vector2Int>();
+        int gaps = 0, festivals = 0, lessons = 0;
+        for (int month = 1; month <= 60; month++) {
+            if (reload && month == 31)
+                city = new CitySimulation(JsonUtility.FromJson<CitySave>(JsonUtility.ToJson(city.data)),false);
+            for (int frame = 0; frame < 240; frame++) city.Walk(1f/30);
+            int before = city.data.coins;
+            city.TickMonth();
+            ExpectCampaign(city.Population >= 500 && city.Employed == city.Jobs && city.data.coins >= before &&
+                city.data.sites.Count == count && city.Food > 0, "Lost population, staff, income, buildings or food in month "+month);
+            if (month <= 30) continue;
+            foreach (var tile in homes) {
+                var home = city.At(tile.x,tile.y);
+                ExpectCampaign(home.people > 0 && home.health >= 80, "Unhealthy or vacant home at "+tile);
+                if (home.food > 0 && home.water > 0 && home.oil > 0 && home.fleece > 0) served.Add(tile);
+                if (home.food == 0 || home.water == 0) gaps++;
+                if (home.athletics > 0 && home.theater > 0 && home.level >= 4) festivals++;
+                if (home.philosophy > 0) lessons++;
+            }
+        }
+        ExpectCampaign(served.Count == homes.Length && gaps < homes.Length && festivals >= 60 && lessons >= 12,
+            $"Served {served.Count}/{homes.Length}, {gaps} gaps, {festivals} festival and {lessons} philosophy observations");
+        foreach (string good in new[]{"Fish","Fleece","Olive oil","Wine","Armor","Sculpture","Horses"}) {
+            int index = System.Array.IndexOf(CitySimulation.Goods,good);
+            ExpectCampaign(city.data.goods[index] > openingStock[index], "Missing surplus of "+good);
+        }
+        return $"{initial} to {city.Population} residents, +{city.data.coins-funds} drachmas, {served.Count} supplied homes, {gaps} monthly food or water gaps";
+    }
+
     void TestKallipolisGrowth(Report report) {
+        var state = Random.state;
+        try {
+            int seed = 1200;
+            foreach (string difficulty in RulesFile.Difficulties) {
+                CampaignCheck(report,"Five years in Kallipolis on "+difficulty,() =>
+                    TrialKallipolis(difficulty,seed++,false)+" / with reload: "+TrialKallipolis(difficulty,seed++,true));
+            }
+        } finally { Random.state = state; }
+
         CampaignCheck(report,"Kallipolis service and occupied expansion",()=>{
             StartCity(CampaignCatalogue.Current.Start("kallipolis").NewCity("Normal"),true);
             CheckUnguidedTown("kallipolis");
-            var town = sim.data.sites;
-            var originalHomes = town.Where(s => s.key == "house" && s.people > 0).ToArray();
-            var market = town.Single(s => s.key == "market");
-            var well = town.Single(s => s.key == "well");
-            var fishery = town.Single(s => s.key == "fish");
-            var granary = town.Single(s => s.key == "granary");
-            ExpectCampaign(originalHomes.Length > 0 && sim.Food > 0 && (market.vendors & 1) != 0 &&
-                new[]{well,market,fishery,granary}.All(s => s.workers > 0 && s.net == originalHomes[0].net),
-                "The founding homes, services and food chain need a staffed common road network");
-            for (int month = 0; month < 6 && !originalHomes.Any(s => s.food > 0); month++) RunCityMonth();
-            ExpectCampaign(originalHomes.Any(s => s.food > 0),"Founding food vendor did not serve an occupied household");
-
-            const int x = 34, roadZ = 25;
-            ExpectCampaign(sim.At(x - 1,roadZ)?.Road == true && sim.At(x,roadZ) == null,"East end of quay road");
-            ExpectCampaign(sim.Place("road",x,roadZ,false,out var reason),"Road extension: " + reason);
-            ExpectCampaign(sim.Place("house",x,roadZ - 2,false,out reason),"Housing beside extension: " + reason);
-            var house = sim.At(x,roadZ - 2);
-            ExpectCampaign(house.awaitingHousehold && sim.data.households.Any(t => t.homeX == x && t.homeZ == roadZ - 2),
-                "No household took the extended road");
+            var plot = sim.Start.layout.expansion.First(p => p.key == "house");
+            ExpectCampaign(sim.Place("road",21,7,false,out var why),"Extend northern street: "+why);
+            ExpectCampaign(sim.Place("house",plot.x,plot.z,false,out why),"New housing: "+why);
+            var house = sim.At(plot.x,plot.z);
+            ExpectCampaign(house.awaitingHousehold && sim.ReservedPlaces(house) > 0,"No arriving household");
             for (int month = 0; month < 10 && house.people == 0; month++) RunCityMonth();
             Inspect(new Vector2Int(house.x,house.z));
-            ExpectCampaign(selected == house && page == "inspect" && house.people > 0 && !house.awaitingHousehold &&
-                town.Count(s => s.key == "house" && s.people > 0) > originalHomes.Length,"The new occupied home could not be inspected");
+            ExpectCampaign(selected == house && page == "inspect" && house.people > 0 && !house.awaitingHousehold,"New household inspection");
             CheckUnguidedTown("kallipolis");
             RememberCampaign("kallipolis-grown");
-            return $"{originalHomes.Length} founding households. Food vendor served an occupied home. Quay road extended to ({x},{roadZ}), new home at ({house.x},{house.z}) inspected with {house.people} residents.";
+            return $"Extended the street and inspected {house.people} new residents.";
+        });
+        CampaignCheck(report,"Kallipolis management and guide changes",()=>{
+            StartCity(CampaignCatalogue.Current.Start("kallipolis").NewCity("Normal"),true);
+            int coins = sim.data.coins;
+            ExpectCampaign(sim.Trade(12,false) && sim.data.coins > coins,"Fish export");
+            sim.Pray(GuideExample("god1"));
+            ExpectCampaign(sim.data.goods[17] == 5,"Poseidon prayer");
+            int labor = sim.Workforce;
+            sim.SetWages(1);
+            ExpectCampaign(sim.Workforce > labor,"Wage change");
+            sim.SetWages(0);
+            var presses = sim.data.sites.Where(s => s.key == "press").ToArray();
+            var first = GuideExample("press");
+            ExpectCampaign(sim.Place("clear",first.x,first.z,false,out _),"Clear first press");
+            var other = presses.Single(p => p != first);
+            ExpectCampaign(GuideExample("press") == other,"Did not find the remaining press");
+            ExpectCampaign(sim.Place("clear",other.x,other.z,false,out _),"Clear second press");
+            ExpectCampaign(GuideExample("press") == null,"Stale press");
+            var replacement = other;
+            ExpectCampaign(sim.Place("press",replacement.x,replacement.z,false,out _),"Rebuild press");
+            var current = GuideExample("press");
+            ExpectCampaign(current != null && current != replacement && sim.GuideNeed(current) == null,"Replacement press");
+            var gates = sim.Perimeter(current).Where(p => sim.OpenRoad(p.x,p.y)).ToArray();
+            foreach (var gate in gates) ExpectCampaign(sim.Place("clear",gate.x,gate.y,false,out _),"Remove road");
+            ExpectCampaign(sim.GuideNeed(current) == "Needs road access","Disconnected press");
+            foreach (var gate in gates) ExpectCampaign(sim.Place("road",gate.x,gate.y,false,out _),"Reconnect press");
+            current.workers = 0;
+            ExpectCampaign(sim.GuideNeed(GuideExample("press")) == "Needs workers","Idle press");
+            sim.Refresh();
+            StartCity(JsonUtility.FromJson<CitySave>(CaptureCity()),false);
+            ExpectCampaign(GuideExample("press") == sim.At(replacement.x,replacement.z) && GuideExample("press").workers > 0,
+                "Guide did not find rebuilt press after reload");
+            return "Sold fish, prayed for seafood, changed wages and checked missing, idle and rebuilt presses after reload.";
         });
     }
 

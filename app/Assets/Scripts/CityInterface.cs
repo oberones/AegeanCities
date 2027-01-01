@@ -318,7 +318,9 @@ public partial class AegeanGame {
     }
     void InspectPanel(float x,float w){
         var s=selected;T(new Rect(x,61,w-52,32),s.rule.label,22,Ink,true);if(B(new Rect(x+w-50,65,50,25),"Close")){page="";selected=null;return;}
-        Texture(new Rect(x+10,109,w-20,101),view.Icon(s.key, s.awaitingHousehold ? -1 : s.level));
+        bool guided = s == guideSelection;
+        if (guided && B(new Rect(x,99,w,27),"Back to guide")) { page="guide"; return; }
+        Texture(new Rect(x+10,guided ? 129 : 109,w-20,guided ? 81 : 101),view.Icon(s.key, s.awaitingHousehold ? -1 : s.level));
         T(new Rect(x,217,w,42),s.awaitingHousehold ? sim.PlotStatus(s) : s.rule.desc,13,Muted,false,false,TextAnchor.UpperLeft,true);
         float y=270;void Row(string a,string b){T(new Rect(x,y,w*.60f,25),a,13,Muted);T(new Rect(x+w*.55f,y,w*.45f,25),b,14,Ink,false,true,TextAnchor.MiddleRight);Line(x,y+26,w,Rule);y+=31;}
         Row("Road access",s.net>=0?"Connected":"Disconnected");
@@ -367,9 +369,11 @@ public partial class AegeanGame {
         Fill(new Rect(0,top,screenW,screenH-top),new Color(.04f,.10f,.11f,.5f));float w=page=="characters"?740:page=="history"||page=="places"||page=="new"||page=="world"||page=="diplomacy"||page=="adventure"?725:page=="ledger"||page=="trade"||page=="workforce"?596:420;
         float h=page=="characters"?552:page=="menu"?443:page=="history"||page=="places"?540:page=="new"?490:page=="world"||page=="diplomacy"||page=="adventure"||page=="workforce"?578:page=="ledger"||page=="trade"?510:page=="settings"?410:378;
         if(page=="voyages" || page=="cities" || page=="pantheon" || page=="chronicle" || page=="refuge" || page=="adventure" && sim.Saga!=null){w=760;h=604;}
+        if(page=="guide"){w=810;h=575;}
         Rect box=new Rect((screenW-w)/2,(screenH-h)/2,w,h);Fill(box,Paper);Edge(box,Brass);float x=box.x+23,y=box.y+16,inside=w-46;
         string title=page=="characters"?"Characters":page=="new"?"Found a New City":page=="menu"?"City menu":page=="ledger"?"City ledger":page=="trade"?"Trade ledger":page=="adventure"?(sim.Start.mode=="tutorial"?"Tutorial guide":"Adventure ledger"):page=="world"?"Aegean Sea":page=="diplomacy"?sim.NameOf(diplomaticCity):page=="help"?"Governor’s guide":page=="workforce"?"Workforce":"Settings";
         if(page=="history")title="Campaign chronicle";else if(page=="places")title="Find a place";else if(page=="quit")title="Leave the city";else if(page=="load")title="Load saved city";else if(page=="saveError")title="Couldn’t save city";
+        if(page=="guide")title="Kallipolis guide";
         if(page=="voyages")title="Routes of Atlantis";
         if(page=="cities")title="Saved cities";
         if(page=="pantheon")title="Pantheon";
@@ -378,7 +382,8 @@ public partial class AegeanGame {
         if(page=="adventure" && sim.Saga!=null)title=AtlantisBook.Current.campaigns[sim.Saga.era];
         T(new Rect(x,y,inside-68,42),title,29,Ink,true);if(B(new Rect(box.xMax-85,y+6,62,27),"Close")){ClosePanel();return;}
         y+=51;Line(x,y,inside,Rule);y+=13;
-        if(page=="voyages")IslandChart(x,y,inside);
+        if(page=="guide")KallipolisGuide(x,y,inside);
+        else if(page=="voyages")IslandChart(x,y,inside);
         else if(page=="cities")CityList(x,y,inside);
         else if(page=="pantheon")PantheonPanel(x,y,inside);
         else if(page=="chronicle")IslandHistory(x,y,inside);
@@ -435,6 +440,10 @@ public partial class AegeanGame {
                 if(B(new Rect(x,y,inside*.48f,29),sim.Start.mode=="tutorial"?"Tutorial guide":"Adventure objectives"))page="adventure";
                 if(sim.Start.episode!=null && B(new Rect(x+inside*.52f,y,inside*.48f,29),"Aegean map")) { regionSelection=""; page="world"; }
                 y+=34;
+            }
+            if (sim.Start.id=="kallipolis") {
+                if (B(new Rect(x,y,inside,31),"Kallipolis guide",true)) page="guide";
+                y+=35;
             }
             T(new Rect(x,y,inside,49),sim.News,13,Muted,false,false,TextAnchor.MiddleLeft,true);
         }
