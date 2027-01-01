@@ -1536,7 +1536,7 @@
     {
       "id": "open-founding-coast",
       "creator": "Coastal Workshop",
-      "source": "Original 52 by 52 tidal inlet, waterfront service strip, unoccupied neighborhood choices and starting economy.",
+      "source": "Original 52 by 52 tidal inlet, road from the boundary to the waterfront, unoccupied neighborhood choices and starting economy.",
       "permission": "Shore and meadow positions, arrivals, infrastructure and zero-population opening conditions were independently laid out for this unguided start.",
       "revision": "standalone-1",
       "credit": "Aegean Cities credits",
@@ -1552,7 +1552,7 @@
         },
         {
           "path": "Assets/Resources/Layouts/OpenPlay.json",
-          "sha256": "5b833ce2ad19b749db19233a17ca3be749d462d765a7fc54a352ee0117180072",
+          "sha256": "6e7a408e1070f02335212aae8e62c188b056afcef0d5ec82791a918f72ca8d56",
           "guid": "8d3bbaa84dd75296b53d6dd2b827cd70",
           "metaSha256": "c6afeb455e5c20d67a830d21485bb84b0e55cbfcb6df6b80cff2ff1920e52e69"
         }
@@ -1611,7 +1611,7 @@
         },
         {
           "path": "Assets/Resources/Starts.json",
-          "sha256": "78e687559bc8b929dc30edb5a64431c3eb31d320464eff7aebd811e9fb7389f9",
+          "sha256": "c17637f3e46c6fc634799b3ac390dbc51a28582eed580519ce80924a6ca6bb89",
           "guid": "fbaf71bfe52f4c18b4e467ec9bd91bf7",
           "metaSha256": "d3e03f26ff7894cf22c6112407db9ec86039846f7f7e01fb65e1328ca7f7ab83"
         }
@@ -1630,7 +1630,7 @@
       "members": [
         {
           "path": "../README.md",
-          "sha256": "3ef1d4dc3ae9e55385b2db5d59fe34c9f6f90e6a2e19df788550515f4e82341c"
+          "sha256": "963015221c3c65b3d79e18572989c51fd7871df61cff596a54dc917c4073e109"
         }
       ]
     },
@@ -1710,12 +1710,12 @@
         },
         {
           "path": "Assets/BuildChecks/HouseholdChecks.cs",
-          "sha256": "b79d51be8d103d67afc909cb264516d67ecb0142ab7a5cd612ae4445839e6156",
+          "sha256": "8d383fb642cba37c390941143a4e3c8dce803da2d0db11ce1dd471d32b533f94",
           "guid": "460cb9046cab489eb96e428818a4d24a",
           "metaSha256": "8891987add1ca3b9191e52b1983ff5005f3e5915b39ed95911dc7fca9bf2e20c",
           "lines": [
             1,
-            94
+            107
           ]
         },
         {

@@ -9,36 +9,28 @@
   "cameraZ": 26,
   "roads": [
     {
-      "x": 34,
-      "z": 19,
+      "x": 31,
+      "z": 0,
       "dx": 0,
       "dz": 1,
-      "length": 15
-    }
-  ],
-  "sites": [
-    {
-      "key": "fish",
-      "x": 35,
-      "z": 26
+      "length": 3
     },
     {
-      "key": "granary",
-      "x": 31,
-      "z": 22
-    },
-    {
-      "key": "market",
-      "x": 31,
-      "z": 25,
-      "vendors": 1
-    },
-    {
-      "key": "well",
       "x": 32,
-      "z": 28
+      "z": 2,
+      "dx": 1,
+      "dz": 0,
+      "length": 2
+    },
+    {
+      "x": 34,
+      "z": 2,
+      "dx": 0,
+      "dz": 1,
+      "length": 32
     }
   ],
+  "sites": [],
   "expansion": [
     {
       "key": "house",

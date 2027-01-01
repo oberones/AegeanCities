@@ -52,7 +52,7 @@
     {
       "id": "open-play",
       "title": "Open play",
-      "preview": "Choose where the first families settle beside a tidal inlet. A landing, granary and food stall await their crews. Govern at your own pace.",
+      "preview": "A single road leads from the edge of the map to a tidal inlet. Choose where to build the first homes and how to feed their families.",
       "mode": "open",
       "landscapeId": "OpenPlay",
       "landscapeRevision": 1,

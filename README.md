@@ -47,7 +47,7 @@ Use the **Aegean map** or **Campaign panel** to issue an order. The cost leaves 
 
 When you travel to a playable colony or military camp, your home city waits. Meet the local goals before the fleet leaves. Send two extra loads at departure for 30 more seconds on the landing clock. After a failure, **Retry landing** starts the landing over. **Retreat to prepare again** restores the city before departure so you can change your preparations. A successful return restores the city with the expedition cargo spent.
 
-**Tutorial** opens directly from the title. Under **New Game → Free Play**, **Kallipolis** begins with a staffed settlement and **Open play** lets you establish a new neighborhood.
+**Tutorial** opens directly from the title. Under **New Game → Free Play**, **Kallipolis** begins with a staffed settlement. **Open play** begins with 2,600 drachmas and a single road from the map edge to the tidal inlet. You place every building.
 
 ## City controls
 
