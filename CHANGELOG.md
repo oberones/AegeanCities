@@ -1,3 +1,11 @@
+## v1.2.0 (2027-01-01)
+
+### Feat
+
+- build a thriving six-district Kallipolis with a live city guide
+- start open play with a single road from the map edge
+- publish signed MG Launcher packages after game releases
+
 ## v1.1.2 (2026-12-21)
 
 ### Fix
