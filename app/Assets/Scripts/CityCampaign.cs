@@ -217,7 +217,12 @@ public partial class CitySimulation {
             CampaignCatalogue.Require(Math.Abs(road.dx) + Math.Abs(road.dz) == 1 && road.length > 0, "Road direction");
             for (int i = 0; i < road.length; i++) {
                 var tile = new Vector2Int(road.x+i*road.dx,road.z+i*road.dz);
-                PlaceFoundingSite("road",tile.x,tile.y);
+                // Patrol gates replace an ordinary road when placed by hand.
+                var site = PlaceFoundingSite("road",tile.x,tile.y);
+                if (!string.IsNullOrEmpty(road.key)) {
+                    site.key = road.key;
+                    site.rule = rules[road.key];
+                }
             }
         }
         foreach (var plot in layout.sites) {
@@ -226,10 +231,23 @@ public partial class CitySimulation {
             site.level = plot.level;
             site.vendors = plot.vendors;
             site.health = 100;
-            if (plot.key == "house") {
-                CampaignCatalogue.Require(plot.people >= 0 && plot.people <= housing[plot.level].capacity, "Founding occupants");
-                site.awaitingHousehold = plot.people == 0;
+            if (plot.key == "house" || plot.key == "elite") {
+                bool estate = plot.key == "elite";
+                CampaignCatalogue.Require(plot.level >= 0 && plot.level <= (estate ? 4 : 6), "Founding rank");
+                int capacity = estate && plot.level == 0 ? 0 : housing[estate ? 6 + plot.level : plot.level].capacity;
+                CampaignCatalogue.Require(plot.people >= 0 && plot.people <= capacity, "Founding occupants");
+                site.awaitingHousehold = !estate && plot.people == 0;
                 site.water = plot.people > 0 ? 12 : 0;
+                if (plot.supplied && plot.people > 0) {
+                    // Stagger past deliveries so households restock in different months.
+                    int age = (plot.x + 3 * plot.z) % 8;
+                    site.food = 12 - age;
+                    site.fleece = site.oil = 16 - age;
+                    site.culture = 36;
+                    if (plot.philosophy) site.philosophy = 12 - age;
+                    if (plot.athletics) site.athletics = 12 - age;
+                    if (plot.theater) site.theater = 12 - age;
+                }
             }
         }
         foreach (var stock in layout.stock) data.goods[Array.IndexOf(Goods,stock.good)] = stock.loads;

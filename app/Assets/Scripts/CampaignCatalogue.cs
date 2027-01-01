@@ -4,8 +4,12 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 
-[Serializable] public class CampaignRoad { public int x, z, dx, dz, length; }
-[Serializable] public class CampaignPlot { public string id, key; public int x, z, people, level, vendors; public bool rotated; }
+[Serializable] public class CampaignRoad { public string key; public int x, z, dx, dz, length; }
+[Serializable] public class CampaignPlot {
+    public string id, key;
+    public int x, z, people, level, vendors;
+    public bool rotated, supplied, philosophy, athletics, theater;
+}
 [Serializable] public class CampaignStock { public string good; public int loads; }
 [Serializable] public struct CampaignPoint {
     public int x, y;
@@ -220,7 +224,8 @@ public sealed class UnavailableCityContent : Exception {
         var roads=new HashSet<Vector2Int>();
         bool Taken(int x,int z) => occupied.Contains(new Vector2Int(x,z));
         foreach(var road in layout.roads) {
-            Require(road.length>0 && Math.Abs(road.dx)+Math.Abs(road.dz)==1,"Invalid road in "+start.id);
+            Require((string.IsNullOrEmpty(road.key) || road.key=="avenue" || road.key=="block") &&
+                road.length>0 && Math.Abs(road.dx)+Math.Abs(road.dz)==1,"Invalid road in "+start.id);
             for(int i=0;i<road.length;i++){
                 var p=new Vector2Int(road.x+i*road.dx,road.z+i*road.dz);
                 Require(land.Buildable(p.x,p.y) && occupied.Add(p),"Road overlap or invalid ground in "+start.id);

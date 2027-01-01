@@ -35,7 +35,7 @@
     {
       "id": "kallipolis",
       "title": "Kallipolis",
-      "preview": "Families on the south quay already fish, farm and trade. Extend the waterfront or build on the terraces above it.",
+      "preview": "Take charge of 549 residents in a thriving port. Explore six districts with the optional guide in the city ledger.",
       "mode": "town",
       "landscapeId": "Kallipolis",
       "landscapeRevision": 1,
@@ -52,7 +52,7 @@
     {
       "id": "open-play",
       "title": "Open play",
-      "preview": "Choose where the first families settle beside a tidal inlet. A landing, granary and food stall await their crews. Govern at your own pace.",
+      "preview": "A single road leads from the edge of the map to a tidal inlet. Choose where to build the first homes and how to feed their families.",
       "mode": "open",
       "landscapeId": "OpenPlay",
       "landscapeRevision": 1,

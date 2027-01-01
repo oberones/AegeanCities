@@ -502,4 +502,30 @@ public partial class CitySimulation {
         }
         return served;
     }
+
+    // Read the same road network and staffed shelves that production uses.
+    internal string GuideNeed(Site site) {
+        if (site == null) return "Missing from the city";
+        if (site.net < 0) return "Needs road access";
+        if (JobsNeeded(site) > 0 && site.workers == 0) return "Needs workers";
+        switch (site.key) {
+            case "house": case "elite": return site.people == 0 ? "Awaiting residents" : null;
+            case "market":
+                if ((site.vendors & 1) == 0) return "Needs a food vendor";
+                if (!FoodIds.Any(i => AvailableLoads(i,site.net) > 0)) return "Needs food on this road";
+                if ((site.vendors & 2) == 0) return "Needs a fleece vendor";
+                if ((site.vendors & 4) == 0) return "Needs an oil vendor";
+                break;
+            case "fish": if (!Has(site,"granary")) return "Needs a staffed granary"; break;
+            case "grower": if (!Nearby(site,"olive",8) && !Nearby(site,"grape",8)) return "Needs groves or vines nearby"; break;
+            case "sheep": if (!Nearby(site,"pasture",8)) return "Needs sheep nearby"; break;
+            case "press": if (AvailableLoads(2,site.net) == 0) return "Waiting for olives"; break;
+            case "wine": if (AvailableLoads(8,site.net) == 0) return "Waiting for grapes"; break;
+            case "bronze": if (!NearLand(site,Land.Rock)) return "Needs rocky ground nearby"; break;
+            case "armor": case "sculpture": if (!HasBronze(site)) return "Waiting for bronze"; break;
+            case "college": if (!Has(site,"podium")) return "Needs a staffed podium"; break;
+            case "drama": if (!Has(site,"theatre")) return "Needs a staffed theater"; break;
+        }
+        return null;
+    }
 }

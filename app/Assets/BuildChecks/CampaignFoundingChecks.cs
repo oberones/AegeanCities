@@ -151,6 +151,57 @@ public partial class AegeanGame {
         paused=false;
     }
 
+    IEnumerator TestGuideViews(string directory, System.Collections.Generic.List<string> failures) {
+        yield return ClickCampaignButton("City ledger");
+        yield return ClickCampaignButton("Kallipolis guide");
+        if (page != "guide") { failures.Add("Open Kallipolis guide"); yield break; }
+        paused=false;
+        int clock=sim.clock;
+        AdvanceCityTime(1f);
+        if (clock!=sim.clock) failures.Add("Guide did not pause");
+        paused=true;
+        string before=JsonUtility.ToJson(sim.data);
+        foreach (var district in Districts) {
+            yield return ClickCampaignButton(district.name);
+            if (Districts[guideDistrict].name!=district.name) failures.Add(district.name);
+            string key=district.sites[0];
+            foreach (string example in district.sites)
+                if (GuideExample(example)==null) failures.Add("Missing "+example);
+            if (key=="drama" && GuideExample("house")?.CulturalServices!=2) failures.Add("Festival home visits");
+            if (key=="hall" && GuideExample("house")?.philosophy==0) failures.Add("Agora teaching");
+            if (key=="drama" || key=="hall" || key=="fish") yield return GuideShot(directory,key+"-guide");
+            yield return ClickCampaignButton("Locate "+sim.rules[key].label.ToLowerInvariant());
+            if (page!="inspect" || selected?.key!=key || view.center!=selected.Center) {
+                failures.Add("Inspect "+key);
+                yield break;
+            }
+            yield return GuideShot(directory,key);
+            yield return ClickCampaignButton("Back to guide");
+            if (page!="guide" || Districts[guideDistrict].name!=district.name) failures.Add("Return to "+district.name);
+        }
+        if (before!=JsonUtility.ToJson(sim.data)) failures.Add("Guide edited the city");
+        yield return ClickCampaignButton("Palace Quarter");
+        yield return ClickCampaignButton("Locate palace");
+        yield return ClickCampaignButton("Muster defenders");
+        var companies=sim.data.companies;
+        if (!new[]{"Horseman","Hoplite","Rabble"}.All(kind=>companies.Any(c=>c.kind==kind)) ||
+            companies.Any(c=>sim.At((int)c.tx,(int)c.tz) is Site s && !s.Road)) failures.Add("Palace parade ground");
+        for (int i=0;i<240;i++) sim.StepCompanies(1f/30);
+        yield return GuideShot(directory,"muster");
+        sim.Order(-1,new Vector2Int(40,29));
+        if (companies.Any(c=>c.tx!=40 || c.tz!=29)) failures.Add("Company orders");
+        sim.Order(-1,Vector2Int.zero,true);
+        if (companies.Any(c=>!c.home)) failures.Add("Return to palace");
+    }
+
+    IEnumerator GuideShot(string directory,string name) {
+        yield return null;
+        yield return new WaitForEndOfFrame();
+        var frame=ScreenCapture.CaptureScreenshotAsTexture();
+        Write(Path.Combine(directory,"kallipolis",name+".png"),frame.EncodeToPNG());
+        Destroy(frame);
+    }
+
     IEnumerator TestStandaloneViews(Report report) {
         var original = new Vector2Int(Screen.width,Screen.height);
         var originalMode = Screen.fullScreenMode;
@@ -210,6 +261,7 @@ public partial class AegeanGame {
                 var frame=ScreenCapture.CaptureScreenshotAsTexture();
                 Write(Path.Combine(CheckEvidenceDirectory,"nameplates",$"{size.x}x{size.y}-harbor.png"),frame.EncodeToPNG());
                 Destroy(frame);
+                if (size.x==1280) yield return TestGuideViews(directory,failures);
             }
         }
         atTitle=false;

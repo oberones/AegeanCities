@@ -47,7 +47,15 @@ Use the **Aegean map** or **Campaign panel** to issue an order. The cost leaves 
 
 When you travel to a playable colony or military camp, your home city waits. Meet the local goals before the fleet leaves. Send two extra loads at departure for 30 more seconds on the landing clock. After a failure, **Retry landing** starts the landing over. **Retreat to prepare again** restores the city before departure so you can change your preparations. A successful return restores the city with the expedition cargo spent.
 
-**Tutorial** opens directly from the title. Under **New Game → Free Play**, **Kallipolis** begins with a staffed settlement and **Open play** lets you establish a new neighborhood.
+## Free Play
+
+Choose **Tutorial** from the title to learn the basics or **New Game → Free Play** to govern an independent city.
+
+**Kallipolis** starts with 549 residents and 4,800 drachmas. Follow Harbor Avenue from the Old Harbor through the Central Agora to the Palace Quarter. Poseidon’s sanctuary on the headland improves the catch. The Agricultural Quarter supplies the markets, the Artisans’ Quarter turns bronze into armor and sculpture, and the Festival Quarter brings actors and athletes past homes. The city runs under the usual rules. Watch delivery routes when extending streets.
+
+Open **City ledger → Kallipolis guide** to pause and explore any district. **Locate** resumes normal inspection and takes you to a current example. Choose **Back to guide** to return. The guide also works in older Kallipolis saves, where some buildings may be missing.
+
+**Open play** begins with 2,600 drachmas and a single road from the map edge to the tidal inlet. You place every building.
 
 ## City controls
 
